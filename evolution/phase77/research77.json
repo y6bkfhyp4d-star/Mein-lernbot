@@ -46,23 +46,25 @@
       "topic": "(10199) Chariklo"
     },
     {
-      "checked_at": "2026-11-28T15:25:23+00:00",
+      "checked_at": "2026-11-28T21:25:46+00:00",
+      "error": "HTTPError",
       "hits": [],
       "independent_confirmation": false,
       "question": "Was ist (120178) 2003 OP32 und wie wird es eingeordnet?",
       "reason": "klassifikation_offen",
       "source": "https://de.wikipedia.org/wiki/%28120178%29_2003_OP32",
-      "status": "keine_treffer",
+      "status": "recherche_fehler",
       "topic": "(120178) 2003 OP32"
     },
     {
-      "checked_at": "2026-11-28T15:25:23+00:00",
+      "checked_at": "2026-11-28T21:25:46+00:00",
+      "error": "HTTPError",
       "hits": [],
       "independent_confirmation": false,
       "question": "Was ist (120347) Salacia und wie wird es eingeordnet?",
       "reason": "klassifikation_offen",
       "source": "https://de.wikipedia.org/wiki/%28120347%29_Salacia",
-      "status": "keine_treffer",
+      "status": "recherche_fehler",
       "topic": "(120347) Salacia"
     },
     {
@@ -168,13 +170,14 @@
       "topic": "(2+2)-Cycloaddition"
     },
     {
-      "checked_at": "2026-11-28T15:25:23+00:00",
+      "checked_at": "2026-11-28T21:25:46+00:00",
+      "error": "HTTPError",
       "hits": [],
       "independent_confirmation": false,
       "question": "Was ist (225088) Gonggong und wie wird es eingeordnet?",
       "reason": "klassifikation_offen",
       "source": "https://de.wikipedia.org/wiki/%28225088%29_Gonggong",
-      "status": "keine_treffer",
+      "status": "recherche_fehler",
       "topic": "(225088) Gonggong"
     },
     {
@@ -1321,14 +1324,6 @@
   ],
   "runs": [
     {
-      "at": "2026-11-21T15:24:25+00:00",
-      "errors": 0,
-      "no_results": 1,
-      "open_gaps": 72,
-      "searched": 3,
-      "with_results": 2
-    },
-    {
       "at": "2026-11-21T21:18:01+00:00",
       "errors": 0,
       "no_results": 1,
@@ -1556,6 +1551,14 @@
       "at": "2026-11-28T15:25:23+00:00",
       "errors": 0,
       "no_results": 3,
+      "open_gaps": 89,
+      "searched": 3,
+      "with_results": 0
+    },
+    {
+      "at": "2026-11-28T21:25:46+00:00",
+      "errors": 3,
+      "no_results": 0,
       "open_gaps": 89,
       "searched": 3,
       "with_results": 0
