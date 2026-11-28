@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 13,
+  "cursor": 18,
   "entities": [
     {
       "checked_at": "2026-11-28T03:18:01+00:00",
@@ -148,7 +148,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q634"
     },
     {
-      "checked_at": "2026-11-24T09:37:01+00:00",
+      "checked_at": "2026-11-28T21:12:56+00:00",
       "classes": [
         "astronomische Objektklasse"
       ],
@@ -159,7 +159,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q523"
     },
     {
-      "checked_at": "2026-11-24T09:37:01+00:00",
+      "checked_at": "2026-11-28T21:12:56+00:00",
       "classes": [
         "astronomische Objektklasse"
       ],
@@ -170,7 +170,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q318"
     },
     {
-      "checked_at": "2026-11-24T09:37:01+00:00",
+      "checked_at": "2026-11-28T21:12:56+00:00",
       "classes": [
         "Typ des Prozesses",
         "Fachgebiet",
@@ -184,7 +184,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q1063"
     },
     {
-      "checked_at": "2026-11-24T09:37:01+00:00",
+      "checked_at": "2026-11-28T21:12:56+00:00",
       "classes": [
         "Strukturklasse von chemischen Verbindungen"
       ],
@@ -195,7 +195,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q7430"
     },
     {
-      "checked_at": "2026-11-24T15:27:54+00:00",
+      "checked_at": "2026-11-28T21:12:56+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -1002,13 +1002,6 @@
   ],
   "runs": [
     {
-      "at": "2026-11-21T15:11:32+00:00",
-      "checked": 5,
-      "error_count": 1,
-      "known_sources": 72,
-      "source_changes": 0
-    },
-    {
       "at": "2026-11-21T21:05:44+00:00",
       "checked": 5,
       "error_count": 1,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-11-28T15:11:48+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-11-28T21:12:56+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
