@@ -1,11 +1,5 @@
 {
   "discovered_queue": [
-    "AEUV",
-    "Abgabe (Begriffsklärung)",
-    "Abwasserbehandlung",
-    "Abwassergebühr",
-    "CanooNet",
-    "Duden",
     "Derivation (Linguistik)",
     "Eigenname",
     "Abgasreinigung",
@@ -89,39 +83,15 @@
     "A.I. – Künstliche Intelligenz",
     "AI-Alignment",
     "AlphaFold",
-    "AlphaGo"
+    "AlphaGo",
+    "Amtssprachen der Europäischen Union",
+    "Arbeitnehmerfreizügigkeit",
+    "4. Reinigungsstufe",
+    "Abwassertechnik",
+    "Abschreibung",
+    "Abwasserbeseitigung"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-18T09:21:47+00:00",
-      "excerpt": "ATP-Citrat-Lyase (auch: ATP-Citrat-Synthase) ist das Enzym, das im Zytosol eukaryotischer Zellen eine Acetylgruppe von Citrat auf Coenzym A überträgt, woraus unter anderem Acetyl-CoA resultiert. Dies ist der zweite Reaktionsschritt im Citrat-Shuttle, welches notwendig ist, um das bei der oxidativen Decarboxylierung produzierte Acetyl-CoA aus den Mitochondrien herauszubefördern. Diese Prozesse sind Teil des Energiestoffwechsels in allen Eukaryoten. Das erzeugte Acetyl-CoA ist Ausgangsstoff für die im Zytosol stattfindende Lipogenese. Hypocitraturie ist eine Ursache für Nierensteine und kann eine überhöhte Aktivität der ATP-Citrat-Lyase in Urin-Leukozyten als Ursache haben, wie in einer thailändischen Studie festgestellt. Nahrungsumstellung oder Kaliumcitrat-Supplementation sind mögliche Therapien. ATP-Citrat-Lyase ist ein mögliches Target",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/ATP-Citrat-Lyase",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "ATP-Citrat-Lyase"
-    },
-    {
-      "collected_at": "2026-11-18T15:14:33+00:00",
-      "excerpt": "Der 18. Oktober ist der 291. Tag des gregorianischen Kalenders (der 292. in Schaltjahren), somit verbleiben 74 Tage bis zum Jahresende.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/18._Oktober",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "18. Oktober"
-    },
-    {
-      "collected_at": "2026-11-18T15:14:33+00:00",
-      "excerpt": "Das Achämenidenreich oder Achaimenidenreich (auch als Altpersisches Reich bezeichnet) war das erste persische Großreich. Es erstreckte sich vom späten 6. Jahrhundert v. Chr. bis ins späte 4. Jahrhundert v. Chr. über Gebiete der heutigen Staaten Türkei, Zypern, Iran, Irak, Afghanistan, Usbekistan, Tadschikistan, Turkmenistan, Syrien, Libanon, Israel und Ägypten. Das durch Herodot und andere altgriechische Historiker der Geschichtswissenschaft bekannt gemachte Achämenidenreich expandierte erstmals 550 v. Chr. unter Kyros II. (regierte von etwa 559 bis 530 v. Chr.) durch die Annexion des Mederreiches. Unter den Nachfolgern erfolgte die Fortsetzung bis zur späteren größten Ausdehnung, die ihren Höhepunkt um 500 v. Chr. unter Dareios I. erreichte und zu dieser Zeit auch Teile der heutigen Staaten Libyen, Griechenland, Bulgarien, Pakistan sowie",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Ach%C3%A4menidenreich",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Achämenidenreich"
-    },
     {
       "collected_at": "2026-11-18T15:14:33+00:00",
       "excerpt": "Abdus Salam (Urdu عبد السلام DMG ʿAbd as-Salām; * 29. Januar 1926 in Jhang, Punjab, Britisch-Indien, heute Pakistan; † 21. November 1996 in Oxford, England) war ein pakistanischer Physiker und der erste pakistanische Nobelpreisträger für Physik. Salam befasste sich mit Elementarteilchenphysik und Quantenfeldtheorie und war ein Pionier und Begründer der Vereinigung der Naturkräfte seit den 1950er Jahren, was schließlich in das Standardmodell der Elementarteilchen führte. Dafür erhielt er 1979 mit Sheldon Lee Glashow und Steven Weinberg den Nobelpreis. Er war aber auch ab den 1970er Jahren in der Entwicklung von GUTs, Supersymmetrie und Stringtheorie aktiv, also Themen der Physik jenseits des Standardmodells. Dazu gehört unter anderem das nach ihm benannte Pati-Salam-Modell. Er war der erste pakistanische Nobelpreisträger sowie nach Anwar a",
@@ -1591,6 +1561,36 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Maschinelles Lernen"
+    },
+    {
+      "collected_at": "2026-11-29T03:08:05+00:00",
+      "excerpt": "Der Vertrag über die Arbeitsweise der Europäischen Union (AEUV oder AEU-Vertrag) ist neben dem Vertrag über die Europäische Union (EUV oder EU-Vertrag) einer der Gründungsverträge der Europäischen Union (EU). Zusammen bilden sie die primärrechtliche Grundlage des politischen Systems der EU; nach Art. 1 AEU-Vertrag sind beide Verträge rechtlich gleichrangig und werden gemeinsam als „die Verträge“ bezeichnet. Bisweilen werden diese Verträge deshalb auch als „europäisches Verfassungsrecht“ bezeichnet, formal sind sie jedoch völkerrechtliche Verträge zwischen den EU-Mitgliedstaaten. Der AEU-Vertrag geht auf den 1957 in Rom abgeschlossenen Vertrag zur Gründung der Europäischen Wirtschaftsgemeinschaft (EWG-Vertrag) zurück, der zusammen mit dem EURATOM-Vertrag als Römische Verträge bekannt ist. Der EWG-Vertrag wurde aber seitdem mehrmals geänder",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Vertrag_%C3%BCber_die_Arbeitsweise_der_Europ%C3%A4ischen_Union",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Vertrag über die Arbeitsweise der Europäischen Union"
+    },
+    {
+      "collected_at": "2026-11-29T03:08:05+00:00",
+      "excerpt": "Abwasserbehandlung ist ein Oberbegriff für Verfahren zur gezielten Veränderung der Beschaffenheit von Abwasser. Das meint den Einsatz von Verfahren mit dem Ziel der Ableitung der schadlosen Anteile, der Reinigung, Verwertung und Rückgewinnung von wiederverwendbaren Wertstoffen und der Senkung des Abwasseranfalls. Sie ist ein Teilgebiet der Wasseraufbereitung. Abwässer können sehr unterschiedliche Zusammensetzungen haben, die dann auch unterschiedlicher Behandlungen bedürfen. Die zum Einsatz kommenden Techniken beschreibt die Abwassertechnik. Mit der ingenieurwissenschaftlichen Betrachtung der Ableitung und der Behandlung von Abwasser beschäftigt sich die Siedlungswasserwirtschaft.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abwasserbehandlung",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abwasserbehandlung"
+    },
+    {
+      "collected_at": "2026-11-29T03:08:05+00:00",
+      "excerpt": "Abwassergebühren sind Kommunalabgaben, die von den Gemeinden aufgrund einer Gebühren-Satzung für die Inanspruchnahme einer öffentlichen Abwasserbeseitigungseinrichtung (Kanalisation und Kläranlage) von den Benutzern erhoben werden (Benutzungsgebühren). Eine Benutzungsgebühr kann nur für die tatsächliche Inanspruchnahme einer öffentlichen Einrichtung erhoben werden. Die bloße Benutzungsmöglichkeit reicht hierfür (anders als beim Beitrag) nicht aus.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abwassergeb%C3%BChr",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abwassergebühr"
     }
   ],
   "failed_titles": [
@@ -1600,22 +1600,10 @@
     "(145453) 2005 RR43",
     "Akkumulator (Begriffsklärung)",
     "1048",
-    "Abkalben"
+    "Abkalben",
+    "Abgabe (Begriffsklärung)"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "A*-Algorithmus",
-        "A.I. (Lied)",
-        "A priori",
-        "Aktienmarkt"
-      ],
-      "time": "2026-11-21T20:57:30+00:00"
-    },
     {
       "added": 3,
       "attempted": 5,
@@ -1995,6 +1983,20 @@
         "Maschinelles Lernen"
       ],
       "time": "2026-11-28T21:04:28+00:00"
+    },
+    {
+      "added": 3,
+      "attempted": 5,
+      "error_samples": [
+        "Abgabe (Begriffsklärung): kein geeigneter Artikel"
+      ],
+      "errors": 1,
+      "new_titles": [
+        "Vertrag über die Arbeitsweise der Europäischen Union",
+        "Abwasserbehandlung",
+        "Abwassergebühr"
+      ],
+      "time": "2026-11-29T03:08:05+00:00"
     }
   ],
   "schema": 1
