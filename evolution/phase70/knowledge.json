@@ -1,11 +1,5 @@
 {
   "discovered_queue": [
-    "Derivation (Linguistik)",
-    "Eigenname",
-    "Abgasreinigung",
-    "Abwasserreinigung",
-    "Absorptionskältemaschine",
-    "Aktivkohle",
     "Adrasteia (Mysien)",
     "Adrestos",
     "12. Dezember",
@@ -89,39 +83,15 @@
     "4. Reinigungsstufe",
     "Abwassertechnik",
     "Abschreibung",
-    "Abwasserbeseitigung"
+    "Abwasserbeseitigung",
+    "Ablaut",
+    "Affix (Linguistik)",
+    "Altenburg (Kaltern)",
+    "Anna Karenina",
+    "Abgasnachbehandlung",
+    "Abgasrückführung"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-18T15:14:33+00:00",
-      "excerpt": "Abdus Salam (Urdu عبد السلام DMG ʿAbd as-Salām; * 29. Januar 1926 in Jhang, Punjab, Britisch-Indien, heute Pakistan; † 21. November 1996 in Oxford, England) war ein pakistanischer Physiker und der erste pakistanische Nobelpreisträger für Physik. Salam befasste sich mit Elementarteilchenphysik und Quantenfeldtheorie und war ein Pionier und Begründer der Vereinigung der Naturkräfte seit den 1950er Jahren, was schließlich in das Standardmodell der Elementarteilchen führte. Dafür erhielt er 1979 mit Sheldon Lee Glashow und Steven Weinberg den Nobelpreis. Er war aber auch ab den 1970er Jahren in der Entwicklung von GUTs, Supersymmetrie und Stringtheorie aktiv, also Themen der Physik jenseits des Standardmodells. Dazu gehört unter anderem das nach ihm benannte Pati-Salam-Modell. Er war der erste pakistanische Nobelpreisträger sowie nach Anwar a",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abdus_Salam",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abdus Salam"
-    },
-    {
-      "collected_at": "2026-11-18T15:14:33+00:00",
-      "excerpt": "Ein Akkumulator (kurz Akku), auch Sekundärbatterie genannt, ist ein wiederaufladbares galvanisches Element, bestehend aus zwei Elektroden und einem Elektrolyten, das elektrische Energie auf elektrochemischer Basis speichert. Ein einzelnes wiederaufladbares Speicherelement wird Sekundärelement oder Sekundärzelle genannt, im Gegensatz zur nicht (oder nur sehr begrenzt) wiederaufladbaren Primärzelle. Der Ladevorgang basiert auf der elektrolytischen Umkehrung der bei der Entladung ablaufenden chemischen Reaktionen durch Anlegen einer elektrischen Spannung. Sekundärzellen lassen sich – wie Primärzellen – zu Batterien zusammenschalten, in Reihenschaltung (für höhere elektrische Spannung) oder in Parallelschaltung (für höhere Stromstärken). Beide Schaltungsvarianten führen zur entsprechenden Erhöhung des Gesamt-Energiegehalts [Produkt aus Kapazi",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Akkumulator",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Akkumulator"
-    },
-    {
-      "collected_at": "2026-11-18T21:09:49+00:00",
-      "excerpt": "Die Akustik (von griechisch ἀκούειν akúein ‚hören‘ bzw. ἀκουστικός akustikós, ‚das Gehör betreffend‘) ist die Lehre vom Schall und seiner Ausbreitung. Im Wissenschaftsgebiet sind eine Vielzahl damit zusammenhängender Gesichtspunkte enthalten, so die Entstehung und Erzeugung, die Ausbreitung, die Beeinflussung und die Analyse von Schall, seine Wahrnehmung durch das Gehör und die Wirkung auf Menschen und Tiere. Akustik ist ein interdisziplinäres Fachgebiet, das auf Erkenntnissen aus zahlreichen Fachgebieten aufbaut, unter anderem der Physik, der Psychologie, der Nachrichtentechnik und der Materialwissenschaft. Akustik wird auch (unscharf) in drei Teilgebiete unterteilt: Die physikalische Akustik (oft auch nur als „Akustik“ bezeichnet) umfasst insbesondere Teilgebiete der klassischen Mechanik, die physiologische Akustik behandelt Schallaufna",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Akustik",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Akustik"
-    },
     {
       "collected_at": "2026-11-18T21:09:49+00:00",
       "excerpt": "Als althochdeutsche Sprache oder Althochdeutsch (abgekürzt Ahd.) bezeichnet man die älteste schriftlich überlieferte Sprachstufe des Deutschen, die zwischen 650 und 1050 gesprochen wurde und ab Mitte des 8. Jahrhunderts erstmals in Handschriften fassbar wird. Ihr unmittelbarer Vorläufer war das Voralthochdeutsche, das sich vom Althochdeutschen vor allem durch die noch nicht durchgeführte Zweite Lautverschiebung unterscheidet und im 5. bis 7. Jahrhundert gesprochen wurde. Das Voralthochdeutsche wiederum ist die südliche Teilgruppe des Westgermanischen, zu dem auch die Vorläufer des Altsächsischen, Altfriesischen, Altniederländischen und Altenglischen gehören.",
@@ -1591,6 +1561,36 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Abwassergebühr"
+    },
+    {
+      "collected_at": "2026-11-29T09:08:41+00:00",
+      "excerpt": "Derivation oder deutsch auch (Wort-)Ableitung ist in der Linguistik die Bezeichnung für ein Verfahren der Wortbildung. Hierbei wird in der Regel durch Anhängen eines Affixes (Präfix, Suffix oder Zirkumfix) aus einem Wort ein neues Wort gebildet, in der Regel mit einer neuen Bedeutung oder mit einer neuen Wortart. So wird beispielsweise aus dem Adjektiv frei durch Anhängen des Suffixes -heit das Substantiv Freiheit. Aus dem Wort begreiflich wird durch das Anfügen des Präfixes un- das Wort unbegreiflich (mit neuer Bedeutung). Das Ergebnis einer Derivation nennt man Derivat[um], Derivativ[um] oder deutsch abgeleitetes Wort oder Ableitung. Zusammen mit der Komposition (Zusammensetzung) ist die Derivation das wichtigste Wortbildungsmittel sowohl der deutschen Sprache als auch vieler anderer Sprachen weltweit. Beispiele: Frei-heit mach-bar be-g",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Derivation_%28Linguistik%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Derivation (Linguistik)"
+    },
+    {
+      "collected_at": "2026-11-29T09:08:41+00:00",
+      "excerpt": "Ein Eigenname (lateinisch nomen proprium) benennt einzelne Dinge oder Wesen. Die wissenschaftliche Disziplin, die sich mit Eigennamen beschäftigt, wird Onomastik bzw. Namenkunde genannt. Eigennamen bilden eine eigene Klasse von Wörtern. Zusammen mit den Gattungsnamen (nomina appellativa), den Sammelnamen (nomina collectiva) und den Stoffnamen (nomina materialia) bilden sie die Konkreta. Konkreta als Substantive haben eine Benennungsfunktion und üben im Großen und Ganzen dieselben Funktionen im Satz aus. Die Eigennamen weisen aber auf allen linguistischen Ebenen Besonderheiten auf. Die Abgrenzbarkeit und die Abgrenzung der Eigennamen von den Gattungsnamen ist im Einzelnen fraglich und strittig (siehe unten zu Bedeutung). Der sprachwissenschaftliche Begriff ist unschärfer als der logische Begriff des Eigennamens. In der Logik sind Eigenname",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Eigenname",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Eigenname"
+    },
+    {
+      "collected_at": "2026-11-29T09:08:41+00:00",
+      "excerpt": "Als Abgasreinigung wird das Entfernen von Luftverunreinigungen aus Abgasen bezeichnet. Zum Entfernen von festen Bestandteilen im Abgas werden die Verfahren der Entstaubung angewandt. Für gasförmige und flüssige bzw. tropfenförmige Stoffe können je nach den chemischen und physikalischen Eigenschaften der Stoffe im Wesentlichen die nachfolgend beschriebenen Verfahren eingesetzt werden.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abgasreinigung",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abgasreinigung"
     }
   ],
   "failed_titles": [
@@ -1604,20 +1604,6 @@
     "Abgabe (Begriffsklärung)"
   ],
   "runs": [
-    {
-      "added": 3,
-      "attempted": 5,
-      "error_samples": [
-        "(145453) 2005 RR43: kein geeigneter Artikel"
-      ],
-      "errors": 1,
-      "new_titles": [
-        "(120178) 2003 OP32",
-        "(120347) Salacia",
-        "(225088) Gonggong"
-      ],
-      "time": "2026-11-22T03:06:04+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -1997,6 +1983,18 @@
         "Abwassergebühr"
       ],
       "time": "2026-11-29T03:08:05+00:00"
+    },
+    {
+      "added": 3,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Derivation (Linguistik)",
+        "Eigenname",
+        "Abgasreinigung"
+      ],
+      "time": "2026-11-29T09:08:41+00:00"
     }
   ],
   "schema": 1
