@@ -29,6 +29,8 @@ jobs:
         run: python3 -m unittest discover -s eval/tests -p test_neryx_authorization.py -v
       - name: Test run provenance with mocked API (no credentials)
         run: python3 -m unittest discover -s eval/tests -p test_neryx_run_provenance.py -v
+      - name: Test offline evidence freshness (synthetic timestamps)
+        run: python3 -m unittest discover -s eval/tests -p test_neryx_evidence_freshness.py -v
       - name: AST smoke on existing source (no writeback)
         working-directory: eval/genesis-ast
         run: node analyzer.mjs analyzer.mjs > /dev/null
