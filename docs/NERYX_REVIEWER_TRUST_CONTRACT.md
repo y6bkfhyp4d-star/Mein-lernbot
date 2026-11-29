@@ -31,3 +31,6 @@ Ordinary PR inventory now classifies workflows, API, eval, modules, evolution, t
 
 ## Phase 10.7.4: offline freshness constraints
 `eval/neryx_evidence_freshness.py` checks trusted UTC timestamps in request <= approval <= completion <= current time order. A proposed maximum total age of 900 seconds (15 minutes, configurable downward) is measured from request, not completion. This is an offline policy prototype, not a production timeout decision. It does not authenticate timestamps, detect replay within the window, correlate events, establish current PR identity or enforce merging. Candidate timestamps are not trusted evidence. CI exercises synthetic timestamps only. No production rollout authorized.
+
+## Phase 10.7.5: combined diagnostic checks
+`eval/neryx_authorization_diagnostics.py` composes binding, cross-binding, freshness and read-only run metadata checks. It always returns `authorized: false`, even when all checks match. It reports fixed blocker identifiers for human approval provenance, deployment association, current PR identity, replay protection and independent enforcement. It stops at the first failure and does not return supplied evidence, credentials or exception messages. No merge operation or authorization is implemented. Synthetic integration tests use mocked run verification. Do not confuse diagnostic success with a release decision.
