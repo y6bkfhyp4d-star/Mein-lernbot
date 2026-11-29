@@ -1,0 +1,12 @@
+name: NERYX authorization lab CI control
+on:
+  push:
+    branches: [security/auth-lab-candidate-10-7]
+permissions: {}
+jobs:
+  control:
+    name: neryx-auth-lab-ci-control
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: echo 'Harmless CI control; no deployment or checkout.'
