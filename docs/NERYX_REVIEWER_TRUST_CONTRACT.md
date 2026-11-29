@@ -19,3 +19,6 @@ Status: proposed; not an enforced merge policy. This document does not grant app
 
 ## Known limitations
 The active default-branch ruleset observed on 2026-11-28 requires pull requests and five checks but zero approving reviews. The connector does not expose ruleset writes. Therefore this contract is documentation, not technical enforcement. PR #98's base checkout change only becomes active on main after a reviewed merge. Ordinary PR integration tests intentionally execute candidate application/test code in unprivileged jobs; these are not the static reviewer.
+
+## Phase 10.7.2: sensitive inventory expansion
+Ordinary PR inventory now classifies workflows, API, eval, modules, evolution, tests, NERYX policy documents, root JS/Python source and deployment entrypoints, and common package manifests/lockfiles, CODEOWNERS and SECURITY.md at any depth as sensitive. This is a conservative warning classification, not exhaustive dependency analysis or authorization. Rename/copy origins remain included. Automatic candidate allowlist is unchanged. The candidate CI mock tests exercise the proposed policy; the trusted base workflow remains unchanged until a separately authorized merge. No independent approval or check provenance enforcement is claimed.
