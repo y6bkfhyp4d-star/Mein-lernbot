@@ -1,0 +1,18 @@
+name: NERYX isolated authorization lab
+on:
+  push:
+    branches:
+      - security/auth-lab-candidate-10-7
+permissions: {}
+jobs:
+  authorization-lab:
+    name: neryx-auth-lab-marker
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: neryx-auth-lab
+    steps:
+      - name: Record inert authorization marker
+        shell: bash
+        run: |
+          printf '%s\n' 'Authorization lab marker; no source checkout or deployment of application.'
+          printf 'Commit: %s\n' "$GITHUB_SHA"
