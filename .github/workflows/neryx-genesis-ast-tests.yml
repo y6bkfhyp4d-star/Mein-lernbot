@@ -35,6 +35,8 @@ jobs:
         run: python3 -m unittest discover -s eval/tests -p test_neryx_authorization_diagnostics.py -v
       - name: Test human approval history (mocked API only)
         run: python3 -m unittest discover -s eval/tests -p test_neryx_human_approval.py -v
+      - name: Test current PR identity (mocked API only)
+        run: python3 -m unittest discover -s eval/tests -p test_neryx_pr_identity.py -v
       - name: AST smoke on existing source (no writeback)
         working-directory: eval/genesis-ast
         run: node analyzer.mjs analyzer.mjs > /dev/null
