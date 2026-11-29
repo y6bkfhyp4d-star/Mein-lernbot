@@ -40,3 +40,6 @@ Ordinary PR inventory now classifies workflows, API, eval, modules, evolution, t
 
 ## Phase 10.7.5: current PR identity diagnostics
 `eval/neryx_pr_identity.py` reads the exact PR endpoint over HTTPS, with bounded response size, network timeout and no redirects. It compares the trusted expected PR number, head/base repository names, exact head/base SHAs and refs, and requires open/unmerged state. A positive result is a point-in-time metadata match only. The caller must independently establish trusted expected values and recheck before and after evidence inspection. This does not eliminate races, prove historical base binding, authenticate approvals or enforce merging. Mock regression tests require no real credentials. No production rollout authorized.
+
+## Phase 10.7.5: bracketed live diagnostics
+`inspect_live_evidence` cross-binds PR and run identity, checks the PR before and after successful evidence and approval-history diagnostics, and always denies authorization. The existing offline diagnostics interface remains unchanged. Six synthetic integration methods exercise matching evidence, mismatches and short-circuit behavior. These reads do not establish historical base binding, exact approval timestamps, reviewer independence, deployment association, replay protection or atomic merge enforcement. No production integration authorized.
