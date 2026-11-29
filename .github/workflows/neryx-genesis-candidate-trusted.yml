@@ -92,8 +92,19 @@ jobs:
               raise RuntimeError("PR inventory changed; rerun required")
 
           def sensitive(path):
-              return (path.startswith((".github/", "eval/", "docs/NERYX_REVIEWER_"))
-                      or path in ("CODEOWNERS", "docs/CODEOWNERS"))
+              # Conservative classification for ordinary PRs; not an approval.
+              name = path.rsplit("/", 1)[-1].lower()
+              return (path.startswith((".github/", "api/", "eval/", "modules/",
+                                       "evolution/", "tests/", "docs/NERYX_"))
+                      or path in ("app.js", "index.html", "sw.js",
+                                  "manifest.webmanifest", "vercel.json")
+                      or ("/" not in path and name.endswith((".js", ".mjs", ".cjs", ".py")))
+                      or name in ("codeowners", "security.md", ".npmrc",
+                                  "package.json", "package-lock.json", "npm-shrinkwrap.json",
+                                  "yarn.lock", "pnpm-lock.yaml", "pnpm-workspace.yaml",
+                                  "bun.lock", "bun.lockb", "pyproject.toml",
+                                  "requirements.txt", "pipfile", "pipfile.lock",
+                                  "poetry.lock", "uv.lock", "gemfile", "gemfile.lock"))
 
           if os.environ["HEAD_REF"].startswith("neryx/auto/"):
               if any(not p.startswith(("candidates/", "eval/candidates/")) for p in paths):
