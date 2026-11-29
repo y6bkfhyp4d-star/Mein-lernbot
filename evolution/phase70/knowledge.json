@@ -1,10 +1,6 @@
 {
   "discovered_queue": [
-    "Adrestos",
-    "2004",
     "(2060) Chiron",
-    "Bahnelement",
-    "ARD alpha",
     "Abenteuer Forschung",
     "Andreas Wirsching",
     "Bayerische Staatsbibliothek",
@@ -89,29 +85,13 @@
     "Abgasnachbehandlung",
     "Abgasrückführung",
     "1. Dezember",
-    "10. Dezember"
+    "10. Dezember",
+    "Argument der Periapsis",
+    "Argument des Knotens",
+    "1080p",
+    "720p"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-18T21:09:49+00:00",
-      "excerpt": "Die Abschirmung der Gravitation (auch Absorption der Gravitation) ist ein hypothetischer Prozess, bei dem ein Objekt gegen den Einfluss des Gravitationsfeldes – zumindest teilweise – abgeschirmt wird, was zu einer Verringerung des Gewichts des Objektes führen soll. Kein von der Fachwelt anerkanntes und mehrfach reproduziertes Experiment konnte bislang erfolgreich positive Abschirmungsresultate erbringen. Nach derzeitigem Kenntnisstand widerspricht jegliche Abschirmung der Gravitation dem Äquivalenzprinzip der allgemeinen Relativitätstheorie von Albert Einstein, welches bislang bei allen Experimenten bestätigt wurde.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abschirmung_%28Gravitation%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abschirmung (Gravitation)"
-    },
-    {
-      "collected_at": "2026-11-18T21:09:49+00:00",
-      "excerpt": "Abu Raihan Muhammad ibn Ahmad al-Biruni (ابوریحان بیرونی Abū-Reyhān Bīrūnī; أبو الريحان محمد بن أحمد البيروني Abū Raiḥān Muḥammad b. Aḥmad al-Bīrūnī; * 4. September 973 in Kath, Choresmien, Choresmien (Usbekistan heute); † 9. Dezember 1048 in Ghazna (Afghanistan heute)), kurz Biruni oder al-Biruni, war ein choresmischer Universalgelehrter iranischer Herkunft aus der Blütezeit des Islam. Er war in Physik, Mathematik, Astronomie und den Naturwissenschaften bewandert und tat sich darüber hinaus als Historiker, Chronologe und Sprachwissenschaftler hervor. Er wird als erster Anthropologe und als eine der Gründerfiguren der vergleichenden Religionswissenschaft, der Geodäsie und der Indologie bezeichnet. Al-Bīrūnī verbrachte das erste Vierteljahrhundert seines Lebens in seiner Heimat Choresmien und hielt sich nach dem Sturz der Afrighiden im Jah",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Al-B%C4%ABr%C5%ABn%C4%AB",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Al-Bīrūnī"
-    },
     {
       "collected_at": "2026-11-19T03:08:31+00:00",
       "excerpt": "Die Aerologie (IPA: [aeʁoloˈɡiː], ; von griech.: άέριος (aerios) „in der Luft befindlich, hoch“ und dem Morphem -logie), auch als Höhenwetterkunde bezeichnet, bildet den Zweig der Meteorologie, der sich mit dem Studium der freien Atmosphäre beschäftigt (den Luftschichten in über 1–2 Kilometern Höhe, oberhalb der atmosphärischen Grenzschicht). Der Begriff Aerologie wurde 1906 von Wladimir Köppen geprägt. Eine wesentliche Datenquelle der Aerologie sind Messwerte, die durch unbemannte Ballone (Radiosonden) und Wettersatelliten, aber auch Flugzeuge und Höhenforschungsraketen gewonnen werden. Viele staatliche Wetterstationen führen regelmäßige Messreihen durch, z. B. Ballonsondenaufstiege zweimal täglich (meist am Mittag und um Mitternacht). Eine weitere wichtige Methode der Aerologie ist die bodengebundene Fernerkundung mit Laserstrahlen (Lid",
@@ -1591,6 +1571,26 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "12. Dezember"
+    },
+    {
+      "collected_at": "2026-11-29T21:06:14+00:00",
+      "excerpt": "Als Bahnelemente werden die Parameter bezeichnet, die die Bahn und die Bewegung eines astronomischen Objekts beschreiben, das den Keplerschen Gesetzen im Schwerefeld eines Himmelskörpers gehorcht (Zweikörperproblem). Sind keine Bahnstörungen zu berücksichtigen, so genügen zur vollständigen Beschreibung sechs Bahnelemente. Zwei Bahnelemente beschreiben die Gestalt der Bahn, drei Elemente beschreiben die Lage der Bahn im Raum und ein Element ist der Zeitpunkt, an dem der Himmelskörper einen bestimmten Punkt auf der Bahn passiert. Die häufigste mit Elementen beschriebene Bahn ist die Ellipse. Satellitenbahnelemente enthalten außer den 6 Elementen einer ungestörten Bewegung auf einer Keplerellipse üblicherweise weitere Parameter, mit denen Bahnstörungen berücksichtigt werden.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Bahnelement",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Bahnelement"
+    },
+    {
+      "collected_at": "2026-11-29T21:06:14+00:00",
+      "excerpt": "ARD alpha ist ein deutscher Bildungskanal im Fernsehen, der am 7. Januar 1998 unter Federführung des Bayerischen Rundfunks als BR-alpha auf Sendung ging. Am 29. Juni 2014 wurde er in ARD-alpha umbenannt. Der Bindestrich im Namen entfällt seit Oktober 2021. Der Sender wird zum 31. Dezember 2026 eingestellt. Die Inhalte werden zum 1. Januar 2027 auf die fusionierenden neuen Sender info von ARD und ZDF, neo von ARD und ZDF und phoenix von ARD und ZDF verteilt.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/ARD_alpha",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "ARD alpha"
     }
   ],
   "failed_titles": [
@@ -1604,23 +1604,11 @@
     "Abgabe (Begriffsklärung)",
     "Adrasteia (Mysien)",
     "Adrestos",
-    "2004"
+    "2004",
+    "(2060) Chiron",
+    "Abenteuer Forschung"
   ],
   "runs": [
-    {
-      "added": 3,
-      "attempted": 5,
-      "error_samples": [
-        "Akkumulator (Begriffsklärung): kein geeigneter Artikel"
-      ],
-      "errors": 1,
-      "new_titles": [
-        "Airbus",
-        "Abstandsgesetz",
-        "Adiabatische Zustandsänderung"
-      ],
-      "time": "2026-11-22T15:02:09+00:00"
-    },
     {
       "added": 3,
       "attempted": 5,
@@ -1999,6 +1987,20 @@
         "12. Dezember"
       ],
       "time": "2026-11-29T15:03:22+00:00"
+    },
+    {
+      "added": 2,
+      "attempted": 5,
+      "error_samples": [
+        "(2060) Chiron: kein geeigneter Artikel",
+        "Abenteuer Forschung: kein geeigneter Artikel"
+      ],
+      "errors": 2,
+      "new_titles": [
+        "Bahnelement",
+        "ARD alpha"
+      ],
+      "time": "2026-11-29T21:06:14+00:00"
     }
   ],
   "schema": 1
