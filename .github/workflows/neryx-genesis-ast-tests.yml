@@ -25,6 +25,20 @@ jobs:
         run: npm test
       - name: Test trusted gate using mocked API responses (candidate CI, no secrets)
         run: python3 -m unittest discover -s eval/tests -p test_neryx_trusted_gate.py -v
+      - name: Test offline authorization binding (synthetic evidence only)
+        run: python3 -m unittest discover -s eval/tests -p test_neryx_authorization.py -v
+      - name: Test run provenance with mocked API (no credentials)
+        run: python3 -m unittest discover -s eval/tests -p test_neryx_run_provenance.py -v
+      - name: Test offline evidence freshness (synthetic timestamps)
+        run: python3 -m unittest discover -s eval/tests -p test_neryx_evidence_freshness.py -v
+      - name: Test combined authorization diagnostics (no credentials)
+        run: python3 -m unittest discover -s eval/tests -p test_neryx_authorization_diagnostics.py -v
+      - name: Test human approval history (mocked API only)
+        run: python3 -m unittest discover -s eval/tests -p test_neryx_human_approval.py -v
+      - name: Test current PR identity (mocked API only)
+        run: python3 -m unittest discover -s eval/tests -p test_neryx_pr_identity.py -v
+      - name: Test isolated replay ledger (temporary database only)
+        run: python3 -m unittest discover -s eval/tests -p test_neryx_replay_ledger.py -v
       - name: AST smoke on existing source (no writeback)
         working-directory: eval/genesis-ast
         run: node analyzer.mjs analyzer.mjs > /dev/null

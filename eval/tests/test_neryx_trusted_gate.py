@@ -72,8 +72,32 @@ class GateTests(unittest.TestCase):
     def test_ordinary_sensitive(self):
         msg,_=self.allow([file('.github/a')],branch='feature/test'); self.assertIn('independent human review',msg); self.assertIn('NOT an independent approval',msg)
     def test_ordinary_normal(self):
-        msg,_=self.allow([file('app.js')],branch='feature/test'); self.assertIn('0 sensitive path entries',msg)
+        msg,_=self.allow([file('README.md')],branch='feature/test'); self.assertIn('0 sensitive path entries',msg)
     def test_ordinary_rename_sensitive(self):
-        msg,_=self.allow([file('app.js','renamed',previous_filename='CODEOWNERS')],branch='feature/test'); self.assertIn('1 sensitive path entries',msg)
+        msg,_=self.allow([file('README.md','renamed',previous_filename='CODEOWNERS')],branch='feature/test'); self.assertIn('1 sensitive path entries',msg)
+
+    def test_expanded_sensitive_paths(self):
+        for p in ['app.js','index.html','sw.js','manifest.webmanifest','vercel.json',
+                  'api/a.js','modules/local-model-bridge.js','modules/code-diagnose.js',
+                  'evolution/a.js','tests/a.js','eval/benchmark.json','docs/NERYX_POLICY.md',
+                  'agenten-ki.js','nested/package.json','nested/.npmrc',
+                  'nested/package-lock.json','nested/SECURITY.md','nested/CODEOWNERS',
+                  'nested/pyproject.toml','nested/Gemfile.lock']:
+            with self.subTest(p=p):
+                msg,_=self.allow([file(p)],branch='feature/test')
+                self.assertIn('1 sensitive path entries',msg)
+                self.assertIn('NOT an independent approval',msg)
+    def test_sensitive_prefix_boundaries(self):
+        for p in ['apiary/readme.md','modules-old/a.txt','docs/guide.md','nested/package.json.txt']:
+            with self.subTest(p=p):
+                msg,_=self.allow([file(p)],branch='feature/test')
+                self.assertIn('0 sensitive path entries',msg)
+    def test_expanded_sensitive_rename_copy_delete(self):
+        for status in ['renamed','copied']:
+            with self.subTest(status=status):
+                msg,_=self.allow([file('docs/guide.md',status,previous_filename='modules/a.js')],branch='feature/test')
+                self.assertIn('1 sensitive path entries',msg)
+        msg,_=self.allow([file('app.js','removed')],branch='feature/test')
+        self.assertIn('1 sensitive path entries',msg)
 
 if __name__=='__main__': unittest.main(verbosity=2)
