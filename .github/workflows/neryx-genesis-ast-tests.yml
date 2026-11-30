@@ -400,7 +400,8 @@ jobs:
           assert.deepEqual(p.yamlSyntax('--- !ruby/object:NeryxSynthetic\nx: 1'),{parsed:true,line:null});
           assert.equal(p.yamlSyntax('key: [').parsed,false);
           assert.deepEqual(p.rubySyntax('raise "INERT"'),{parsed:true,line:null});
-          assert.throws(()=>p.rubySyntax('def broken('),/Sandbox parser or cleanup failed/);
+          assert.deepEqual(p.rubySyntax('def broken('),{parsed:false,line:1});
+          assert.deepEqual(p.rubySyntax('BEGIN { raise "MUST NOT EXECUTE" }'),{parsed:true,line:null});
           assert.deepEqual(p.jsonSyntax('{"ok":true}'),{parsed:true,line:null});
           assert.deepEqual(p.jsonSyntax('{"broken":'),{parsed:false,line:1});
           assert.throws(()=>p.jsonSyntax('x'.repeat(70001)),/Invalid sandbox input/);
