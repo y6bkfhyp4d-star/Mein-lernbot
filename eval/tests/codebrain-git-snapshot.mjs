@@ -106,13 +106,18 @@ export function snapshotEvidence({scope,base,head,result,merge}){
  result?.sha!==head||!Number.isSafeInteger(result.number)||result.number<1||result.number>1000000||
  !Array.isArray(result.rows)||result.rows.length<1||result.rows.length>30)throw Error('Invalid evidence context');
  const counts={inventory:result.rows.length,checked:0,unsupported:0,deleted:0,incomplete:0,confirmed:0,heuristic:0};
+ const excluded={documentation:0,otherUnsupported:0};
  const seen=new Set();
  for(const row of result.rows){
   if(!row||!safeFile(row.file)||seen.has(row.file)||!['checked','skipped','error'].includes(row.status)||
    typeof row.reason!=='string'||!/^[a-z-]{1,48}$/.test(row.reason)||!Array.isArray(row.findings)||row.findings.length>40)throw Error('Invalid evidence row');
   seen.add(row.file);
   if(row.status==='checked')counts.checked++;
-  else if(row.status==='skipped'&&row.reason==='unsupported-type'&&!/\.(?:js|mjs|cjs|json|ya?ml|py|rb)$/i.test(row.file)&&!row.findings.length)counts.unsupported++;
+  else if(row.status==='skipped'&&row.reason==='unsupported-type'&&!/\.(?:js|mjs|cjs|json|ya?ml|py|rb)$/i.test(row.file)&&!row.findings.length){
+   counts.unsupported++;
+   if(/\.md$/i.test(row.file))excluded.documentation++;
+   else excluded.otherUnsupported++;
+  }
   else if(row.status==='skipped'&&row.reason==='not-added-or-modified'&&!row.findings.length)counts.deleted++;
   else counts.incomplete++;
   for(const f of row.findings){
@@ -124,7 +129,7 @@ export function snapshotEvidence({scope,base,head,result,merge}){
  const coverage=counts.incomplete||!counts.checked?'INCOMPLETE':counts.unsupported||counts.deleted?'PARTIAL_UNSUPPORTED':'COMPLETE';
  return Object.freeze({schema:'neryx.scan-evidence.v1',scope,base,head,...(merge?{merge}:{}),number:result.number,coverage,
   verdict:coverage==='INCOMPLETE'?'INCOMPLETE':counts.confirmed?'CONFIRMED_FINDINGS':'NO_CONFIRMED_FINDINGS',
-  gate:snapshotOutcome(result),counts:Object.freeze(counts),securityCertified:false});
+  gate:snapshotOutcome(result),counts:Object.freeze(counts),excluded:Object.freeze(excluded),securityCertified:false});
 }
 if(process.argv[1]&&import.meta.url===new URL('file://'+process.argv[1]).href){
  try{
