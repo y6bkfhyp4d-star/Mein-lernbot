@@ -234,6 +234,10 @@ test('evidence separates coverage, findings and gate without claiming security',
  assert.equal(f.coverage,'COMPLETE');assert.equal(f.verdict,'CONFIRMED_FINDINGS');assert.equal(f.gate,'INCOMPLETE');
  const partial=snapshotEvidence({...context,result:{...result,complete:false,rows:[row,{file:'notes.md',status:'skipped',reason:'unsupported-type',findings:[]}]}});
  assert.equal(partial.coverage,'PARTIAL_UNSUPPORTED');assert.equal(partial.counts.unsupported,1);
+ assert.deepEqual(partial.excluded,{documentation:1,otherUnsupported:0});
+ const mixed=snapshotEvidence({...context,result:{...result,complete:false,rows:[row,{file:'notes.md',status:'skipped',reason:'unsupported-type',findings:[]},{file:'script.sh',status:'skipped',reason:'unsupported-type',findings:[]}]}});
+ assert.deepEqual(mixed.excluded,{documentation:1,otherUnsupported:1});
+ assert.equal(mixed.counts.unsupported,2);assert.equal(mixed.coverage,'PARTIAL_UNSUPPORTED');assert.equal(mixed.securityCertified,false);
  const incomplete=snapshotEvidence({...context,result:{...result,complete:false,rows:[row,{file:'b.js',status:'error',reason:'fetch-or-analyzer-error',findings:[]}]}});
  assert.equal(incomplete.verdict,'INCOMPLETE');
  for(const bad of [{...context,head:BASE},{...context,result:{...result,checked:2}},{...context,result:{...result,rows:[row,row]}},{...context,scope:'SYNTHETIC_MERGE_DIFF'}])assert.throws(()=>snapshotEvidence(bad));
