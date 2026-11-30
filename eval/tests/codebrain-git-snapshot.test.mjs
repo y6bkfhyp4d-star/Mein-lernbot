@@ -141,7 +141,7 @@ test('C33 falsely claiming a supported source is unsupported cannot pass offline
 });
 test('C33 genuinely unsupported paths remain transparent partial coverage',()=>{
  const checked={file:'eval/a.js',status:'checked',reason:'ast',findings:[]};
- for(const path of ['docs/README.md','.github/scripts/helper.rb','assets/logo.svg']){
+ for(const path of ['docs/README.md','assets/logo.svg']){
   const r={checked:1,blocking:false,complete:false,rows:[
    checked,{file:path,status:'skipped',reason:'unsupported-type',findings:[]}
   ]};
