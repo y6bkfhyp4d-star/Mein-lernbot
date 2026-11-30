@@ -500,3 +500,12 @@ test('JSON adapter is used and adapter errors or malformed output remain incompl
   const failed=await inspect({...opts,jsonSyntax});assert.equal(failed.complete,false);assert.equal(failed.rows[0].status,'error');
  }
 });
+
+test('Ruby requires an isolated adapter; failures cannot produce checked coverage',async()=>{
+ const opts=mock([entry('helper.rb')],{[SHA]:'raise "INERT"'});
+ assert.equal((await inspect(opts)).complete,false);
+ const ok=await inspect({...opts,rubySyntax:()=>({parsed:true,line:null})});
+ assert.equal(ok.rows[0].reason,'ruby-syntax-check');assert.equal(ok.complete,true);
+ const bad=await inspect({...opts,rubySyntax:()=>{throw Error('synthetic');}});
+ assert.equal(bad.complete,false);assert.equal(bad.rows[0].status,'error');
+});
