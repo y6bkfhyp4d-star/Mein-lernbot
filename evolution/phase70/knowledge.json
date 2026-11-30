@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "(2060) Chiron",
-    "Abenteuer Forschung",
-    "Andreas Wirsching",
-    "Bayerische Staatsbibliothek",
-    "3sat",
-    "68er-Bewegung",
-    "(20461) Dioretsa",
-    "(3) Juno",
     "1. Juli",
     "11. Februar",
     "16. September",
@@ -89,49 +81,17 @@
     "Argument der Periapsis",
     "Argument des Knotens",
     "1080p",
-    "720p"
+    "720p",
+    "19. Mai",
+    "1959",
+    "Albrecht V. (Bayern)",
+    "Alphabetischer Katalog",
+    "10 vor 10",
+    "3-SAT",
+    "11. Plenum des ZK der SED",
+    "Abhören"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-19T03:08:31+00:00",
-      "excerpt": "Die Aerologie (IPA: [aeʁoloˈɡiː], ; von griech.: άέριος (aerios) „in der Luft befindlich, hoch“ und dem Morphem -logie), auch als Höhenwetterkunde bezeichnet, bildet den Zweig der Meteorologie, der sich mit dem Studium der freien Atmosphäre beschäftigt (den Luftschichten in über 1–2 Kilometern Höhe, oberhalb der atmosphärischen Grenzschicht). Der Begriff Aerologie wurde 1906 von Wladimir Köppen geprägt. Eine wesentliche Datenquelle der Aerologie sind Messwerte, die durch unbemannte Ballone (Radiosonden) und Wettersatelliten, aber auch Flugzeuge und Höhenforschungsraketen gewonnen werden. Viele staatliche Wetterstationen führen regelmäßige Messreihen durch, z. B. Ballonsondenaufstiege zweimal täglich (meist am Mittag und um Mitternacht). Eine weitere wichtige Methode der Aerologie ist die bodengebundene Fernerkundung mit Laserstrahlen (Lid",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aerologie",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aerologie"
-    },
-    {
-      "collected_at": "2026-11-19T03:08:31+00:00",
-      "excerpt": "Ein Aerosol (IPA: [aeʁoˈzoːl], , umgangssprachlich auch: [ɛːʁoˈzoːl]; Kunstwort aus altgriechisch ἀήρ āḗr, deutsch ‚Luft‘ und lateinisch solutio ‚Lösung‘) ist ein heterogenes Gemisch (Dispersion) aus festen oder flüssigen Schwebeteilchen in einem Gas. Die Schwebeteilchen heißen Aerosolpartikel oder Aerosolteilchen. Die kleinsten Partikel sind wenige Nanometer groß. Eine fixe Obergrenze gibt es nicht, jedoch sind Partikel, die innerhalb weniger Sekunden ausfallen, selten Gegenstand von Untersuchungen. Ein Aerosol ist ein dynamisches System und unterliegt ständigen Änderungen durch Kondensation von Dämpfen an bereits vorhandenen Partikeln, Verdampfen flüssiger Bestandteile der Partikel, Koagulation kleiner Teilchen zu großen oder Abscheidung von Teilchen an umgebenden Gegenständen. Die Aerosolforschung beschäftigt sich unter anderem mit den",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aerosol",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aerosol"
-    },
-    {
-      "collected_at": "2026-11-19T03:08:31+00:00",
-      "excerpt": "Das Enzym ATP-Synthase oder FoF1-ATPase ist ein Transmembranprotein. Die ATP-Synthase tritt abhängig vom Verhältnis der Substrate und Produkte entweder als ATP-verbrauchende Protonenpumpe oder als Protonen-getriebene ATP-Synthase auf. Im lebenden Organismus besteht die Hauptaufgabe des Enzyms allerdings darin, die Synthese von ATP zu katalysieren. ATP ist eine energiereiche Verbindung, deren Bildung der Zufuhr von ADP, Phosphat und Energie bedarf: ADP + Phosphat → ATP + H2O mit ΔH ≈ 30,5 kJ/mol unter Standardbedingungen und ca. 50 kJ/mol unter physiologischen Bedingungen. Um diese Energie aufzubringen, koppelt die ATP-Synthase die ATP-Bildung mit dem energetisch begünstigten Transport von Protonen (oder anderen Ionen) entlang eines Protonengradienten über eine Membran. Das Enzym spielt im Stoffwechsel fast aller bekannten Organismen eine",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/ATP-Synthase",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "ATP-Synthase"
-    },
-    {
-      "collected_at": "2026-11-19T09:26:12+00:00",
-      "excerpt": "Abiotisch (altgriechisch ἀ, a-, un- und βίος, bíos, Leben = „leblos“, „ohne Leben“) bezeichnet Vorgänge und Zustände, gelegentlich auch Gegenstände in einem Ökosystem, an denen keine Lebewesen beteiligt sind. Beispiele: abiotische Stoffumsetzungen: nicht durch Lebewesen bewirkte chemische Stoffumwandlungen abiotische Umweltfaktoren: Faktoren, Zustände der Umwelt, die von Lebewesen nicht verursacht oder beeinflusst werden die Theorie der Abiotischen Erdölentstehung Weniger gebräuchlich ist die Anwendung des Ausdrucks auf Stoffe, die nicht von Lebewesen gebildet werden. Hierfür ist der Ausdruck abiogen gebräuchlicher. Der Ausdruck abiotisch wird hauptsächlich als Gegensatz zu biotisch verwendet.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abiotisch",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abiotisch"
-    },
     {
       "collected_at": "2026-11-19T09:26:12+00:00",
       "excerpt": "Abklingbecken (auch Nasslager, Brennelementbecken oder Brennelementelager) sind mit Wasser gefüllte Becken in Kernkraftwerken, in denen die im Kernreaktor verbrauchten (abgebrannten), anfänglich hochradioaktiven Brennelemente zum Abklingen, das heißt zur Verminderung der restlichen Strahlungsaktivität und Temperatur (Nachzerfallswärme) bis zur Transportfähigkeit, mehrere Jahre gelagert und gekühlt werden können. Abklingbecken liegen in der Regel in unmittelbarer Nähe des Reaktors, da die Brennelemente beim Transport vom Reaktorkern zum Abklingbecken dauernd gekühlt werden müssen. Auch aus Strahlenschutzgründen müssen die Brennelemente ständig von genügend Wasser umgeben sein. Die Mindestüberdeckung mit Wasser beträgt ca. zwei Meter.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "ARD alpha"
+    },
+    {
+      "collected_at": "2026-11-30T03:24:44+00:00",
+      "excerpt": "Andreas Wirsching (* 19. Mai 1959 in Heidelberg) ist ein deutscher Historiker. Er war von 2011 bis Ende September 2025 Inhaber des Lehrstuhls für Neueste Geschichte der Ludwig-Maximilians-Universität München und bis Ende September 2025 Direktor des Instituts für Zeitgeschichte München.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Andreas_Wirsching",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Andreas Wirsching"
+    },
+    {
+      "collected_at": "2026-11-30T03:24:44+00:00",
+      "excerpt": "Die Bayerische Staatsbibliothek (kurz BSB) in München ist die zentrale Universal- und Landesbibliothek des Freistaats Bayern und eine der bedeutendsten europäischen Forschungs- und Universalbibliotheken mit internationalem Rang. Ihr Medienbestand (einschließlich digitaler Medien) beläuft sich auf rund 39,4 Millionen Medien (Stand: 2024); damit ist sie die größte Universal- und Forschungsbibliothek Deutschlands. Darüber hinaus verfügt sie in ihrem Altbestand über eine der wichtigsten Handschriftensammlungen der Welt, die umfangreichste Sammlung von Inkunabeln in Deutschland, eine der umfangreichsten und wichtigsten Zeitschriftenbibliotheken Europas sowie zahlreiche weitere bedeutende Sondersammlungen, darunter mit knapp 19,7 Millionen Fotos das größte deutsche Bildarchiv in öffentlicher Trägerschaft. Mit ihrem Medienbestand ist die 1558 al",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Bayerische_Staatsbibliothek",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Bayerische Staatsbibliothek"
+    },
+    {
+      "collected_at": "2026-11-30T03:24:44+00:00",
+      "excerpt": "3sat ist ein werbefreies deutschsprachiges öffentlich-rechtliches Fernsehprogramm. Als Gemeinschaftseinrichtung wird das Vollprogramm mit kulturellem Schwerpunkt vom ZDF, dem ORF, der SRG SSR (vertreten durch das Schweizer Radio und Fernsehen) und den Landesrundfunkanstalten der ARD betrieben. Federführender Sender ist das ZDF, an dessen Mainzer Standort auch das Sendezentrum mit den Studios für die Eigenproduktionen steht.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/3sat",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "3sat"
+    },
+    {
+      "collected_at": "2026-11-30T03:24:44+00:00",
+      "excerpt": "Als 68er-Bewegung werden soziale Bewegungen der Neuen Linken und Gegenkulturen zusammengefasst, die in den 1960er Jahren aktiv waren und in einigen Staaten im Jahr 1968 besonders hervortraten. Sie begann in den USA mit der Bürgerrechtsbewegung der Afroamerikaner und setzte sich im Protest gegen den Vietnamkrieg fort. Ähnliche Proteste flammten in vielen Staaten der Welt auf, darunter die Westdeutsche Studentenbewegung der 1960er Jahre, der Mai 1968 in Frankreich, Demonstrationen in Großbritannien, Italien, Japan, den Niederlanden und Mexiko. Der Prager Frühling in der Tschechoslowakei und die März-Unruhen 1968 in Polen hatten eigene Ursachen, zielten aber ebenfalls auf mehr Bürgerrechte und einen demokratischen Sozialismus ab. Als ökonomische Entstehungsfaktoren gelten eine sich abschwächende Hochkonjunktur und erste gravierende Wirtschaf",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/68er-Bewegung",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "68er-Bewegung"
     }
   ],
   "failed_titles": [
@@ -1609,20 +1609,6 @@
     "Abenteuer Forschung"
   ],
   "runs": [
-    {
-      "added": 3,
-      "attempted": 5,
-      "error_samples": [
-        "1048: kein geeigneter Artikel"
-      ],
-      "errors": 1,
-      "new_titles": [
-        "Albert Einstein",
-        "Allgemeine Relativitätstheorie",
-        "(9936) Al-Biruni"
-      ],
-      "time": "2026-11-22T19:42:22+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2001,6 +1987,19 @@
         "ARD alpha"
       ],
       "time": "2026-11-29T21:06:14+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Andreas Wirsching",
+        "Bayerische Staatsbibliothek",
+        "3sat",
+        "68er-Bewegung"
+      ],
+      "time": "2026-11-30T03:24:44+00:00"
     }
   ],
   "schema": 1
