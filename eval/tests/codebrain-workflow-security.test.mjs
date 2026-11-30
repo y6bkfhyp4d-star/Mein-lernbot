@@ -16,7 +16,7 @@ test('manual CodeBrain workflow stays read-only, default-branch gated, secret-fr
  assert.doesNotMatch(text,/^\s*(?:contents|pull-requests|actions): write$/m);
  assert.doesNotMatch(text,/secrets\s*\./);
  assert.match(text,/github\.ref == 'refs\/heads\/main'/);
- assert.match(text,/^\s+ref: main$/m);
+ assert.match(text,/^\s+ref: \$\{\{ github\.sha \}\}$/m);
  assert.match(text,/persist-credentials: false/);
  assert.match(text,/npm ci --ignore-scripts/);
  assert.doesNotMatch(text,/npm (?:install|ci)(?![^\n]*--ignore-scripts)/);
@@ -123,7 +123,7 @@ test('Python and YAML parser helpers do not run or deserialize analyzed source',
          assert.ok(mapping(step.with));
          if(step.uses==='actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8'){
            assert.equal(step.with['persist-credentials'],'false');
-           if(manual)assert.equal(step.with.ref,'main');
+           if(manual)assert.equal(step.with.ref,'${{ github.sha }}');
            else assert.equal(Object.hasOwn(step.with,'ref'),false);
            assert.ok(Object.keys(step.with).every(k=>['ref','persist-credentials','fetch-depth'].includes(k)));
          }else{
@@ -189,4 +189,13 @@ test('public live probe requires sandbox adapters before inspecting external blo
  assert.match(live,/createSandboxParsers\(\{stage:process.env.CODEBRAIN_SANDBOX_STAGE\}\)/);
  assert.match(live,/anonymous:true,request,\.\.\.parsers/);
  assert.doesNotMatch(live,/astWorkerDefault|pythonSyntaxDefault|yamlSyntaxDefault/);
+});
+
+test('manual checkout binds the dispatch SHA and verifies HEAD before scanner execution',()=>{
+ const steps=workflowStructure(read('.github/workflows/neryx-codebrain.yml')).jobs['codebrain-manual'].steps;
+ const i=steps.findIndex(s=>s.name==='Verify immutable dispatch checkout');
+ assert.equal(i,1);
+ assert.equal(steps[0].with.ref,'${{ github.sha }}');
+ assert.deepEqual(steps[i].env,{EXPECTED_SHA:'${{ github.sha }}'});
+ assert.equal(steps[i].run,'test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"');
 });
