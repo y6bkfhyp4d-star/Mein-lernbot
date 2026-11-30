@@ -50,7 +50,7 @@ export const astWorkerDefault=(path,source)=>{
 };
 const labels={JS001:'Dynamische Ausführung',JS002:'Dynamische Kompilierung',JS003:'HTML-Zuweisung',JS004:'Speicherlöschung',JS005:'document.write',JS006:'Mögliche doppelte Funktion',SEC001:'Möglicher privater Schlüssel'};
 
-export async function inspect({repo,number,token,request=fetch,analyze=analyzeSource,ast=null,anonymous=false,pythonSyntax=pythonSyntaxDefault,yamlSyntax=yamlSyntaxDefault}){
+export async function inspect({repo,number,token,request=fetch,analyze=analyzeSource,ast=null,anonymous=false,pythonSyntax=pythonSyntaxDefault,yamlSyntax=yamlSyntaxDefault,jsonSyntax=source=>{try{JSON.parse(source);return {parsed:true,line:null};}catch(e){if(!(e instanceof SyntaxError))throw e;return {parsed:false,line:1};}}}){
  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!Number.isInteger(number)||number<1||number>1000000||(!anonymous&&!token))throw Error('Ungültiger Auftrag');
  const base='https://api.github.com/repos/'+repo;
  const get=async path=>{
@@ -122,7 +122,9 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
     if(!parsed.parsed)matches=[{rule:'PY000',line:Number.isInteger(parsed.line)&&parsed.line>0?parsed.line:1,label:'Python-Syntaxfehler',kind:'confirmed'}];
     row.reason='python-ast-parse';
    }else if(/\.json$/.test(path)){
-    try{JSON.parse(source);}catch{
+    const parsed=jsonSyntax(source);
+    if(!parsed||typeof parsed.parsed!=='boolean'||(parsed.parsed?parsed.line!==null:parsed.line!==1))throw Error('invalid JSON syntax result');
+    if(!parsed.parsed){
      matches=[{rule:'JSON000',line:1,label:'JSON-Syntaxfehler',kind:'confirmed'}];
     }
     row.reason='json-parse';
