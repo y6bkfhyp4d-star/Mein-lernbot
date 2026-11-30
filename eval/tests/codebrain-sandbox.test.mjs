@@ -72,3 +72,13 @@ test('sandbox withholds results when cleanup verification fails or finds a remai
   assert.deepEqual(calls,['run','rm','ps']);
  }
 });
+
+test('JSON sandbox uses restricted Node container and validates result',t=>{
+ const calls=[];
+ const p=createSandboxParsers({stage:stageFor(t),invoke:(args,input)=>{calls.push({args,input});return Buffer.from(args[0]==='ps'?'':'{"parsed":false,"line":1}');}});
+ assert.deepEqual(p.jsonSyntax('{'),{parsed:false,line:1});
+ assert.equal(calls[0].input,'{');
+ for(const flag of ['--network','none','--read-only','--cap-drop','ALL','--user','65534:65534'])assert.ok(calls[0].args.includes(flag));
+ assert.ok(calls[0].args.includes('/usr/local/bin/node'));
+ assert.deepEqual(calls.map(x=>x.args[0]),['run','rm','ps']);
+});
