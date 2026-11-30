@@ -50,7 +50,7 @@ export const astWorkerDefault=(path,source)=>{
 };
 const labels={JS001:'Dynamische Ausführung',JS002:'Dynamische Kompilierung',JS003:'HTML-Zuweisung',JS004:'Speicherlöschung',JS005:'document.write',JS006:'Mögliche doppelte Funktion',SEC001:'Möglicher privater Schlüssel'};
 
-export async function inspect({repo,number,token,request=fetch,analyze=analyzeSource,ast=null,anonymous=false,pythonSyntax=pythonSyntaxDefault,yamlSyntax=yamlSyntaxDefault,jsonSyntax=source=>{try{JSON.parse(source);return {parsed:true,line:null};}catch(e){if(!(e instanceof SyntaxError))throw e;return {parsed:false,line:1};}}}){
+export async function inspect({repo,number,token,request=fetch,analyze=analyzeSource,ast=null,anonymous=false,pythonSyntax=pythonSyntaxDefault,yamlSyntax=yamlSyntaxDefault,rubySyntax=null,jsonSyntax=source=>{try{JSON.parse(source);return {parsed:true,line:null};}catch(e){if(!(e instanceof SyntaxError))throw e;return {parsed:false,line:1};}}}){
  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!Number.isInteger(number)||number<1||number>1000000||(!anonymous&&!token))throw Error('Ungültiger Auftrag');
  const base='https://api.github.com/repos/'+repo;
  const get=async path=>{
@@ -100,7 +100,7 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
   if(!okPath(path)){row.reason='invalid-path';continue;}
   if(f.status==='removed'){row.reason='not-added-or-modified';continue;}
   if(!['added','modified','renamed','copied','changed'].includes(f.status)){row.reason='unsupported-change-status';continue;}
-  if(!/\.(js|mjs|cjs|json|yml|yaml|py)$/.test(path)){row.reason='unsupported-type';continue;}
+  if(!/\.(js|mjs|cjs|json|yml|yaml|py|rb)$/.test(path)){row.reason='unsupported-type';continue;}
   if(!/^[a-f0-9]{40}$/i.test(f.sha||'')){row.reason='invalid-sha';continue;}
   try{
    const blob=await get('/git/blobs/'+f.sha);
@@ -121,6 +121,11 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
     if(!parsed||typeof parsed.parsed!=='boolean')throw Error('invalid python syntax result');
     if(!parsed.parsed)matches=[{rule:'PY000',line:Number.isInteger(parsed.line)&&parsed.line>0?parsed.line:1,label:'Python-Syntaxfehler',kind:'confirmed'}];
     row.reason='python-ast-parse';
+   }else if(/\.rb$/.test(path)){
+    if(typeof rubySyntax!=='function')throw Error('Ruby sandbox unavailable');
+    const parsed=rubySyntax(source);
+    if(!parsed||parsed.parsed!==true||parsed.line!==null)throw Error('Ruby syntax not verified');
+    row.reason='ruby-syntax-check';
    }else if(/\.json$/.test(path)){
     const parsed=jsonSyntax(source);
     if(!parsed||typeof parsed.parsed!=='boolean'||(parsed.parsed?parsed.line!==null:parsed.line!==1))throw Error('invalid JSON syntax result');
