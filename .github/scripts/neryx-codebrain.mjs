@@ -54,7 +54,8 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!Number.isInteger(number)||number<1||number>1000000||(!anonymous&&!token))throw Error('Ungültiger Auftrag');
  const base='https://api.github.com/repos/'+repo;
  const get=async path=>{
-  const response=await request(base+path,{headers:{...(anonymous?{}:{Authorization:'Bearer '+token}),Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(15000)});
+  const response=await request(base+path,{headers:{...(anonymous?{}:{Authorization:'Bearer '+token}),Accept:'application/vnd.github+json'},redirect:'error',signal:AbortSignal.timeout(15000)});
+  if(response.redirected===true)throw Error('Unexpected GitHub redirect');
   if(!response.ok)throw Error('GitHub HTTP '+response.status);
   // GitHub file-list responses include patches; bound transport bytes before JSON.parse.
   // Limits: PR metadata 64 KiB, file list 4 MiB, individual blobs 96 KiB.
