@@ -145,6 +145,12 @@ if(process.argv[1]&&import.meta.url===new URL('file://'+process.argv[1]).href){
    const safeReason=typeof row.reason==='string'&&/^[a-z-]{1,48}$/.test(row.reason)?row.reason:'unknown';
    console.log('NERYX SNAPSHOT EXCEPTION: '+row.status+' '+safeReason+' '+safeName);
   }
+  // Bounded diagnostic metadata only; never print source or parser exceptions.
+  for(const row of data.result.rows){
+   for(const finding of row.findings){
+    console.log('NERYX SNAPSHOT FINDING '+JSON.stringify({file:row.file.replace(/[^\p{L}\p{N} ./_-]/gu,'_').slice(0,240),rule:finding.rule,line:finding.line,kind:finding.kind}));
+   }
+  }
   if(process.env.GITHUB_STEP_SUMMARY){
    const {appendFileSync}=await import('node:fs');
    appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# NERYX CodeBrain: lokaler PR-Merge-Snapshot (ohne GitHub API)\n\n**Kein Live-API-Nachweis, kein unabhängiger Sicherheitsreview.**\n\n'+'**Snapshot-Abdeckung: '+snapshotOutcome(data.result)+'** (COMPLETE=alle geprüft; PARTIAL_UNSUPPORTED=nur ausdrücklich ausgelassene Dateien; INCOMPLETE=Scanfehler oder Abbruch).\n\n'+render(data.result));
