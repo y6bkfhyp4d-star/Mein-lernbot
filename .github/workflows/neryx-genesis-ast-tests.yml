@@ -399,6 +399,9 @@ jobs:
           console.log('NERYX_LAUNCHER_PYTHON_OK');
           assert.deepEqual(p.yamlSyntax('--- !ruby/object:NeryxSynthetic\nx: 1'),{parsed:true,line:null});
           assert.equal(p.yamlSyntax('key: [').parsed,false);
+          assert.deepEqual(p.jsonSyntax('{"ok":true}'),{parsed:true,line:null});
+          assert.deepEqual(p.jsonSyntax('{"broken":'),{parsed:false,line:1});
+          assert.throws(()=>p.jsonSyntax('x'.repeat(70001)),/Invalid sandbox input/);
           assert.equal(list(),'');
           console.log('NERYX_LAUNCHER_YAML_OK');
           assert.deepEqual(p.ast('sample.mjs','export const x = 1;'),{parsed:true,findings:[]});
