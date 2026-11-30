@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Acetat",
-    "Aerob",
-    "Aktionsraum",
-    "Alte Welt",
-    "Alessandro Volta",
-    "Alexander Stepanowitsch Popow",
-    "Althochdeutsch",
-    "Antischall",
     "Al-Khazini",
     "Alhazen",
     "Argon",
@@ -89,49 +81,17 @@
     "1. September",
     "10. September",
     "17. Jahrhundert",
-    "18. Jahrhundert"
+    "18. Jahrhundert",
+    "Acetylsalicylsäure",
+    "Aliphatisch",
+    "Abiotischer Faktor",
+    "Aerobe Schwelle",
+    "Journal of Mammalogy",
+    "Kerndichteschätzer",
+    "15. Jahrhundert",
+    "2. Jahrhundert"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-19T15:15:27+00:00",
-      "excerpt": "Ein Abfallprodukt bezeichnet generell einen Stoff, der erwartungsgemäß bei einem Umwandlungsprozess entsteht und im Sinne des Prozesses keinen weiteren Nutzen darstellt. Abfallprodukte müssen meist in einem Entsorgungsprozess entfernt werden, können aber auch Quelle eines neu zu verwendenden Produktes werden (Recycling). Sie sind zu unterscheiden von Fehlprodukten, die unbeabsichtigt durch Herstellungsfehler entstehen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abfallprodukt",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abfallprodukt"
-    },
-    {
-      "collected_at": "2026-11-19T21:07:37+00:00",
-      "excerpt": "Absorption (lateinisch absorptio ‚Aufsaugung‘) bezeichnet in der Physik allgemein die Schwächung von elektromagnetischer oder Teilchenstrahlung beim Eindringen in ein Medium. Hierbei werden die Teilchen des Mediums durch Strahlungsanregung oder Stöße in energetisch angeregte Zustände überführt. Die eindringende Strahlung kann ihre Energie dabei ganz oder teilweise auf das Medium, in das diese eindringt, übertragen. Absorption umfasst neben Eindringen von elektromagnetischen Wellen, Schallwellen sowie Partikelstrahlen auch das Eindringen einzelner Teilchen in ein Medium. In manchen Arbeitsgebieten wird „Absorption“ je nach dem betrachteten Effekt in etwas verschiedener Bedeutung gebraucht, etwa bei Röntgen- und Gammastrahlung und bei freien Neutronen. Absorption verringert die Transmission einer Welle oder Strahlung durch einen Stoff oder",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Absorption_%28Physik%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Absorption (Physik)"
-    },
-    {
-      "collected_at": "2026-11-19T21:07:37+00:00",
-      "excerpt": "(136472) Makemake (IPA: [ˈmakeˈmake] ; frühere provisorische Bezeichnung 2005 FY9) ist ein Zwergplanet der Unterklasse der Plutoiden und zählt zu den größten bisher bekannten Objekten im Kuipergürtel. Er ist nach Makemake, der Schöpfergottheit in der Mythologie der Osterinsel, benannt.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/%28136472%29_Makemake",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "(136472) Makemake"
-    },
-    {
-      "collected_at": "2026-11-20T03:02:11+00:00",
-      "excerpt": "(2) Pallas ist mit einem mittleren Durchmesser von 513 km nach Vesta der zweitgrößte Asteroid und nach Ceres und Vesta der drittgrößte Körper im Asteroidengürtel. Sie hat annähernd Kugelgestalt, ist durch Kollisionen jedoch etwas deformiert.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/%282%29_Pallas",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "(2) Pallas"
-    },
     {
       "collected_at": "2026-11-20T03:02:11+00:00",
       "excerpt": "Ein AGB-Stern ist ein entwickelter Stern mit circa 0,6 bis 10 Sonnenmassen in einer späten Entwicklungsphase. Die innere Struktur der Sterne auf dem asymptotischen Riesenast (englisch asymptotic giant branch) ist gekennzeichnet durch das Heliumbrennen und Wasserstoffbrennen in Schalen um einen Kern aus Kohlenstoff und Sauerstoff, die beim Drei-Alpha-Prozess des Heliumbrennens entstanden sind. Der Stern erscheint als ein Roter Riese mit starkem Massenverlust durch Sternwind bei veränderlicher Helligkeit.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "1853"
+    },
+    {
+      "collected_at": "2026-11-30T15:27:07+00:00",
+      "excerpt": "Als Acetate (oder Ethanoate; auch Azetate) werden die Salze und Ester der Essigsäure bezeichnet. Die Salze haben die allgemeine Struktur CH3COO−M+, abgekürzt auch: AcO−M+ (M+ ist ein einwertiges Kation). Die Ester haben die allgemeine Struktur CH3COOR (manchmal abgekürzt AcOR), wobei R ein aliphatischer, aromatischer oder ein heterocyclischer Rest sein kann. Acetate weisen eine Acetoxygruppe auf. Gegenüber der ähnlichen Acetylgruppe verfügt diese über ein zusätzliches Sauerstoffatom.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Acetate",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Acetate"
+    },
+    {
+      "collected_at": "2026-11-30T15:27:07+00:00",
+      "excerpt": "Aerobie (von altgriechisch ἀήρ aer „Luft“) bezeichnet Leben, für das elementarer Sauerstoff (O2) benötigt wird, also das Gegenteil von Anaerobie.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Aerobie",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Aerobie"
+    },
+    {
+      "collected_at": "2026-11-30T15:27:07+00:00",
+      "excerpt": "Aktionsraum bezeichnet in den Fachgebieten Zoologie und Sozial- und Verhaltensgeographie die Größe des genutzten Lebensraumes eines Tieres. William Henry Burt beschrieb 1943 den Aktionsraum („home range“) als das Gebiet, welches besucht wird im Zusammenhang mit den regelmäßigen Aktivitäten eines Tieres. Zu diesen Aktivitäten zählte er die Futtersuche, die Begattung und Aufzucht von Jungen. Dagegen sollten zeitweilige Aufenthalte zur Erforschung der Umgebung nach Burt nicht zum Konzept des Aktionsraums zählen. Der Aktionsraum eines Tieres ist meist wesentlich größer als das Revier, also die gegen Artgenossen verteidigte Fläche.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Aktionsraum",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Aktionsraum"
+    },
+    {
+      "collected_at": "2026-11-30T15:27:07+00:00",
+      "excerpt": "Die Alte Welt ist eine historische Bezeichnung für die Kontinente der Erde, die den Europäern vor der Entdeckung Amerikas 1492 bekannt waren: Europa, Afrika und Asien. Teilweise wird auch nur Europa darunter verstanden.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Alte_Welt",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Alte Welt"
     }
   ],
   "failed_titles": [
@@ -1609,19 +1609,6 @@
     "Abenteuer Forschung"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Abwasser (Album)",
-        "Abwasserabgabengesetz",
-        "Adjektiv",
-        "Aktualgenese"
-      ],
-      "time": "2026-11-23T03:14:44+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2000,6 +1987,19 @@
         "1853"
       ],
       "time": "2026-11-30T09:44:39+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Acetate",
+        "Aerobie",
+        "Aktionsraum",
+        "Alte Welt"
+      ],
+      "time": "2026-11-30T15:27:07+00:00"
     }
   ],
   "schema": 1
