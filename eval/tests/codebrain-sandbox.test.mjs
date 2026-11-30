@@ -82,3 +82,10 @@ test('JSON sandbox uses restricted Node container and validates result',t=>{
  assert.ok(calls[0].args.includes('/usr/local/bin/node'));
  assert.deepEqual(calls.map(x=>x.args[0]),['run','rm','ps']);
 });
+
+test('Ruby sandbox accepts bounded syntax rejection but not parser infrastructure failures',t=>{
+ const p=createSandboxParsers({stage:stageFor(t),invoke:args=>Buffer.from(args[0]==='ps'?'':'{"parsed":false,"line":1}')});
+ assert.deepEqual(p.rubySyntax('def broken('),{parsed:false,line:1});
+ const bad=createSandboxParsers({stage:stageFor(t),invoke:args=>{if(args[0]==='run')throw Error('synthetic failure');return Buffer.from('');}});
+ assert.throws(()=>bad.rubySyntax('x=1'),/Sandbox parser or cleanup failed/);
+});
