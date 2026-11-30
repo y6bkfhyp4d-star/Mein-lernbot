@@ -509,3 +509,11 @@ test('Ruby requires an isolated adapter; failures cannot produce checked coverag
  const bad=await inspect({...opts,rubySyntax:()=>{throw Error('synthetic');}});
  assert.equal(bad.complete,false);assert.equal(bad.rows[0].status,'error');
 });
+
+test('Ruby syntax rejection is confirmed, but malformed adapter output remains incomplete',async()=>{
+ const opts=mock([entry('helper.rb')],{[SHA]:'def broken('});
+ const bad=await inspect({...opts,rubySyntax:()=>({parsed:false,line:1})});
+ assert.equal(bad.complete,true);assert.equal(bad.blocking,true);assert.equal(bad.rows[0].findings[0].rule,'RB000');
+ const failure=await inspect({...opts,rubySyntax:()=>({parsed:false,line:0})});
+ assert.equal(failure.complete,false);assert.equal(failure.blocking,false);assert.equal(failure.rows[0].status,'error');
+});
