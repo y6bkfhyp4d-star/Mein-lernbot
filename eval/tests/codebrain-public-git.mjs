@@ -213,7 +213,7 @@ export function decodePublicGitCollector(plan,output){
  // Offline transport adapter. Only input from the verified collector is accepted.
 export async function inspectPublicGitCollector(plan,output,{repo,number,parsers}){
  if(publicGitPlan({repo,number,head:plan.head,base:plan.base}).url!==plan.url)throw Error('Mismatched scan context');
- if(!parsers||['ast','pythonSyntax','yamlSyntax'].some(k=>typeof parsers[k]!=='function'))throw Error('Missing isolated parsers');
+ if(!parsers||['ast','pythonSyntax','yamlSyntax','jsonSyntax'].some(k=>typeof parsers[k]!=='function'))throw Error('Missing isolated parsers');
  const data=decodePublicGitCollector(plan,output);
  const {inspect}=await import('../../.github/scripts/neryx-codebrain.mjs');
  const {snapshotMatchesFiles,snapshotOutcome,snapshotEvidence}=await import('./codebrain-git-snapshot.mjs');
@@ -230,7 +230,7 @@ export async function inspectPublicGitCollector(plan,output,{repo,number,parsers
   }
   throw Error('Unexpected offline transport request');
  };
- const result=await inspect({repo,number,anonymous:true,request,ast:parsers.ast,pythonSyntax:parsers.pythonSyntax,yamlSyntax:parsers.yamlSyntax});
+ const result=await inspect({repo,number,anonymous:true,request,ast:parsers.ast,pythonSyntax:parsers.pythonSyntax,yamlSyntax:parsers.yamlSyntax,jsonSyntax:parsers.jsonSyntax});
  if(result.sha!==data.head||!snapshotMatchesFiles(result,files))throw Error('Scan inventory mismatch');
  return {scope:'ENDPOINT_TREE_DIFF',base:data.base,head:data.head,result,outcome:snapshotOutcome(result),evidence:snapshotEvidence({scope:'ENDPOINT_TREE_DIFF',base:data.base,head:data.head,result})};
 }
