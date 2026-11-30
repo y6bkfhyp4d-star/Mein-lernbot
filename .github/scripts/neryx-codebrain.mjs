@@ -124,7 +124,8 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
    }else if(/\.rb$/.test(path)){
     if(typeof rubySyntax!=='function')throw Error('Ruby sandbox unavailable');
     const parsed=rubySyntax(source);
-    if(!parsed||parsed.parsed!==true||parsed.line!==null)throw Error('Ruby syntax not verified');
+    if(!parsed||typeof parsed.parsed!=='boolean'||(parsed.parsed?parsed.line!==null:parsed.line!==1))throw Error('Ruby syntax not verified');
+    if(!parsed.parsed)matches=[{rule:'RB000',line:1,label:'Ruby-Syntaxfehler (Dateiebene)',kind:'confirmed'}];
     row.reason='ruby-syntax-check';
    }else if(/\.json$/.test(path)){
     const parsed=jsonSyntax(source);
