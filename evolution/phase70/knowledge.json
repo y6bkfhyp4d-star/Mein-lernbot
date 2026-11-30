@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Al-Khazini",
-    "Alhazen",
-    "Argon",
-    "Atmosphäre (Astronomie)",
-    "Adipozyt",
-    "Afrikanischer Strauß",
-    "Acre-foot",
-    "Alchemie",
     "-gen",
     "Acidität",
     "Aceton",
@@ -89,49 +81,17 @@
     "Journal of Mammalogy",
     "Kerndichteschätzer",
     "15. Jahrhundert",
-    "2. Jahrhundert"
+    "2. Jahrhundert",
+    "Abu Sahl al-Quhi",
+    "Ahmad Sandschar",
+    "(59239) Alhazen",
+    "Abdelhamid I. Sabra",
+    "Actinoide",
+    "Airbag",
+    "Ammoniak",
+    "ArXiv"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-20T03:02:11+00:00",
-      "excerpt": "Ein AGB-Stern ist ein entwickelter Stern mit circa 0,6 bis 10 Sonnenmassen in einer späten Entwicklungsphase. Die innere Struktur der Sterne auf dem asymptotischen Riesenast (englisch asymptotic giant branch) ist gekennzeichnet durch das Heliumbrennen und Wasserstoffbrennen in Schalen um einen Kern aus Kohlenstoff und Sauerstoff, die beim Drei-Alpha-Prozess des Heliumbrennens entstanden sind. Der Stern erscheint als ein Roter Riese mit starkem Massenverlust durch Sternwind bei veränderlicher Helligkeit.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/AGB-Stern",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "AGB-Stern"
-    },
-    {
-      "collected_at": "2026-11-20T09:20:40+00:00",
-      "excerpt": "Die absolute Helligkeit ist eine Hilfsgröße in der Astronomie und Astrophysik, um die tatsächliche Helligkeit (somit bei selbstleuchtenden Objekten die Leuchtkraft) von Himmelsobjekten im sichtbaren Licht vergleichen zu können.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Absolute_Helligkeit",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Absolute Helligkeit"
-    },
-    {
-      "collected_at": "2026-11-20T15:14:16+00:00",
-      "excerpt": "Der Adler (lateinisch aquila, griechisch ἀετός aetós) ist ein markantes Sternbild des nördlichen Sommer- und Herbsthimmels. Er gehört zu den 48 Sternbildern der antiken griechischen Astronomie, die bereits von Claudius Ptolemäus beschrieben wurden.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Adler_%28Sternbild%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Adler (Sternbild)"
-    },
-    {
-      "collected_at": "2026-11-20T15:14:16+00:00",
-      "excerpt": "Unter adaptiver Radiation (lateinisch adaptare ‚anpassen‘; radiatus ‚strahlend‘, ‚ausstrahlend‘) versteht man in der Evolutionsbiologie die Auffächerung (Radiation) einer wenig spezialisierten Art in mehrere stärker spezialisierte Arten durch Herausbildung spezifischer Anpassungen (Adaptationen) an vorhandene Umweltverhältnisse. Damit verbunden ist eine Verschiebung der ökologischen Nische bei denjenigen Varietäten bzw. genetischen Variationen, die neue Merkmale aufweisen. Diese Vorgänge werden auch als Kladogenese (Verzweigung), Idioadaptation (Selbstanpassung), Allogenese (Artveränderung) oder Allomorphose (Formveränderung) bezeichnet.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Adaptive_Radiation",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Adaptive Radiation"
-    },
     {
       "collected_at": "2026-11-20T21:07:04+00:00",
       "excerpt": "Das Adjektiv adult (vom lateinisch adultus für „erwachsen“) ist ein Synonym für erwachsen und bezeichnet insbesondere die Lebensphase nach Eintritt der Geschlechtsreife eines Organismus. Übergangsstadien werden auch als subadult oder präadult („halbwüchsig“) oder immatur („unreif“) bezeichnet. Verwendet wird der Begriff häufig bei der Beschreibung von wirbellosen Tieren, die sich über ein oder mehrere Larvenstadien entwickeln, sowie bei der Beschreibung von Vögeln. Ein Adultus (Mehrzahl: Adulti) ist dementsprechend ein Tier, das die juvenile (kindliche, jugendliche, heranwachsende) Phase abgeschlossen hat. In aller Regel handelt es sich dabei um das letzte Stadium der Individualentwicklung, da Tiere nur selten ein vergleichbar hohes Lebensalter erreichen, in dem ein Mensch als „Greis“ bezeichnet werden könnte. Bei Insekten wird das Tier,",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Alte Welt"
+    },
+    {
+      "collected_at": "2026-11-30T21:05:41+00:00",
+      "excerpt": "Al-Chazini (international auch al-Khazini), eigentlich Abu’l-Fath ‘Abd al-Raḥmān al-Chāzinī (أبوالفتح عبدالرحمن منصور الخازنی), war ein Astronom byzantinischer Herkunft. Er schrieb über Mechanik und wissenschaftliche Instrumente und wirkte in der ersten Hälfte des 12. Jahrhunderts in Merw. In einigen Quellen auch Abu Mansur oder Abd-al-Rahman Mansur genannt.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Al-Chazini",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Al-Chazini"
+    },
+    {
+      "collected_at": "2026-11-30T21:05:41+00:00",
+      "excerpt": "Alhazen oder Alhazan (arabisch أبو علي الحسن بن الهيثم Abu Ali al-Hasan ibn al-Haitham, DMG Abū ʿAlī al-Ḥasan bin al-Haiṯam, verkürzt auch Ibn al-Haiṯam und Ibn al-Heithem, persisch ابن هيثم, DMG Ibn Haiṯam, latinisiert Alhacen, Avennathan oder Avenetan, geboren um 965 in Basra; gestorben nach 1040 in Kairo), war ein Mathematiker, Optiker und Astronom. Er verfasste grundlegende Beiträge zur Optik, Astronomie, Mathematik und Meteorologie.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Alhazen",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Alhazen"
+    },
+    {
+      "collected_at": "2026-11-30T21:05:41+00:00",
+      "excerpt": "Argon (altgriechisch ἀργός argós „untätig, träge“) ist ein chemisches Element mit dem Symbol Ar (bis 1957 nur A) und der Ordnungszahl 18. Im Periodensystem steht es in der 8. Hauptgruppe bzw. der 18. IUPAC-Gruppe und zählt daher zu den Edelgasen. Wie die anderen Edelgase ist es ein farbloses, äußerst reaktionsträges, einatomiges Gas. In vielen Eigenschaften wie Schmelz- und Siedepunkt oder Dichte steht es zwischen dem leichteren Neon und dem schwereren Krypton. Argon ist das häufigste auf der Erde vorkommende Edelgas, der Anteil an der Atmosphäre beträgt etwa 0,934 %. Damit ist Argon der dritthäufigste Bestandteil der Erdatmosphäre, nach Stickstoff und Sauerstoff. Dies ist großteils auf den Zerfall des Kaliumisotops 40K zurückzuführen, bei dem 40Ar entsteht. Argon war das erste Edelgas, das als Stoff entdeckt und gewonnen wurde, daher der",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Argon",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Argon"
+    },
+    {
+      "collected_at": "2026-11-30T21:05:41+00:00",
+      "excerpt": "Die Atmosphäre [atmoˈsfɛːrə] (von altgriechisch ἀτμός atmós, deutsch ‚Dampf‘, ‚Dunst‘, ‚Hauch‘ und σφαῖρα sphaira, deutsch ‚Kugel‘) ist die gas­förmige Hülle um größere Himmelskörper – insbesondere um Sterne und Planeten. Sie besteht meistens aus einem Gemisch von Gasen, die vom Schwerefeld des Himmelskörpers festgehalten werden können. Die Atmosphäre ist an der Oberfläche am dichtesten und geht in großen Höhen fließend in den interplanetaren Raum über. Sie bestimmt im Falle ihrer Existenz wesentlich das Erscheinungsbild eines Himmelskörpers. Die heißen Atmosphären von Sternen reichen tief in den Raum hinein. Bei Gasplaneten sind sie wesentlich kühler und von tieferen Schichten des Himmelskörpers nicht scharf getrennt. Bei großen Gesteinsplaneten und beim Saturnmond Titan ist die Atmosphäre eine (nach der Erde benannte) Erdsphäre und lieg",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Atmosph%C3%A4re_%28Astronomie%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Atmosphäre (Astronomie)"
     }
   ],
   "failed_titles": [
@@ -1609,19 +1609,6 @@
     "Abenteuer Forschung"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Absorberkammer",
-        "Absorption (Chemie)",
-        "Adrastea (Mond)",
-        "Aegaeon (Mond)"
-      ],
-      "time": "2026-11-23T09:41:54+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2000,6 +1987,19 @@
         "Alte Welt"
       ],
       "time": "2026-11-30T15:27:07+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Al-Chazini",
+        "Alhazen",
+        "Argon",
+        "Atmosphäre (Astronomie)"
+      ],
+      "time": "2026-11-30T21:05:41+00:00"
     }
   ],
   "schema": 1
