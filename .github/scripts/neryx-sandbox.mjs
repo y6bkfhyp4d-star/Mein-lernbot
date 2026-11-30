@@ -7,6 +7,7 @@ import {validateAstResult} from './neryx-codebrain.mjs';
 const specs=Object.freeze({
  python:{image:'python@sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20',entry:'/usr/local/bin/python3',args:['-I','-S','/parser/neryx-python-syntax.py'],memory:'64m',pids:'16'},
  yaml:{image:'ruby@sha256:a9ec8f8f22bdcfff3747e9080fedce2b86f487bdec856ca56464ec63603e49c9',entry:'/usr/local/bin/ruby',args:['-W0','/parser/neryx-yaml-syntax.rb'],memory:'64m',pids:'16'},
+ json:{image:'node@sha256:12f54cafa58d0e96554ae05871e29663ff7241836377dc9a7916449b8adb062c',entry:'/usr/local/bin/node',args:['--max-old-space-size=96','-e',"const fs=require('node:fs');const b=Buffer.alloc(70001);let n=0;while(n<b.length){const k=fs.readSync(0,b,n,b.length-n,null);if(!k)break;n+=k;}if(n>70000)process.exit(1);let parsed=true;try{JSON.parse(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(b.subarray(0,n)));}catch(e){if(!(e instanceof SyntaxError))throw e;parsed=false;}process.stdout.write(JSON.stringify({parsed,line:parsed?null:1}));"],memory:'192m',pids:'32'},
  js:{image:'node@sha256:12f54cafa58d0e96554ae05871e29663ff7241836377dc9a7916449b8adb062c',entry:'/usr/local/bin/node',args:['--max-old-space-size=96','/parser/codebrain-worker.mjs'],memory:'192m',pids:'32'}
 });
 const env=()=>({PATH:'/usr/bin:/bin',LANG:'C.UTF-8'});
@@ -77,5 +78,5 @@ export function createSandboxParsers({stage,invoke=docker}){
   if(failed)throw Error('Sandbox parser or cleanup failed');
   return data;
  }
- return Object.freeze({pythonSyntax:source=>parse('python',source),yamlSyntax:source=>parse('yaml',source),ast:(path,source)=>parse('js',source,path)});
+ return Object.freeze({jsonSyntax:source=>parse('json',source),pythonSyntax:source=>parse('python',source),yamlSyntax:source=>parse('yaml',source),ast:(path,source)=>parse('js',source,path)});
 }
