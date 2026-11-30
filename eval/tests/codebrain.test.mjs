@@ -490,3 +490,13 @@ test('all API requests reject redirects and redirected responses fail closed',as
  assert.equal(result.complete,true);assert.equal(count,4);
  await assert.rejects(()=>inspect({...opts,request:async()=>({ok:true,redirected:true,json:async()=>{throw Error('must not read');}})}),/Unexpected GitHub redirect/);
 });
+
+test('JSON adapter is used and adapter errors or malformed output remain incomplete',async()=>{
+ const opts=mock([entry('data.json')],{[SHA]:'{"ok":true}'});
+ let calls=0;
+ const r=await inspect({...opts,jsonSyntax:source=>{calls++;assert.equal(source,'{"ok":true}');return {parsed:true,line:null};}});
+ assert.equal(calls,1);assert.equal(r.complete,true);
+ for(const jsonSyntax of [()=>{throw Error('synthetic');},()=>({parsed:true,line:1})]){
+  const failed=await inspect({...opts,jsonSyntax});assert.equal(failed.complete,false);assert.equal(failed.rows[0].status,'error');
+ }
+});
