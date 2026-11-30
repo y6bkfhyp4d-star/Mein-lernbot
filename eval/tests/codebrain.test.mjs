@@ -480,3 +480,13 @@ test('parser deadline kills a direct child that ignores SIGTERM',{timeout:15000,
  const elapsed=performance.now()-start;
  assert.ok(elapsed>=4500&&elapsed<12000,'deadline elapsed: '+elapsed);
 });
+
+test('all API requests reject redirects and redirected responses fail closed',async()=>{
+ const opts=mock([entry('a.js')]);
+ let count=0;
+ const result=await inspect({...opts,request:async(url,options)=>{
+  assert.equal(options.redirect,'error');count++;return opts.request(url,options);
+ }});
+ assert.equal(result.complete,true);assert.equal(count,4);
+ await assert.rejects(()=>inspect({...opts,request:async()=>({ok:true,redirected:true,json:async()=>{throw Error('must not read');}})}),/Unexpected GitHub redirect/);
+});
