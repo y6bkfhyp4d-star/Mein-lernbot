@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createSandboxParsers,validateSandboxStage} from '../../.github/scripts/neryx-sandbox.mjs';
 import {tmpdir} from 'node:os';
-import {mkdtempSync,mkdirSync,writeFileSync,rmSync,symlinkSync,linkSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,symlinkSync,linkSync} from 'node:fs';
 import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
 function stageFor(t){
  const stage=mkdtempSync(join(tmpdir(),'neryx-stage-'));
  t.after(()=>rmSync(stage,{recursive:true,force:true}));
@@ -88,4 +89,83 @@ test('Ruby sandbox accepts bounded syntax rejection but not parser infrastructur
  assert.deepEqual(p.rubySyntax('def broken('),{parsed:false,line:1});
  const bad=createSandboxParsers({stage:stageFor(t),invoke:args=>{if(args[0]==='run')throw Error('synthetic failure');return Buffer.from('');}});
  assert.throws(()=>bad.rubySyntax('x=1'),/Sandbox parser or cleanup failed/);
+});
+
+// Independent security oracle: do not derive expected flags or pins from the launcher.
+const pinnedPython='python@sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20';
+const pinnedRuby='ruby@sha256:a9ec8f8f22bdcfff3747e9080fedce2b86f487bdec856ca56464ec63603e49c9';
+const pinnedNode='node@sha256:12f54cafa58d0e96554ae05871e29663ff7241836377dc9a7916449b8adb062c';
+const expectedParsers={
+ python:{method:'pythonSyntax',image:pinnedPython,entry:'/usr/local/bin/python3',memory:'64m',pids:'16',tail:['-I','-S','/parser/neryx-python-syntax.py']},
+ ruby:{method:'rubySyntax',image:pinnedRuby,entry:'/usr/local/bin/ruby',memory:'64m',pids:'16',tail:['--disable-gems','-W0','-e'],inline:true},
+ yaml:{method:'yamlSyntax',image:pinnedRuby,entry:'/usr/local/bin/ruby',memory:'64m',pids:'16',tail:['-W0','/parser/neryx-yaml-syntax.rb']},
+ json:{method:'jsonSyntax',image:pinnedNode,entry:'/usr/local/bin/node',memory:'192m',pids:'32',tail:['--max-old-space-size=96','-e'],inline:true},
+ js:{method:'ast',image:pinnedNode,entry:'/usr/local/bin/node',memory:'192m',pids:'32',tail:['--max-old-space-size=96','/parser/codebrain-worker.mjs']}
+};
+function captureRun(factory,stage,language){
+ const calls=[];
+ const result=language==='js'?{parsed:true,findings:[]}:{parsed:true,line:null};
+ const parsers=factory({stage,invoke:(args,input,timeout,max)=>{
+  calls.push({args:[...args],input,timeout,max});
+  return Buffer.from(args[0]==='ps'||args[0]==='rm'?'':JSON.stringify(result));
+ }});
+ const source='synthetic';
+ const actual=language==='js'?parsers.ast('probe.mjs',source):parsers[expectedParsers[language].method](source);
+ assert.deepEqual(actual,result);
+ return calls;
+}
+function assertRunContract(calls,stage,language){
+ assert.equal(calls.length,3);
+ const spec=expectedParsers[language],run=calls[0],name=run.args[3];
+ assert.match(name,/^neryx-parser-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+ const expected=['run','-i','--name',name,'--pull','never','--platform','linux/amd64',
+  '--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges:true',
+  '--user','65534:65534','--memory',spec.memory,'--memory-swap',spec.memory,'--cpus','0.5',
+  '--pids-limit',spec.pids,'--tmpfs','/tmp:rw,noexec,nosuid,nodev,size=1m',
+  '--mount','type=bind,source='+stage+',target=/parser,readonly','--entrypoint',spec.entry,spec.image,...spec.tail];
+ if(spec.inline){
+  assert.equal(run.args.length,expected.length+1);
+  assert.equal(typeof run.args.at(-1),'string');
+  assert.ok(run.args.at(-1).length>0);
+  assert.deepEqual(run.args.slice(0,-1),expected,'exact Docker arguments');
+ }else assert.deepEqual(run.args,expected,'exact Docker arguments');
+ assert.equal(run.input,language==='js'?JSON.stringify({path:'probe.mjs',source:'synthetic'}):'synthetic');
+ assert.equal(run.timeout,15000);
+ assert.equal(run.max,language==='js'?131072:4096);
+ assert.deepEqual(calls[1],{args:['rm','-f',name],input:'',timeout:10000,max:4096});
+ assert.deepEqual(calls[2],{args:['ps','-a','--filter','name=^/'+name+'$','--format','{{.Names}}'],input:'',timeout:10000,max:4096});
+}
+for(const language of Object.keys(expectedParsers))test('exact sandbox security contract: '+language,t=>{
+ const stage=stageFor(t);
+ assertRunContract(captureRun(createSandboxParsers,stage,language),stage,language);
+});
+
+// Source-level mutation checks run in CI with mock invoke only. Every mutated
+// launcher must still produce a result; the independent argv oracle must reject it.
+// A source refactor that changes an anchor requires an explicit mutation review.
+const securityMutations=[
+ ['network',"'--network','none'","'--network','bridge'"],
+ ['read-only',"'--read-only',",''],
+ ['capabilities',"'--cap-drop','ALL'","'--cap-drop','NET_RAW'"],
+ ['user',"'--user','65534:65534'","'--user','0:0'"],
+ ['pull',"'--pull','never'","'--pull','always'"],
+ ['no-new-privileges',"'--security-opt','no-new-privileges:true',",''],
+ ['memory and swap',"'--memory',spec.memory,'--memory-swap',spec.memory","'--memory','512m','--memory-swap','1024m'"],
+ ['cpu',"'--cpus','0.5'","'--cpus','2'"],
+ ['pids',"'--pids-limit',spec.pids","'--pids-limit','1024'"],
+ ['tmpfs noexec','/tmp:rw,noexec,nosuid,nodev,size=1m','/tmp:rw,nosuid,nodev,size=1m'],
+ ['read-only bind mount',"target=/parser,readonly'","target=/parser,readwrite'"],
+ ['image digest',pinnedPython,'python:latest'],
+ ['platform',"'--platform','linux/amd64'","'--platform','linux/arm64'"]
+];
+for(const [name,before,after] of securityMutations)test('sandbox mutation rejected: '+name,async t=>{
+ const source=readFileSync(new URL('../../.github/scripts/neryx-sandbox.mjs',import.meta.url),'utf8');
+ assert.equal(source.split(before).length,2,'mutation anchor must be unique: '+name);
+ const mutantDir=mkdtempSync(join(tmpdir(),'neryx-sandbox-mutant-'));
+ t.after(()=>rmSync(mutantDir,{recursive:true,force:true}));
+ const mutantPath=join(mutantDir,'sandbox.mjs');
+ writeFileSync(mutantPath,source.replace(before,()=>after),{mode:0o600});
+ const mutant=await import(pathToFileURL(mutantPath).href);
+ const stage=stageFor(t),calls=captureRun(mutant.createSandboxParsers,stage,'python');
+ assert.throws(()=>assertRunContract(calls,stage,'python'),{code:'ERR_ASSERTION',message:/exact Docker arguments/});
 });
