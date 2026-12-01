@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "-gen",
-    "Acidität",
-    "Aceton",
-    "Actinium",
-    "(4) Vesta",
-    "(5) Astraea",
-    "Akkretion (Astronomie)",
-    "Akkretionsscheibe",
     "Adalbert W. A. Pauldrach",
     "Aktive Galaxie",
     "Aktualismus (Geologie)",
@@ -89,49 +81,17 @@
     "Actinoide",
     "Airbag",
     "Ammoniak",
-    "ArXiv"
+    "ArXiv",
+    "Adaptive Radiation",
+    "Allogenese",
+    "Basizität",
+    "Chemie",
+    "1,1,1-Trichlor-2-methyl-2-propanol",
+    "1-Butanol",
+    "Acta Crystallographica",
+    "Actinium(III)-bromid"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-20T21:07:04+00:00",
-      "excerpt": "Das Adjektiv adult (vom lateinisch adultus für „erwachsen“) ist ein Synonym für erwachsen und bezeichnet insbesondere die Lebensphase nach Eintritt der Geschlechtsreife eines Organismus. Übergangsstadien werden auch als subadult oder präadult („halbwüchsig“) oder immatur („unreif“) bezeichnet. Verwendet wird der Begriff häufig bei der Beschreibung von wirbellosen Tieren, die sich über ein oder mehrere Larvenstadien entwickeln, sowie bei der Beschreibung von Vögeln. Ein Adultus (Mehrzahl: Adulti) ist dementsprechend ein Tier, das die juvenile (kindliche, jugendliche, heranwachsende) Phase abgeschlossen hat. In aller Regel handelt es sich dabei um das letzte Stadium der Individualentwicklung, da Tiere nur selten ein vergleichbar hohes Lebensalter erreichen, in dem ein Mensch als „Greis“ bezeichnet werden könnte. Bei Insekten wird das Tier,",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Adult",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Adult"
-    },
-    {
-      "collected_at": "2026-11-20T21:07:04+00:00",
-      "excerpt": "1,2-Propandiol (1,2-Propylenglycol), auch bekannt als Propylenglykol, ist eine klare, farblose, nahezu geruchlose und stark hygroskopische Flüssigkeit. 1,2-Propandiol gehört zu den mehrwertigen Alkanolen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1%2C2-Propandiol",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1,2-Propandiol"
-    },
-    {
-      "collected_at": "2026-11-21T03:02:40+00:00",
-      "excerpt": "2,6-Diaminopurin ist eine heterocyclische organische Verbindung mit einem Puringrundgerüst. Es gehört zu den Purin-Nukleinbasen. Diaminopurin (Z) geht eine ideale Basenpaarung mit Thymin (T) ein, da es sich wie Adenin (A) verhält. Es hat eine zusätzliche Aminogruppe an Position 2, so dass nun drei intramolekulare Wasserstoffbrücken gebildet werden können. Im Cyanophagen S-2L (informelle Gattung Cyanostylovirus, Caudoviricetes vom Morphotyp der Siphoviren) wird Diaminopurin anstelle von Adenin verwendet (host evasion ‚Wirtsumgehung‘, eine Art von nicht erworbener, sondern angeborener Immunantwort). Durch das Paarungsverhalten von Diaminopurin wird der Hauptunterschied zwischen den beiden Arten von Basenpaaren (schwach: A-T und stark: C-G) eliminiert. Drei Arbeiten, die 2021 zusammen veröffentlicht wurden, identifizieren und beschreiben Pro",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/2%2C6-Diaminopurin",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "2,6-Diaminopurin"
-    },
-    {
-      "collected_at": "2026-11-21T03:02:40+00:00",
-      "excerpt": "Eine [2+2]-Cycloaddition (auch 1,2-Cycloaddition) ist die photochemische Bildung von Cyclobutan bzw. Cyclobutan-Derivaten aus Alkenen, die eine aktivierte Doppelbindung aufweisen. Dazu zählen Ketene, Allene, Zimtsäuren, sowie mit Fluor oder Chlor und Fluor substituierte Derivate des Ethylens. Die Stereochemie lässt sich mithilfe der Woodward-Hoffmann-Regeln über die Orbitalsymmetrie voraussagen. Man unterscheidet hier grundsätzlich zwischen thermisch erlaubten und photochemisch erlaubten [2+2]-Cycloadditionen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/%282%2B2%29-Cycloaddition",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "(2+2)-Cycloaddition"
-    },
     {
       "collected_at": "2026-11-21T03:02:40+00:00",
       "excerpt": "Die Achluophobie (auch: Nyktophobie von altgriechisch: νύξ, νυκτός (nýx, nyktós) f. – die Nacht, Skotophobie (von σκότος, σκότου m. (skótos) – Dunkelheit) oder Lygophobie (λύγη f. (lýgē) – Zwielicht)) ist eine phobische Störung mit übersteigerter Angst vor Dunkelheit. Der Name leitet sich von altgriechisch: ἀχλύς, ἀχλύος f. (achlýs, Gen. achlýos) – Nebel her, das auch Dämmerung bedeutet. In der Regel besteht die Angst nicht vor der Dunkelheit an sich, sondern vor möglichen oder eingebildeten Gefahren, die damit verbunden werden. Die Betroffenen vermeiden es, nachts auszugehen, sie meiden die Dämmerung und dunkle Räume, ziehen abends die Vorhänge zu, um nicht versehentlich in die Dunkelheit zu schauen und versuchen, ständig Licht zur Verfügung zu haben. Oft wird die Angst vor Dunkelheit wie beiläufig nur mit kleinen Kindern in Verbindung g",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Atmosphäre (Astronomie)"
+    },
+    {
+      "collected_at": "2026-12-01T04:23:45+00:00",
+      "excerpt": "-genese (von altgriechisch γένεσις genesis „Geburt, Entstehung“) ist als zweiter Wortteil eines Kompositums Bestandteil zahlreicher Fachwörter. Bei Adjektiven wird stattdessen -gen ergänzt (von -γενής -genes; Bedeutung je nach Kontext „entstanden, erzeugt, verursacht“ oder „erzeugend, bewirkend, verursachend“ und substantiviert „Erzeuger, Bildner, Verursacher“).",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/-genese",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "-genese"
+    },
+    {
+      "collected_at": "2026-12-01T04:23:45+00:00",
+      "excerpt": "Die Acidität (von lateinisch acidus „sauer“) oder Azidität bezeichnet in der Chemie: im Fall von Brønsted-Säuren das Maß für die Fähigkeit einer chemischen Verbindung, Protonen abzugeben, also ihr Säureverhalten, ausgedrückt durch die Säurekonstante bzw. den pKs-Wert im Fall von Lewis-Säuren das Maß für die Fähigkeit einer chemischen Verbindung, Lewis-Basen zu binden; siehe Lewis-Säure-Base-Konzept den Säuregehalt (Protonenkonzentration) einer Lösung; siehe pH-Wert Die entgegengesetzten Phänomene werden als Basizität bezeichnet.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Acidit%C3%A4t",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Acidität"
+    },
+    {
+      "collected_at": "2026-12-01T04:23:45+00:00",
+      "excerpt": "Aceton oder Azeton [at͡səˈtoːn] ist der Trivialname für die organisch-chemische Verbindung Propanon bzw. Dimethylketon. Es ist mit seinem Strukturmerkmal der Carbonylgruppe (>C=O), die zwei Methylgruppen trägt, das einfachste Keton. Aceton ist eine farblose, brennbare, niedrigviskose Flüssigkeit und findet Verwendung als polares aprotisches Lösungsmittel und als Ausgangsstoff für die Herstellung anderer Chemikalien.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Aceton",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Aceton"
+    },
+    {
+      "collected_at": "2026-12-01T04:23:45+00:00",
+      "excerpt": "Actinium ist ein radioaktives chemisches Element mit dem Elementsymbol Ac und der Ordnungszahl 89. Im Periodensystem der Elemente steht es in der 3. IUPAC-Gruppe, der Scandiumgruppe. Das Element ist ein Metall und gehört zur 7. Periode, d-Block. Es ist der Namensgeber der Gruppe der Actinoide, der ihm folgenden 14 Elemente.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Actinium",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Actinium"
     }
   ],
   "failed_titles": [
@@ -1609,19 +1609,6 @@
     "Abenteuer Forschung"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "(433) Eros",
-        "(90377) Sedna",
-        "20. Jahrhundert",
-        "A Greek-English Lexicon"
-      ],
-      "time": "2026-11-23T15:26:01+00:00"
-    },
     {
       "added": 3,
       "attempted": 5,
@@ -2000,6 +1987,19 @@
         "Atmosphäre (Astronomie)"
       ],
       "time": "2026-11-30T21:05:41+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "-genese",
+        "Acidität",
+        "Aceton",
+        "Actinium"
+      ],
+      "time": "2026-12-01T04:23:45+00:00"
     }
   ],
   "schema": 1
