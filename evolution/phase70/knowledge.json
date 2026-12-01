@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Afrika",
-    "Amazonasbecken",
-    "-logie",
-    "Abraham Gottlob Werner",
-    "Agung (Vulkan)",
-    "Andesit",
-    "Acer",
-    "Acorn",
     "Ableitung (Logik)",
     "Abstraktion",
     "6Bone",
@@ -89,49 +81,17 @@
     "Andreas Butz (Informatiker)",
     "Auge",
     "Abgeschlossenes System (Thermodynamik)",
-    "Absolute Temperatur"
+    "Absolute Temperatur",
+    "1. Jahrtausend v. Chr.",
+    "30 v. Chr.",
+    "Amazonas",
+    "Amazonas-Regenwald",
+    "-nomie",
+    "Abfall",
+    "1749",
+    "1817"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-21T15:04:04+00:00",
-      "excerpt": "ASRock Inc. ist ein taiwanisches Unternehmen und Produzent von Mainboards, Industrie-PCs, HTPCs und weiteren PC-Komponenten mit Sitz in Taipeh. Es wurde 2002 gegründet und ist im Besitz von Pegatron.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/ASRock",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "ASRock"
-    },
-    {
-      "collected_at": "2026-11-21T20:57:30+00:00",
-      "excerpt": "Der A*-Algorithmus („A Stern“ oder englisch „a star“, auch A*-Suche) gehört zur Klasse der informierten Suchalgorithmen. Er dient in der Informatik der Berechnung eines kürzesten Pfades zwischen zwei Knoten in einem Graphen mit positiven Kantengewichten. Er wurde das erste Mal 1968 von Peter Hart, Nils J. Nilsson und Bertram Raphael beschrieben. Der Algorithmus gilt als Verallgemeinerung und Erweiterung des Dijkstra-Algorithmus, in vielen Fällen kann aber umgekehrt A* auch auf Dijkstra reduziert werden. Im Gegensatz zu uninformierten Suchalgorithmen verwendet der A*-Algorithmus eine Schätzfunktion (Heuristik), um zielgerichtet zu suchen und damit die Laufzeit zu verringern. Der Algorithmus ist vollständig und optimal. Das heißt, dass immer eine optimale Lösung gefunden wird, falls eine existiert.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/A%2A-Algorithmus",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "A*-Algorithmus"
-    },
-    {
-      "collected_at": "2026-11-21T20:57:30+00:00",
-      "excerpt": "A.I. ist ein Lied der der US-amerikanischen Pop-Rock-Band OneRepublic und des britischen Singer-Songwriters und Rockmusikers Peter Gabriel aus dem Jahr 2016.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/A.I._%28Lied%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "A.I. (Lied)"
-    },
-    {
-      "collected_at": "2026-11-21T20:57:30+00:00",
-      "excerpt": "Der Terminus a priori (mittellateinisch a ‚von … her‘ und prius ‚das vordere, frühere, erste [von zweien]‘) wurde in der scholastischen Philosophie als Übersetzung der aristotelischen Unterscheidung zwischen „proteron“ und „hysteron“ verwendet (Bedingung und Bedingtes). Der Ausdruck tritt von dort im 16. Jahrhundert als Syntagma in die deutsche Fachsprache ein. In der neueren Philosophie bezeichnet der Ausdruck eine erkenntnistheoretische Eigenschaft an Urteilen: Urteile a priori können ohne Basis der Erfahrung (Empirie) gefällt werden, sie sind Bedingungen der Erfahrung oder aus diesen abgeleitet. Im Gegensatz dazu stehen Urteile a posteriori. Im Allgemeinen gelten alle analytischen Urteile als a priori. Ihre urteilstheoretische Bedeutung haben die Begriffe a priori und a posteriori seit Mitte des 17. Jahrhunderts, spätestens aber seit I",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/A_priori",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "A priori"
-    },
     {
       "collected_at": "2026-11-21T20:57:30+00:00",
       "excerpt": "Der Aktienmarkt (englisch stock market) ist ein Marktsegment des Kapitalmarkts, das den börslichen und außerbörslichen Handel mit Aktien umfasst. Komplementärbegriff ist der Rentenmarkt.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Zweiter Hauptsatz der Thermodynamik"
+    },
+    {
+      "collected_at": "2026-12-01T22:08:37+00:00",
+      "excerpt": "Afrika ist einer der Kontinente der Erde. Seine Fläche von 30,2 Millionen km² entspricht etwa 20 % der gesamten Landfläche des Planeten, er hat eine Bevölkerung von etwa 1,45 Milliarden Menschen (2023). Damit ist er sowohl nach Ausdehnung als auch nach Bevölkerung der zweitgrößte Erdteil nach Asien. Nahezu alle afrikanischen Staaten sind Mitglied der Vereinten Nationen und der Afrikanischen Union. Der Kontinent ist überwiegend ländlich und durch hohe Geburtsraten geprägt, welche durch die Modernisierung sinken. Durch die seit etwa 1950 stark steigende Urbanisierung wohnen immer mehr Afrikaner in städtischen Gebieten. Einige afrikanische Städte gehören zu den weltgrößten Ballungsräumen, darunter Kairo, Lagos, Kinshasa, Johannesburg, Luanda und Alexandria. Entsprechend der „Out-of-Africa-Theorie“ gilt Afrika als die „Wiege der Menschheit“,",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Afrika",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Afrika"
+    },
+    {
+      "collected_at": "2026-12-01T22:08:37+00:00",
+      "excerpt": "Als Amazonasbecken (portugiesisch Bacia do rio Amazonas), Amazonastiefland oder Amazonien wird das Einzugsgebiet des Amazonas bezeichnet. Es bedeckt einen Großteil der nördlichen Hälfte des Kontinents Südamerika. Der Amazonas hat weltweit mit Abstand die größte Wasserschüttung (siehe „Abfluss“ in der Liste der längsten Flüsse der Erde). Diese größte Stromebene Südamerikas, eine äquatoriale Regenwald-Tiefebene, erhält die sie formenden Wasser zuvorderst aus den Anden. Die Hauptflussrichtung weist dort zunächst nach Norden und wechselt dann quer über den gesamten Kontinent nach Osten. Nördlich liegt die durch die Bergländer Guayanas getrennte Orinoco-Ebene, wobei jedoch über den Casiquiare eine Verbindung zwischen den Flusssystemen des Amazonas und des Orinoco besteht. Südlich liegt die Ebene des Río Paraguay und Paraná. Das Amazonasbecken",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Amazonasbecken",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Amazonasbecken"
+    },
+    {
+      "collected_at": "2026-12-01T22:08:37+00:00",
+      "excerpt": "Der Wortbestandteil -logie (griechisch -λογία -logía und lateinisch -logia; von altgriechisch λόγος lógos „Wort, Gegenstand der Rede, richtige Einsicht, Vernunft“, speziell „[philosophischer] Lehrsatz“ bzw. im Plural wie lateinisch litterae in der Bedeutung „Wissenschaften“) bezeichnet seit dem frühen 16. Jahrhundert, als es im abendländischen Humanismus gehäuft zur Benennung einer wissenschaftlichen Disziplin verwendet wurde, in der Regel die Wissenschaft eines bestimmten (Fach-)Gebietes. Einige der mit -logie gebildeten Wörter stammen tatsächlich (als Ganzes) aus der Antike, zum Beispiel Etymologie (griechisch ἐτυμολογία etymología „Ableitung eines Wortes aus seiner Wurzel und Nachweisung seiner eigentlichen, wahren Bedeutung“, lateinisch etymologia „Ableitung und Erklärung eines Worts aus seinem Wortstamm“). Die meisten dieser Wörter w",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/-logie",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "-logie"
+    },
+    {
+      "collected_at": "2026-12-01T22:08:37+00:00",
+      "excerpt": "Abraham Gottlob Werner (* 25. September 1749 in Wehrau; † 30. Juni 1817 in Dresden) war ein deutscher Mineraloge und Geologe. Er ist einer der bedeutendsten Geowissenschaftler der Wissenschaftsgeschichte, der Begründer der Geognosie, des bis weit in das 19. Jahrhundert verwendeten Begriffs für die Lehre vom Bau der Erdkruste und der Gesteine. Werner war ein Hauptvertreter und der „Vollender“ des Neptunismus und stand im Zentrum eines damals die Geologie beherrschenden Streits zwischen Neptunisten und Plutonisten. Seine Wirkung war eine weltweite, seine Schüler, zu denen Novalis und Alexander von Humboldt gehörten, arbeiteten auch in Europa, Sibirien, Mexiko und Peru.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abraham_Gottlob_Werner",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abraham Gottlob Werner"
     }
   ],
   "failed_titles": [
@@ -1609,19 +1609,6 @@
     "Abenteuer Forschung"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Acrylnitril-Butadien-Styrol-Copolymer",
-        "Audioverstärker",
-        "Absorptionsbande",
-        "Spektrallinie"
-      ],
-      "time": "2026-11-24T09:28:52+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -1999,6 +1986,19 @@
         "Zweiter Hauptsatz der Thermodynamik"
       ],
       "time": "2026-12-01T16:22:01+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Afrika",
+        "Amazonasbecken",
+        "-logie",
+        "Abraham Gottlob Werner"
+      ],
+      "time": "2026-12-01T22:08:37+00:00"
     }
   ],
   "schema": 1
