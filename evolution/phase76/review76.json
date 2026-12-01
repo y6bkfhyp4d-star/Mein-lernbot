@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 68,
+  "cursor": 73,
   "entities": [
     {
       "checked_at": "2026-11-28T03:18:01+00:00",
@@ -762,7 +762,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q332007"
     },
     {
-      "checked_at": "2026-11-27T03:26:02+00:00",
+      "checked_at": "2026-12-01T16:25:38+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -771,7 +771,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q865545"
     },
     {
-      "checked_at": "2026-11-27T03:26:02+00:00",
+      "checked_at": "2026-12-01T16:25:38+00:00",
       "classes": [
         "Mensch"
       ],
@@ -782,7 +782,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q200895"
     },
     {
-      "checked_at": "2026-11-27T03:26:02+00:00",
+      "checked_at": "2026-12-01T16:25:38+00:00",
       "classes": [
         "Kalenderjahr",
         "common year starting and ending on Tuesday"
@@ -794,7 +794,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q18610"
     },
     {
-      "checked_at": "2026-11-27T03:26:02+00:00",
+      "checked_at": "2026-12-01T16:25:38+00:00",
       "classes": [
         "Gewerbebetrieb",
         "Unternehmen",
@@ -808,7 +808,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q93894"
     },
     {
-      "checked_at": "2026-11-27T09:37:58+00:00",
+      "checked_at": "2026-12-01T16:25:38+00:00",
       "classes": [
         "Pfadsuch-Algorithmus",
         "graphentheoretischer Algorithmus",
@@ -1001,13 +1001,6 @@
     }
   ],
   "runs": [
-    {
-      "at": "2026-11-24T03:16:55+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
     {
       "at": "2026-11-24T09:37:01+00:00",
       "checked": 5,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-01T10:57:50+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-01T16:25:38+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
