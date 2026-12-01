@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 73,
+  "cursor": 78,
   "entities": [
     {
       "checked_at": "2026-11-28T03:18:01+00:00",
@@ -822,7 +822,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q277680"
     },
     {
-      "checked_at": "2026-11-27T09:37:58+00:00",
+      "checked_at": "2026-12-01T22:11:10+00:00",
       "classes": [
         "musikalisches Werk / Komposition"
       ],
@@ -833,7 +833,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q127257803"
     },
     {
-      "checked_at": "2026-11-27T09:37:58+00:00",
+      "checked_at": "2026-12-01T22:11:10+00:00",
       "classes": [
         "lateinische Phrase"
       ],
@@ -844,7 +844,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q12078874"
     },
     {
-      "checked_at": "2026-11-27T09:37:58+00:00",
+      "checked_at": "2026-12-01T22:11:10+00:00",
       "classes": [
         "Wirtschaftstätigkeit"
       ],
@@ -855,7 +855,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q475000"
     },
     {
-      "checked_at": "2026-11-27T09:37:58+00:00",
+      "checked_at": "2026-12-01T22:11:10+00:00",
       "classes": [
         "Asteroid",
         "Zwergplanetenkandidat",
@@ -868,7 +868,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q1944739"
     },
     {
-      "checked_at": "2026-11-27T15:23:05+00:00",
+      "checked_at": "2026-12-01T22:11:10+00:00",
       "classes": [
         "transneptunisches Objekt",
         "Asteroid",
@@ -1001,13 +1001,6 @@
     }
   ],
   "runs": [
-    {
-      "at": "2026-11-24T09:37:01+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
     {
       "at": "2026-11-24T15:27:54+00:00",
       "checked": 5,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-01T16:25:38+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-01T22:11:10+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
