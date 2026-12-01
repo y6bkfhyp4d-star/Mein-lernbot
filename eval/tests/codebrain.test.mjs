@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,realpathSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 const blobHash=content=>createHash('sha1').update('blob '+Buffer.byteLength(content)+'\0').update(content).digest('hex');
 import {inspect,render,parserEnv,runParser} from '../../.github/scripts/neryx-codebrain.mjs';
 
@@ -516,4 +521,67 @@ test('Ruby syntax rejection is confirmed, but malformed adapter output remains i
  assert.equal(bad.complete,true);assert.equal(bad.blocking,true);assert.equal(bad.rows[0].findings[0].rule,'RB000');
  const failure=await inspect({...opts,rubySyntax:()=>({parsed:false,line:0})});
  assert.equal(failure.complete,false);assert.equal(failure.blocking,false);assert.equal(failure.rows[0].status,'error');
+});
+
+// Start the real CLI in a separate process. Only transport and Docker are mocked.
+test('manual CLI process reaches the scan and fails closed on rejected input',t=>{
+ const root=realpathSync(mkdtempSync(join(tmpdir(),'neryx-cli-')));
+ t.after(()=>rmSync(root,{recursive:true,force:true}));
+ const stage=join(root,'stage');
+ mkdirSync(join(stage,'node_modules/acorn/dist'),{recursive:true});
+ for(const name of ['neryx-python-syntax.py','neryx-yaml-syntax.rb','analyzer.mjs','codebrain-worker.mjs','node_modules/acorn/package.json','node_modules/acorn/dist/acorn.mjs','node_modules/acorn/dist/acorn.js'])writeFileSync(join(stage,name),'synthetic',{mode:0o644});
+ const preload=join(root,'preload.mjs');
+ writeFileSync(preload,[
+  "import assert from 'node:assert/strict';",
+  "import {createHash} from 'node:crypto';",
+  "import {appendFileSync} from 'node:fs';",
+  "import childProcess from 'node:child_process';",
+  "import {syncBuiltinESMExports} from 'node:module';",
+  "const record=value=>appendFileSync(process.env.NERYX_CLI_TRACE,value+'\\n');",
+  "const invalid=process.env.NERYX_CLI_CASE==='invalid';",
+  "const source=invalid?'export const = ;':'export const value = 1;';",
+  "const bytes=Buffer.from(source);",
+  "const sha=createHash('sha1').update('blob '+bytes.length+'\\0').update(bytes).digest('hex');",
+  "const base='https://api.github.com/repos/example/repo';",
+  "globalThis.fetch=async(url,options)=>{",
+  " assert.equal(options.headers.Authorization,'Bearer synthetic-cli-token');",
+  " let data;",
+  " if(url===base+'/pulls/97'){record('pr');data={state:'open',base:{ref:'main',sha:'b'.repeat(40)},head:{sha:'a'.repeat(40)},changed_files:1};}",
+  " else if(url===base+'/pulls/97/files?per_page=100'){record('files');data=[{filename:'probe.mjs',status:'modified',sha}];}",
+  " else if(url===base+'/git/blobs/'+sha){record('blob');data={sha,encoding:'base64',size:bytes.length,content:bytes.toString('base64')};}",
+  " else throw Error('Unexpected mock URL');",
+  " return new Response(JSON.stringify(data));",
+  "};",
+  "childProcess.execFileSync=(exe,args,options)=>{",
+  " assert.equal(exe,'/usr/bin/docker');",
+  " if(args[0]==='run'){assert.deepEqual(JSON.parse(options.input),{path:'probe.mjs',source});record('docker-run');return Buffer.from(JSON.stringify(invalid?{parsed:false,findings:[{rule:'AST000',line:1}]}:{parsed:true,findings:[]}));}",
+  " if(args[0]==='rm'||args[0]==='ps'){record('docker-'+args[0]);return Buffer.alloc(0);}",
+  " throw Error('Unexpected mock process');",
+  "};",
+  "syncBuiltinESMExports();"
+ ].join('\n'));
+ const scanner=fileURLToPath(new URL('../../.github/scripts/neryx-codebrain.mjs',import.meta.url));
+ for(const mode of ['valid','invalid','no-stage']){
+  const trace=join(root,mode+'.trace'),summary=join(root,mode+'.md');
+  writeFileSync(trace,'');
+  const child=spawnSync(process.execPath,['--import',pathToFileURL(preload).href,scanner],{
+   env:{PATH:process.env.PATH||'/usr/bin:/bin',LANG:'C.UTF-8',GITHUB_REPOSITORY:'example/repo',PR_NUMBER:'97',GH_TOKEN:'synthetic-cli-token',CODEBRAIN_SANDBOX_STAGE:mode==='no-stage'?join(root,'absent'):stage,GITHUB_STEP_SUMMARY:summary,NERYX_CLI_TRACE:trace,NERYX_CLI_CASE:mode},
+   encoding:'utf8',timeout:10000,maxBuffer:131072
+  });
+  assert.ifError(child.error);
+  assert.equal(child.signal,null);
+  assert.equal(child.status,mode==='valid'?0:1,child.stderr);
+  const report=readFileSync(summary,'utf8');
+  assert.doesNotMatch(report+child.stdout+child.stderr,/synthetic-cli-token/);
+  if(mode==='no-stage'){
+   assert.match(report,/Prüfung fehlgeschlagen: Check incomplete/);
+   assert.equal(readFileSync(trace,'utf8'),'');
+   continue;
+  }
+  assert.match(report,/PR #97 \| Commit a{40}/);
+  assert.match(child.stdout,/NERYX CodeBrain checked=1 total=1/);
+  assert.deepEqual(readFileSync(trace,'utf8').trim().split('\n'),['pr','files','blob','docker-run','docker-rm','docker-ps','pr']);
+  if(mode==='invalid')assert.match(report,/AST000/);
+  else assert.doesNotMatch(report,/AST000/);
+ }
 });

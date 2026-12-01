@@ -3,7 +3,18 @@ import {execFileSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 import {realpathSync,lstatSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {validateAstResult} from './neryx-codebrain.mjs';
+
+export const astLabels=Object.freeze({AST000:'Syntaxfehler',AST001:'Dynamische Ausführung',AST002:'Dynamische Kompilierung',AST003:'HTML-Zuweisung',AST004:'Speicherlöschung',AST005:'document.write',AST006:'Mögliche doppelte Funktion',AST007:'Unbekanntes Importziel',SEC001:'Möglicher privater Schlüssel'});
+// The same bounded AST contract applies to real workers and injected test adapters.
+export function validateAstResult(data){
+ if(!data||typeof data!=='object'||typeof data.parsed!=='boolean'||!Array.isArray(data.findings)||data.findings.length>41)throw Error('Bad AST result');
+ for(const finding of data.findings){
+  if(!finding||typeof finding!=='object'||!Object.hasOwn(astLabels,finding.rule)||!Number.isSafeInteger(finding.line)||finding.line<1)throw Error('Bad AST finding');
+ }
+ const syntax=data.findings.filter(f=>f.rule==='AST000').length;
+ if((data.parsed&&syntax!==0)||(!data.parsed&&(syntax!==1||data.findings.length!==1)))throw Error('Inconsistent AST parse result');
+ return data;
+}
 const specs=Object.freeze({
  python:{image:'python@sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20',entry:'/usr/local/bin/python3',args:['-I','-S','/parser/neryx-python-syntax.py'],memory:'64m',pids:'16'},
  ruby:{image:'ruby@sha256:a9ec8f8f22bdcfff3747e9080fedce2b86f487bdec856ca56464ec63603e49c9',entry:'/usr/local/bin/ruby',args:['--disable-gems','-W0','-e',"require 'json'; STDIN.binmode; s=STDIN.read(70001); raise 'input-limit' if s.bytesize>70000; s.force_encoding(Encoding::UTF_8); raise 'encoding' unless s.valid_encoding?; begin; RubyVM::InstructionSequence.compile(s,'<source>','<source>',1); result={parsed:true,line:nil}; rescue SyntaxError; result={parsed:false,line:1}; end; STDOUT.write(JSON.generate(result))"],memory:'64m',pids:'16'},

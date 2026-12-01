@@ -6,6 +6,8 @@ export function gitBlobHash(bytes){
 }
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {createSandboxParsers,validateAstResult,astLabels} from './neryx-sandbox.mjs';
+export {validateAstResult};
 
 // PR contents are fetched as inert blobs, never checked out or executed.
 const okPath=p=>typeof p==='string'&&p.length<241&&!/[\x00-\x1f\x7f\\]/.test(p)&&!p.startsWith('/')&&!p.split('/').some(x=>!x||x==='.'||x==='..');
@@ -15,17 +17,6 @@ export const parserEnv=()=>({PATH:process.env.PATH||'/usr/bin:/bin',LANG:'C.UTF-
 // isolate or terminate arbitrary descendants; external sandboxing is separate.
 export function runParser(executable,args,input,maxBuffer){
  return execFileSync(executable,args,{input,timeout:5000,killSignal:'SIGKILL',maxBuffer,windowsHide:true,stdio:['pipe','pipe','pipe'],env:parserEnv()});
-}
-const astLabels={AST000:'Syntaxfehler',AST001:'Dynamische Ausführung',AST002:'Dynamische Kompilierung',AST003:'HTML-Zuweisung',AST004:'Speicherlöschung',AST005:'document.write',AST006:'Mögliche doppelte Funktion',AST007:'Unbekanntes Importziel',SEC001:'Möglicher privater Schlüssel'};
-// The same bounded AST contract applies to real workers and injected test adapters.
-export function validateAstResult(data){
- if(!data||typeof data!=='object'||typeof data.parsed!=='boolean'||!Array.isArray(data.findings)||data.findings.length>41)throw Error('Bad AST result');
- for(const finding of data.findings){
-  if(!finding||typeof finding!=='object'||!Object.hasOwn(astLabels,finding.rule)||!Number.isSafeInteger(finding.line)||finding.line<1)throw Error('Bad AST finding');
- }
- const syntax=data.findings.filter(f=>f.rule==='AST000').length;
- if((data.parsed&&syntax!==0)||(!data.parsed&&(syntax!==1||data.findings.length!==1)))throw Error('Inconsistent AST parse result');
- return data;
 }
 const pythonSyntaxDefault=source=>{
  const helper=fileURLToPath(new URL('./neryx-python-syntax.py',import.meta.url));
@@ -178,7 +169,6 @@ export function render(r){
 }
 if(process.argv[1]&&import.meta.url===new URL('file://'+process.argv[1]).href){
  try{
-  const {createSandboxParsers}=await import('./neryx-sandbox.mjs');
   const parsers=createSandboxParsers({stage:process.env.CODEBRAIN_SANDBOX_STAGE});
   const r=await inspect({repo:process.env.GITHUB_REPOSITORY,number:Number(process.env.PR_NUMBER),token:process.env.GH_TOKEN,...parsers});
   const summary=render(r);
