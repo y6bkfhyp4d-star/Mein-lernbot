@@ -1,14 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {existsSync,mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 const blobHash=source=>createHash('sha1').update('blob '+Buffer.byteLength(source)+'\0').update(source).digest('hex');
 import {inspect,render,astWorkerDefault} from '../../../.github/scripts/neryx-codebrain.mjs';
 
-// Simulates GitHub REST responses, but uses the real isolated JS/Python/YAML parsers.
+// Simulates GitHub REST responses, but uses real host parser subprocesses (not Docker).
 // This tests the manual code path without sending a real access token over the network.
 const HEAD='a'.repeat(40);
 const sourceByPath={
- 'untrusted.mjs':'export const value=1; eval("globalThis.codeBrainNeverRun=42");',
+ 'untrusted.mjs':'export const value=1; eval("0");',
  'config.yml':'name: test\njobs: {}\n',
  'helper.py':'def square(x):\n    return x * x\n',
  'data.json':'{"ok":true}'
@@ -35,9 +38,14 @@ function fakeApi(override={}){
  };
  return {seen,request,get prReads(){return prReads}};
 }
-test('manual scanner fully integrates API, isolated AST, Python, YAML and JSON with no source execution',async()=>{
- globalThis.codeBrainNeverRun=0;
- const api=fakeApi();
+test('manual scanner integrates mocked API and real host parsers without executing source',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'neryx-manual-canary-'));
+ t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ const marker=join(dir,'neryx-executed');
+ const payload='process.getBuiltinModule("node:fs").writeFileSync('+JSON.stringify(marker)+',"executed")';
+ const source='const value=1; eval('+JSON.stringify(payload)+');';
+ assert.equal(existsSync(marker),false);
+ const api=fakeApi({'untrusted.mjs':source});
  const result=await inspect({repo:'example/repo',number:97,token:'FAKE_TOKEN_DO_NOT_PRINT',request:api.request,ast:astWorkerDefault});
  assert.equal(result.complete,true);
  assert.equal(result.blocking,false);
@@ -48,11 +56,10 @@ test('manual scanner fully integrates API, isolated AST, Python, YAML and JSON w
  assert.equal(result.rows.find(x=>x.file==='helper.py').reason,'python-ast-parse');
  assert.equal(result.rows.find(x=>x.file==='config.yml').reason,'yaml-ast-parse');
  assert.equal(result.rows.find(x=>x.file==='data.json').reason,'json-parse');
- assert.equal(globalThis.codeBrainNeverRun,0);
+ assert.equal(existsSync(marker),false,'source executed in a child process');
  assert.ok(api.seen.every(x=>x.auth==='Bearer FAKE_TOKEN_DO_NOT_PRINT'));
  const output=render(result);
- assert.doesNotMatch(output,/FAKE_TOKEN_DO_NOT_PRINT|codeBrainNeverRun/);
- delete globalThis.codeBrainNeverRun;
+ assert.doesNotMatch(output,/FAKE_TOKEN_DO_NOT_PRINT|neryx-executed/);
 });
 test('manual scanner confirms syntax failure from actual isolated AST worker, not a green verdict',async()=>{
  const api=fakeApi({'untrusted.mjs':'export const = ;'});
