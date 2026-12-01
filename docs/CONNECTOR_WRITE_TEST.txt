@@ -1,0 +1,3 @@
+NERYX GitHub connection diagnostic
+Temporary documentation-only write test.
+Date: 2026-12-01
