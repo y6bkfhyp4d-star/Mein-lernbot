@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 58,
+  "cursor": 63,
   "entities": [
     {
       "checked_at": "2026-11-28T03:18:01+00:00",
@@ -651,7 +651,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q10586"
     },
     {
-      "checked_at": "2026-11-26T15:26:23+00:00",
+      "checked_at": "2026-12-01T04:29:14+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -660,7 +660,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q216818"
     },
     {
-      "checked_at": "2026-11-26T15:26:23+00:00",
+      "checked_at": "2026-12-01T04:29:14+00:00",
       "classes": [
         "Lebensphase des Menschen",
         "Entwicklungsstadium eines Tieres"
@@ -672,7 +672,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q378915"
     },
     {
-      "checked_at": "2026-11-26T15:26:23+00:00",
+      "checked_at": "2026-12-01T04:29:14+00:00",
       "classes": [
         "Gruppe von Stereoisomeren"
       ],
@@ -683,7 +683,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q161495"
     },
     {
-      "checked_at": "2026-11-26T15:26:23+00:00",
+      "checked_at": "2026-12-01T04:29:14+00:00",
       "classes": [
         "definierte chemische Substanz"
       ],
@@ -694,7 +694,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q4596802"
     },
     {
-      "checked_at": "2026-11-26T21:18:25+00:00",
+      "checked_at": "2026-12-01T04:29:14+00:00",
       "classes": [
         "type of chemical reaction"
       ],
@@ -1002,13 +1002,6 @@
   ],
   "runs": [
     {
-      "at": "2026-11-23T15:30:30+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
-    {
       "at": "2026-11-23T21:15:06+00:00",
       "checked": 5,
       "error_count": 3,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-11-30T21:14:14+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-01T04:29:14+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
