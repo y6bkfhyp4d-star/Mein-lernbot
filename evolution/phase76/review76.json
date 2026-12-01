@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 63,
+  "cursor": 68,
   "entities": [
     {
       "checked_at": "2026-11-28T03:18:01+00:00",
@@ -705,7 +705,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q146615"
     },
     {
-      "checked_at": "2026-11-26T21:18:25+00:00",
+      "checked_at": "2026-12-01T10:57:50+00:00",
       "classes": [
         "Phobie"
       ],
@@ -716,7 +716,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q1152594"
     },
     {
-      "checked_at": "2026-11-26T21:18:25+00:00",
+      "checked_at": "2026-12-01T10:57:50+00:00",
       "classes": [
         "law of thermodynamics"
       ],
@@ -727,7 +727,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q177045"
     },
     {
-      "checked_at": "2026-11-26T21:18:25+00:00",
+      "checked_at": "2026-12-01T10:57:50+00:00",
       "classes": [
         "Größenart",
         "Basisgröße im ISQ"
@@ -739,7 +739,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q264647"
     },
     {
-      "checked_at": "2026-11-26T21:18:25+00:00",
+      "checked_at": "2026-12-01T10:57:50+00:00",
       "classes": [
         "Spule",
         "elektronisches Bauelement"
@@ -751,7 +751,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q322355"
     },
     {
-      "checked_at": "2026-11-27T03:26:02+00:00",
+      "checked_at": "2026-12-01T10:57:50+00:00",
       "classes": [
         "Technik"
       ],
@@ -1002,13 +1002,6 @@
   ],
   "runs": [
     {
-      "at": "2026-11-23T21:15:06+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
-    {
       "at": "2026-11-24T03:16:55+00:00",
       "checked": 5,
       "error_count": 3,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-01T04:29:14+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-01T10:57:50+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
