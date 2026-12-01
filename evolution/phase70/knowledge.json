@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "1,3-Dipole",
-    "18-Elektronen-Regel",
-    "Adaptation (Auge)",
-    "Additive Farbmischung",
-    "2. Hauptsatz der Thermodynamik",
-    "Abwärme",
-    "Aharonov-Bohm-Effekt",
-    "Altermagnetismus",
     "Afrika",
     "Amazonasbecken",
     "-logie",
@@ -89,49 +81,17 @@
     "15. Februar",
     "1861",
     "Absorption (Physik)",
-    "Antikörper"
+    "Antikörper",
+    "Antibindend",
+    "Arnold F. Holleman",
+    "Afferenz",
+    "Agamemnon Despopoulos",
+    "Andreas Butz (Informatiker)",
+    "Auge",
+    "Abgeschlossenes System (Thermodynamik)",
+    "Absolute Temperatur"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-21T09:03:40+00:00",
-      "excerpt": "Die Abschirmung elektrotechnischer Geräte, Einrichtungen und Räume dient dazu, insbesondere bei höheren Frequenzen auftretende elektrische und/oder magnetische Felder von diesen fernzuhalten oder umgekehrt die Umgebung vor den von der Einrichtung ausgehenden Feldern zu schützen. Da Elektromagnetische Wellen sowohl eine magnetische als auch eine elektrische Komponente besitzen, müssen diese ebenfalls häufig abgeschirmt werden, um deren Abstrahlung oder Einstrahlung zu verhindern oder zu verringern. Abschirmungen dienen dazu, die Elektromagnetische Verträglichkeit zu verbessern und darüber hinaus die störungsfreie Signalgewinnung, -übertragung und -verarbeitung zu sichern. Insbesondere bei Leitungen schützen Abschirmungen auch gegen die unerwünschte gegenseitige Beeinflussung (Übersprechen) eigentlich unabhängiger Signalkanäle. Die Wirkung",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abschirmung_%28Elektrotechnik%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abschirmung (Elektrotechnik)"
-    },
-    {
-      "collected_at": "2026-11-21T15:04:04+00:00",
-      "excerpt": "Ein Absorptionsspektrum ist ein elektromagnetisches Spektrum, das dunkle Spektrallinien enthält. Es entsteht, wenn breitbandiges (weißes) Licht Materie durchstrahlt und Lichtquanten (Photonen) bestimmter Wellenlängen oder Wellenlängenbereiche dabei absorbiert werden (Resonanzabsorption). Die absorbierten Photonen fehlen im hindurchtretenden Licht, weshalb das Spektrum bei den betreffenden Wellenlängen dunkel oder im Extremfall schwarz ist. Diese dunklen Absorptionslinien werden im Sonnenspektrum nach ihrem Entdecker Fraunhoferlinien genannt, sind aber auch im Spektrum von Sternen und vielen anderen Himmelskörpern nachweisbar. Grundsätzlich wird unterschieden zwischen Absorptionsspektren und Emissionsspektren nach der Art ihrer Entstehung, entweder Absorption oder Emission. Als Absorptionsspektrum wird eine Darstellung der Absorptionsinten",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Absorptionsspektrum",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Absorptionsspektrum"
-    },
-    {
-      "collected_at": "2026-11-21T15:04:04+00:00",
-      "excerpt": "Agatha von Catania (italienisch Agata, spanisch Águeda, französisch Agathe; * um 225 in Catania auf Sizilien; † um 250 ebenda) starb wahrscheinlich unter Kaiser Decius zwischen 249 und 251 als geweihte Jungfrau und Märtyrin. In den orthodoxen Kirchen und der katholischen Kirche wird sie als Heilige verehrt.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Agatha_von_Catania",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Agatha von Catania"
-    },
-    {
-      "collected_at": "2026-11-21T15:04:04+00:00",
-      "excerpt": "1946, das erste Jahr nach dem Ende des Zweiten Weltkriegs, steht noch weitgehend unter dem Eindruck der gemeinsamen Schaffung einer Nachkriegsordnung für die Welt durch die Siegerkoalition der vier Alliierten. Deutlichster Ausdruck hierfür sind die Vereinten Nationen, deren Vollversammlung und Sicherheitsrat zu Beginn des Jahres ihre Arbeit aufnehmen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1946",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1946"
-    },
     {
       "collected_at": "2026-11-21T15:04:04+00:00",
       "excerpt": "ASRock Inc. ist ein taiwanisches Unternehmen und Produzent von Mainboards, Industrie-PCs, HTPCs und weiteren PC-Komponenten mit Sitz in Taipeh. Es wurde 2002 gegründet und ist im Besitz von Pegatron.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "4′,6-Diamidin-2-phenylindol"
+    },
+    {
+      "collected_at": "2026-12-01T16:22:01+00:00",
+      "excerpt": "Die 18-Elektronen-Regel (18-Valenzelektronen-Regel) in der Chemie besagt, dass Komplexe mit 18 Gesamtvalenzelektronen besonders stabil sind. Die Regel lässt sich auf viele Komplexe der Übergangsmetalle anwenden. Sie ergibt sich aus der Molekülorbitaltheorie und gilt für Elemente ab der vierten Periode des Periodensystems. Die 18-Elektronen-Regel ist somit das Pendant zur bekannten „Oktettregel“ der Hauptgruppenelemente. Beide Regeln sind Varianten der Edelgasregel, gemäß der Atome in Verbindungen bevorzugt dieselbe Elektronenkonfiguration wie ein Edelgasatom aufweisen.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/18-Elektronen-Regel",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "18-Elektronen-Regel"
+    },
+    {
+      "collected_at": "2026-12-01T16:22:01+00:00",
+      "excerpt": "Unter Adaptation (lat. adaptare „anpassen“) versteht man beim Auge dessen Anpassung an die im Gesichtsfeld vorherrschenden Leuchtdichten. Bei plötzlichen Helligkeitsunterschieden kann über den Pupillenlichtreflex vermittelt durch Verengung oder Erweiterung der Pupillen mit der Irismuskulatur die einfallende Lichtmenge rasch angepasst werden, jedoch ist hierdurch nur eine Veränderung innerhalb eines Spielraums von etwa 1:10 erreichbar. Die weitergehende Anpassung an unterschiedliche Umgebungshelligkeiten kommt durch eine Änderung der Lichtempfindlichkeit der Netzhaut (Retina) zustande und ist erst nach einer gewissen Verzögerung optimal. Erst diese retinale Adaptation macht es möglich, Lichtreize sehr verschiedener Stärke zu verarbeiten, um etwa schwach scheinende Sterne am mondlosen Nachthimmel oder aber Spuren im Schnee bei Sonnenlicht z",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Adaptation_%28Auge%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Adaptation (Auge)"
+    },
+    {
+      "collected_at": "2026-12-01T16:22:01+00:00",
+      "excerpt": "Die additive Farbmischung (auch additive Farbsynthese oder physiologische Farbmischung) ist ein Phänomen, das die Änderung des vom Auge empfundenen Farbeindrucks durch sukzessives Hinzufügen eines jeweils anderen Farbreizes beschreibt (additiv = hinzufügend). Grundsätzlich ist das Farbsehen mit Hilfe unterschiedlich farbempfindlicher Sensoren im Auge eine additive Mischung. Da die additive Farbmischung in Auge und Gehirn stattfindet, wird sie auch physiologische Farbmischung genannt. Die additive Mischung bei den Trichromaten, zu denen die Menschen gehören, wird durch die Dreifarbentheorie von Thomas Young und Hermann von Helmholtz beschrieben. Werden die drei Primärfarben Rot, Grün und Blau in geeigneter Helligkeit addiert, entsteht die Farbempfindung Weiß. Die Empfindung ist Schwarz, wenn die Summe Null ist (kein Licht). Die Summen aus",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Additive_Farbmischung",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Additive Farbmischung"
+    },
+    {
+      "collected_at": "2026-12-01T16:22:01+00:00",
+      "excerpt": "Der Zweite Hauptsatz der Thermodynamik trifft auf der Basis von Beobachtungen die Aussage, dass Wärme zwischen zwei makroskopischen Systemen stets spontan – also ohne äußeren Antrieb – vom wärmeren zum kälteren System fließt, aber nicht umgekehrt. Er wurde von Rudolf Clausius 1850 formuliert und ist nicht axiomatisch bewiesen. Aus dem zweiten Hauptsatz der Thermodynamik lassen sich weitere äquivalente Aussagen über die Richtung von Prozessen und das Prinzip der Irreversibilität ableiten. In mikroskopischen Systemen gilt dies nur eingeschränkt. Aus dem Zweiten Hauptsatz lassen sich die Definition der thermodynamischen Temperatur und dabei zugleich die Zustandsgröße der Entropie herleiten. Ebenso folgt daraus die Unterscheidung von Exergie und Anergie und die Tatsache, dass der Wirkungsgrad einer Wärmekraftmaschine den Carnot-Wirkungsgrad n",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Zweiter_Hauptsatz_der_Thermodynamik",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Zweiter Hauptsatz der Thermodynamik"
     }
   ],
   "failed_titles": [
@@ -1609,19 +1609,6 @@
     "Abenteuer Forschung"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Aggression",
-        "Altgriechische Sprache",
-        "Thermodynamisches System",
-        "Absoluter Nullpunkt"
-      ],
-      "time": "2026-11-24T03:09:56+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -1999,6 +1986,19 @@
         "4′,6-Diamidin-2-phenylindol"
       ],
       "time": "2026-12-01T10:53:22+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "18-Elektronen-Regel",
+        "Adaptation (Auge)",
+        "Additive Farbmischung",
+        "Zweiter Hauptsatz der Thermodynamik"
+      ],
+      "time": "2026-12-01T16:22:01+00:00"
     }
   ],
   "schema": 1
