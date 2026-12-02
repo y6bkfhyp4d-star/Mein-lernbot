@@ -40,6 +40,31 @@ jobs:
           node-version: '22'
       - name: Verify scanner safeguards offline first
         run: node --test eval/tests/codebrain.test.mjs eval/tests/codebrain-rate-limit-diagnostics.test.mjs eval/tests/codebrain-rate-limit-retry.test.mjs eval/tests/codebrain-workflow-security.test.mjs
+      - name: Acquire bounded public Git ancestry for the PR 97 inventory pilot
+        env:
+          CODEBRAIN_PR_NUMBER: ${{ github.event.pull_request.number }}
+          CODEBRAIN_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CODEBRAIN_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$CODEBRAIN_PR_NUMBER" == 97 ]] || exit 0
+          [[ "$GITHUB_REPOSITORY" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]
+          [[ "$CODEBRAIN_PR_BASE_SHA" =~ ^[a-f0-9]{40}$ && "$CODEBRAIN_PR_HEAD_SHA" =~ ^[a-f0-9]{40}$ ]]
+          dir="$(mktemp -d "$RUNNER_TEMP/neryx-inventory.XXXXXX")"
+          clean_git=(env -i PATH=/usr/bin:/bin LANG=C.UTF-8 GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 /usr/bin/git)
+          "${clean_git[@]}" -C "$dir" init --bare --template= -q
+          if ! (
+            ulimit -f 65536
+            timeout --kill-after=3s 30s "${clean_git[@]}" -C "$dir" -c fetch.fsckObjects=true -c http.followRedirects=false \
+              -c protocol.allow=never -c protocol.https.allow=always fetch --no-tags --no-recurse-submodules \
+              --no-write-fetch-head --depth=64 --filter=blob:none "https://github.com/$GITHUB_REPOSITORY.git" \
+              "$CODEBRAIN_PR_BASE_SHA" "$CODEBRAIN_PR_HEAD_SHA"
+          ) || [[ "$(du -sk "$dir" | cut -f1)" -gt 65536 ]]; then
+            echo '::warning::NERYX INVENTORY INCONCLUSIVE - Git acquisition unavailable or outside budget'
+            exit 1
+          fi
+          printf 'NERYX_INVENTORY_GIT_STORE_KIB=%s\n' "$(du -sk "$dir" | cut -f1)"
+          printf 'CODEBRAIN_INVENTORY_GIT_DIR=%s\n' "$dir" >> "$GITHUB_ENV"
       - name: Install pinned Acorn parser for public diagnosis
         working-directory: eval/genesis-ast
         run: npm ci --ignore-scripts --no-audit --no-fund
@@ -61,6 +86,8 @@ jobs:
         env:
           CODEBRAIN_LIVE_PUBLIC: '1'
           CODEBRAIN_PR_NUMBER: ${{ github.event.pull_request.number }}
+          CODEBRAIN_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CODEBRAIN_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: node --test eval/tests/codebrain-live-public.test.mjs
   codebrain-snapshot-smoke:
     name: Offline snapshot coverage gate (no GitHub API)

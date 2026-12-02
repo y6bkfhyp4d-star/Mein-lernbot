@@ -7,13 +7,40 @@ import {createSandboxParsers} from '../../.github/scripts/neryx-sandbox.mjs';
 import {inspect,render} from '../../.github/scripts/neryx-codebrain.mjs';
 import {githubRateLimitDiagnostic,formatGithubRateLimitDiagnostic,isPublicApiRateLimit} from './codebrain-rate-limit-diagnostics.mjs';
 import {appendFileSync} from 'node:fs';
+import {assertPrRestInventory,derivePublicPrInventory} from './codebrain-git-snapshot.mjs';
 import {requestWithRateLimitRetry} from './codebrain-rate-limit-retry.mjs';
 
 // Only this unprivileged diagnostic adds a transport-level inventory check.
 // The shared scanner independently checks row count, uniqueness and PR metadata.
-function publicRequest({repo,number,fetchResponse=fetch,onRetry}){
+const notCorroborated=()=>{throw Error('PR REST inventory cannot be corroborated');};
+async function boundedPublicJson(response,limit){
+ const length=Number(response.headers.get('content-length'));
+ if(!response.body||length>limit){
+  await response.body?.cancel().catch(()=>{});
+  notCorroborated();
+ }
+ const reader=response.body.getReader(), chunks=[];
+ let total=0;
+ try{
+  while(true){
+   const {done,value}=await reader.read();
+   if(done)break;
+   total+=value.byteLength;
+   if(total>limit)notCorroborated();
+   chunks.push(value);
+  }
+  const bytes=Buffer.concat(chunks,total);
+  const object=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  return {object,response:new Response(bytes,{status:response.status,headers:response.headers})};
+ }catch{
+  await reader.cancel().catch(()=>{});
+  notCorroborated();
+ }
+}
+function publicRequest({repo,number,fetchResponse=fetch,onRetry,expected,onInventory}){
  const base='https://api.github.com/repos/'+repo;
- const inventory=base+'/pulls/'+number+'/files?per_page=100';
+ const pr=base+'/pulls/'+number, inventory=pr+'/files?per_page=100';
+ let metadata;
  return async(url,options)=>{
   assert.ok(url.startsWith(base+'/'));
   const headers=new Headers(options.headers);
@@ -27,7 +54,23 @@ function publicRequest({repo,number,fetchResponse=fetch,onRetry}){
   // request must fit one 100-entry page; partial success is not a valid list.
   if(url===inventory&&response.ok&&(response.status!==200||response.headers.has('Link'))){
    await response.body?.cancel().catch(()=>{});
+   if(expected)notCorroborated();
    throw Error('Unexpected public GitHub inventory pagination or status');
+  }
+  if(expected&&response.ok&&(url===pr||url===inventory)){
+   if(response.redirected||response.status!==200)notCorroborated();
+   const bounded=await boundedPublicJson(response,url===pr?65536:4194304);
+   if(url===pr){
+    const value=bounded.object;
+    if(value?.state!=='open'||value.base?.ref!=='main'||value.base?.sha!==expected.base||
+     value.head?.sha!==expected.head||!Number.isInteger(value.changed_files))notCorroborated();
+    if(!metadata)metadata=value;
+   }else{
+    const outcome=assertPrRestInventory({expected,metadata,files:bounded.object});
+    onInventory?.(outcome);
+    if(outcome!=='MATCHED')notCorroborated();
+   }
+   return bounded.response;
   }
   return response;
  };
@@ -76,13 +119,51 @@ test('public REST inventory contract (simulated transport)',async t=>{
  });
 });
 
+test('public inventory pilot blocks inconsistent data before scanner completion',async t=>{
+ const repo='fixture/snapshot',number=97;
+ const base='b'.repeat(40),head='a'.repeat(40),sha='c'.repeat(40);
+ const metadata={state:'open',head:{sha:head},base:{ref:'main',sha:base},changed_files:1};
+ const row={filename:'README.txt',status:'modified',sha};
+ const expected={base,head,files:[row]};
+ const reject={message:'PR REST inventory cannot be corroborated'};
+ for(const [name,first,files,want,requests] of [
+  ['matched exact response is passed to the scanner',metadata,[row],null,3],
+  ['mismatched blob fails before any scan',metadata,[{...row,sha:base}],reject,2],
+  ['missing path fails before any scan',metadata,[],reject,2],
+  ['different event head is not scanned',{...metadata,head:{sha:base}},[row],reject,1],
+  ['over-limit inventory cannot be buffered',metadata,[{...row,patch:'x'.repeat(4194304)}],reject,2]
+ ])await t.test(name,async()=>{
+  let count=0,outcome;
+  const request=publicRequest({repo,number,expected,onInventory:value=>{outcome=value;},fetchResponse:async url=>{
+   count++;
+   return Response.json(url.endsWith('/files?per_page=100')?files:first);
+  }});
+  const scan=inspect({repo,number,anonymous:true,request});
+  if(want){await assert.rejects(scan,want);assert.equal(outcome,undefined);}
+  else{assert.equal((await scan).rows[0].file,row.filename);assert.equal(outcome,'MATCHED');}
+  assert.equal(count,requests);
+ });
+});
+
 test('anonymously inspect triggering public PR via GitHub REST API', {skip:process.env.CODEBRAIN_LIVE_PUBLIC!=='1'}, async(t)=>{
  const repo=process.env.GITHUB_REPOSITORY;
  const number=Number(process.env.CODEBRAIN_PR_NUMBER);
  if(!/^[\w.-]+\/[\w.-]+$/.test(repo||'')||!Number.isSafeInteger(number)||number<1)throw Error('Invalid triggering PR context');
  const headers=[];
  let denial=null;
- const transport=publicRequest({repo,number,onRetry:ms=>console.log('NERYX public API: one bounded retry after '+ms+' ms')});
+ const pilot=number===97;
+ let expected, inventoryOutcome;
+ if(pilot){
+  try{
+   expected=derivePublicPrInventory({directory:process.env.CODEBRAIN_INVENTORY_GIT_DIR,
+    base:process.env.CODEBRAIN_PR_BASE_SHA,head:process.env.CODEBRAIN_PR_HEAD_SHA});
+  }catch{
+   console.warn('::warning::NERYX INVENTORY INCONCLUSIVE - pinned Git ancestry not proved');
+   notCorroborated();
+  }
+ }
+ const transport=publicRequest({repo,number,expected,onInventory:value=>{inventoryOutcome=value;},
+  onRetry:ms=>console.log('NERYX public API: one bounded retry after '+ms+' ms')});
  const request=async(url,options)=>{
   headers.push(url);
   const response=await transport(url,options);
@@ -106,7 +187,16 @@ test('anonymously inspect triggering public PR via GitHub REST API', {skip:proce
    t.skip('INCONCLUSIVE: evidenced GitHub API rate limit; no live verification');
    return;
   }
+  if(pilot&&String(err?.message)==='PR REST inventory cannot be corroborated'){
+   console.warn('::warning::NERYX INVENTORY INCONCLUSIVE - '+(inventoryOutcome==='VALID_EMPTY'?'verified empty inventory; no scan':'Git and REST had no verified agreement'));
+   if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+    '## Public inventory: INCONCLUSIVE (no complete scan)\n\n');
+  }
   throw err;
+ }
+ if(pilot){
+  assert.equal(inventoryOutcome,'MATCHED');
+  console.log('NERYX_PUBLIC_INVENTORY_MATCHED head='+expected.head+' base='+expected.base+' Git transitions='+expected.files.length);
  }
  assert.equal(result.number,number);
  assert.match(result.sha,/^[a-f0-9]{40}$/i);

@@ -250,3 +250,17 @@ test('helper pilot keeps mount-free runtime controls and commit-bound inputs',()
   '--pids-limit 16','noexec,nosuid,nodev','timeout --kill-after=5s 15s'])assert.ok(run.includes(fixed),fixed);
  assert.doesNotMatch(run,/--mount|--volume|--push/);
 });
+
+test('candidate Git inventory mirror is bounded, detached from checkout config and has no credentials',()=>{
+ const steps=workflowStructure(read('.github/workflows/neryx-codebrain-public-smoke.yml')).jobs['codebrain-public-smoke'].steps;
+ const before=steps.find(s=>s.name==='Acquire bounded public Git ancestry for the PR 97 inventory pilot');
+ const live=steps.find(s=>s.run==='node --test eval/tests/codebrain-live-public.test.mjs');
+ assert.ok(steps.indexOf(before)<steps.indexOf(live));
+ assert.equal(before.env.CODEBRAIN_PR_HEAD_SHA,live.env.CODEBRAIN_PR_HEAD_SHA);
+ assert.equal(before.env.CODEBRAIN_PR_BASE_SHA,live.env.CODEBRAIN_PR_BASE_SHA);
+ for(const key of ['env -i','init --bare --template=','GIT_CONFIG_NOSYSTEM=1','GIT_CONFIG_GLOBAL=/dev/null',
+  'fetch.fsckObjects=true','http.followRedirects=false','protocol.allow=never','protocol.https.allow=always',
+  '--no-recurse-submodules','--depth=64','--filter=blob:none','timeout --kill-after=3s 30s','ulimit -f 65536']){
+  assert.ok(before.run.includes(key),key);
+ }
+});

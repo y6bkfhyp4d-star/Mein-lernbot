@@ -5,20 +5,29 @@ import {pathToFileURL} from 'node:url';
 import {inspect,render,gitBlobHash} from '../../.github/scripts/neryx-codebrain.mjs';
 import {createSandboxParsers} from '../../.github/scripts/neryx-sandbox.mjs';
 const SHA=/^[a-f0-9]{40}$/i;
-const run=(args,maxBuffer=131072)=>execFileSync('git',['--no-replace-objects',...args],{encoding:'buffer',maxBuffer,timeout:8000,killSignal:'SIGKILL',stdio:['ignore','pipe','pipe'],env:{PATH:process.env.PATH||'/usr/bin:/bin',LANG:'C.UTF-8',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_TERMINAL_PROMPT:'0',GIT_NO_LAZY_FETCH:'1'}});
+const run=(args,maxBuffer=131072,binary='git')=>execFileSync(binary,['--no-replace-objects',...args],{encoding:'buffer',maxBuffer,timeout:8000,killSignal:'SIGKILL',stdio:['ignore','pipe','pipe'],env:{PATH:process.env.PATH||'/usr/bin:/bin',LANG:'C.UTF-8',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_TERMINAL_PROMPT:'0',GIT_NO_LAZY_FETCH:'1'}});
 const safeFile=p=>typeof p==='string'&&p.length<241&&!/[\x00-\x1f\x7f\\]/.test(p)&&!p.startsWith('/')&&!p.split('/').some(x=>!x||x==='.'||x==='..');
 // Candidate-only inventory corroboration. Unlike the synthetic-merge adapter,
 // a REST PR list is compared to the PR head relative to its common ancestor.
+const maxRestInventory=30, maxGitTransitions=2*maxRestInventory;
 const inventoryFailure=()=>{throw Error('PR REST inventory cannot be corroborated');};
-export function derivePrHeadInventory({base,head,git=run}={}){
+export function derivePrHeadInventory({base,head,git=run,ancestorOnly=false}={}){
  if(typeof base!=='string'||typeof head!=='string'||!SHA.test(base)||!SHA.test(head))inventoryFailure();
  base=base.toLowerCase();head=head.toLowerCase();
  try{
   const read=args=>git(args).toString('utf8').trim();
-  if(read(['rev-parse','--is-shallow-repository'])!=='false'||
-   read(['rev-parse','--verify',base+'^{commit}'])!==base||
+  if(read(['rev-parse','--verify',base+'^{commit}'])!==base||
    read(['rev-parse','--verify',head+'^{commit}'])!==head)inventoryFailure();
-  const mergeBase=read(['merge-base','--all',base,head]);
+  let mergeBase;
+  if(ancestorOnly){
+   // A witnessed parent chain proves base is the unique merge-base even with
+   // shallow boundaries elsewhere. Never use a guessed base in this pilot.
+   git(['merge-base','--is-ancestor',base,head]);
+   mergeBase=base;
+  }else{
+   if(read(['rev-parse','--is-shallow-repository'])!=='false')inventoryFailure();
+   mergeBase=read(['merge-base','--all',base,head]);
+  }
   if(!SHA.test(mergeBase))inventoryFailure();
   const raw=git(['diff','--raw','-z','--no-renames','--no-relative','--ignore-submodules=none',
    '--no-ext-diff','--no-textconv','--no-color','--abbrev=40',mergeBase,head,'--'],131072);
@@ -26,7 +35,7 @@ export function derivePrHeadInventory({base,head,git=run}={}){
   const decoded=raw.toString('utf8');
   if(!Buffer.from(decoded,'utf8').equals(raw))inventoryFailure();
   const entries=decoded.split('\0');
-  if(entries.pop()!==''||entries.length===0||entries.length%2||entries.length>60)inventoryFailure();
+  if(entries.pop()!==''||entries.length===0||entries.length%2||entries.length>2*maxGitTransitions)inventoryFailure();
   const files=[],seen=new Set(),zero='0'.repeat(40);
   const regular=mode=>mode==='100644'||mode==='100755';
   for(let i=0;i<entries.length;i+=2){
@@ -38,15 +47,21 @@ export function derivePrHeadInventory({base,head,git=run}={}){
    const before=regular(oldMode)&&oldSha!==zero, after=regular(newMode)&&newSha!==zero;
    if(change==='A'?!(oldMode==='000000'&&oldSha===zero&&after):
     change==='D'?!(before&&newMode==='000000'&&newSha===zero):!(before&&after))inventoryFailure();
-   files.push(Object.freeze({filename:path,status:{A:'added',M:'modified',D:'removed'}[change],sha:change==='D'?null:newSha,beforeSha:change==='A'?null:oldSha}));
+   files.push(Object.freeze({filename:path,status:{A:'added',M:'modified',D:'removed'}[change],sha:change==='D'?null:newSha,beforeSha:change==='A'?null:oldSha,
+    beforeMode:change==='A'?null:oldMode,mode:change==='D'?null:newMode}));
   }
   return Object.freeze({base,head,mergeBase,files:Object.freeze(files)});
  }catch{inventoryFailure();}
 }
+export function derivePublicPrInventory({directory,base,head}={}){
+ if(typeof directory!=='string'||!directory.startsWith('/')||/[\x00-\x1f]/.test(directory))inventoryFailure();
+ const git=(args,limit)=>run(['--git-dir='+directory,...args],limit,'/usr/bin/git');
+ return derivePrHeadInventory({base,head,git,ancestorOnly:true});
+}
 export function assertPrRestInventory({expected,metadata,files}={}){
  if(!expected||metadata?.state!=='open'||metadata.base?.ref!=='main'||
   metadata.base?.sha!==expected.base||metadata.head?.sha!==expected.head||
-  !Array.isArray(files)||files.length>30||metadata.changed_files!==files.length)inventoryFailure();
+  !Array.isArray(files)||files.length>maxRestInventory||metadata.changed_files!==files.length)inventoryFailure();
  const remaining=new Map(expected.files.map(row=>[row.filename,row]));
  const counts=new Map();
  for(const entry of expected.files){

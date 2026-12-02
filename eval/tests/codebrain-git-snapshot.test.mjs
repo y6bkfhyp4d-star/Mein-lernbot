@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {mkdtempSync,writeFileSync,rmSync,chmodSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {inspectGitSnapshot,snapshotPasses,snapshotOutcome,snapshotMatchesFiles,derivePrHeadInventory,assertPrRestInventory} from './codebrain-git-snapshot.mjs';
+import {inspectGitSnapshot,snapshotPasses,snapshotOutcome,snapshotMatchesFiles,derivePrHeadInventory,derivePublicPrInventory,assertPrRestInventory} from './codebrain-git-snapshot.mjs';
 const HEAD='a'.repeat(40), BASE='b'.repeat(40), MERGE='c'.repeat(40);
 function fixture({status='M',path='safe.js',source='const ok = 1;',head=HEAD}={}){
  const calls=[];
@@ -406,27 +406,32 @@ test('R-09 normalizes only unambiguous exact-content renames',async t=>{
 });
 
 test('R-09 classifies true Git graph, mode and path boundaries',async t=>{
- const {cwd,git,id,write,commit}=inventoryHistory(t);
- write('mode.txt','mode only\n');commit('anchor');
- const base=id('HEAD');
- await t.test('regular executable-bit change binds the same blob at both ends',()=>{
+ const anchored=t=>{
+  const f=inventoryHistory(t);
+  f.write('mode.txt','mode only\n');f.commit('anchor');
+  return {...f,base:f.id('HEAD')};
+ };
+ await t.test('regular executable-bit change binds the same blob at both ends',t=>{
+  const {cwd,git,id,base}=anchored(t);
   chmodSync(join(cwd,'mode.txt'),0o755);
   git(['update-index','--chmod=+x','mode.txt']);
   git(['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','mode only']);
   const head=id('HEAD'), sha=id(head+':mode.txt');
-  assert.deepEqual(derivePrHeadInventory({base,head,git}).files,[{filename:'mode.txt',status:'modified',sha,beforeSha:sha}]);
+  assert.deepEqual(derivePrHeadInventory({base,head,git}).files,[{filename:'mode.txt',status:'modified',sha,beforeSha:sha,beforeMode:'100644',mode:'100755'}]);
  });
- await t.test('gitlink is not regular parser input',()=>{
-  git(['switch','-q','--detach',base]);
+ await t.test('gitlink is not regular parser input',t=>{
+  const {git,id,base}=anchored(t);
   git(['update-index','--add','--cacheinfo','160000,'+base+',module']);
   git(['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','gitlink']);
   assert.throws(()=>derivePrHeadInventory({base,head:id('HEAD'),git}),inventoryRejected);
  });
- await t.test('control characters in a path are rejected',()=>{
-  git(['switch','-q','--detach',base]);write('two\nlines.txt','harmless data\n');commit('unusual path');
+ await t.test('control characters in a path are rejected',t=>{
+  const {git,id,write,commit,base}=anchored(t);
+  write('two\nlines.txt','harmless data\n');commit('unusual path');
   assert.throws(()=>derivePrHeadInventory({base,head:id('HEAD'),git}),inventoryRejected);
  });
- await t.test('two genuine merge bases fail closed',()=>{
+ await t.test('two genuine merge bases fail closed',t=>{
+  const {git,id,base}=anchored(t);
   const tree=id(base+'^{tree}');
   const node=parents=>git(['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit-tree',tree,
    ...parents.flatMap(p=>['-p',p]),'-m','node '+parents.join(' ')]).toString().trim();
@@ -436,4 +441,47 @@ test('R-09 classifies true Git graph, mode and path boundaries',async t=>{
   assert.equal(git(['merge-base','--all',left,right]).toString().trim().split('\n').length,2);
   assert.throws(()=>derivePrHeadInventory({base:left,head:right,git}),inventoryRejected);
  });
+});
+
+test('R-09 keeps separate limits for Git transitions and normalized REST rows',async t=>{
+ for(const count of [30,31])await t.test(count+' exact renames',t=>{
+  const {git,id,write,commit}=inventoryHistory(t);
+  const names=Array.from({length:count},(_,i)=>'unique-'+i+'.txt');
+  for(const name of names)write(name,name+' bytes\n');
+  commit('sources');
+  const base=id('HEAD');
+  for(const name of names)git(['mv',name,'new-'+name]);
+  commit('rename sources');
+  const head=id('HEAD');
+  if(count===31){
+   assert.throws(()=>derivePrHeadInventory({base,head,git}),inventoryRejected);
+   return;
+  }
+  const expected=derivePrHeadInventory({base,head,git});
+  assert.equal(expected.files.length,60);
+  const files=names.map(name=>({filename:'new-'+name,previous_filename:name,status:'renamed',sha:id(head+':new-'+name)}));
+  assert.equal(assertPrRestInventory({expected,metadata:prMetadata(base,head,30),files}),'MATCHED');
+  assert.throws(()=>assertPrRestInventory({expected,metadata:prMetadata(base,head,31),files:[...files,files[0]]}),inventoryRejected);
+  assert.throws(()=>assertPrRestInventory({expected,metadata:prMetadata(base,head,29),files:files.slice(1)}),inventoryRejected);
+ });
+});
+
+test('R-09 shallow candidate mirror can prove only an observed base ancestry',t=>{
+ const {cwd,git,id,write,commit}=inventoryHistory(t);
+ write('ancestor.txt','grandparent\n');commit('grandparent');
+ const grandparent=id('HEAD');
+ write('base.txt','unchanged\n');commit('base');
+ const base=id('HEAD');
+ write('head.txt','changed\n');commit('head');
+ const head=id('HEAD');
+ const shallow=mkdtempSync(join(tmpdir(),'neryx-shallow-ancestor-'));
+ t.after(()=>rmSync(shallow,{recursive:true,force:true}));
+ git(['clone','-q','--bare','--depth=2','--no-tags','file://'+cwd,shallow]);
+ const mirror=args=>git(['--git-dir='+shallow,...args]);
+ assert.equal(mirror(['rev-parse','--is-shallow-repository']).toString().trim(),'true');
+ const expected=derivePublicPrInventory({directory:shallow,base,head});
+ assert.equal(expected.mergeBase,base);
+ assert.equal(expected.files[0].filename,'head.txt');
+ assert.throws(()=>derivePrHeadInventory({base:grandparent,head,git:mirror,ancestorOnly:true}),inventoryRejected);
+ assert.throws(()=>derivePrHeadInventory({base:head,head:base,git:mirror,ancestorOnly:true}),inventoryRejected);
 });
