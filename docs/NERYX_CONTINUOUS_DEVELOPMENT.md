@@ -5,7 +5,7 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 ## Aktueller Stand
 
 - Draft-[PR #97](https://github.com/y6bkfhyp4d-star/Mein-lernbot/pull/97), Basis `8521b8f3a2cd466e236f827446e18e111face056`, maximal 30 geänderte Dateien. Main bleibt unverändert.
-- Aktueller Arbeitscheckpoint: [`c8f641872a3cc884bb30cbca92740cf10cd947ab`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/c8f641872a3cc884bb30cbca92740cf10cd947ab), Tree `d975cf240859f38480a31e56d18c53b8fe864e74`. Automatischer Git-/REST-Inventarabgleich ausschließlich im öffentlichen Kandidatenlauf für PR #97; manuelles Gate unverändert.
+- Aktueller Arbeitscheckpoint: [`a108bd9e9947297d1a3f0b20f2443e6386afb545`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/a108bd9e9947297d1a3f0b20f2443e6386afb545), Tree `13338e220d119d21cee4511c42d99fdd4a4986a7`. Öffentlicher PR-97-Scan mit Gesamtbudget und Git-Spitzenmessung; manuelles Gate unverändert.
 - Vorgänger `571a58a`: zwei GitHub-Runner reproduzieren das Node-Parser-Image; Kandidatenvergleich, positive Seiteneffektkontrollen und R-05-Diagnose bestätigt. Das ist keine unabhängige Freigabe.
 
 ## Hauptziele und Abnahmepunkte
@@ -56,10 +56,12 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 
 | R-09: begrenzter Live-Inventarpilot | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `292a9ee` | Öffentlicher Workflow und vier Kandidatentestdateien; keine Berührung mit PR #103 | `c8f6418`, lokal geprüft |
 
+| R-13: öffentliches Gesamtbudget; R-17: Freigabevorlage | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `c8f6418` | Öffentlicher Workflow und zwei Kandidatentestdateien; keine Berührung mit PR #103 | `a108bd9`, lokal geprüft |
+
 ## Übergabe der aktuellen Runde
 
-- **Abgeschlossen:** Reale Lösch-/Rename-Konventionen, getrennte Limits und erster automatischer Kandidatenabgleich für den nachgewiesenen Base-Vorfahrenfall. R-17-Freigaben dokumentiert, kein Schutzbereich geändert.
-- **Als Nächstes:** R-13 (Ressourcengrenzen) priorisieren. Die R-09-Kandidatenabnahme ist am `c8f6418` mit [echtem Git-/REST-Match](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46973350361/job/143793911302) erfüllt, begrenzt auf PR #97 und den nachgewiesenen Base-Vorfahrenfall. Keine Wiederholungs-Dispatches oder Ausweitung allein für weitere grüne Ergebnisse. R-17 verbleibt bis zur ausdrücklichen Autorisierung des geschützten Piloten am Stopppunkt.
+- **Abgeschlossen:** Öffentliches Gesamtbudget, Git-Spitzenmessung und Prüfung der drei dokumentierten Coverage-Ausnahmen. R-17-Entscheidungsvorlage im Auditregister; keine Freigabe vorgenommen.
+- **Als Nächstes:** R-13 nur dort weiterführen, wo ein realer Bedarf für harte Gesamtressourcenlimits belegt werden kann. Kein Ausbau auf Kosten der Cleanup-Garantien. Danach R-15 oder weiterer offener Befund mit belegter Relevanz. R-17 bleibt bis zur ausdrücklichen Autorisierung des geschützten Piloten am Stopppunkt.
 - **Unverändert verbindlich:** Draft-PR, kein Merge, kein Force-Push, keine kostenpflichtigen Dienste, keine Abschwächung von Kontrollen, keine Secrets/Schutzregeln/Produktivabläufe eigenmächtig ändern.
 
 ## Gemeinsame Ursachen und Arbeitsnachweise
@@ -79,3 +81,5 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 **Gemeinsame Sonderfälle:** Die temporäre Git-Historie für R-05/R-09 wiederverwenden, wenn unterschiedliche Befunde dieselbe Inventargrenze betreffen. Nur neue oder noch nicht integrierte Risiken ergänzen. Beim Start einer realen Integration vorhandene CI-Belege nur für identischen Scope nutzen, aktuelle PR-Identität und Freigabe frisch prüfen. Vergleiche CI-Kosten über bestehende Jobs, keine zusätzliche Matrix ohne konkrete Abnahmefrage.
 
 **Isolierte Git-Fälle:** Mutierende Teiltests erhalten eigene, gemeinsam erzeugte Ausgangs-Repositories, wenn sie sich andernfalls durch Index-/Worktree-Zustand beeinflussen. Bei bloßen Vergleichen bleibt die gemeinsame unveränderliche Historie bestehen. Das spart Folgefehler; Nutzen über erkannte Regressionen und testbare Abnahmen messen, nicht über mehr Testfälle.
+
+**Budget-Nachweise:** Baseline `c8f6418`: 188 KiB fertiger Git-Speicher, 14,66 s anonymer Probe, 27/30 geprüft. Endzustand, beobachtete Spitze und harte Grenze getrennt führen. Schichtgrenzen beibehalten, auch wenn ein gemeinsames Gesamtbudget Abbrüche koordiniert. Funktion, Sicherheit, Effizienz und Einsatzbereitschaft getrennt bewerten; einzelne Runner-Laufzeiten nicht als allgemeinen Effizienzgewinn ausgeben.
