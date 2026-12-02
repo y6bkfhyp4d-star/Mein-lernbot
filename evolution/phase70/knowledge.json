@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "1080p",
-    "720p",
-    "19. Mai",
-    "1959",
-    "Albrecht V. (Bayern)",
-    "Alphabetischer Katalog",
-    "10 vor 10",
-    "3-SAT",
     "11. Plenum des ZK der SED",
     "Abhören",
     "10. Juli",
@@ -89,49 +81,17 @@
     "AUS 32",
     "Abgasnorm",
     "Abgasskandal",
-    "Ansaugtakt"
+    "Ansaugtakt",
+    "2K (Bildauflösung)",
+    "4K (Bildauflösung)",
+    "1080i",
+    "Advanced Television Systems Committee",
+    "1. Mai",
+    "10. Mai",
+    "1910er",
+    "1920er"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-22T19:42:22+00:00",
-      "excerpt": "Die allgemeine Relativitätstheorie (; kurz ART) beschreibt die Wechselwirkung zwischen Materie (einschließlich Feldern), Raum und Zeit. Sie deutet Gravitation als geometrische Eigenschaft der gekrümmten vierdimensionalen Raumzeit. Die Grundlagen der Theorie wurden maßgeblich von Albert Einstein entwickelt, der den Kern der Theorie am 25. November 1915 der Preußischen Akademie der Wissenschaften vortrug. Zur Beschreibung der gekrümmten Raumzeit bediente er sich der Differentialgeometrie. Die allgemeine Relativitätstheorie erweitert die spezielle Relativitätstheorie und das Newtonsche Gravitationsgesetz und geht bei hinreichend kleinen Raumzeitgebieten bzw. Massedichten und Geschwindigkeiten in diese über. In zahlreichen Tests der allgemeinen Relativitätstheorie wurde sie experimentell bestätigt und gilt in der von Einstein formulierten For",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Allgemeine_Relativit%C3%A4tstheorie",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Allgemeine Relativitätstheorie"
-    },
-    {
-      "collected_at": "2026-11-22T19:42:22+00:00",
-      "excerpt": "(9936) Al-Biruni ist ein Asteroid des äußeren Hauptgürtels. Der Himmelskörper wurde am 8. August 1986 vom belgischen Astronomen Eric Walter Elst und seiner bulgarischen Kollegin Wioleta Iwanowa am Nazionalna astronomitscheska obserwatorija – Roschen (IAU-Code 071) südöstlich der Stadt Tschepelare in Bulgarien entdeckt. Der Himmelskörper wurde am 26. September 2007 nach dem choresmischen Universalgelehrten aus der Blütezeit des Islam Al-Bīrūnī (973–1048) benannt, der in Physik, Mathematik, Astronomie und den Naturwissenschaften bewandert war und sich darüber hinaus als Historiker, Chronologe und Sprachwissenschaftler hervortat.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/%289936%29_Al-Biruni",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "(9936) Al-Biruni"
-    },
-    {
-      "collected_at": "2026-11-22T20:59:18+00:00",
-      "excerpt": "Abgase sind die bei Stoffumwandlungsprozessen anfallende, gasförmigen Abfallprodukte. Im allgemeinen Sprachgebrauch werden sie als Verbrennungsabgase bezeichnet, also als Abgase, die bei einer Verbrennung entstehen. Die DIN EN 1443 definiert Abgase so, dass Abgase nur gasförmige Verbrennungsprodukte enthalten, ohne festen Ruß (korrekt genannt Glanzruß) und flüssiges Wasser. Dagegen enthalten Rauchgas und Rauch Ruß­beimengungen. Der alles umfassende Begriff wäre flüchtige Verbrennungsprodukte. Je nach dem textlichen Zusammenhang werden zudem die Bezeichnungen Brandgase oder selten Abluft verwendet. Chemisch betrachtet sind Abgase Aerosole, also Dispersionen (heterogene Gemische) aus festen oder flüssigen Schwebeteilchen in Gasen. Die meisten Abgase sind für Mensch und Umwelt schädlich und gefährden die Gesundheit. In Industriestaaten ist f",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abgas",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abgas"
-    },
-    {
-      "collected_at": "2026-11-22T20:59:18+00:00",
-      "excerpt": "Der aerodynamische Durchmesser ist eine abstrakte Hilfsgröße zur Beschreibung des Verhaltens eines gasgetragenen Partikels in der Partikelmesstechnik.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aerodynamischer_Durchmesser",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aerodynamischer Durchmesser"
-    },
     {
       "collected_at": "2026-11-22T20:59:18+00:00",
       "excerpt": "ATPasen (Kurzform von Adenosintriphosphatasen) sind Enzyme, die ATP in ADP und Phosphat aufspalten können. Bei dieser Hydrolyse wird Energie frei, die vom Enzym genutzt werden kann, um eine andere Reaktion zu treiben. Verschiedene ATPasen fördern so den Transport von Ionen, Bewegung von Muskelfasern oder verschiedene Reaktionen des Energiestoffwechsels. ATPasen kommen in allen Lebewesen vor. Manche ATPasen sind Membranproteine. Diese membranständigen ATPasen sind in einem eigenen Artikel dargestellt. Weitere Beispiele für ATPasen sind: Natrium-Kalium-ATPase Dynein Myosin Phosphofructokinase",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Abgasrückführung"
+    },
+    {
+      "collected_at": "2026-12-02T22:12:14+00:00",
+      "excerpt": "Mit Full HD (Full High Definition, englisch für volle Hochauflösung) wird die Eigenschaft von HDTV-fähigen Geräten (PC, Fernsehgerät, Flachbildschirm, DVD-Spieler, Videokamera, Set-Top-Box, Spielkonsole, Smartphone) bezeichnet, die eine Videoauflösung von 1920 × 1080 Pixeln (2.073.600 Pixel = 2 MP, Seitenverhältnis 16:9) ausgeben oder aufzeichnen können. Oft wird als Synonym auch 1080p verwendet, obwohl hierbei die Bildbreite auch 2048 Pixel (2K), 2560 Pixel (Ultra Wide Full HD) oder 3840 Pixel (Double Full HD) betragen kann. Bei Bildschirmen bezeichnet „Full HD“ deren physische („native“) Auflösung, bei Geräten mit Videoausgang wie DVD-Playern die Auflösung des Videosignals.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Full_HD",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Full HD"
+    },
+    {
+      "collected_at": "2026-12-02T22:12:14+00:00",
+      "excerpt": "720p ist die geringste Auflösung der Fernsehnorm High Definition Television. „720“ steht für die vertikale Auflösung, „p“ für progressive Bildübertragung.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/720p",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "720p"
+    },
+    {
+      "collected_at": "2026-12-02T22:12:14+00:00",
+      "excerpt": "Der 19. Mai ist der 139. Tag des gregorianischen Kalenders (der 140. in Schaltjahren), somit bleiben 226 Tage bis zum Jahresende.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/19._Mai",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "19. Mai"
+    },
+    {
+      "collected_at": "2026-12-02T22:12:14+00:00",
+      "excerpt": "1959 übernehmen auf Kuba nach der Flucht des Diktators Batista die Revolutionäre unter Fidel Castro die Macht. Die Supermächte USA und UdSSR bemühen sich in Gesprächen um eine Abschwächung des Konfrontationskurses im Kalten Krieg. US-Vizepräsident Richard Nixon reist in die Sowjetunion, während Kreml-Führer Nikita Chruschtschow als erster sowjetischer Partei- und Regierungschef in die USA fährt. In der Bundesrepublik Deutschland wird Heinrich Lübke Nachfolger von Bundespräsident Theodor Heuss, nachdem Adenauer seine Pläne, sich neben dem Amt des Bundeskanzlers auch zum Bundespräsidenten wählen zu lassen, aufgeben muss. Die SPD richtet sich mit ihrem Godesberger Programm in Richtung Marktwirtschaft und Akzeptanz der Bundeswehr neu aus.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1959",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1959"
     }
   ],
   "failed_titles": [
@@ -1609,19 +1609,6 @@
     "Abenteuer Forschung"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "(139) Juewa",
-        "12. Oktober",
-        "Airbus-A320-Familie",
-        "ASML"
-      ],
-      "time": "2026-11-25T09:34:16+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2000,6 +1987,19 @@
         "Abgasrückführung"
       ],
       "time": "2026-12-02T16:32:49+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Full HD",
+        "720p",
+        "19. Mai",
+        "1959"
+      ],
+      "time": "2026-12-02T22:12:14+00:00"
     }
   ],
   "schema": 1
