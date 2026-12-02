@@ -26,6 +26,18 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 4. Vom exakt geprüften Stand committen (kein Force-Push), CI an der neuen SHA prüfen, Nachweise und nächsten Schritt hier oder im Auditregister ergänzen. Fehlende Checks als offen markieren; keine neuen Durchläufe allein wegen einer unveränderten Warteschlange.
 5. Updates nur bei Meilenstein, neuem Risiko, nötiger Entscheidung oder konkretem Blocker. Pausieren, wenn die nächsten Schritte eine Freigabe benötigen, der Nutzer stoppt, PR #97 nicht mehr Draft ist oder zwei Runden keinen sinnvollen erlaubten Schritt ergeben.
 
+
+## Manuelle und geplante Arbeit koordinieren
+
+- **Manuelle Aufträge sind jederzeit möglich.** Die geplanten Runden sind Ergänzung, kein Zeitfenster und keine Voraussetzung. Dot und ChatGPT arbeiten mit demselben Repo-Fahrplan. Ein direkter Auftrag hat bei Überschneidung Vorrang; geplante Arbeit weicht auf ein getrenntes erlaubtes Paket aus oder bleibt in dieser Runde still.
+- **Vor dem Start und direkt vor jedem Schreibzugriff** aktuellen Zielbranch-Head, PR-Status, relevante offene PRs, Prüfläufe, jüngste Commits und die Einträge unten prüfen. Die neuesten bestätigten Hinweise zu parallel laufenden Arbeiten anderer Beteiligter einbeziehen. Fehlender Eintrag allein bedeutet nicht, dass niemand arbeitet.
+- **Vor parallelen Änderungen** das Arbeitspaket hier reservieren: Bearbeiter oder Ursprung, Zielbranch, Basis-SHA, Dateien oder Modul, Status und letzter Abgleich. Erst den aktuellen Dokument-Blob lesen; Änderungen anderer nicht überschreiben. Bei überlappendem Scope erst abgleichen; getrennte, klar abgegrenzte Aufgaben können bei Bedarf auf eigenen Branches starten, soweit autorisiert. Separate Branches ändern keine Merge- oder Freigaberegeln. Die Automation bleibt auf ihren bestehenden Branch-Scope beschränkt.
+- **Beim Commit** den erwarteten Head erneut prüfen und die Branch-Aktualisierung nur ohne Force und gegen den zuvor bestätigten Head vornehmen. Bei neuerem Head nicht blind neu anwenden: Änderungen und vorhandene Tests erst abgleichen und Doppelarbeit vermeiden. Bei Übergabe Commit-SHA, Tests, offene Punkte und den nächsten Schritt ergänzen; dabei aktive Einträge anderer Beteiligter erhalten.
+
+| Arbeitspaket | Bearbeiter / Ursprung | Zielbranch und Basis-SHA | Umfang | Status / letzter Abgleich |
+| --- | --- | --- | --- | --- |
+| Koordination manueller und geplanter Arbeit | Nexus / manueller Auftrag | docs/neryx-development-plan-20261201; PR #97 auf `507b6c0` geprüft | Nur Fahrplan und Ablauf; kein Code | Abgeschlossen, 2026-12-02 |
+
 ## Übergabe der aktuellen Runde
 
 - **Abgeschlossen:** R-08: Scanner und Snapshot nutzen eine korrekt kodierte Pfad-URL. Alte Version beendete die neue lokale Regression ohne Scan mit Exit 0; neue Version erreicht den kontrollierten Exit 1. Import bleibt ohne CLI-Ausführung. Drei gezielte Tests grün. Fixtures: echte Node-Prozesse auf synthetischen lokalen Dateien; kein GitHub-Live-Test und kein Docker.
