@@ -100,3 +100,9 @@ Die beiden Markdown-Dokumente bleiben als nicht vom Code-Scanner geprüfte Ausna
 - Erst alle erforderlichen GitHub-Checks am letzten Commit grün und einen unabhängigen Review abschließen.
 - Sicherheitsgrenzen und Testresultate klar dokumentieren; keine automatischen Merges, kein Deployment, keine neuen Secrets oder Schreibrechte.
 - Nutzerfreigabe für einen Merge getrennt einholen. Bis dahin Draft unverändert halten.
+
+## R-04 / R-16 / R-19: Grenzen der Kandidaten-CI
+
+Der öffentliche Smoke und der AST-Workflow sind Kandidaten-CI: Sie verwenden PR-eigene Tests und Workflows. Ein grüner Lauf belegt, was im Kandidatenlauf beobachtet wurde, aber kein unabhängiges Sicherheitsurteil. Der Filter des öffentlichen Smoke erfasst auch Änderungen an den Parser-Helfern, dem AST-Verzeichnis, dem Heuristik-Analyzer sowie dem manuellen Workflow und dem Workflow-Vertragstest. Die Filterung ist nur Testauslösung, keine Berechtigungsgrenze. Der Workflow-Vertragstest läuft im unprivilegierten Smoke mit; er ist ein Regressionssignal und kein unabhängiger Gate-Nachweis.
+
+Der getrennte manuelle CodeBrain-Workflow bindet den Checkout an den Dispatch-Commit auf main und liest die analysierten PR-Dateien als Daten. Quellcode, GitHub-Regeln und tatsächlich beobachtete Integrationsläufe sind getrennte Nachweise. Ein eigener Live-Lauf des manuellen Reviewpfades und eine unabhängige Neubewertung dieses PRs stehen weiterhin aus.

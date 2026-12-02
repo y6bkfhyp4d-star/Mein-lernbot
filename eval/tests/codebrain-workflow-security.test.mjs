@@ -199,3 +199,13 @@ test('manual checkout binds the dispatch SHA and verifies HEAD before scanner ex
  assert.deepEqual(steps[i].env,{EXPECTED_SHA:'${{ github.sha }}'});
  assert.equal(steps[i].run,'test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"');
 });
+
+test('public smoke filter includes the files that supply its parser and workflow checks',()=>{
+ const source=read('.github/workflows/neryx-codebrain-public-smoke.yml');
+ const block=source.match(/^    paths:\n((?:      - '[^'\n]+'\n)+)/m);
+ assert.ok(block,'missing trigger paths');
+ const paths=new Set([...block[1].matchAll(/^      - '([^']+)'$/gm)].map(m=>m[1]));
+ for(const source of [".github/scripts/neryx-codebrain.mjs",".github/scripts/neryx-sandbox.mjs",".github/scripts/neryx-python-syntax.py",".github/scripts/neryx-yaml-syntax.rb",".github/workflows/neryx-codebrain.yml",".github/workflows/neryx-codebrain-public-smoke.yml","eval/genesis/code-analyzer.mjs","eval/genesis-ast/**","eval/tests/codebrain-workflow-security.test.mjs"])assert.ok(paths.has(source),'missing filter: '+source);
+ const checks=source.split('\n').find(line=>line.includes('run: node --test eval/tests/codebrain.test.mjs'));
+ assert.match(checks??'',/\beval\/tests\/codebrain-workflow-security\.test\.mjs\b/);
+});

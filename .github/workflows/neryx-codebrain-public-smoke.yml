@@ -5,6 +5,12 @@ on:
     paths:
       - '.github/scripts/neryx-codebrain.mjs'
       - '.github/scripts/neryx-sandbox.mjs'
+      - '.github/scripts/neryx-python-syntax.py'
+      - '.github/scripts/neryx-yaml-syntax.rb'
+      - '.github/workflows/neryx-codebrain.yml'
+      - 'eval/genesis/code-analyzer.mjs'
+      - 'eval/genesis-ast/**'
+      - 'eval/tests/codebrain-workflow-security.test.mjs'
       - 'eval/tests/codebrain-live-public.test.mjs'
       - 'eval/tests/codebrain.test.mjs'
       - 'eval/tests/codebrain-rate-limit-diagnostics.mjs'
@@ -33,7 +39,7 @@ jobs:
         with:
           node-version: '22'
       - name: Verify scanner safeguards offline first
-        run: node --test eval/tests/codebrain.test.mjs eval/tests/codebrain-rate-limit-diagnostics.test.mjs eval/tests/codebrain-rate-limit-retry.test.mjs
+        run: node --test eval/tests/codebrain.test.mjs eval/tests/codebrain-rate-limit-diagnostics.test.mjs eval/tests/codebrain-rate-limit-retry.test.mjs eval/tests/codebrain-workflow-security.test.mjs
       - name: Install pinned Acorn parser for public diagnosis
         working-directory: eval/genesis-ast
         run: npm ci --ignore-scripts --no-audit --no-fund
