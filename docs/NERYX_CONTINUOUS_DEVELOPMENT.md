@@ -38,6 +38,8 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 | --- | --- | --- | --- | --- |
 | Koordination manueller und geplanter Arbeit | Nexus / manueller Auftrag | docs/neryx-development-plan-20261201; PR #97 auf `507b6c0` geprüft | Nur Fahrplan und Ablauf; kein Code | Abgeschlossen, 2026-12-02 |
 
+| R-17: Referenzprüfung im Draft | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `507b6c01078aa69e1889f79190afb2c93dd5969f` | Sandbox-Referenzvalidator und Vertragstests; kein Workflow-Umbau | In Arbeit, 2026-12-02 |
+
 ## Übergabe der aktuellen Runde
 
 - **Abgeschlossen:** R-08: Scanner und Snapshot nutzen eine korrekt kodierte Pfad-URL. Alte Version beendete die neue lokale Regression ohne Scan mit Exit 0; neue Version erreicht den kontrollierten Exit 1. Import bleibt ohne CLI-Ausführung. Drei gezielte Tests grün. Fixtures: echte Node-Prozesse auf synthetischen lokalen Dateien; kein GitHub-Live-Test und kein Docker.
