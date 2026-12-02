@@ -5,7 +5,7 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 ## Aktueller Stand
 
 - Draft-[PR #97](https://github.com/y6bkfhyp4d-star/Mein-lernbot/pull/97), Basis `8521b8f3a2cd466e236f827446e18e111face056`, maximal 30 geänderte Dateien. Main bleibt unverändert.
-- Aktueller Arbeitscheckpoint: [`1f0b2674e3cf63693a54c81f9de5eaedd5615e3c`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/1f0b2674e3cf63693a54c81f9de5eaedd5615e3c), Tree `a64d39576c1997075a9ae976cfee0de27807c73d`. Python-/YAML-Piloten auf getrennten Runnern sowie Referenzvertrag v2. Vertrauenswürdige Produktionsreferenz bleibt offen.
+- Aktueller Arbeitscheckpoint: [`b0a12ba981c4066c04deb7a17788cc8402b36810`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/b0a12ba981c4066c04deb7a17788cc8402b36810), Tree `78da9aa3aac0532a974be3f7d575b99abbdea1bb`. Synthetischer signierter Build-/Startnachweis; keine Produktionsfreigabe.
 - Vorgänger `571a58a`: zwei GitHub-Runner reproduzieren das Node-Parser-Image; Kandidatenvergleich, positive Seiteneffektkontrollen und R-05-Diagnose bestätigt. Das ist keine unabhängige Freigabe.
 
 ## Hauptziele und Abnahmepunkte
@@ -42,10 +42,10 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 
 | R-17: Python/YAML Image-Pilot und Referenzalter | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `dfcf3fb6a967d629d79c472bccb7ad33cf7ce516` | Öffentlicher Smoke, dessen Vertragstest und Sandbox-Referenzvalidator; AST-Workflow aus PR #103 unberührt | Pilot und Vergleich grün in `1f0b267`, 2026-12-02 |
 
-| R-17: signierter Build-/Startnachweis als Draft-Probe | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `1f0b2674e3cf63693a54c81f9de5eaedd5615e3c` | Sandbox-Prototyp und Tests; keine Workflows, Produktionsschlüssel oder Freigaben | In Arbeit, 2026-12-02 |
+| R-17: signierter Build-/Startnachweis als Draft-Probe | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `1f0b2674e3cf63693a54c81f9de5eaedd5615e3c` | Sandbox-Prototyp und Tests; keine Workflows, Produktionsschlüssel oder Freigaben | Draft-Probe in `b0a12ba`, lokal grün, 2026-12-02 |
 
 ## Übergabe der aktuellen Runde
 
 - **Abgeschlossen:** R-08: Scanner und Snapshot nutzen eine korrekt kodierte Pfad-URL. Alte Version beendete die neue lokale Regression ohne Scan mit Exit 0; neue Version erreicht den kontrollierten Exit 1. Import bleibt ohne CLI-Ausführung. Drei gezielte Tests grün. Fixtures: echte Node-Prozesse auf synthetischen lokalen Dateien; kein GitHub-Live-Test und kein Docker.
-- **Als Nächstes:** R-09: prüfen, wie Head, Basis und Git-Tree über die einzelnen Pfade gebunden werden. Priorität R-17 bleibt offen; geschützte Verifier-Freigabe und authentifizierter Live-Nachweis nicht ohne separate Autorisierung umstellen. PR #103 vor Arbeiten am AST-Workflow erneut abgleichen.
+- **Als Nächstes:** Signatur-Vertragstests auf diesem Commit bestätigen, dann R-09: Commit/Tree/Blob-Bindung der Scanpfade abgleichen. R-17 bleibt offen bis zur getrennten Freigabe und Integration des geschützten Verifiers samt Referenz. [Re-Audit-Zwischenpaket](./NERYX_REAUDIT_TRUST_CHAIN_b0a12ba.md) aktualisieren, sobald eine neue verifizierte Basis feststeht.
 - **Unverändert verbindlich:** Draft-PR, kein Merge, kein Force-Push, keine kostenpflichtigen Dienste, keine Abschwächung von Kontrollen, keine Secrets/Schutzregeln/Produktivabläufe eigenmächtig ändern.
