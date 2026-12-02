@@ -1,7 +1,7 @@
 // Candidate sandbox launcher. Fixed images, no shell, no fallback.
 import {execFileSync} from 'node:child_process';
-import {randomUUID} from 'node:crypto';
-import {realpathSync,lstatSync,readdirSync} from 'node:fs';
+import {createHash,randomUUID} from 'node:crypto';
+import {realpathSync,lstatSync,readdirSync,constants,openSync,fstatSync,readSync,closeSync} from 'node:fs';
 import {join} from 'node:path';
 
 export const astLabels=Object.freeze({AST000:'Syntaxfehler',AST001:'Dynamische Ausführung',AST002:'Dynamische Kompilierung',AST003:'HTML-Zuweisung',AST004:'Speicherlöschung',AST005:'document.write',AST006:'Mögliche doppelte Funktion',AST007:'Unbekanntes Importziel',SEC001:'Möglicher privater Schlüssel'});
@@ -29,33 +29,58 @@ function docker(args,input,timeout,maxBuffer){
 const stageFiles=new Set(['neryx-python-syntax.py','neryx-yaml-syntax.rb','analyzer.mjs','codebrain-worker.mjs','node_modules/acorn/package.json','node_modules/acorn/CHANGELOG.md','node_modules/acorn/LICENSE','node_modules/acorn/README.md','node_modules/acorn/bin/acorn','node_modules/acorn/dist/acorn.js','node_modules/acorn/dist/acorn.mjs','node_modules/acorn/dist/acorn.d.ts','node_modules/acorn/dist/acorn.d.mts','node_modules/acorn/dist/bin.js']);
 const stageDirs=new Set(['node_modules','node_modules/acorn','node_modules/acorn/bin','node_modules/acorn/dist']);
 const requiredFiles=['neryx-python-syntax.py','neryx-yaml-syntax.rb','analyzer.mjs','codebrain-worker.mjs','node_modules/acorn/package.json','node_modules/acorn/dist/acorn.mjs','node_modules/acorn/dist/acorn.js'];
-export function validateSandboxStage(stage){
+// Compare the enumerated entry with the descriptor before and after bounded reading.
+const identity=st=>[st.dev,st.ino,st.uid,st.gid,st.mode];
+const fileState=st=>JSON.stringify([...identity(st),st.nlink,st.size,st.mtimeMs,st.ctimeMs]);
+function fingerprintFile(path,entry,fail){
+ const fd=openSync(path,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
+ try{
+  const expected=fileState(entry);
+  if(fileState(fstatSync(fd))!==expected)fail();
+  const bytes=Buffer.alloc(entry.size+1);
+  let length=0;
+  while(length<bytes.length){
+   const count=readSync(fd,bytes,length,bytes.length-length,null);
+   if(!count)break;
+   length+=count;
+  }
+  if(length!==entry.size||fileState(fstatSync(fd))!==expected)fail();
+  return createHash('sha256').update(bytes.subarray(0,length)).digest('hex');
+ }finally{closeSync(fd);}
+}
+function inspectSandboxStage(stage,content){
  const fail=()=>{throw Error('Invalid sandbox stage');};
  if(typeof stage!=='string'||!stage.startsWith('/')||/[,\r\n]/.test(stage))fail();
  const root=realpathSync(stage);
  if(root!==stage||root==='/')fail();
+ const uid=process.getuid?.();
+ if(!Number.isInteger(uid))fail();
  const found=new Set();
+ const manifest=content?createHash('sha256'):null;
  let total=0;
  function walk(relative){
   const dir=relative?join(root,relative):root;
   const directory=lstatSync(dir);
-  if(!directory.isDirectory()||(directory.mode&0o022))fail();
-  const names=readdirSync(dir);
+  if(!directory.isDirectory()||directory.uid!==uid||(directory.mode&0o022))fail();
+  manifest?.update(JSON.stringify(['dir',relative,...identity(directory)])+'\n');
+  const names=readdirSync(dir).sort();
   if(names.length>32)fail();
   for(const name of names){
    const path=relative?relative+'/'+name:name;
    const st=lstatSync(join(root,path));
    if(st.isDirectory()&&stageDirs.has(path)){walk(path);continue;}
-   if(!st.isFile()||st.nlink!==1||!stageFiles.has(path)||st.size>1048576||(st.mode&0o022))fail();
+   if(!st.isFile()||st.uid!==uid||st.nlink!==1||!stageFiles.has(path)||st.size>1048576||(st.mode&0o022))fail();
    total+=st.size;
    if(total>4194304)fail();
+   if(manifest)manifest.update(JSON.stringify(['file',path,...identity(st),fingerprintFile(join(root,path),st,fail)])+'\n');
    found.add(path);
   }
  }
  walk('');
  if(requiredFiles.some(path=>!found.has(path)))fail();
- return root;
+ return {root,fingerprint:manifest?.digest('hex')};
 }
+export const validateSandboxStage=stage=>inspectSandboxStage(stage,false).root;
 // Export only fixed diagnostic codes, never subprocess errors or output.
 const sandboxFailures=new WeakMap();
 function sandboxFailure(reason){
@@ -65,7 +90,8 @@ function sandboxFailure(reason){
 }
 export const sandboxErrorReason=error=>sandboxFailures.get(error);
 export function createSandboxParsers({stage,invoke=docker}){
- const root=validateSandboxStage(stage);
+ // This baseline detects later changes; trust in initial bytes comes from stage creation.
+ const {root,fingerprint}=inspectSandboxStage(stage,true);
  function parse(language,source,path){
   if(typeof source!=='string'||Buffer.byteLength(source)>70000)throw Error('Invalid sandbox input');
   if(language==='js'&&(typeof path!=='string'||path.length>240))throw Error('Invalid sandbox path');
@@ -79,7 +105,7 @@ export function createSandboxParsers({stage,invoke=docker}){
    '--mount','type=bind,source='+root+',target=/parser,readonly','--entrypoint',spec.entry,spec.image,...spec.args];
   let data,reason='sandbox-stage-invalid',attempted=false,cleanupFailed=false;
   try{
-   validateSandboxStage(root);
+   if(inspectSandboxStage(root,true).fingerprint!==fingerprint)throw Error('Invalid sandbox stage');
    attempted=true;
    reason='sandbox-run-failed';
    const raw=invoke(args,input,15000,language==='js'?131072:4096);

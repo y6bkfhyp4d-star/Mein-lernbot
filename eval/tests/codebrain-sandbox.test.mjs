@@ -72,6 +72,40 @@ test('stage is checked again before each container invocation',t=>{
  assert.throws(()=>p.pythonSyntax('x=1'),/Sandbox parser or cleanup failed/);
  assert.deepEqual(calls,[]);
 });
+test('launcher rejects changed stage bytes of the same size without starting Docker',t=>{
+ const stage=stageFor(t);
+ const worker=join(stage,'codebrain-worker.mjs');
+ const calls=[];
+ const p=createSandboxParsers({stage,invoke:args=>{calls.push(args[0]);return Buffer.from(args[0]==='run'?'{"parsed":true,"line":null}':'');}});
+ writeFileSync(worker,'alternate');
+ assert.equal(validateSandboxStage(stage),stage,'metadata alone accepts this fixture');
+ assert.throws(()=>p.pythonSyntax('x = 1'),e=>sandboxErrorReason(e)==='sandbox-stage-invalid');
+ assert.deepEqual(calls,[]);
+});
+test('launcher rejects a replaced symbolic link before starting Docker',t=>{
+ const stage=stageFor(t),second=stageFor(t);
+ const worker=join(stage,'codebrain-worker.mjs');
+ const calls=[];
+ const p=createSandboxParsers({stage,invoke:args=>{calls.push(args[0]);return Buffer.from('');}});
+ rmSync(worker);
+ symlinkSync(join(second,'codebrain-worker.mjs'),worker);
+ assert.throws(()=>p.pythonSyntax('x = 1'),e=>sandboxErrorReason(e)==='sandbox-stage-invalid');
+ assert.deepEqual(calls,[]);
+});
+test('launcher rejects unexpected stdout even alongside a valid parser result',t=>{
+ for(const [method,result] of [
+  ['ast',{parsed:true,findings:[]}],['pythonSyntax',{parsed:true,line:null}],['rubySyntax',{parsed:true,line:null}]
+ ]){
+  const calls=[];
+  const parsers=createSandboxParsers({stage:stageFor(t),invoke:args=>{
+   calls.push(args[0]);
+   return Buffer.from(args[0]==='run'?'NERYX_INERT_STDOUT\n'+JSON.stringify(result):'');
+  }});
+  const args=method==='ast'?['ordinary.mjs','const value = 1;']:['ordinary'];
+  assert.throws(()=>parsers[method](...args),e=>sandboxErrorReason(e)==='sandbox-result-invalid');
+  assert.deepEqual(calls,['run','rm','ps']);
+ }
+});
 test('sandbox withholds results when cleanup verification fails or finds a remaining container',t=>{
  for(const mode of ['remaining','query-failure','timeout']){
   const calls=[];
