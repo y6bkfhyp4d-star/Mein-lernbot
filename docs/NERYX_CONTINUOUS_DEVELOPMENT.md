@@ -5,7 +5,7 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 ## Aktueller Stand
 
 - Draft-[PR #97](https://github.com/y6bkfhyp4d-star/Mein-lernbot/pull/97), Basis `8521b8f3a2cd466e236f827446e18e111face056`, maximal 30 geänderte Dateien. Main bleibt unverändert.
-- Aktueller Arbeitscheckpoint: [`a108bd9e9947297d1a3f0b20f2443e6386afb545`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/a108bd9e9947297d1a3f0b20f2443e6386afb545), Tree `13338e220d119d21cee4511c42d99fdd4a4986a7`. Öffentlicher PR-97-Scan mit Gesamtbudget und Git-Spitzenmessung; manuelles Gate unverändert.
+- Aktueller Arbeitscheckpoint: [`b5cc31cdb40e111370bd2695eb25401e7c926f46`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/b5cc31cdb40e111370bd2695eb25401e7c926f46), Tree `dbac80155aabc261a9e58aefc6e9212a2690b632`. Öffentlicher Parser nutzt das Restzeitbudget; manuelle Vorgaben und Cleanup unverändert.
 - Vorgänger `571a58a`: zwei GitHub-Runner reproduzieren das Node-Parser-Image; Kandidatenvergleich, positive Seiteneffektkontrollen und R-05-Diagnose bestätigt. Das ist keine unabhängige Freigabe.
 
 ## Hauptziele und Abnahmepunkte
@@ -58,10 +58,12 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 
 | R-13: öffentliches Gesamtbudget; R-17: Freigabevorlage | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `c8f6418` | Öffentlicher Workflow und zwei Kandidatentestdateien; keine Berührung mit PR #103 | `a108bd9`, lokal geprüft |
 
+| R-13: Restzeit und Abbruch; R-17: konkreter Beschluss | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `a108bd9` | Optionaler Launcher-Vertrag, Kandidatentests; kein neuer Workflow | `b5cc31c`, lokal geprüft; kein Überschnitt mit PR #103 |
+
 ## Übergabe der aktuellen Runde
 
-- **Abgeschlossen:** Öffentliches Gesamtbudget, Git-Spitzenmessung und Prüfung der drei dokumentierten Coverage-Ausnahmen. R-17-Entscheidungsvorlage im Auditregister; keine Freigabe vorgenommen.
-- **Als Nächstes:** R-13 nur dort weiterführen, wo ein realer Bedarf für harte Gesamtressourcenlimits belegt werden kann. Kein Ausbau auf Kosten der Cleanup-Garantien. Danach R-15 oder weiterer offener Befund mit belegter Relevanz. R-17 bleibt bis zur ausdrücklichen Autorisierung des geschützten Piloten am Stopppunkt.
+- **Abgeschlossen:** Parser-Restzeit, HTTP-Retry-/Abbruchnachweise und realer Prozessgruppen-Test. Begrenzung, Messung und Überwachung getrennt dokumentiert. R-17-Vorlage benennt Pfad, Ref, Komponenten, unabhängige Freigabe und Rückbau.
+- **Als Nächstes:** R-13-Teilabnahme schließen, keine bloße Messwertoptimierung. Harte Git-Gesamtquote bei begründetem Bedarf mit einzig schreibbarem Docker-tmpfs, separater Containergrenze und echtem Beweis untersuchen. Alternativ R-15 oder nächster belegter offener Befund. R-17 bleibt bis zur ausdrücklichen Pilotfreigabe gesperrt.
 - **Unverändert verbindlich:** Draft-PR, kein Merge, kein Force-Push, keine kostenpflichtigen Dienste, keine Abschwächung von Kontrollen, keine Secrets/Schutzregeln/Produktivabläufe eigenmächtig ändern.
 
 ## Gemeinsame Ursachen und Arbeitsnachweise
@@ -83,3 +85,5 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 **Isolierte Git-Fälle:** Mutierende Teiltests erhalten eigene, gemeinsam erzeugte Ausgangs-Repositories, wenn sie sich andernfalls durch Index-/Worktree-Zustand beeinflussen. Bei bloßen Vergleichen bleibt die gemeinsame unveränderliche Historie bestehen. Das spart Folgefehler; Nutzen über erkannte Regressionen und testbare Abnahmen messen, nicht über mehr Testfälle.
 
 **Budget-Nachweise:** Baseline `c8f6418`: 188 KiB fertiger Git-Speicher, 14,66 s anonymer Probe, 27/30 geprüft. Endzustand, beobachtete Spitze und harte Grenze getrennt führen. Schichtgrenzen beibehalten, auch wenn ein gemeinsames Gesamtbudget Abbrüche koordiniert. Funktion, Sicherheit, Effizienz und Einsatzbereitschaft getrennt bewerten; einzelne Runner-Laufzeiten nicht als allgemeinen Effizienzgewinn ausgeben.
+
+**Effizienzvergleich:** Bei einem relevanten Laufzeitproblem A/B im selben Runner mit gleichen SHAs, Eingabebytes und vorbereiteten Images; Reihenfolge wechseln, Messwerte und Streuung erfassen. Keine zusätzlichen Actions-Läufe nur zur Bestätigung eines unveränderten Baseline-Logs. Eine vermiedene Retry-Wartezeit wurde im gepinnten Stub nachgewiesen; keine allgemeine Echtzeitersparnis behaupten.
