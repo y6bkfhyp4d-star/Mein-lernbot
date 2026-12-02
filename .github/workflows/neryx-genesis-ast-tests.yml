@@ -402,6 +402,24 @@ jobs:
           assert.deepEqual(p.rubySyntax('raise "INERT"'),{parsed:true,line:null});
           assert.deepEqual(p.rubySyntax('def broken('),{parsed:false,line:1});
           assert.deepEqual(p.rubySyntax('BEGIN { raise "MUST NOT EXECUTE" }'),{parsed:true,line:null});
+          // Same Ruby compiler and restrictions; a test-only shell also observes private tmpfs.
+          const rubyProbe=createSandboxParsers({stage,invoke:(args,input,timeout,maxBuffer)=>{
+            let argv=args;
+            if(args[0]==='run'){
+              const i=args.indexOf('--entrypoint');
+              assert.ok(i>0);
+              const marker='/tmp/neryx-ruby-observation';
+              const check='test ! -e '+marker+'; touch '+marker+'; test -f '+marker+'; rm '+marker+'; "$@"; test ! -e '+marker;
+              argv=[...args.slice(0,i),'--entrypoint','/bin/sh',args[i+2],'-ec',check,'neryx-observe',args[i+1],...args.slice(i+3)];
+            }
+            return execFileSync('/usr/bin/docker',argv,{
+              input,timeout,maxBuffer,killSignal:'SIGKILL',
+              env:{PATH:'/usr/bin:/bin',LANG:'C.UTF-8'},stdio:['pipe','pipe','pipe']
+            });
+          }});
+          assert.deepEqual(rubyProbe.rubySyntax('File.write("/tmp/neryx-ruby-observation", "ordinary")'),{parsed:true,line:null});
+          assert.equal(list(),'');
+          console.log('NERYX_RUBY_TMPFS_NONEXECUTION_OK');
           assert.deepEqual(p.jsonSyntax('{"ok":true}'),{parsed:true,line:null});
           assert.deepEqual(p.jsonSyntax('{"broken":'),{parsed:false,line:1});
           assert.throws(()=>p.jsonSyntax('x'.repeat(70001)),/Invalid sandbox input/);
@@ -687,3 +705,71 @@ jobs:
           test -z "$(docker ps -a --filter "name=$net" --format '{{.Names}}')"
           test -z "$(docker network ls --filter "name=$net" --format '{{.Name}}')"
           echo NERYX_INTERNAL_NETWORK_CLEANUP_OK
+
+  parser-image-candidate:
+    name: Node parser image candidate (no host mount)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Build twice in fresh contexts and verify local image identity
+        run: |
+          set -euo pipefail
+          umask 022
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          base='node@sha256:12f54cafa58d0e96554ae05871e29663ff7241836377dc9a7916449b8adb062c'
+          docker pull --platform linux/amd64 "$base"
+          root="$(mktemp -d "$RUNNER_TEMP/neryx-image.XXXXXX")"
+          prefix="neryx-parser-candidate:$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          probe="neryx-image-probe-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          trap 'docker rm -f "$probe" >/dev/null 2>&1 || true; docker image rm "$prefix-a" "$prefix-b" >/dev/null 2>&1 || true; rm -rf -- "$root"' EXIT
+          epoch=1735689600
+          for copy in a b; do
+            work="$root/$copy"
+            mkdir -p "$work/deps" "$work/context/parser/node_modules"
+            for name in package.json package-lock.json; do
+              git --no-replace-objects cat-file blob "$GITHUB_SHA:eval/genesis-ast/$name" > "$work/deps/$name"
+            done
+            (cd "$work/deps" && npm ci --cache "$work/cache" --ignore-scripts --no-audit --no-fund --fetch-retries=1)
+            for name in analyzer.mjs codebrain-worker.mjs; do
+              git --no-replace-objects cat-file blob "$GITHUB_SHA:eval/genesis-ast/$name" > "$work/context/parser/$name"
+            done
+            cp -R "$work/deps/node_modules/acorn" "$work/context/parser/node_modules/"
+            printf 'FROM %s\nCOPY --chown=0:0 parser/ /parser/\nLABEL org.opencontainers.image.revision="%s"\n' "$base" "$GITHUB_SHA" > "$work/context/Dockerfile"
+            find "$work/context" -exec touch -h -d "@$epoch" {} +
+            docker buildx build --platform linux/amd64 --no-cache --pull=false --network=none \
+              --build-arg "SOURCE_DATE_EPOCH=$epoch" --provenance=false --sbom=false \
+              --tag "$prefix-$copy" --output "type=docker,dest=$work/image.tar,rewrite-timestamp=true" "$work/context"
+            docker load -i "$work/image.tar"
+            docker image inspect --format '{{.Id}}' "$prefix-$copy" > "$work/id"
+            rm -f -- "$work/image.tar"
+          done
+          cmp "$root/a/id" "$root/b/id"
+          image="$(cat "$root/a/id")"
+          [[ "$image" =~ ^sha256:[a-f0-9]{64}$ ]]
+          echo "NERYX_NODE_IMAGE_ID $image revision=$GITHUB_SHA"
+          docker_flags=(--name "$probe" --pull never --platform linux/amd64 --network none --read-only
+            --cap-drop ALL --security-opt no-new-privileges:true --user 65534:65534
+            --memory 192m --memory-swap 192m --cpus 0.5 --pids-limit 32
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=1m)
+          printf '%s' '{"path":"ordinary.mjs","source":"export const value = 1;"}' |
+            timeout --kill-after=5s 15s docker run -i --rm "${docker_flags[@]}" --entrypoint /usr/local/bin/node "$image" \
+              --max-old-space-size=96 /parser/codebrain-worker.mjs > "$root/parse.json"
+          python3 -c 'import json,sys; assert json.load(sys.stdin)=={"parsed": True,"findings":[]}' < "$root/parse.json"
+          python3 -c 'import json; print(json.dumps({"path":"ordinary.mjs","source":"import {writeFileSync} from \"node:fs\"; writeFileSync(\"/tmp/neryx-image-observation\", \"ordinary\");"}))' |
+            timeout --kill-after=5s 15s docker run -i --rm "${docker_flags[@]}" --entrypoint /bin/sh "$image" -ec '
+              test ! -e /tmp/neryx-image-observation
+              touch /tmp/neryx-image-observation
+              test -f /tmp/neryx-image-observation
+              rm /tmp/neryx-image-observation
+              /usr/local/bin/node --max-old-space-size=96 /parser/codebrain-worker.mjs
+              test ! -e /tmp/neryx-image-observation
+            ' > "$root/probe.json"
+          python3 -c 'import json,sys; assert json.load(sys.stdin)["parsed"] is True' < "$root/probe.json"
+          test -z "$(docker ps -a --filter "name=^/$probe$" --format '{{.Names}}')"
+          echo NERYX_NODE_IMAGE_REPRO_AND_TMPFS_OK
