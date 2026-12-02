@@ -22,6 +22,33 @@ const specs=Object.freeze({
  json:{image:'node@sha256:12f54cafa58d0e96554ae05871e29663ff7241836377dc9a7916449b8adb062c',entry:'/usr/local/bin/node',args:['--max-old-space-size=96','-e',"const fs=require('node:fs');const b=Buffer.alloc(70001);let n=0;while(n<b.length){const k=fs.readSync(0,b,n,b.length-n,null);if(!k)break;n+=k;}if(n>70000)process.exit(1);let parsed=true;try{JSON.parse(new TextDecoder('utf-8',{fatal:true,ignoreBOM:false}).decode(b.subarray(0,n)));}catch(e){if(!(e instanceof SyntaxError))throw e;parsed=false;}process.stdout.write(JSON.stringify({parsed,line:parsed?null:1}));"],memory:'192m',pids:'32'},
  js:{image:'node@sha256:12f54cafa58d0e96554ae05871e29663ff7241836377dc9a7916449b8adb062c',entry:'/usr/local/bin/node',args:['--max-old-space-size=96','/parser/codebrain-worker.mjs'],memory:'192m',pids:'32'}
 });
+// Candidate-only verifier. The caller must obtain the pin from a separately trusted
+// source and measure the observation. This function does not authenticate either source.
+const referenceProfiles=Object.freeze({'node-acorn':'js','python-ast':'python','yaml-psych':'yaml'});
+const referenceFields=['schema','parser','platform','buildCommit','baseImage','inputsSha256','imageId'];
+const isLowerHex=(x,len)=>typeof x==='string'&&x.length===len&&/^[a-f0-9]+$/.test(x);
+export function verifyParserImageReference({expectedParser,referenceBytes,trustedReferenceSha256,observation}={}){
+ const fail=()=>{throw Error('Parser image reference verification failed');};
+ if(typeof expectedParser!=='string'||!Object.hasOwn(referenceProfiles,expectedParser)||
+  !(referenceBytes instanceof Uint8Array)||referenceBytes.byteLength<1||referenceBytes.byteLength>2048||
+  !isLowerHex(trustedReferenceSha256,64))fail();
+ const bytes=Buffer.from(referenceBytes);
+ if(createHash('sha256').update(bytes).digest('hex')!==trustedReferenceSha256)fail();
+ let reference;
+ try{reference=JSON.parse(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes));}
+ catch{fail();}
+ const shape=data=>data&&typeof data==='object'&&!Array.isArray(data)&&
+  Object.keys(data).length===referenceFields.length&&referenceFields.every(k=>Object.hasOwn(data,k));
+ if(!shape(reference)||!shape(observation)||
+  reference.schema!=='neryx.parser-image-reference.v1'||reference.parser!==expectedParser||
+  reference.platform!=='linux/amd64'||reference.baseImage!==specs[referenceProfiles[expectedParser]].image||
+  !isLowerHex(reference.buildCommit,40)||!isLowerHex(reference.inputsSha256,64)||
+  typeof reference.imageId!=='string'||!/^sha256:[a-f0-9]{64}$/.test(reference.imageId))fail();
+ const canonical=Object.fromEntries(referenceFields.map(k=>[k,reference[k]]));
+ if(!bytes.equals(Buffer.from(JSON.stringify(canonical)+'\n'))||
+  referenceFields.some(k=>observation[k]!==canonical[k]))fail();
+ return Object.freeze(canonical);
+}
 const env=()=>({PATH:'/usr/bin:/bin',LANG:'C.UTF-8'});
 function docker(args,input,timeout,maxBuffer){
  return execFileSync('/usr/bin/docker',args,{input,timeout,maxBuffer,killSignal:'SIGKILL',env:env(),stdio:['pipe','pipe','pipe']});
