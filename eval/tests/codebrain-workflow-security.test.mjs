@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync,mkdtempSync,mkdirSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {execFileSync} from 'node:child_process';
+import {execFileSync,spawnSync} from 'node:child_process';
 
 const root=new URL('../../',import.meta.url);
 const read=path=>readFileSync(fileURLToPath(new URL(path,root)),'utf8');
@@ -263,4 +265,28 @@ test('candidate Git inventory mirror is bounded, detached from checkout config a
   '--no-recurse-submodules','--depth=64','--filter=blob:none','timeout --kill-after=3s 30s','ulimit -f 65536']){
   assert.ok(before.run.includes(key),key);
  }
+});
+
+test('R-13 Git acquisition refuses an oversized sample even with a small final store',async t=>{
+ const steps=workflowStructure(read('.github/workflows/neryx-codebrain-public-smoke.yml')).jobs['codebrain-public-smoke'].steps;
+ const script=steps.find(s=>s.name==='Acquire bounded public Git ancestry for the PR 97 inventory pilot').run;
+ for(const overflow of [false,true])await t.test(overflow?'peak exceeds cap':'in-budget positive control',t=>{
+  const root=mkdtempSync(join(tmpdir(),'neryx-git-budget-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const bin=join(root,'bin');
+  mkdirSync(bin);
+  writeFileSync(join(bin,'timeout'),"#!/usr/bin/bash\ntrap 'exit 143' TERM\nsleep 0.4\n",{mode:0o700});
+  writeFileSync(join(bin,'du'),"#!/usr/bin/bash\nif [[ ! -e \"$DU_STATE\" ]]; then touch \"$DU_STATE\"; printf '%s\\t%s\\n' \"$DU_FIRST\" \"$3\"; else printf '188\\t%s\\n' \"$3\"; fi\n",{mode:0o700});
+  const envFile=join(root,'env');
+  const result=spawnSync('/usr/bin/bash',['-c',script],{
+   env:{PATH:bin+':/usr/bin:/bin',LANG:'C.UTF-8',CODEBRAIN_PR_NUMBER:'97',GITHUB_REPOSITORY:'fixture/repo',
+    CODEBRAIN_PR_BASE_SHA:'a'.repeat(40),CODEBRAIN_PR_HEAD_SHA:'b'.repeat(40),RUNNER_TEMP:root,GITHUB_ENV:envFile,
+    DU_STATE:join(root,'state'),DU_FIRST:overflow?'65537':'180'},timeout:4000,maxBuffer:16384,encoding:'utf8'
+  });
+  assert.ifError(result.error);
+  assert.equal(result.status,overflow?1:0,result.stderr);
+  assert.equal(existsSync(envFile),!overflow);
+  assert.match(result.stdout,/NERYX_INVENTORY_GIT_STORE_KIB=188/);
+  assert.ok(result.stdout.includes('NERYX_INVENTORY_GIT_SAMPLED_PEAK_KIB='+(overflow?'65537':'188')));
+ });
 });

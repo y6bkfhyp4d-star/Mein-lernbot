@@ -7,13 +7,49 @@ import {createSandboxParsers} from '../../.github/scripts/neryx-sandbox.mjs';
 import {inspect,render} from '../../.github/scripts/neryx-codebrain.mjs';
 import {githubRateLimitDiagnostic,formatGithubRateLimitDiagnostic,isPublicApiRateLimit} from './codebrain-rate-limit-diagnostics.mjs';
 import {appendFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {setTimeout as delay} from 'node:timers/promises';
 import {assertPrRestInventory,derivePublicPrInventory} from './codebrain-git-snapshot.mjs';
 import {requestWithRateLimitRetry} from './codebrain-rate-limit-retry.mjs';
 
 // Only this unprivileged diagnostic adds a transport-level inventory check.
 // The shared scanner independently checks row count, uniqueness and PR metadata.
 const notCorroborated=()=>{throw Error('PR REST inventory cannot be corroborated');};
-async function boundedPublicJson(response,limit){
+class PublicBudgetError extends Error{
+ constructor(kind){super('Public scan resource budget exceeded: '+kind);this.kind=kind;}
+}
+function publicScanBudget({now=()=>performance.now(),ms=60_000,byteLimit=6*1024*1024,requestLimit=34}={}){
+ const expires=now()+ms;
+ let bytes=0,requests=0,failure;
+ const stop=kind=>{failure??=new PublicBudgetError(kind);throw failure;};
+ const remaining=()=>{
+  if(failure)throw failure;
+  const left=Math.floor(expires-now());
+  if(left<1)stop('deadline');
+  return left;
+ };
+ return Object.freeze({
+  remaining,
+  startRequest(){
+   const timeout=Math.min(15_000,remaining());
+   if(requests>=requestLimit)stop('requests');
+   requests++;
+   return AbortSignal.timeout(timeout);
+  },
+  charge(count){
+   remaining();
+   bytes+=count;
+   if(bytes>byteLimit)stop('response-bytes');
+  },
+  async sleep(wait){
+   if(wait>=remaining())stop('deadline');
+   await delay(wait);
+   remaining();
+  },
+  stats:()=>({bytes,requests})
+ });
+}
+async function boundedPublicResponse(response,limit,{json=false,budget}={}){
  const length=Number(response.headers.get('content-length'));
  if(!response.body||length>limit){
   await response.body?.cancel().catch(()=>{});
@@ -23,21 +59,26 @@ async function boundedPublicJson(response,limit){
  let total=0;
  try{
   while(true){
+   budget?.remaining();
    const {done,value}=await reader.read();
    if(done)break;
+   budget?.charge(value.byteLength);
    total+=value.byteLength;
    if(total>limit)notCorroborated();
    chunks.push(value);
   }
+  budget?.remaining();
   const bytes=Buffer.concat(chunks,total);
-  const object=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  const object=json?JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)):undefined;
   return {object,response:new Response(bytes,{status:response.status,headers:response.headers})};
- }catch{
+ }catch(err){
   await reader.cancel().catch(()=>{});
+  if(err instanceof PublicBudgetError)throw err;
+  budget?.remaining();
   notCorroborated();
  }
 }
-function publicRequest({repo,number,fetchResponse=fetch,onRetry,expected,onInventory}){
+function publicRequest({repo,number,fetchResponse=fetch,onRetry,expected,onInventory,budget}){
  const base='https://api.github.com/repos/'+repo;
  const pr=base+'/pulls/'+number, inventory=pr+'/files?per_page=100';
  let metadata;
@@ -47,8 +88,8 @@ function publicRequest({repo,number,fetchResponse=fetch,onRetry,expected,onInven
   assert.ok(!headers.has('Authorization'),'Anonymous smoke must not send bearer tokens');
   headers.set('User-Agent','NERYX-CodeBrain-public-smoke');
   const response=await requestWithRateLimitRetry(
-   ()=>fetchResponse(url,{headers,credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)}),
-   {onRetry}
+   ()=>fetchResponse(url,{headers,credentials:'omit',redirect:'error',signal:budget?budget.startRequest():AbortSignal.timeout(15000)}),
+   budget?{onRetry,sleep:budget.sleep,maxWaitMs:Math.min(20_000,budget.remaining())}:{onRetry}
   );
   // No server-provided URL is followed. With the scanner's 30-file cap this
   // request must fit one 100-entry page; partial success is not a valid list.
@@ -57,9 +98,14 @@ function publicRequest({repo,number,fetchResponse=fetch,onRetry,expected,onInven
    if(expected)notCorroborated();
    throw Error('Unexpected public GitHub inventory pagination or status');
   }
+  try{budget?.remaining();}catch(err){await response.body?.cancel().catch(()=>{});throw err;}
+  if(budget&&(!response.ok||response.redirected)){
+   await response.body?.cancel().catch(()=>{});
+   return response;
+  }
   if(expected&&response.ok&&(url===pr||url===inventory)){
    if(response.redirected||response.status!==200)notCorroborated();
-   const bounded=await boundedPublicJson(response,url===pr?65536:4194304);
+   const bounded=await boundedPublicResponse(response,url===pr?65536:4194304,{json:true,budget});
    if(url===pr){
     const value=bounded.object;
     if(value?.state!=='open'||value.base?.ref!=='main'||value.base?.sha!==expected.base||
@@ -72,6 +118,7 @@ function publicRequest({repo,number,fetchResponse=fetch,onRetry,expected,onInven
    }
    return bounded.response;
   }
+  if(budget&&response.ok&&url.startsWith(base+'/git/blobs/'))return (await boundedPublicResponse(response,98304,{budget})).response;
   return response;
  };
 }
@@ -145,6 +192,43 @@ test('public inventory pilot blocks inconsistent data before scanner completion'
  });
 });
 
+test('R-13 public candidate budgets cannot become successful scan results',async t=>{
+ const repo='fixture/snapshot',number=97;
+ const base='b'.repeat(40),head='a'.repeat(40),source='{}';
+ const sha=createHash('sha1').update('blob '+Buffer.byteLength(source)+'\0'+source).digest('hex');
+ const metadata={state:'open',head:{sha:head},base:{ref:'main',sha:base},changed_files:1};
+ const row={filename:'fixture.json',status:'modified',sha};
+ const inventory=[row], expected={base,head,files:inventory};
+ const blob={sha,size:Buffer.byteLength(source),encoding:'base64',content:Buffer.from(source).toString('base64')};
+ const size=value=>Buffer.byteLength(JSON.stringify(value));
+ const exactBytes=2*size(metadata)+size(inventory)+size(blob);
+ for(const [name,limit,kind,fetches,parses] of [
+  ['at exact decoded bytes and request caps',{byteLimit:exactBytes,requestLimit:4},null,4,1],
+  ['blob crosses cumulative byte cap',{byteLimit:size(metadata)+size(inventory)+size(blob)-1},'response-bytes',3,0],
+  ['final metadata request would exceed cap',{requestLimit:3},'requests',3,1],
+  ['deadline passes in a synchronous parser',{ms:5},'deadline',3,1]
+ ])await t.test(name,async()=>{
+  let now=0,requests=0,parsed=0;
+  const budget=publicScanBudget({now:()=>now,...limit});
+  const request=publicRequest({repo,number,expected,budget,fetchResponse:async url=>{
+   requests++;
+   return Response.json(url.endsWith('/files?per_page=100')?inventory:url.includes('/git/blobs/')?blob:metadata);
+  }});
+  const scan=inspect({repo,number,anonymous:true,request,jsonSyntax:()=>{
+   parsed++;
+   if(kind==='deadline')now=5;
+   return {parsed:true,line:null};
+  }});
+  if(kind)await assert.rejects(scan,{message:'Public scan resource budget exceeded: '+kind});
+  else{
+   assert.equal((await scan).complete,true);
+   assert.deepEqual(budget.stats(),{bytes:exactBytes,requests:4});
+  }
+  assert.equal(requests,fetches);
+  assert.equal(parsed,parses);
+ });
+});
+
 test('anonymously inspect triggering public PR via GitHub REST API', {skip:process.env.CODEBRAIN_LIVE_PUBLIC!=='1'}, async(t)=>{
  const repo=process.env.GITHUB_REPOSITORY;
  const number=Number(process.env.CODEBRAIN_PR_NUMBER);
@@ -152,6 +236,7 @@ test('anonymously inspect triggering public PR via GitHub REST API', {skip:proce
  const headers=[];
  let denial=null;
  const pilot=number===97;
+ const budget=pilot?publicScanBudget():undefined;
  let expected, inventoryOutcome;
  if(pilot){
   try{
@@ -162,7 +247,7 @@ test('anonymously inspect triggering public PR via GitHub REST API', {skip:proce
    notCorroborated();
   }
  }
- const transport=publicRequest({repo,number,expected,onInventory:value=>{inventoryOutcome=value;},
+ const transport=publicRequest({repo,number,expected,budget,onInventory:value=>{inventoryOutcome=value;},
   onRetry:ms=>console.log('NERYX public API: one bounded retry after '+ms+' ms')});
  const request=async(url,options)=>{
   headers.push(url);
@@ -174,7 +259,18 @@ test('anonymously inspect triggering public PR via GitHub REST API', {skip:proce
  let result;
  try{
   result=await inspect({repo,number,anonymous:true,request,...parsers});
+  budget?.remaining();
  }catch(err){
+  // A budget exception inside a per-file adapter may be converted into a row.
+  // Recheck the latched whole-scan state before classifying the run.
+  let resource=err instanceof PublicBudgetError?err:undefined;
+  try{budget?.remaining();}catch(failure){resource=failure;}
+  if(resource instanceof PublicBudgetError){
+   console.warn('::warning::NERYX PUBLIC SCAN INCOMPLETE - resource budget: '+resource.kind);
+   if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+    '## Optional public API probe: INCOMPLETE (resource budget)\n\n');
+   throw resource;
+  }
   if(/^GitHub HTTP (?:403|429)$/.test(String(err?.message))&&isPublicApiRateLimit(denial)){
    // A skipped optional probe is never a verified live result.
    const detail=formatGithubRateLimitDiagnostic(denial);
@@ -197,6 +293,8 @@ test('anonymously inspect triggering public PR via GitHub REST API', {skip:proce
  if(pilot){
   assert.equal(inventoryOutcome,'MATCHED');
   console.log('NERYX_PUBLIC_INVENTORY_MATCHED head='+expected.head+' base='+expected.base+' Git transitions='+expected.files.length);
+  const usage=budget.stats();
+  console.log('NERYX_PUBLIC_BUDGET_USAGE requests='+usage.requests+' decodedResponseBytes='+usage.bytes);
  }
  assert.equal(result.number,number);
  assert.match(result.sha,/^[a-f0-9]{40}$/i);

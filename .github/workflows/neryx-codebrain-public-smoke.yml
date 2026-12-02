@@ -53,17 +53,44 @@ jobs:
           dir="$(mktemp -d "$RUNNER_TEMP/neryx-inventory.XXXXXX")"
           clean_git=(env -i PATH=/usr/bin:/bin LANG=C.UTF-8 GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 /usr/bin/git)
           "${clean_git[@]}" -C "$dir" init --bare --template= -q
-          if ! (
+          meter=()
+          if [[ -x /usr/bin/time ]]; then
+            meter=(/usr/bin/time -f 'NERYX_INVENTORY_FETCH elapsedSec=%e maxRssKiB=%M userSec=%U sysSec=%S')
+          fi
+          (
             ulimit -f 65536
-            timeout --kill-after=3s 30s "${clean_git[@]}" -C "$dir" -c fetch.fsckObjects=true -c http.followRedirects=false \
+            exec timeout --kill-after=3s 30s "${meter[@]}" "${clean_git[@]}" -C "$dir" -c fetch.fsckObjects=true -c http.followRedirects=false \
               -c protocol.allow=never -c protocol.https.allow=always fetch --no-tags --no-recurse-submodules \
               --no-write-fetch-head --depth=64 --filter=blob:none "https://github.com/$GITHUB_REPOSITORY.git" \
               "$CODEBRAIN_PR_BASE_SHA" "$CODEBRAIN_PR_HEAD_SHA"
-          ) || [[ "$(du -sk "$dir" | cut -f1)" -gt 65536 ]]; then
+          ) &
+          fetch_pid=$!
+          peak=0
+          exceeded=0
+          while kill -0 "$fetch_pid" 2>/dev/null; do
+            sample="$(du -sk -- "$dir" 2>/dev/null | cut -f1)" || sample=''
+            if [[ "$sample" =~ ^[0-9]+$ ]]; then
+              if (( sample > peak )); then peak="$sample"; fi
+              if (( sample > 65536 )); then
+                exceeded=1
+                kill -TERM "$fetch_pid" 2>/dev/null || true
+                break
+              fi
+            fi
+            sleep 0.2
+          done
+          status=0
+          wait "$fetch_pid" || status=$?
+          final="$(du -sk -- "$dir" | cut -f1)" || final=''
+          if [[ "$final" =~ ^[0-9]+$ ]]; then
+            if (( final > peak )); then peak="$final"; fi
+            printf 'NERYX_INVENTORY_GIT_STORE_KIB=%s\n' "$final"
+          fi
+          printf 'NERYX_INVENTORY_GIT_SAMPLED_PEAK_KIB=%s\n' "$peak"
+          if [[ "$status" != 0 || "$exceeded" != 0 || ! "$final" =~ ^[0-9]+$ ]] || (( peak > 65536 )); then
             echo '::warning::NERYX INVENTORY INCONCLUSIVE - Git acquisition unavailable or outside budget'
             exit 1
           fi
-          printf 'NERYX_INVENTORY_GIT_STORE_KIB=%s\n' "$(du -sk "$dir" | cut -f1)"
           printf 'CODEBRAIN_INVENTORY_GIT_DIR=%s\n' "$dir" >> "$GITHUB_ENV"
       - name: Install pinned Acorn parser for public diagnosis
         working-directory: eval/genesis-ast
