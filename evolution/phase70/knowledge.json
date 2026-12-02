@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Altenburg (Kaltern)",
-    "Anna Karenina",
-    "Abgasnachbehandlung",
-    "Abgasrückführung",
-    "1. Dezember",
-    "10. Dezember",
-    "Argument der Periapsis",
-    "Argument des Knotens",
     "1080p",
     "720p",
     "19. Mai",
@@ -89,49 +81,17 @@
     "2,4,7,9-Tetramethyl-5-decin-4,7-diol",
     "4-Methyl-1H-benzotriazol",
     "Abflusskennzahl",
-    "Absetzbecken"
+    "Absetzbecken",
+    "26. Juni",
+    "Apotheker",
+    "19. Jahrhundert",
+    "Aaron Taylor-Johnson",
+    "AUS 32",
+    "Abgasnorm",
+    "Abgasskandal",
+    "Ansaugtakt"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-22T15:02:09+00:00",
-      "excerpt": "Die Airbus SE (von 2000 bis 2013 EADS für European Aeronautic Defence and Space) ist Europas größter Luft- und Raumfahrt- sowie (nach BAE Systems) zweitgrößter Rüstungskonzern. Mit einem Umsatz von rund 52 Milliarden Euro war Airbus im Jahr 2021 das drittgrößte Luft- und Raumfahrtunternehmen der Welt. Zum Jahreswechsel 2013/14 übernahm der Konzern den Namen seiner Tochtergesellschaft Airbus S.A.S., die als Flugzeughersteller im Bereich Verkehrsflugzeuge tätig ist. Das Unternehmen beschäftigt an mehr als 70 Entwicklungs- und Produktionsstandorten in Europa sowie in 35 Außenbüros weltweit rund 157.000 Mitarbeiter (Stand 2024). Seit der Gründung im Jahr 2000 werden die Aktien des Konzerns an den Börsen Paris und Frankfurt gehandelt und in den französischen Leitindex CAC 40 sowie seit dem 20. September 2021 in den DAX einbezogen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Airbus",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Airbus"
-    },
-    {
-      "collected_at": "2026-11-22T15:02:09+00:00",
-      "excerpt": "Das Abstandsgesetz oder Entfernungsgesetz beschreibt die Abnahme einer physikalischen Größe mit wachsender Entfernung zur Quelle oder zum Sender. Voraussetzungen sind eine punktförmige Quelle (näherungsweise: kleine Ausdehnung der Quelle im Vergleich zur Entfernung), die isotrop – also nicht gerichtet – emittiert, und ein freies Feld ohne reflektierende Berandung. Somit ist das Abstandsgesetz für praktische Anwendungen nur annäherungsweise nutzbar. Im Falle von z. B. Lasern oder Parabolantennen sind weitere Einflüsse zu berücksichtigen wie der Divergenzwinkel oder das Antennendiagramm.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abstandsgesetz",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abstandsgesetz"
-    },
-    {
-      "collected_at": "2026-11-22T15:02:09+00:00",
-      "excerpt": "Eine adiabatische oder adiabate Zustandsänderung (griechisch α a, deutsch ‚nicht‘ und διαβαίνειν diabaínein ‚hindurchgehen‘) ist ein thermodynamischer Vorgang, bei dem ein System von einem Zustand in einen anderen überführt wird, ohne Wärme mit seiner Umgebung auszutauschen. In diesem Sinne werden adiabat und „wärmedicht“ synonym verwendet. Die Eigenschaft eines solchen Systems, keine Wärme mit der Umgebung auszutauschen, wird Adiabasie genannt. Im Gegensatz dazu wird bei diabatischen und diathermen Prozessen Wärme mit der Umgebung ausgetauscht (siehe etwa: Isotherme Zustandsänderung). Adiabatische Zustandsänderungen, bei welchen vom Anfang bis zum Ende der Änderung zu jedem Zeitpunkt das System nahezu im thermodynamischen Gleichgewicht ist, werden quasistatisch genannt, ihr Verlauf lässt sich durch eine Kurve im Zustandsraum darstellen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Adiabatische_Zustands%C3%A4nderung",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Adiabatische Zustandsänderung"
-    },
-    {
-      "collected_at": "2026-11-22T19:42:22+00:00",
-      "excerpt": "Albert Einstein (* 14. März 1879 in Ulm; † 18. April 1955 in Princeton, New Jersey) war ein theoretischer Physiker. Er gilt als einer der bedeutendsten Physiker der Wissenschaftsgeschichte und weltweit als einer der bekanntesten Wissenschaftler der Neuzeit. Seine Forschungen zur Struktur von Materie, Raum und Zeit sowie zum Wesen der Gravitation veränderten maßgeblich das zuvor geltende newtonsche Weltbild. 1999 wurde Albert Einstein in einer durch die Fachzeitschrift Physics World durchgeführten Umfrage unter führenden Physikern vor Isaac Newton, James Clerk Maxwell, Niels Bohr und Werner Heisenberg zum bedeutendsten Physiker aller Zeiten gewählt. Einsteins Hauptwerk, die Relativitätstheorie, machte ihn weltweit bekannt. Im Jahr 1905 erschien seine Arbeit mit dem Titel Zur Elektrodynamik bewegter Körper, deren Inhalt heute als Spezielle",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Albert_Einstein",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Albert Einstein"
-    },
     {
       "collected_at": "2026-11-22T19:42:22+00:00",
       "excerpt": "Die allgemeine Relativitätstheorie (; kurz ART) beschreibt die Wechselwirkung zwischen Materie (einschließlich Feldern), Raum und Zeit. Sie deutet Gravitation als geometrische Eigenschaft der gekrümmten vierdimensionalen Raumzeit. Die Grundlagen der Theorie wurden maßgeblich von Albert Einstein entwickelt, der den Kern der Theorie am 25. November 1915 der Preußischen Akademie der Wissenschaften vortrug. Zur Beschreibung der gekrümmten Raumzeit bediente er sich der Differentialgeometrie. Die allgemeine Relativitätstheorie erweitert die spezielle Relativitätstheorie und das Newtonsche Gravitationsgesetz und geht bei hinreichend kleinen Raumzeitgebieten bzw. Massedichten und Geschwindigkeiten in diese über. In zahlreichen Tests der allgemeinen Relativitätstheorie wurde sie experimentell bestätigt und gilt in der von Einstein formulierten For",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Abwassertechnik"
+    },
+    {
+      "collected_at": "2026-12-02T16:32:49+00:00",
+      "excerpt": "Altenburg (italienisch Castelvecchio) ist ein Dorf im Überetsch in Südtirol und mit 614 m über dem Meeresspiegel die höchstgelegene Fraktion der Gemeinde Kaltern. Das Dorf liegt rund sechs Kilometer südlich vom Ortskern Kalterns entfernt auf einem dem Mendelkamm vorgelagerten Mittelgebirgsplateau. Für den Kraftverkehr ist Altenburg über eine gut ausgebaute, von Kaltern heraufkommende Straße erschlossen sowie eine kleine, äußerst steile Bergstraße, die die Ortschaft mit dem südlich benachbarten Söll verbindet.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Altenburg_%28Kaltern%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Altenburg (Kaltern)"
+    },
+    {
+      "collected_at": "2026-12-02T16:32:49+00:00",
+      "excerpt": "Anna Karenina (russisch Анна Каренина, Aussprache: [ˈaˑnːə kɐˈrʲeˑnʲɪnə]) ist ein Roman von Lew Tolstoi. Das Werk erschien erstmals in Fortsetzungen von 1875 bis 1877 in der Zeitschrift Russki westnik und wurde 1878 als vollständige Buchausgabe veröffentlicht. Der Roman gilt als eines der bedeutendsten Werke des Realismus und zählt zu den Klassikern der Weltliteratur. Die Handlung spielt im russischen Adel des späten 19. Jahrhunderts und verwebt zwei parallele Erzählstränge. Im Zentrum steht die tragische Geschichte der Titelfigur Anna Karenina, die ihre Ehe mit dem hohen Staatsbeamten Alexej Karenin zugunsten einer leidenschaftlichen Affäre mit dem Offizier Graf Wronski aufgibt. Ihr Versuch, persönliches Glück entgegen den strengen gesellschaftlichen Konventionen zu finden, führt in soziale Isolation und endet in einer Katastrophe. Als K",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Anna_Karenina",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Anna Karenina"
+    },
+    {
+      "collected_at": "2026-12-02T16:32:49+00:00",
+      "excerpt": "Abgasnachbehandlung oder Abgastechnik ist die Bezeichnung für Verfahren, bei denen die Verbrennungsgase, nachdem sie den Brennraum oder die Brennkammer verlassen haben, auf mechanischem, katalytischem oder chemischem Wege gereinigt werden. Andere Maßnahmen zur Emissionsminderung, die die Gemischbildung oder die Verbrennung beeinflussen (insb. Abgasrückführung), gehören nach dieser Definition nicht zur Abgasnachbehandlung. Bestimmte Emissionen (z. B. Blei, Schwefel) sind über die Begrenzung im Kraftstoff reduziert worden. Obwohl man auch in anderen Bereichen von einer Abgasnachbehandlung spricht, beispielsweise bei der Rauchgasentschwefelung im Wärmekraftwerk, soll hier wegen der überragenden Bedeutung des motorisierten Individualverkehrs für die Luftqualität nur die Abgasreinigung speziell im Kraftfahrzeug besprochen werden. Die Entwicklu",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abgasnachbehandlung",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abgasnachbehandlung"
+    },
+    {
+      "collected_at": "2026-12-02T16:32:49+00:00",
+      "excerpt": "Die Abgasrückführung (AGR, veraltet ARF, engl. EGR Exhaust Gas Recirculation) bezeichnet die Rückführung von Abgasen in den Verbrennungskreislauf. Sie dient der Emissionsminderung von Stickoxiden (NOx), die bei der Verbrennung von Kraftstoff in Ottomotoren, Dieselmotoren, Gasturbinen, Heizkesseln usw. entstehen. Mit der Abgasrückführung werden Stickoxide bereits während der Verbrennung vermindert, denn alleine mit Maßnahmen der Abgasnachbehandlung (selektive katalytische Reduktion, NOx-Speicherkatalysator), die zu einer chemischen Reduktion der Stickoxide führen, sind die vorgeschriebenen Emissionsgrenzwerte nur mit hohem Aufwand einhaltbar. Das gilt insbesondere seit Einführung der Euro-6-Grenzwerte für PKW im September 2014. Bei Dieselmotoren ist die Abgasrückführung eine der wichtigsten Maßnahmen zur Senkung der Stickoxidemissionen. Be",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abgasr%C3%BCckf%C3%BChrung",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abgasrückführung"
     }
   ],
   "failed_titles": [
@@ -1609,18 +1609,6 @@
     "Abenteuer Forschung"
   ],
   "runs": [
-    {
-      "added": 3,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Acetoxygruppe",
-        "Acetyl-Coenzym A",
-        "Acyl-CoA-Synthetase"
-      ],
-      "time": "2026-11-25T03:17:56+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -1999,6 +1987,19 @@
         "Abwassertechnik"
       ],
       "time": "2026-12-02T10:48:18+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Altenburg (Kaltern)",
+        "Anna Karenina",
+        "Abgasnachbehandlung",
+        "Abgasrückführung"
+      ],
+      "time": "2026-12-02T16:32:49+00:00"
     }
   ],
   "schema": 1
