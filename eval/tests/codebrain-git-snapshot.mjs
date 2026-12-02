@@ -131,12 +131,21 @@ export function snapshotEvidence({scope,base,head,result,merge}){
   verdict:coverage==='INCOMPLETE'?'INCOMPLETE':counts.confirmed?'CONFIRMED_FINDINGS':'NO_CONFIRMED_FINDINGS',
   gate:snapshotOutcome(result),counts:Object.freeze(counts),excluded:Object.freeze(excluded),securityCertified:false});
 }
+// Reporting only: a skip-only inventory does not make the gate pass.
+export function snapshotCompletionNote({counts}){
+ return counts.inventory>0&&counts.checked===0&&counts.incomplete===0&&counts.unsupported+counts.deleted===counts.inventory
+  ?'0 prüfbare Dateien (nur nicht unterstützte oder gelöschte Dateien); Gate bleibt INCOMPLETE.'
+  :'';
+}
 if(process.argv[1]&&import.meta.url===new URL('file://'+process.argv[1]).href){
  try{
   const number=Number(process.env.CODEBRAIN_PR_NUMBER);
   const parsers=createSandboxParsers({stage:process.env.CODEBRAIN_SANDBOX_STAGE});
   const data=await inspectGitSnapshot({repo:process.env.GITHUB_REPOSITORY,number,expectedHead:process.env.CODEBRAIN_PR_HEAD_SHA,expectedBase:process.env.CODEBRAIN_PR_BASE_SHA,...parsers});
-  console.log('NERYX_SCAN_EVIDENCE '+JSON.stringify(snapshotEvidence({scope:'SYNTHETIC_MERGE_DIFF',...data})));
+  const evidence=snapshotEvidence({scope:'SYNTHETIC_MERGE_DIFF',...data});
+  const note=snapshotCompletionNote(evidence);
+  console.log('NERYX_SCAN_EVIDENCE '+JSON.stringify(evidence));
+  if(note)console.log('NERYX SNAPSHOT: '+note);
   console.log('NERYX SNAPSHOT: OS sandbox active for Python, YAML, JSON, Ruby and Acorn');
   console.log('NERYX SNAPSHOT ONLY: merge='+data.merge+' PR-head='+data.head+' files='+data.result.rows.length+' checked='+data.result.checked+' skipped='+data.result.rows.filter(x=>x.status==='skipped').length+' errors='+data.result.rows.filter(x=>x.status==='error').length+' complete='+data.result.complete+' outcome='+snapshotOutcome(data.result));
   // C27: path and reason are sanitized, source content is never logged.
@@ -153,7 +162,7 @@ if(process.argv[1]&&import.meta.url===new URL('file://'+process.argv[1]).href){
   }
   if(process.env.GITHUB_STEP_SUMMARY){
    const {appendFileSync}=await import('node:fs');
-   appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# NERYX CodeBrain: lokaler PR-Merge-Snapshot (ohne GitHub API)\n\n**Kein Live-API-Nachweis, kein unabhängiger Sicherheitsreview.**\n\n'+'**Snapshot-Abdeckung: '+snapshotOutcome(data.result)+'** (COMPLETE=alle geprüft; PARTIAL_UNSUPPORTED=nur ausdrücklich ausgelassene Dateien; INCOMPLETE=Scanfehler oder Abbruch).\n\n'+render(data.result));
+   appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# NERYX CodeBrain: lokaler PR-Merge-Snapshot (ohne GitHub API)\n\n**Kein Live-API-Nachweis, kein unabhängiger Sicherheitsreview.**\n\n'+'**Snapshot-Abdeckung: '+snapshotOutcome(data.result)+'** (COMPLETE=alle geprüft; PARTIAL_UNSUPPORTED=nur ausdrücklich ausgelassene Dateien; INCOMPLETE=keine vollständige Prüfung möglich).\n\n'+(note?note+'\n\n':'')+render(data.result));
   }
   if(!snapshotPasses(data.result))process.exitCode=1;
  }catch{

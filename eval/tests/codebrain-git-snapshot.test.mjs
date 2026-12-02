@@ -251,3 +251,24 @@ test('evidence separates coverage, findings and gate without claiming security',
  assert.equal(incomplete.verdict,'INCOMPLETE');
  for(const bad of [{...context,head:BASE},{...context,result:{...result,checked:2}},{...context,result:{...result,rows:[row,row]}},{...context,scope:'SYNTHETIC_MERGE_DIFF'}])assert.throws(()=>snapshotEvidence(bad));
 });
+
+test('snapshot reports zero eligible files separately without passing the gate',async()=>{
+ const {snapshotEvidence,snapshotCompletionNote}=await import('./codebrain-git-snapshot.mjs');
+ const docs={file:'notes.md',status:'skipped',reason:'unsupported-type',findings:[]};
+ const deleted={file:'old.mjs',status:'skipped',reason:'not-added-or-modified',findings:[]};
+ const error={file:'broken.mjs',status:'error',reason:'parser-run-failed',findings:[]};
+ const checked={file:'ok.mjs',status:'checked',reason:'ast',findings:[]};
+ const make=(rows,count=0)=>snapshotEvidence({scope:'ENDPOINT_TREE_DIFF',base:BASE,head:HEAD,
+  result:{number:97,sha:HEAD,checked:count,complete:false,blocking:false,rows}});
+ for(const rows of [[docs],[deleted],[docs,deleted]]){
+  const e=make(rows);
+  assert.match(snapshotCompletionNote(e),/0 prüfbare Dateien/);
+  assert.equal(e.schema,'neryx.scan-evidence.v1');
+  assert.equal(e.coverage,'INCOMPLETE');
+  assert.equal(e.gate,'INCOMPLETE');
+  assert.equal(e.verdict,'INCOMPLETE');
+  assert.equal(e.securityCertified,false);
+ }
+ for(const rows of [[error],[docs,error]])assert.equal(snapshotCompletionNote(make(rows)),'');
+ assert.equal(snapshotCompletionNote(make([docs,checked],1)),'');
+});

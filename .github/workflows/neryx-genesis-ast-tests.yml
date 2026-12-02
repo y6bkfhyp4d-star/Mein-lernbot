@@ -409,7 +409,7 @@ jobs:
               const i=args.indexOf('--entrypoint');
               assert.ok(i>0);
               const marker='/tmp/neryx-ruby-observation';
-              const check='test ! -e '+marker+'; touch '+marker+'; test -f '+marker+'; rm '+marker+'; "$@"; test ! -e '+marker;
+              const check='absent() { test ! -e '+marker+'; }; absent; touch '+marker+'; if absent; then exit 1; fi; rm '+marker+'; absent; "$@"; absent';
               argv=[...args.slice(0,i),'--entrypoint','/bin/sh',args[i+2],'-ec',check,'neryx-observe',args[i+1],...args.slice(i+3)];
             }
             return execFileSync('/usr/bin/docker',argv,{
@@ -706,18 +706,24 @@ jobs:
           test -z "$(docker network ls --filter "name=$net" --format '{{.Name}}')"
           echo NERYX_INTERNAL_NETWORK_CLEANUP_OK
 
-  parser-image-candidate:
-    name: Node parser image candidate (no host mount)
+  parser-image-candidate-a:
+    name: Node parser image candidate A (no host mount)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    steps:
+    outputs: &parser-image-outputs
+      image: ${{ steps.build.outputs.image }}
+      inputs: ${{ steps.build.outputs.inputs }}
+      source: ${{ steps.build.outputs.source }}
+      runner: ${{ steps.build.outputs.runner }}
+    steps: &parser-image-steps
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
-      - name: Build twice in fresh contexts and verify local image identity
+      - name: Build and verify a local image without a host mount
+        id: build
         run: |
           set -euo pipefail
           umask 022
@@ -727,30 +733,32 @@ jobs:
           root="$(mktemp -d "$RUNNER_TEMP/neryx-image.XXXXXX")"
           prefix="neryx-parser-candidate:$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           probe="neryx-image-probe-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          trap 'docker rm -f "$probe" >/dev/null 2>&1 || true; docker image rm "$prefix-a" "$prefix-b" >/dev/null 2>&1 || true; rm -rf -- "$root"' EXIT
+          trap 'docker rm -f "$probe" >/dev/null 2>&1 || true; docker image rm "$prefix" >/dev/null 2>&1 || true; rm -rf -- "$root"' EXIT
           docker buildx version
           docker version --format '{{.Server.Version}}'
           epoch=1735689600
-          for copy in a b; do
-            work="$root/$copy"
-            mkdir -p "$work/deps" "$work/context/parser/node_modules"
-            for name in package.json package-lock.json; do
-              git --no-replace-objects cat-file blob "$GITHUB_SHA:eval/genesis-ast/$name" > "$work/deps/$name"
-            done
-            (cd "$work/deps" && npm ci --cache "$work/cache" --ignore-scripts --no-audit --no-fund --fetch-retries=1)
-            for name in analyzer.mjs codebrain-worker.mjs; do
-              git --no-replace-objects cat-file blob "$GITHUB_SHA:eval/genesis-ast/$name" > "$work/context/parser/$name"
-            done
-            cp -R "$work/deps/node_modules/acorn" "$work/context/parser/node_modules/"
-            printf 'FROM %s\nCOPY --chown=0:0 parser/ /parser/\nLABEL org.opencontainers.image.revision="%s"\n' "$base" "$GITHUB_SHA" > "$work/context/Dockerfile"
-            find "$work/context" -exec touch -h -d "@$epoch" {} +
-            docker buildx build --builder default --platform linux/amd64 --no-cache --pull=false --network=none \
-              --build-arg "SOURCE_DATE_EPOCH=$epoch" --provenance=false --sbom=false \
-              --tag "$prefix-$copy" "$work/context"
-            docker image inspect --format '{{.Id}}' "$prefix-$copy" > "$work/id"
+          work="$root"
+          mkdir -p "$work/deps" "$work/context/parser/node_modules"
+          for name in package.json package-lock.json; do
+            git --no-replace-objects cat-file blob "$GITHUB_SHA:eval/genesis-ast/$name" > "$work/deps/$name"
           done
-          cmp "$root/a/id" "$root/b/id"
-          image="$(cat "$root/a/id")"
+          (cd "$work/deps" && npm ci --cache "$work/cache" --ignore-scripts --no-audit --no-fund --fetch-retries=1)
+          for name in analyzer.mjs codebrain-worker.mjs; do
+            git --no-replace-objects cat-file blob "$GITHUB_SHA:eval/genesis-ast/$name" > "$work/context/parser/$name"
+          done
+          cp -R "$work/deps/node_modules/acorn" "$work/context/parser/node_modules/"
+          printf 'FROM %s\nCOPY --chown=0:0 parser/ /parser/\nLABEL org.opencontainers.image.revision="%s"\n' "$base" "$GITHUB_SHA" > "$work/context/Dockerfile"
+          find "$work/context" -exec touch -h -d "@$epoch" {} +
+          test -z "$(find "$work/context" -type l -print -quit)"
+          inputs="$(
+            cd "$work"
+            find context deps/package.json deps/package-lock.json -type f -print0 |
+              LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
+          )"
+          docker buildx build --builder default --platform linux/amd64 --no-cache --pull=false --network=none \
+            --build-arg "SOURCE_DATE_EPOCH=$epoch" --provenance=false --sbom=false \
+            --tag "$prefix" "$work/context"
+          image="$(docker image inspect --format '{{.Id}}' "$prefix")"
           [[ "$image" =~ ^sha256:[a-f0-9]{64}$ ]]
           echo "NERYX_NODE_IMAGE_ID $image revision=$GITHUB_SHA"
           docker_flags=(--name "$probe" --pull never --platform linux/amd64 --network none --read-only
@@ -763,13 +771,62 @@ jobs:
           python3 -c 'import json,sys; assert json.load(sys.stdin)=={"parsed": True,"findings":[]}' < "$root/parse.json"
           python3 -c 'import json; print(json.dumps({"path":"ordinary.mjs","source":"import {writeFileSync} from \"node:fs\"; writeFileSync(\"/tmp/neryx-image-observation\", \"ordinary\");"}))' |
             timeout --kill-after=5s 15s docker run -i --rm "${docker_flags[@]}" --entrypoint /bin/sh "$image" -ec '
-              test ! -e /tmp/neryx-image-observation
+              absent() { test ! -e /tmp/neryx-image-observation; }
+              absent
               touch /tmp/neryx-image-observation
-              test -f /tmp/neryx-image-observation
+              if absent; then exit 1; fi
               rm /tmp/neryx-image-observation
+              absent
               /usr/local/bin/node --max-old-space-size=96 /parser/codebrain-worker.mjs
-              test ! -e /tmp/neryx-image-observation
+              absent
             ' > "$root/probe.json"
           python3 -c 'import json,sys; assert json.load(sys.stdin)["parsed"] is True' < "$root/probe.json"
           test -z "$(docker ps -a --filter "name=^/$probe$" --format '{{.Names}}')"
-          echo NERYX_NODE_IMAGE_REPRO_AND_TMPFS_OK
+          runner="$(sha256sum /proc/sys/kernel/random/boot_id | cut -d' ' -f1)"
+          printf 'image=%s\ninputs=%s\nsource=%s\nrunner=%s\n' "$image" "$inputs" "$GITHUB_SHA" "$runner" >> "$GITHUB_OUTPUT"
+          echo NERYX_NODE_IMAGE_AND_TMPFS_OK
+
+  parser-image-candidate-b:
+    name: Node parser image candidate B (no host mount)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs: *parser-image-outputs
+    steps: *parser-image-steps
+
+  parser-image-candidate-compare:
+    name: Compare Node parser images from separate runners
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions: {}
+    needs: [parser-image-candidate-a, parser-image-candidate-b]
+    if: ${{ !cancelled() }}
+    steps:
+      - name: Reject missing or mismatched identities
+        env:
+          STATUS_A: ${{ needs.parser-image-candidate-a.result }}
+          STATUS_B: ${{ needs.parser-image-candidate-b.result }}
+          IMAGE_A: ${{ needs.parser-image-candidate-a.outputs.image }}
+          IMAGE_B: ${{ needs.parser-image-candidate-b.outputs.image }}
+          INPUT_A: ${{ needs.parser-image-candidate-a.outputs.inputs }}
+          INPUT_B: ${{ needs.parser-image-candidate-b.outputs.inputs }}
+          SOURCE_A: ${{ needs.parser-image-candidate-a.outputs.source }}
+          SOURCE_B: ${{ needs.parser-image-candidate-b.outputs.source }}
+          RUNNER_A: ${{ needs.parser-image-candidate-a.outputs.runner }}
+          RUNNER_B: ${{ needs.parser-image-candidate-b.outputs.runner }}
+        run: |
+          set -euo pipefail
+          verify() {
+            [[ "$STATUS_A" == success && "$STATUS_B" == success ]] &&
+            [[ "$IMAGE_A" =~ ^sha256:[a-f0-9]{64}$ && "$IMAGE_A" == "$IMAGE_B" ]] &&
+            [[ "$INPUT_A" =~ ^[a-f0-9]{64}$ && "$INPUT_A" == "$INPUT_B" ]] &&
+            [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ && "$SOURCE_A" == "$GITHUB_SHA" && "$SOURCE_B" == "$GITHUB_SHA" ]] &&
+            [[ "$RUNNER_A" =~ ^[a-f0-9]{64}$ && "$RUNNER_B" =~ ^[a-f0-9]{64}$ && "$RUNNER_A" != "$RUNNER_B" ]]
+          }
+          verify
+          first="${IMAGE_A:7:1}"
+          other=0; if [[ "$first" == 0 ]]; then other=1; fi
+          if (IMAGE_B="sha256:$other${IMAGE_A:8}"; verify); then exit 1; fi
+          if (INPUT_B=; verify); then exit 1; fi
+          if (STATUS_B=failure; verify); then exit 1; fi
+          if (RUNNER_B="$RUNNER_A"; verify); then exit 1; fi
+          echo "NERYX_NODE_IMAGE_RUNNER_AGREEMENT image=$IMAGE_A inputs=$INPUT_A revision=$GITHUB_SHA"
