@@ -59,7 +59,7 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 ## Übergabe der aktuellen Runde
 
 - **Abgeschlossen:** Reale Lösch-/Rename-Konventionen, getrennte Limits und erster automatischer Kandidatenabgleich für den nachgewiesenen Base-Vorfahrenfall. R-17-Freigaben dokumentiert, kein Schutzbereich geändert.
-- **Als Nächstes:** Den realen Pilotmarker am exakten Head als Abnahme werten, nicht nur einen grünen Job. Bei Bindungs-/Ressourcenfehlern Ursache am bestehenden Lauf prüfen, keine blinden Wiederholungen und keine Ausweitung über PR #97. Nach erfüllter Kandidatenabnahme R-13 Ressourcengrenzen priorisieren; R-17 bleibt bis zur ausdrücklichen Autorisierung des geschützten Piloten am Stopppunkt.
+- **Als Nächstes:** R-13 (Ressourcengrenzen) priorisieren. Die R-09-Kandidatenabnahme ist am `c8f6418` mit [echtem Git-/REST-Match](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46973350361/job/143793911302) erfüllt, begrenzt auf PR #97 und den nachgewiesenen Base-Vorfahrenfall. Keine Wiederholungs-Dispatches oder Ausweitung allein für weitere grüne Ergebnisse. R-17 verbleibt bis zur ausdrücklichen Autorisierung des geschützten Piloten am Stopppunkt.
 - **Unverändert verbindlich:** Draft-PR, kein Merge, kein Force-Push, keine kostenpflichtigen Dienste, keine Abschwächung von Kontrollen, keine Secrets/Schutzregeln/Produktivabläufe eigenmächtig ändern.
 
 ## Gemeinsame Ursachen und Arbeitsnachweise
