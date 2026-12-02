@@ -266,3 +266,13 @@ Quellen: [GitHub-gehostete Runner](https://docs.github.com/en/actions/reference/
 [Offline-Snapshot-CI](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46960538548) und [Runner-Imagevergleich](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46960538491) waren für diesen Commit beim Abgleich grün; laufende weitere Checks getrennt auswerten. Kein unabhängiger Re-Audit und kein authentifizierter Live-Dispatch.
 
 Der [fortlaufende Entwicklungsplan](./NERYX_CONTINUOUS_DEVELOPMENT.md) enthält Prioritäten, Abnahmekriterien, nächste Schritte und Stopppunkte. R-17 bleibt offen.
+
+### R-17: Referenzvertrag als Draft-Probe, `dfcf3fb`
+
+[`verifyParserImageReference`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/dfcf3fb6a967d629d79c472bccb7ad33cf7ce516/.github/scripts/neryx-sandbox.mjs) ist ein nicht in den Launcher eingebundener Validator. Er verlangt einen separat gelieferten SHA-256-Pin der exakten Referenzbytes und eine unabhängige Parser-Auswahl. Das kanonische Format `neryx.parser-image-reference.v1` enthält genau `schema, parser, platform, buildCommit, baseImage, inputsSha256, imageId` in dieser Reihenfolge, als kompaktes UTF-8-JSON mit abschließendem Zeilenumbruch. Beobachtung und freigegebene Referenz müssen vollständig übereinstimmen. Fehlen, falscher Pin, ungültige Kodierung oder Struktur, falsche Parser-/Basiszuordnung oder Abweichungen werden ohne Fallback abgelehnt. Die Profilbasis ist mit den bestehenden gepinnten Images für Node, Python und YAML gekoppelt.
+
+**Vertrauensgrenze:** Der Pin in den Tests ist synthetisch. Der Validator authentifiziert weder den Ursprung des Pin noch die Entstehung der Beobachtung. Eine produktive Umsetzung darf die Referenz nur aus dem verifizierten geschützten Stand beziehen und muss die Beobachtung tatsächlich aus dem lokal gemessenen Artefakt sowie dem festgelegten Build ableiten. Die lokale Docker-Image-ID ist kein OCI-Manifestdigest und kein Herkunftsnachweis. Noch keine produktive Referenz, keine Attestierung und keine Änderung an manuellem Prüfpfad, Freigaben, Docker-Restriktionen oder main.
+
+**Nachweis:** 19 ausgewählte lokale Validator-/Launcher-Vertragstests grün, darunter Profilabgleich, geänderte oder fehlende Felder, falsche Referenzbytes und inkonsistentes Format. Docker war lokal nicht verfügbar; Launcher-Aufrufe waren simuliert. CI separat prüfen. Keine echten PR-Artefakte als vertrauenswürdig akzeptiert.
+
+**Nächster Scope:** Python-/YAML-Image-Pilot und geeignete positive Kontrollen im Kandidatenpfad. `neryx-genesis-ast-tests.yml` liegt auch in PR #103; vor Workflowänderungen Besitz und Änderungen abgleichen. Diese Runde rührt den Workflow nicht an. R-17 bleibt offen.
