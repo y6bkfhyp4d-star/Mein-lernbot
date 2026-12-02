@@ -33,14 +33,31 @@ function mock(files,contents={},changed=files.length){
  return {repo:'example/repo',number:94,token:'secret-never-print',request};
 }
 const entry=(file,sha=SHA)=>({filename:file,status:'modified',sha});
+const cleanAst=()=>({parsed:true,findings:[]});
 test('flags are heuristic and never show source or token',async()=>{
  const opts=mock([entry('a.js')],{[SHA]:'eval("PRIVATE-INPUT-DO-NOT-LOG")'});
  const result=await inspect(opts);
- assert.equal(result.complete,true);
+ assert.equal(result.complete,false);
  assert.equal(result.rows[0].findings[0].rule,'JS001');
  const text=render(result);
  assert.doesNotMatch(text,/PRIVATE-INPUT|secret-never-print/);
  assert.match(text,/heuristisch|Heuristischer|Heuristik/i);
+});
+test('plain JavaScript without AST is not counted as checked',async()=>{
+ for(const ext of ['js','mjs','cjs']){
+  const opts=mock([entry('script.'+ext),entry('config.json','b'.repeat(40))],{['b'.repeat(40)]:'{}'});
+  const partial=await inspect(opts);
+  assert.equal(partial.checked,1);
+  assert.equal(partial.complete,false);
+  assert.equal(partial.blocking,false);
+  assert.equal(partial.rows[0].status,'skipped');
+  assert.equal(partial.rows[0].reason,'heuristic-only');
+  assert.match(render(partial),/JavaScript ohne AST/);
+  const complete=await inspect({...opts,ast:cleanAst});
+  assert.equal(complete.rows[0].reason,'ast');
+  assert.equal(complete.checked,2);
+  assert.equal(complete.complete,true);
+ }
 });
 test('source is never evaluated',async()=>{
  globalThis.codeBrainProbe=0;
@@ -74,7 +91,7 @@ test('truncated API list must fail closed',async()=>{
 });
 test('no Gemini dependency; network failures are not concealed',async()=>{
  const opts=mock([entry('a.js')]);
- const r=await inspect(opts);
+ const r=await inspect({...opts,ast:cleanAst});
  assert.equal(r.complete,true);
  await assert.rejects(()=>inspect({...opts,request:async()=>({ok:false,status:503})}),/GitHub HTTP 503/);
 });
@@ -89,7 +106,7 @@ test('truncated findings fail closed rather than claim full coverage',async()=>{
 });
 test('markdown injection in PR filenames cannot forge headings or links',async()=>{
  const opts=mock([entry('[approved](https:evil).js'),entry('**all green**.js')]);
- const r=await inspect(opts);
+ const r=await inspect({...opts,ast:cleanAst});
  const report=render(r);
  assert.doesNotMatch(report,/\[approved\]\(|\*\*all green\*\*/);
  assert.equal(r.complete,true);
@@ -161,7 +178,7 @@ test('valid YAML without known risk is syntax-checked but not security-certified
 test('anonymous public mode never sends an Authorization header',async()=>{
  const headers=[];
  const opts=mock([entry('public.js')]);
- const r=await inspect({...opts,token:undefined,anonymous:true,request:async(url,options)=>{
+ const r=await inspect({...opts,ast:cleanAst,token:undefined,anonymous:true,request:async(url,options)=>{
   headers.push(options.headers);
   return opts.request(url,options);
  }});
@@ -285,7 +302,7 @@ test('Git blob response SHA mismatch fails closed',async()=>{
 });
 test('canonical base64 with Git blob SHA stays supported',async()=>{
  const opts=mock([entry('safe.js')],{[SHA]:'a'});
- const r=await inspect({...opts,request:async(u,o)=>{
+ const r=await inspect({...opts,ast:cleanAst,request:async(u,o)=>{
   if(u.includes('/git/blobs/'))return {ok:true,json:async()=>({sha:blobHash('a'),encoding:'base64',size:1,content:'YQ==\n'})};
   return opts.request(u,o);
  }});
@@ -295,7 +312,7 @@ test('canonical base64 with Git blob SHA stays supported',async()=>{
 
 test('real Response streams are parsed within bounded API body limits',async()=>{
  const opts=mock([entry('safe.js')]);
- const r=await inspect({...opts,request:async(u,o)=>{
+ const r=await inspect({...opts,ast:cleanAst,request:async(u,o)=>{
   const data=await (await opts.request(u,o)).json();
   return new Response(JSON.stringify(data),{status:200,headers:{'content-type':'application/json'}});
  }});
@@ -333,7 +350,7 @@ test('oversized declared Content-Length fails before accessing API JSON',async()
 test('every GitHub API request carries a finite 15-second abort signal',async()=>{
  const opts=mock([entry('safe.js')]);
  const signals=[];
- const r=await inspect({...opts,request:async(url,options)=>{
+ const r=await inspect({...opts,ast:cleanAst,request:async(url,options)=>{
   assert.ok(options.signal instanceof AbortSignal);
   assert.equal(options.signal.aborted,false);
   signals.push(options.signal);
@@ -391,7 +408,7 @@ test('C38 duplicate API paths cannot inflate file coverage',async()=>{
 });
 test('C38 rename, copy and changed targets are scanned; unknown statuses stay incomplete',async()=>{
  for(const status of ['renamed','copied','changed','removed','unknown']){
-  const r=await inspect(mock([{...entry('safe.js'),status}]));
+  const r=await inspect({...mock([{...entry('safe.js'),status}]),ast:cleanAst});
   assert.equal(r.complete,['renamed','copied','changed'].includes(status),status);
   if(status==='unknown')assert.equal(r.rows[0].reason,'unsupported-change-status');
   if(status==='removed')assert.equal(r.rows[0].reason,'not-added-or-modified');
@@ -503,7 +520,7 @@ test('parser deadline kills a direct child that ignores SIGTERM',{timeout:15000,
 test('all API requests reject redirects and redirected responses fail closed',async()=>{
  const opts=mock([entry('a.js')]);
  let count=0;
- const result=await inspect({...opts,request:async(url,options)=>{
+ const result=await inspect({...opts,ast:cleanAst,request:async(url,options)=>{
   assert.equal(options.redirect,'error');count++;return opts.request(url,options);
  }});
  assert.equal(result.complete,true);assert.equal(count,4);

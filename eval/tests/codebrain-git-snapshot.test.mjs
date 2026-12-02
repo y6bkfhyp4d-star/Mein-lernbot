@@ -25,13 +25,22 @@ function fixture({status='M',path='safe.js',source='const ok = 1;',head=HEAD}={}
 }
 test('offline snapshot reuses CodeBrain on local Git blobs without any GitHub API',async()=>{
  const f=fixture();
- const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:f.git});
+ const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:f.git,ast:()=>({parsed:true,findings:[]})});
  assert.equal(data.result.checked,1);
  assert.equal(data.result.complete,true);
  assert.equal(data.result.sha,HEAD);
  assert.equal(data.merge,MERGE);
  assert.ok(f.calls.some(x=>x[0]==='diff'));
  assert.ok(f.calls.some(x=>x[0]==='cat-file'));
+});
+test('offline snapshot without an AST reports incomplete JavaScript coverage',async()=>{
+ const f=fixture();
+ const {result}=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:f.git});
+ assert.equal(result.checked,0);
+ assert.equal(result.complete,false);
+ assert.equal(result.rows[0].status,'skipped');
+ assert.equal(result.rows[0].reason,'heuristic-only');
+ assert.equal(snapshotOutcome(result),'INCOMPLETE');
 });
 test('snapshot fails closed if the checked-out PR head differs from event',async()=>{
  const f=fixture({head:'e'.repeat(40)});
