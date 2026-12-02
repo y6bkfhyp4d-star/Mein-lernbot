@@ -109,6 +109,20 @@ test('valid JSON is checked and invalid JSON is reported as confirmed syntax',as
  assert.equal(broken.blocking,true);
  assert.doesNotMatch(render(broken),/\{"ok"/);
 });
+test('JSON accepts a single initial UTF-8 BOM but rejects repeated or misplaced BOMs',async()=>{
+ for(const source of ['\uFEFF{}','\uFEFF{"ok":true}','{"value":"\uFEFF"}']){
+  const r=await inspect(mock([entry('data.json')],{[SHA]:source}));
+  assert.equal(r.complete,true);
+  assert.equal(r.blocking,false);
+  assert.equal(r.rows[0].findings.length,0);
+ }
+ for(const source of ['\uFEFF\uFEFF{}',' \uFEFF{}','\uFEFF','\uFEFF{']){
+  const r=await inspect(mock([entry('data.json')],{[SHA]:source}));
+  assert.equal(r.complete,true);
+  assert.equal(r.blocking,true);
+  assert.equal(r.rows[0].findings[0].rule,'JSON000');
+ }
+});
 test('YAML syntax is parsed and security warnings remain heuristic',async()=>{
  const r=await inspect(mock([entry('ci.yml')],{[SHA]:'on:\n  pull_request_target:\npermissions:\n  contents: write'}));
  assert.equal(r.rows[0].reason,'yaml-ast-parse');
