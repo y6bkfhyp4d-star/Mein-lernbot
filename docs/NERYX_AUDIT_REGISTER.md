@@ -91,3 +91,56 @@ Die folgenden GitHub-Vergleiche und Workflow-Ergebnisse wurden im vorherigen Ent
 Jede Nummer bezeichnet einen GitHub-Actions-Workflow-Lauf, nicht einen einzelnen Test. Abrufbare Referenz: https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/<Run-ID>.
 
 Status: Reparaturcommits und CI bestätigt; kein Befund endgültig geschlossen. Keine neuen Programmtests in diesem Dokumentationsschritt. Die historischen Registerzeilen bleiben unverändert. PR #97 bleibt Draft; keine Release-Freigabe. Nächster Schritt: verbleibende Nachweise und Dokumentationsabweichungen anhand aktueller Quellen abgleichen.
+
+## Aktueller Befundstatus am 2026-12-02
+
+PR [#97](https://github.com/y6bkfhyp4d-star/Mein-lernbot/pull/97) bleibt offen, Draft und ungemergt. Entwicklungsstand dieses Abgleichs: `af472fc8978fcbe28e040567ef3bac7895dded40` (Worker-Änderung in `0d642893b5a9195d454226bc24b8086e39acdc5f`). Die historischen Einstufungen und der frühere Vergleichsstand oben bleiben erhalten. „Offen“ umfasst noch nicht erneut geprüfte Befunde. **Unabhängig am reparierten Stand erneut verifiziert: 0 von 36.** Projekt-Tests, GitHub-CI und eigene Nachprüfungen sind keine unabhängige Neubewertung und keine Release-Freigabe.
+
+| Befund | Status | Nachweis oder nächster Prüfpunkt |
+| --- | --- | --- |
+| R-01 | Behoben | Der Rückimport fehlt. Beide Module geladen, direkter CLI-Start endet ohne konfigurierte Sandbox kontrolliert mit Exit 1 statt im früheren Importzyklus. Authentifizierter Live-Start offen. |
+| R-02 | Teilweise bearbeitet | Regressionstests ergänzt; Abgleich der ursprünglichen Testgrenzen bleibt offen. Der GitHub-AST-Lauf enthält echte Docker-Integration mit synthetischen Fällen. |
+| R-03 | Teilweise bearbeitet | Regressionstests ergänzt; Abgleich der ursprünglichen Testgrenzen bleibt offen. Der GitHub-AST-Lauf enthält echte Docker-Integration mit synthetischen Fällen. |
+| R-04 | Offen | Vertrauensgrenzen von PR-eigener CI und Checkout getrennt prüfen; keine Schutzmechanismen lockern. |
+| R-05 | Teilweise bearbeitet | `65b0b6e`: Heuristik ohne AST zählt nicht als geprüft. Heuristikqualität und Behandlung reiner Doku-/Löschänderungen bleiben separat offen. |
+| R-06 | Teilweise bearbeitet | `65b0b6e`: Heuristik ohne AST zählt nicht als geprüft. Heuristikqualität und Behandlung reiner Doku-/Löschänderungen bleiben separat offen. |
+| R-07 | Offen | BOM-/Kodierungsfälle und alternative CLI-Aufrufpfade prüfen. |
+| R-08 | Offen | BOM-/Kodierungsfälle und alternative CLI-Aufrufpfade prüfen. |
+| R-09 | Offen | Commit-Zuordnung, Größen-/Verfügbarkeitsgrenzen und Git-Akquisition getrennt prüfen; 30-Dateien-Limit unverändert. |
+| R-10 | Offen | Analyzer-/Validator-Ergebnisvertrag abgleichen. |
+| R-11 | Offen | Ressourcen-, Reproduzierbarkeits- und Wartungsfragen getrennt prüfen. |
+| R-12 | Offen | Analyseannahmen, Präzision und YAML-Diagnostik prüfen. |
+| R-13 | Offen | Commit-Zuordnung, Größen-/Verfügbarkeitsgrenzen und Git-Akquisition getrennt prüfen; 30-Dateien-Limit unverändert. |
+| R-14 | Offen | Verhalten leerer Ruby-Dateien mit dem tatsächlichen Parser erneut prüfen. |
+| R-15 | Teilweise bearbeitet | Regressionstests ergänzt; Abgleich der ursprünglichen Testgrenzen bleibt offen. Der GitHub-AST-Lauf enthält echte Docker-Integration mit synthetischen Fällen. |
+| R-16 | Offen | Workflow-Pfadfilter und Stage-Nachweis erneut prüfen. |
+| R-17 | Offen | Workflow-Pfadfilter und Stage-Nachweis erneut prüfen. |
+| R-18 | Teilweise bearbeitet | `ae6a1b7`: technische Beschreibung korrigiert; andere Berichte und PR-Text gesondert prüfen. |
+| R-19 | Offen | Vertrauensgrenzen von PR-eigener CI und Checkout getrennt prüfen; keine Schutzmechanismen lockern. |
+| R-20 | Teilweise bearbeitet | `e74cc9f`: Scanner und Sandbox klassifizieren Fehler. Der Worker-Commit ergänzt feste stderr-Phasencodes. CLI-Startdiagnose und Übernahme der Untercodes in den Gesamtbericht offen. |
+| R-21 | Offen | Host- und isolierte Parser getrennt abgleichen. |
+| R-22 | Hypothese | Überanpassung, Skalierung und Diff-Semantik nicht als Defekte bestätigt. |
+| R-23 | Hypothese | Überanpassung, Skalierung und Diff-Semantik nicht als Defekte bestätigt. |
+| R-24 | Offen | Ressourcen-, Reproduzierbarkeits- und Wartungsfragen getrennt prüfen. |
+| R-25 | Historisch positiv | Keine Aussage zu aktuellen Advisories. |
+| GEM-F01 | Offen | Analyzer-/Validator-Ergebnisvertrag abgleichen. |
+| GEM-F02 | Teilweise bearbeitet | `e74cc9f`: Scanner und Sandbox klassifizieren Fehler. Der Worker-Commit ergänzt feste stderr-Phasencodes. CLI-Startdiagnose und Übernahme der Untercodes in den Gesamtbericht offen. |
+| GEM-F03 | Offen | Analyseannahmen, Präzision und YAML-Diagnostik prüfen. |
+| GEM-F04 | Offen | Leerer Snapshot: Status und beabsichtigte Gate-Politik prüfen, ohne die Sperre abzuschwächen. |
+| GEM-F05 | Teilweise bearbeitet | Fehlender Ruby-Adapter hat seit `e74cc9f` einen eigenen Fehlercode; Sperre bleibt bestehen. |
+| GEM-F06 | Offen | Analyseannahmen, Präzision und YAML-Diagnostik prüfen. |
+| GEM-F07 | Offen | Ressourcen-, Reproduzierbarkeits- und Wartungsfragen getrennt prüfen. |
+| GEM-F08 | Teilweise bearbeitet | `65b0b6e`: Heuristik ohne AST zählt nicht als geprüft. Heuristikqualität und Behandlung reiner Doku-/Löschänderungen bleiben separat offen. |
+| GEM-F09 | Offen | Commit-Zuordnung, Größen-/Verfügbarkeitsgrenzen und Git-Akquisition getrennt prüfen; 30-Dateien-Limit unverändert. |
+| GEM-F10 | Offen | Fehlende Auditunterlagen und Nachweise ergänzen; kein eigener Produktfehler. |
+| GEM-F11 | Teilweise bearbeitet | Echte Docker- und Parser-Integration in GitHub beobachtet; authentifizierter Live-Lauf und Grenzabgleich weiterhin offen. |
+
+### Nachweise nach Art und Commit
+
+- **Lokale Tests mit Simulation:** `65b0b6e`: 18 gezielte Tests zur AST-Abdeckung; `e74cc9f`: 19 gezielte Diagnose-Tests. Docker- und API-Aufrufe teilweise simuliert; keine lokalen Docker-Integrationsläufe.
+- **Echte lokale Prozessintegration:** `0d64289`: 6 gezielte Tests mit echtem Node-Worker und Acorn aus dem gepinnten Lockfile. Eingaben synthetisch, Worker nicht simuliert, kein Docker. Nur feste stderr-Phasencodes, Exit 1 bei technischem Fehler, unverändertes stdout-JSON für gültige Anfragen und erkannte Syntaxfehler. Beide Module real importiert und CLI im Fehlerpfad gestartet (R-01).
+- **GitHub-Integration auf `e74cc9f`:** [AST-Workflow](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46950864665) meldet erfolgreiche Schritte mit tatsächlichem Acorn-Worker und Docker auf synthetischen Fällen. [Offline-Snapshot](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46950864609), [Kandidatenprüfung mit Chromium und WebKit](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46950864637) und [Kandidatenrichtlinie](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46950864792) melden erfolgreiche Jobs. Gemini-Review war übersprungen; die grüne optionale API-Diagnose allein ist kein Live-Nachweis. Diese Läufe gelten nicht für den späteren Worker-Commit.
+- **Docker-Nachweis für den Worker-Fix:** Auf `0d64289` liefen die Acorn-Fälle mit echtem Docker bis zur Grenze erfolgreich. Der [AST-Job](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46952146874) scheiterte danach an einem exakten Vergleich mit der alten Fehlermeldung. Der Folgecommit `af472fc` verlangt den neuen exakten `source-size`-Code. Exit 1, leerer stdout und diese genaue Meldung sind mit echtem lokalem Node-Worker belegt; die korrigierte Docker-Ausführung auf GitHub steht noch aus.
+- **Offen:** Unabhängige Neubewertung und authentifizierter manueller Live-Lauf nicht durchgeführt.
+
+Nächster Fokus: Worker-CI am exakten Commit auswerten, danach Status und Abdeckung für Doku-/Löschänderungen (R-05 / GEM-F04) prüfen, ohne das Gate abzuschwächen.
