@@ -5,7 +5,7 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 ## Aktueller Stand
 
 - Draft-[PR #97](https://github.com/y6bkfhyp4d-star/Mein-lernbot/pull/97), Basis `8521b8f3a2cd466e236f827446e18e111face056`, maximal 30 geänderte Dateien. Main bleibt unverändert.
-- Aktueller Arbeitscheckpoint: [`ff01d685e23d08ef3498849bebfcc9c6a815d8e3`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/ff01d685e23d08ef3498849bebfcc9c6a815d8e3), Tree `e7bb07f9c1579b32215b0e5bc0446a12ed289c1f`. Echter begrenzter Git-Fetch im Kandidatentest, Stufen 64→128 belegt; öffentlicher REST-Pfad nicht umgestellt.
+- Aktueller Arbeitscheckpoint: [`a4236c200c38cf3b83913d560b39c88962bd079b`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/a4236c200c38cf3b83913d560b39c88962bd079b), Tree `1d107d2e7ee5ace43c189918e5a1cc3153a4e150`. Öffentlicher PR-97-Pilot erhält ein begrenztes Git-Inventar aus Docker ohne Roh-Repository auf dem Host.
 - Vorgänger `571a58a`: zwei GitHub-Runner reproduzieren das Node-Parser-Image; Kandidatenvergleich, positive Seiteneffektkontrollen und R-05-Diagnose bestätigt. Das ist keine unabhängige Freigabe.
 
 ## Hauptziele und Abnahmepunkte
@@ -65,10 +65,14 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 | A/B/D: Git-Fetch, Abstammung und Kodierung | Nexus / parallele Runde | feature/neryx-codebrain-v1-readonly; Basis `46493f2` | A vorhandener Snapshot-Workflow/Test; B nur gepinnte Git-Proben; D eigener Scanner-Test | `ff01d68`, keine Datei-Überschneidung mit PR #103 |
 | C: inaktiver R-17-Entwurf | Nexus / parallele Runde | docs/neryx-development-plan-20261201 | Nur Markdown und lokales OCI-Profil, keine Signatur oder Workflow-Datei | [Entwurf](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/5aea568be027f5dd68c71220b133083ed812880e/docs/NERYX_R17_OFFLINE_PILOT_DRAFT.md), Real-Import offen |
 
+| A/B: Git-Container bis REST-Abgleich | Nexus / parallele Runde | feature/neryx-codebrain-v1-readonly; Basis `ff01d68` | Ein Koordinator, vorhandener Workflow und Decoder/Vertragstests; kein Überschnitt mit PR #103 | `a4236c2`, Kandidatenpfad |
+| C: Vollständiger OCI-Verifier | Nexus / getrennte Prüfung | docs/neryx-development-plan-20261201 | [Testquelle](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/870726524aac8c8cfcf381eea55528c82e31eb8f/docs/fixtures/neryx_r17_offline_oci_verifier.py) und isolierter Importversuch ohne Start | Kein Pilot aktiviert |
+| D: R-07 Nachweisgrenze, R-14 echte Ruby-Eingaben | Nexus / getrennte Prüfung | feature/neryx-codebrain-v1-readonly; Basis `ff01d68` | Nur bestehender Kandidatenworkflow; keine AST-Workflow-Überschneidung | `a4236c2` |
+
 ## Übergabe der aktuellen Runde
 
-- **Abgeschlossen:** A echter Kandidatentest mit Git-Fetch und Git-ENOSPC; B Nachweis für das historische Paar bei Tiefe 128; D tatsächliche BOM-/UTF-8-Bytes mit gezieltem Transportvertrag geprüft. C Offline-Profil bestätigt, privilegierte Kette unverändert gesperrt.
-- **Als Nächstes:** A/B-Übergabe für den öffentlichen Pfad priorisieren: fest begrenztes Git-Objektinventar aus dem Container, strikter Vergleich im separaten Leser, keine Rohrepo-Kopie oder Compare-Abkürzung. Den großen Image-Pull nicht automatisch je PR laufen lassen. Bei Blockade R-14 echte leere Ruby-Dateien oder R-12 Analysegrenzen prüfen. R-17 nur nach Entscheidung und bestätigtem Importer aktivieren.
+- **Abgeschlossen:** A/B-Übergabe implementiert, einschließlich Ref-Bindung, kleinem Inventarframe und bestätigter Containerbereinigung als Voraussetzung. C-Quelltext mit acht Fällen festgeschrieben; D echte Ruby-Eingaben separat im Kandidatenjob.
+- **Als Nächstes:** A/B-Teilabnahme im Kandidatenpfad ist belegt; unveränderte Grenzen nicht nochmals prüfen. Den kleineren Git-Kandidaten nur mit kontrolliertem Shell-/Cleanup-/Live-Vergleich einsetzen, sonst R-07 echte Parser oder R-12 als separaten Vertrag bearbeiten. R-17: exakte Fixture vom vorhandenen Docker-Importer abgelehnt; keine Umwandlung oder Rechteausweitung ohne geprüften Importweg und separate Autorisierung.
 - **Unverändert verbindlich:** Draft-PR, kein Merge, kein Force-Push, keine kostenpflichtigen Dienste, keine Abschwächung von Kontrollen, keine Secrets/Schutzregeln/Produktivabläufe eigenmächtig ändern.
 
 ## Gemeinsame Ursachen und Arbeitsnachweise
@@ -96,3 +100,5 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 **Entscheidung zwischen Varianten:** Vor Opt-in-Live-Fetch erst eingebaute OS-/Containergrenzen in einem kurzen realen Probe-Lauf belegen; Überwacher nicht als Quote werten. Nur eine Variante integrieren, wenn Sicherheitsgewinn, Laufzeit, Wartung und Kosten gegenüber dem Stand messbar sinnvoll sind. Geschlossene Mechanismen nicht erneut allein für höhere Testzahlen prüfen.
 
 **Parallelregel:** Maximal drei tatsächlich unabhängige Stränge zuerst. Getrennter Besitz für Erzeuger (A), Abstammungsnachweis (B) und inaktives Freigabedossier (C); D rückt bei freiem Platz nach. Ein Koordinator harmonisiert den Kandidaten-Commit mit frischer Branch-/Scope-Prüfung. Transportaustausch und Ergebnisprüfer separat testen; stabile Belege einmal lesen. Ohne passenden kontrollierten Vergleich keine Beschleunigung der parallelen Arbeitsweise behaupten.
+
+**Zeitprotokoll:** Künftig Workstream-Start, Abgabe, Integrations- und CI-Zeit getrennt aufzeichnen. Delegierte Überlappung von parallelen CI-Jobs unterscheiden. Nur gemessene Zeiten und Calls mit Scope vergleichen, keine seriellen Gegenwerte schätzen. A/B gemeinsam als kritischen Weg behandeln; C/D mit separatem Dateibesitz bearbeiten und nur durch den Koordinator CI bündeln.
