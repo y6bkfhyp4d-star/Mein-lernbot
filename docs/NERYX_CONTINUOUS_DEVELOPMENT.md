@@ -44,6 +44,8 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 
 | R-17: signierter Build-/Startnachweis als Draft-Probe | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `1f0b2674e3cf63693a54c81f9de5eaedd5615e3c` | Sandbox-Prototyp und Tests; keine Workflows, Produktionsschlüssel oder Freigaben | Draft-Probe in `b0a12ba`, lokal grün, 2026-12-02 |
 
+| R-17: Freigabeherkunft und Widerruf; R-09: Snapshot-Identität | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `b0a12ba981c4066c04deb7a17788cc8402b36810` | Draft-Vertrag und Offline-Snapshot, kein AST- oder manueller Workflow | In Arbeit, 2026-12-02 |
+
 ## Übergabe der aktuellen Runde
 
 - **Abgeschlossen:** R-08: Scanner und Snapshot nutzen eine korrekt kodierte Pfad-URL. Alte Version beendete die neue lokale Regression ohne Scan mit Exit 0; neue Version erreicht den kontrollierten Exit 1. Import bleibt ohne CLI-Ausführung. Drei gezielte Tests grün. Fixtures: echte Node-Prozesse auf synthetischen lokalen Dateien; kein GitHub-Live-Test und kein Docker.
