@@ -144,3 +144,7 @@ PR [#97](https://github.com/y6bkfhyp4d-star/Mein-lernbot/pull/97) bleibt offen, 
 - **Offen:** Unabhängige Neubewertung und authentifizierter manueller Live-Lauf nicht durchgeführt.
 
 Nächster Fokus: Worker-CI am exakten Commit auswerten, danach Status und Abdeckung für Doku-/Löschänderungen (R-05 / GEM-F04) prüfen, ohne das Gate abzuschwächen.
+
+### CI-Nachtrag zum Folgecommit
+
+- [`af472fc` / AST-Workflow](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46952457738): Der Schritt mit echtem Acorn-Worker im Docker-Container ist erfolgreich. Der gesamte AST-Job war beim Abruf noch nicht abgeschlossen. Kein externer Re-Audit.
