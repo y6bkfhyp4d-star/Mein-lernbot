@@ -5,7 +5,7 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 ## Aktueller Stand
 
 - Draft-[PR #97](https://github.com/y6bkfhyp4d-star/Mein-lernbot/pull/97), Basis `8521b8f3a2cd466e236f827446e18e111face056`, maximal 30 geänderte Dateien. Main bleibt unverändert.
-- Aktueller Arbeitscheckpoint: [`d87865dd94e8d7fce4e6a6000e68e8f9f9930ab4`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/d87865dd94e8d7fce4e6a6000e68e8f9f9930ab4), Tree `82a69c8d930ac5dd29e97970b30f34f6afb6e34e`. Draft-Verifier trennt aktuellen Anker und Nachweispaket. Kein produktiver Starterwechsel.
+- Aktueller Arbeitscheckpoint: [`217863e229bf0d4fd497ba02f80b2ed59ab480a9`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/217863e229bf0d4fd497ba02f80b2ed59ab480a9), Tree `47e49ca790785f46b7d1e2eb7f2c5db21bef2bcd`. Draft-Startübergabe prüft die Freigabe erneut; der öffentliche REST-Diagnosepfad prüft Einzelantworten. Keine Änderung des manuellen Pfads.
 - Vorgänger `571a58a`: zwei GitHub-Runner reproduzieren das Node-Parser-Image; Kandidatenvergleich, positive Seiteneffektkontrollen und R-05-Diagnose bestätigt. Das ist keine unabhängige Freigabe.
 
 ## Hauptziele und Abnahmepunkte
@@ -48,10 +48,12 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 
 | R-17: Autoritätstrennung und benannte Teiltests; R-09: Stichprobe | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `df6fad4` | Draft-Verifier und Sandbox-Tests; R-09 nur lesend | `d87865d` in PR #97; PR #103 unverändert, 2026-12-02 |
 
+| R-17: Freigabe vor Übergabe; R-09: öffentlicher REST-Transport | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `d87865d` | Draft-Vertrag, Sandbox-Tests und öffentlicher REST-Smoke; keine Workflowänderung | `217863e`, lokal geprüft; keine Überschneidung mit PR #103 |
+
 ## Übergabe der aktuellen Runde
 
-- **Abgeschlossen:** Draft-Ankertrennung und benannte Teiltests für Node, Python und YAML; zusätzlicher R-09-Abgleich des Vorgänger-Repository-Stands. Die Anforderungs-/Nachweismatrix steht im Auditregister.
-- **Als Nächstes:** Geschützte Freigabequelle und unabhängigen Verifier ohne Änderungen am manuellen Produktionspfad entwerfen; vor einem Start-Piloten OCI-Subject, Plattformmanifest und lokal gestartete Config-ID Ende zu Ende binden. Falls diese Voraussetzung blockiert ist: separater R-09-Kandidatenvertrag für REST-Inventargrenzen oder R-13 (Ressourcengrenzen). Abnahme: fail-closed vor Nutzung der Daten; GitHub- und Offline-Nachweise nicht vermischen.
+- **Abgeschlossen:** Freigabe-Lebenszyklus im Draft und R-09-Transportvertrag im öffentlichen Diagnosepfad. Messwerte und beobachtete Garantien stehen im Auditregister.
+- **Als Nächstes:** Geschützte Quelle und frische Freigabe am OCI-Start-Piloten verbindlich nachweisen. Nur wenn Verifier, Freigabequelle und Ausführungskontext unabhängig vom Kandidaten bestimmt sind, ein standardattestiertes Image im getrennten Prüfpfad starten. Bei Blockade R-09: Ereignis-Head/Base als unabhängige Erwartung im Kandidatenpfad verankern oder R-13: Ressourcengrenzen. Der manuelle Pfad bleibt eingefroren.
 - **Unverändert verbindlich:** Draft-PR, kein Merge, kein Force-Push, keine kostenpflichtigen Dienste, keine Abschwächung von Kontrollen, keine Secrets/Schutzregeln/Produktivabläufe eigenmächtig ändern.
 
 ## Gemeinsame Ursachen und Arbeitsnachweise
@@ -64,4 +66,4 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 
 **Erprobte Arbeitsweise:** Gleiche Verträge über eine parametrisierte Matrix prüfen. Hier deckt eine gemeinsame Testlogik die Freigabe- und Signaturfälle für alle drei Parser ab. Zuerst die gezielte Regression, danach die nötigen Vertragssuiten und vollständige Integration am exakten Head. Vorhandene Nachweise nur erneut anführen, wenn die betreffende Komponente, Eingabe und Ausführungsumgebung nachweislich noch gelten; nie alte CI als neuen Lauf ausgeben. Aufwand bei größeren Paketen mit Umfang, echten Laufzeiten soweit gemessen, gewonnenen Garantien und Blockaden notieren. Wiederkehrend automatisierbar sind read-only Head-, Diff- und CI-Abgleich sowie deterministische Vertragstests. Bei unverändertem Fehler ohne neue Hypothese keine Wiederholungsschleife.
 
-Aktuelles Beispiel: Benannte `node:test`-Teiltests halten Referenz- und Freigabeprüfungen pro Profil einzeln erkennbar. Ein bewusst fehlschlagender Teiltest in einer temporären Kopie hat die übrigen Fälle nicht verhindert. Diese Struktur bleibt die Voreinstellung für Manipulationsmatrizen. Die gemessenen Zeiten und Grenzen stehen nur im Auditregister; daraus folgt keine Laufzeitersparnis.
+Aktuelles Beispiel: Gezielte Verträge vor der gesamten lokalen Suite testen. Für kritische neue Entscheidungen einen passenden Mutationstest in einer temporären Kopie ausführen, sofern er überprüfbar neue Aussagekraft bringt; keine unveränderte Prüfung ohne Anlass wiederholen. Benannte Teiltests isolieren das Ergebnis. Messwerte und Einschränkungen stehen im Auditregister, nicht doppelt hier.
