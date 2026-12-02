@@ -81,8 +81,16 @@ function verifyDraftApproval(trustAnchor,policyBytes,policySignature){
  if(!bytes.equals(Buffer.from(JSON.stringify(canonical)+'\n')))failBuildProof();
  return canonical;
 }
-// Draft trust-boundary model, not an attestation format or a production launch path.
-export function planVerifiedParserImageStart({trustAnchor,policyBytes,policySignature,referenceBytes,observation,proofBytes,signatureBytes}={}){
+// Draft only. A protected caller must resolve the authoritative current pin before
+// creating a verifier. An untrusted caller controlling this argument remains out of scope.
+export function createDraftParserImageVerifier(currentTrustAnchor){
+ const {publicKey,policySha256,generation}=currentTrustAnchor??{};
+ if(typeof publicKey!=='string'||publicKey.length>512||!publicKey.startsWith('-----BEGIN PUBLIC KEY-----\n')||
+  !isLowerHex(policySha256,64)||!isBoundedDecimal(generation,20))failBuildProof();
+ const anchor=Object.freeze({publicKey,policySha256,generation});
+ return evidence=>planVerifiedParserImageStart(anchor,evidence);
+}
+function planVerifiedParserImageStart(trustAnchor,{policyBytes,policySignature,referenceBytes,observation,proofBytes,signatureBytes}={}){
  const fail=failBuildProof;
  const numeric=isBoundedDecimal;
  const trustedPolicy=verifyDraftApproval(trustAnchor,policyBytes,policySignature);
