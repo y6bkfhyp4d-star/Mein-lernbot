@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Ableitung (Logik)",
-    "Abstraktion",
-    "6Bone",
-    "ARD/ZDF-Onlinestudie",
-    "A.I. – Künstliche Intelligenz",
-    "AI-Alignment",
-    "AlphaFold",
-    "AlphaGo",
     "Amtssprachen der Europäischen Union",
     "Arbeitnehmerfreizügigkeit",
     "4. Reinigungsstufe",
@@ -89,49 +81,17 @@
     "-nomie",
     "Abfall",
     "1749",
-    "1817"
+    "1817",
+    "Abbildung (Mathematik)",
+    "Aussage (Logik)",
+    "A priori",
+    "Abbild",
+    "Cisco Systems",
+    "EXtensible Open Router Platform",
+    "ADM-Design",
+    "Arbeitsgemeinschaft Online Forschung"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-21T20:57:30+00:00",
-      "excerpt": "Der Aktienmarkt (englisch stock market) ist ein Marktsegment des Kapitalmarkts, das den börslichen und außerbörslichen Handel mit Aktien umfasst. Komplementärbegriff ist der Rentenmarkt.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aktienmarkt",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aktienmarkt"
-    },
-    {
-      "collected_at": "2026-11-22T03:06:04+00:00",
-      "excerpt": "(120178) 2003 OP32 ist ein transneptunisches Objekt im Kuipergürtel, das als Cubewano oder erweitertes SDO (DO) und als Mitglied der Haumea-Familie eingestuft wird.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/%28120178%29_2003_OP32",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "(120178) 2003 OP32"
-    },
-    {
-      "collected_at": "2026-11-22T03:06:04+00:00",
-      "excerpt": "(120347) Salacia (frühere Bezeichnung 2004 SB60) ist ein großes transneptunisches Objekt im Kuipergürtel, das bahndynamisch als Cubewano oder als erweitertes Scattered Disc Object (DO) eingestuft wird. Aufgrund seiner Größe ist der Asteroid ein Zwergplanetenkandidat. Da Salacia über einen großen Begleiter namens Actaea verfügt, kann dieses System auch als Doppelasteroidensystem verstanden werden.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/%28120347%29_Salacia",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "(120347) Salacia"
-    },
-    {
-      "collected_at": "2026-11-22T03:06:04+00:00",
-      "excerpt": "(225088) Gonggong, provisorische Bezeichnung (225088) 2007 OR10, ist eines der größten bekannten transneptunischen Objekte (TNO). Es wird bahndynamisch als resonantes Kuipergürtel-Objekt (RKBO) oder als Scattered Disk Object (SDO) eingestuft. Der Asteroid Gonggong ist ein Zwergplanetenkandidat und verfügt über einen Mond mit der Bezeichnung Xiangliu.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/%28225088%29_Gonggong",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "(225088) Gonggong"
-    },
     {
       "collected_at": "2026-11-22T09:03:22+00:00",
       "excerpt": "Der Begriff Acetylgruppe (abgekürzt: Ac) bezeichnet die chemische Struktur –C(O)CH3, die sich aus der Carbonyl- und Methylgruppe zusammensetzt. Sie ist die von der Essigsäure (AcOH) abgeleitete Acylgruppe. Die Bezeichnung ist abgeleitet vom lateinischen acetum = „Essig“ sowie von altgriechisch ὕλη hýlē, deutsch ‚Holz, Stoff, Materie‘. Die Gruppe, die auch das zweite Sauerstoffatom der Essigsäure umfasst, wird Acetoxygruppe genannt. Die Acetylgruppe kommt in sehr vielen natürlichen (biologischen) und synthetischen Molekülen, z. B. Acetylsalicylsäure (Aspirin), vor. Als Acetyl-Coenzym A sind Acetylgruppen Bestandteil bzw. Ausgangs- oder Endprodukte zahlreicher Reaktionen des Stoffwechsels. Die chemische beziehungsweise biochemische Anlagerung einer Acetylgruppe bezeichnet man in der organischen Chemie als Acetylierung, wobei ein oder mehrer",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Abraham Gottlob Werner"
+    },
+    {
+      "collected_at": "2026-12-02T04:34:43+00:00",
+      "excerpt": "Eine Ableitung, Herleitung oder Deduktion ist in der Logik die Gewinnung von Aussagen aus anderen Aussagen. Dabei werden Schlussregeln auf Prämissen angewandt, um zu Konklusionen zu gelangen. Welche Schlussregeln dabei erlaubt sind, wird durch den verwendeten Kalkül bestimmt. Die Ableitung ist zusammen mit der semantischen Folgerung eine der zwei logischen Methoden, um auf die Konklusion zu kommen.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Ableitung_%28Logik%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Ableitung (Logik)"
+    },
+    {
+      "collected_at": "2026-12-02T04:34:43+00:00",
+      "excerpt": "Das Wort Abstraktion (von lateinisch abstractus ‚abgezogen‘, Partizip Perfekt Passiv von abs-trahere ‚abziehen‘, ‚entfernen‘, ‚trennen‘) bezeichnet meist den induktiven Denkprozess des erforderlichen Weglassens von Einzelheiten und des Überführens auf etwas Allgemeineres oder Einfacheres. Daneben gibt es spezifische sowie unspezifische Verwendungen des Begriffes in bestimmten Einzelwissenschaften und einzelnen Theorien, Thesen sowie Behauptungen. Abstraktion ist ein grundlegendes Konzept, das in verschiedenen Disziplinen eine Rolle spielt. In der Linguistik beispielsweise bezieht sich Abstraktion auf den Prozess, bei dem bestimmte Eigenschaften oder Merkmale von Wörtern oder Sätzen allgemeiner gemacht werden, um sprachliche Regelmäßigkeiten zu erkennen. Dies ermöglicht eine effiziente Kommunikation und die Bildung von abstrakten Konzepten",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abstraktion",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abstraktion"
+    },
+    {
+      "collected_at": "2026-12-02T04:34:43+00:00",
+      "excerpt": "6Bone war ein IPv6-Testnetzwerk. Seit der Entwicklung von Version 6 des Internet-Protokolls ab dem Jahr 1995 testen viele Universitäten, Unternehmen und Privatpersonen IPv6 in ihrem Netzwerk. Da die meisten Router im Internet noch keine IPv6-Pakete weiterleiteten, blieb die Funktionalität auf das eigene Netzwerk beschränkt und es entstanden IPv6-Inseln im Internet. Um nun IPv6-Pakete dennoch von Netz A zu Netz B senden zu können, wurde ein Tunnel zwischen je einem Rechner beider Netzwerke erstellt. Jedes IPv6-Paket, das ins andere Netz geschickt werden soll, wurde durch den Tunnelmechanismus in ein IPv4-Paket verpackt und zum Ziel per IPv4 transportiert. Dort wurde es wieder ausgepackt und als IPv6-Paket weitergereicht. Durch das Vernetzen vieler solcher IPv6-Inseln entstand das 6Bone. Gemäß RFC 3701 ging der vom 6Bone genutzte Adresspräf",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/6Bone",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "6Bone"
+    },
+    {
+      "collected_at": "2026-12-02T04:34:43+00:00",
+      "excerpt": "Seit 1997 bilden die Entwicklung der Internetnutzung in Deutschland sowie der Umgang der Nutzer mit den Angeboten die zentralen Fragestellungen der ARD/ZDF-Onlinestudien. Die Ergebnisse werden in der vom Intendanten des Hessischen Rundfunks herausgegebenen Fachzeitschrift Media Perspektiven veröffentlicht.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/ARD/ZDF-Onlinestudie",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "ARD/ZDF-Onlinestudie"
     }
   ],
   "failed_titles": [
@@ -1609,19 +1609,6 @@
     "Abenteuer Forschung"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "AMD Radeon",
-        "Asus",
-        "15-Puzzle",
-        "Algorithmus von Floyd und Warshall"
-      ],
-      "time": "2026-11-24T15:22:28+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -1999,6 +1986,19 @@
         "Abraham Gottlob Werner"
       ],
       "time": "2026-12-01T22:08:37+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Ableitung (Logik)",
+        "Abstraktion",
+        "6Bone",
+        "ARD/ZDF-Onlinestudie"
+      ],
+      "time": "2026-12-02T04:34:43+00:00"
     }
   ],
   "schema": 1
