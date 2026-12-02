@@ -23,7 +23,9 @@ try{
  if(Buffer.byteLength(source,'utf8')>70000)throw Error();
  phase='analysis';
  const r=analyzeAST(path,source);
- const output={parsed:r.parsed,findings:r.findings.slice(0,41).map(({rule,line})=>({rule,line}))};
+ // A syntax diagnostic must survive the cap even with many source-level notices.
+ const findings=r.parsed?r.findings:[...r.findings.filter(f=>f.rule==='AST000'),...r.findings.filter(f=>f.rule!=='AST000')];
+ const output={parsed:r.parsed,findings:findings.slice(0,41).map(({rule,line})=>({rule,line}))};
  phase='output';
  process.stdout.write(JSON.stringify(output));
 }catch{

@@ -409,6 +409,23 @@ test('AST result contract rejects malformed, unknown and contradictory findings'
   assert.equal(r.rows[0].reason,'parser-result-invalid');
  }
 });
+test('AST syntax with a source-level warning preserves both and respects the limit',async()=>{
+ const syntax={rule:'AST000',line:2}, warning={rule:'SEC001',line:1};
+ for(const [ext,confirmed] of [['mjs',true],['js',false]]){
+  const opts=mock([entry('ordinary.'+ext)]);
+  const r=await inspect({...opts,ast:()=>({parsed:false,findings:[warning,syntax]})});
+  assert.equal(r.blocking,confirmed);
+  assert.equal(r.complete,confirmed);
+  assert.deepEqual(r.rows[0].findings.map(f=>[f.rule,f.kind]),[['AST000',confirmed?'confirmed':'heuristic'],['SEC001','heuristic']]);
+  assert.match(r.rows[0].findings[1].label,/privater Schlüssel/i);
+  const capped=await inspect({...opts,ast:()=>({parsed:false,findings:[...Array(40).fill(warning),syntax]})});
+  assert.equal(capped.complete,false);
+  assert.equal(capped.blocking,confirmed);
+  assert.equal(capped.rows[0].reason,'findings-truncated');
+  assert.equal(capped.rows[0].findings.length,40);
+  assert.equal(capped.rows[0].findings[0].rule,'AST000');
+ }
+});
 test('AST result contract retains valid findings and overflow sentinel',async()=>{
  const r=await inspect({...mock([entry('many.mjs')]),ast:()=>({
   parsed:true,findings:Array.from({length:41},(_,i)=>({rule:'AST001',line:i+1}))

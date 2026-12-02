@@ -147,13 +147,14 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
     const data=validateAstResult(raw);
     // A .js file can be JSX, Flow, or another dialect. No authoritative
     // language-mode metadata is available; do not assert a universal syntax error.
-    if(!data.parsed&&path.endsWith('.js')){
-     row.reason='ambiguous-js-parser-rejection';
-     row.findings=data.findings.map(v=>({rule:v.rule,line:v.line,label:'Acorn lehnt getestete JS-Modi ab; Dialekt unbekannt',kind:'heuristic'}));
-     continue;
-    }
-    matches=data.findings.map(v=>({rule:v.rule,line:v.line,label:astLabels[v.rule]||'AST-Hinweis',kind:v.rule==='AST000'?'confirmed':'heuristic'}));
-    row.reason=data.parsed?'ast':'ast-syntax-error';
+    const ambiguous=!data.parsed&&path.endsWith('.js');
+    const findings=data.parsed?data.findings:[...data.findings.filter(f=>f.rule==='AST000'),...data.findings.filter(f=>f.rule!=='AST000')];
+    matches=findings.map(v=>({
+     rule:v.rule,line:v.line,
+     label:ambiguous&&v.rule==='AST000'?'Acorn lehnt getestete JS-Modi ab; Dialekt unbekannt':astLabels[v.rule],
+     kind:!ambiguous&&v.rule==='AST000'?'confirmed':'heuristic'
+    }));
+    row.reason=ambiguous?'ambiguous-js-parser-rejection':data.parsed?'ast':'ast-syntax-error';
    }else{
     // JS000 from vm.Script is unreliable for ESM; never report it as confirmed syntax.
     const raw=analyze(path,source);
@@ -161,7 +162,7 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
     matches=raw.filter(v=>v.rule!=='JS000').map(v=>({rule:v.rule,line:v.line,label:labels[v.rule]||'Heuristischer Hinweis',kind:'heuristic'}));
     row.reason='heuristic-only';
    }
-   row.status=row.reason==='heuristic-only'?'skipped':'checked';
+   row.status=row.reason==='heuristic-only'||row.reason==='ambiguous-js-parser-rejection'?'skipped':'checked';
    row.findings=matches.slice(0,40).map(v=>({rule:v.rule,line:v.line,label:v.label,kind:v.kind}));
    if(matches.length>40){row.status='skipped';row.reason='findings-truncated';}
   }catch(error){row.status='error';row.reason=sandboxErrorReason(error)??failure;}

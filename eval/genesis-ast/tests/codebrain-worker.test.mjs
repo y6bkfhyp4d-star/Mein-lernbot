@@ -56,6 +56,14 @@ test('separate AST worker recognizes confirmed parse errors',()=>{
  assert.equal(output.parsed,false);
  assert.equal(output.findings[0].rule,'AST000');
 });
+test('real AST worker preserves syntax before placeholder warnings at the finding cap',()=>{
+ const source='// -----BEGIN PRIVATE KEY-----\n'.repeat(43)+'export const = ;';
+ const output=astWorkerDefault('ordinary.mjs',source);
+ assert.equal(output.parsed,false);
+ assert.equal(output.findings.length,41);
+ assert.deepEqual(output.findings[0],{rule:'AST000',line:44});
+ assert.ok(output.findings.slice(1).every(f=>f.rule==='SEC001'));
+});
 test('separate AST worker bounds finding output to a maximum of 41',()=>{
  const output=astWorkerDefault('many.js','eval("x");'.repeat(55));
  assert.equal(output.findings.length,41);

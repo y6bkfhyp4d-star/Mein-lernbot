@@ -12,7 +12,7 @@ export function validateAstResult(data){
   if(!finding||typeof finding!=='object'||!Object.hasOwn(astLabels,finding.rule)||!Number.isSafeInteger(finding.line)||finding.line<1)throw Error('Bad AST finding');
  }
  const syntax=data.findings.filter(f=>f.rule==='AST000').length;
- if((data.parsed&&syntax!==0)||(!data.parsed&&(syntax!==1||data.findings.length!==1)))throw Error('Inconsistent AST parse result');
+ if((data.parsed&&syntax!==0)||(!data.parsed&&(syntax!==1||data.findings.some(f=>f.rule!=='AST000'&&f.rule!=='SEC001'))))throw Error('Inconsistent AST parse result');
  return data;
 }
 const specs=Object.freeze({
