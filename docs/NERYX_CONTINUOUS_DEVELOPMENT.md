@@ -5,7 +5,7 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 ## Aktueller Stand
 
 - Draft-[PR #97](https://github.com/y6bkfhyp4d-star/Mein-lernbot/pull/97), Basis `8521b8f3a2cd466e236f827446e18e111face056`, maximal 30 geänderte Dateien. Main bleibt unverändert.
-- Aktueller Arbeitscheckpoint: [`46493f2a2fb5c562532f9ee4fa62104de35e8a70`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/46493f2a2fb5c562532f9ee4fa62104de35e8a70), Tree `81bfb618da8b5456b587e5b68b3c1bb67ba72bd0`. Realer Kandidatenversuch für harte tmpfs-/RAM-Grenzen; laufender Git-Fetch bleibt unverändert.
+- Aktueller Arbeitscheckpoint: [`ff01d685e23d08ef3498849bebfcc9c6a815d8e3`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/ff01d685e23d08ef3498849bebfcc9c6a815d8e3), Tree `e7bb07f9c1579b32215b0e5bc0446a12ed289c1f`. Echter begrenzter Git-Fetch im Kandidatentest, Stufen 64→128 belegt; öffentlicher REST-Pfad nicht umgestellt.
 - Vorgänger `571a58a`: zwei GitHub-Runner reproduzieren das Node-Parser-Image; Kandidatenvergleich, positive Seiteneffektkontrollen und R-05-Diagnose bestätigt. Das ist keine unabhängige Freigabe.
 
 ## Hauptziele und Abnahmepunkte
@@ -62,10 +62,13 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 
 | R-13: Docker-Gesamtquote und kontrollierte Überschreitung; R-17: Governance | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `b5cc31c` | Bestehender Snapshot-Job und zwei Kandidatentestdateien | `46493f2`, keine Berührung mit PR #103 |
 
+| A/B/D: Git-Fetch, Abstammung und Kodierung | Nexus / parallele Runde | feature/neryx-codebrain-v1-readonly; Basis `46493f2` | A vorhandener Snapshot-Workflow/Test; B nur gepinnte Git-Proben; D eigener Scanner-Test | `ff01d68`, keine Datei-Überschneidung mit PR #103 |
+| C: inaktiver R-17-Entwurf | Nexus / parallele Runde | docs/neryx-development-plan-20261201 | Nur Markdown und lokales OCI-Profil, keine Signatur oder Workflow-Datei | [Entwurf](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/5aea568be027f5dd68c71220b133083ed812880e/docs/NERYX_R17_OFFLINE_PILOT_DRAFT.md), Real-Import offen |
+
 ## Übergabe der aktuellen Runde
 
-- **Abgeschlossen:** Harter Ressourcenversuch in echtem Docker im Kandidatenpfad; Oberfläche des öffentlichen Live-Fetch unverändert. R-17: Aktueller Lab-Ref, nicht vorhandener Signer-Workflow und nicht nachgewiesene Freigabe-/Environment-Trennung im Auditregister.
-- **Als Nächstes:** Den sicheren Abbruch der öffentlichen R-09-Git-Abstammungsprüfung untersuchen; bestätigten Docker-Teil nicht unnötig wiederholen. Keine Tiefen-/Zeitlimits allein für einen grünen Status erhöhen. R-13-Live-Fetch bleibt offen: Das verwendete Node-Image enthält kein Git. R-17 wartet auf konkreten Signer, unabhängige Freigabe, geprüfte Kostenfreiheit und ausdrückliche Autorisierung.
+- **Abgeschlossen:** A echter Kandidatentest mit Git-Fetch und Git-ENOSPC; B Nachweis für das historische Paar bei Tiefe 128; D tatsächliche BOM-/UTF-8-Bytes mit gezieltem Transportvertrag geprüft. C Offline-Profil bestätigt, privilegierte Kette unverändert gesperrt.
+- **Als Nächstes:** A/B-Übergabe für den öffentlichen Pfad priorisieren: fest begrenztes Git-Objektinventar aus dem Container, strikter Vergleich im separaten Leser, keine Rohrepo-Kopie oder Compare-Abkürzung. Den großen Image-Pull nicht automatisch je PR laufen lassen. Bei Blockade R-14 echte leere Ruby-Dateien oder R-12 Analysegrenzen prüfen. R-17 nur nach Entscheidung und bestätigtem Importer aktivieren.
 - **Unverändert verbindlich:** Draft-PR, kein Merge, kein Force-Push, keine kostenpflichtigen Dienste, keine Abschwächung von Kontrollen, keine Secrets/Schutzregeln/Produktivabläufe eigenmächtig ändern.
 
 ## Gemeinsame Ursachen und Arbeitsnachweise
@@ -91,3 +94,5 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 **Effizienzvergleich:** Bei einem relevanten Laufzeitproblem A/B im selben Runner mit gleichen SHAs, Eingabebytes und vorbereiteten Images; Reihenfolge wechseln, Messwerte und Streuung erfassen. Keine zusätzlichen Actions-Läufe nur zur Bestätigung eines unveränderten Baseline-Logs. Eine vermiedene Retry-Wartezeit wurde im gepinnten Stub nachgewiesen; keine allgemeine Echtzeitersparnis behaupten.
 
 **Entscheidung zwischen Varianten:** Vor Opt-in-Live-Fetch erst eingebaute OS-/Containergrenzen in einem kurzen realen Probe-Lauf belegen; Überwacher nicht als Quote werten. Nur eine Variante integrieren, wenn Sicherheitsgewinn, Laufzeit, Wartung und Kosten gegenüber dem Stand messbar sinnvoll sind. Geschlossene Mechanismen nicht erneut allein für höhere Testzahlen prüfen.
+
+**Parallelregel:** Maximal drei tatsächlich unabhängige Stränge zuerst. Getrennter Besitz für Erzeuger (A), Abstammungsnachweis (B) und inaktives Freigabedossier (C); D rückt bei freiem Platz nach. Ein Koordinator harmonisiert den Kandidaten-Commit mit frischer Branch-/Scope-Prüfung. Transportaustausch und Ergebnisprüfer separat testen; stabile Belege einmal lesen. Ohne passenden kontrollierten Vergleich keine Beschleunigung der parallelen Arbeitsweise behaupten.
