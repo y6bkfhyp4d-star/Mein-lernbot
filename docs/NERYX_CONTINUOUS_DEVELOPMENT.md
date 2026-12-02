@@ -5,7 +5,7 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 ## Aktueller Stand
 
 - Draft-[PR #97](https://github.com/y6bkfhyp4d-star/Mein-lernbot/pull/97), Basis `8521b8f3a2cd466e236f827446e18e111face056`, maximal 30 geänderte Dateien. Main bleibt unverändert.
-- Aktueller Arbeitscheckpoint: [`507b6c01078aa69e1889f79190afb2c93dd5969f`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/507b6c01078aa69e1889f79190afb2c93dd5969f), Tree `ae9273fa8933a3de6f7ccca0764fa21b3eada7bf`. R-08 hat eine lokale Prozessregression und einen Fix. Neue CI separat bestätigen.
+- Aktueller Arbeitscheckpoint: [`dfcf3fb6a967d629d79c472bccb7ad33cf7ce516`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/dfcf3fb6a967d629d79c472bccb7ad33cf7ce516), Tree `7a8491b11d9bf23e0eb39070e6b4eb276bd952fe`. R-17-Referenzvalidator im Draft mit lokalen Vertragstests; kein produktiver Prüfpfad geändert.
 - Vorgänger `571a58a`: zwei GitHub-Runner reproduzieren das Node-Parser-Image; Kandidatenvergleich, positive Seiteneffektkontrollen und R-05-Diagnose bestätigt. Das ist keine unabhängige Freigabe.
 
 ## Hauptziele und Abnahmepunkte
@@ -38,10 +38,10 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 | --- | --- | --- | --- | --- |
 | Koordination manueller und geplanter Arbeit | Nexus / manueller Auftrag | docs/neryx-development-plan-20261201; PR #97 auf `507b6c0` geprüft | Nur Fahrplan und Ablauf; kein Code | Abgeschlossen, 2026-12-02 |
 
-| R-17: Referenzprüfung im Draft | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `507b6c01078aa69e1889f79190afb2c93dd5969f` | Sandbox-Referenzvalidator und Vertragstests; kein Workflow-Umbau | In Arbeit, 2026-12-02 |
+| R-17: Referenzprüfung im Draft | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `507b6c01078aa69e1889f79190afb2c93dd5969f` | Sandbox-Referenzvalidator und Vertragstests; kein Workflow-Umbau | Draft-Validator in `dfcf3fb`; lokal grün, 2026-12-02 |
 
 ## Übergabe der aktuellen Runde
 
 - **Abgeschlossen:** R-08: Scanner und Snapshot nutzen eine korrekt kodierte Pfad-URL. Alte Version beendete die neue lokale Regression ohne Scan mit Exit 0; neue Version erreicht den kontrollierten Exit 1. Import bleibt ohne CLI-Ausführung. Drei gezielte Tests grün. Fixtures: echte Node-Prozesse auf synthetischen lokalen Dateien; kein GitHub-Live-Test und kein Docker.
-- **Als Nächstes:** Zuerst CI für `507b6c0` verifizieren. Danach P0: Referenzformat und Ablehnung von Abweichungen rein als Draft-Probe, ohne Änderung an Main, produktivem Startpfad, Freigaben oder Secrets. Falls kein sinnvoller P0-Schritt ohne Freigabe möglich ist, P1 nach Risiko fortsetzen.
+- **Als Nächstes:** CI für `dfcf3fb` bestätigen. Danach Python-/YAML-Image-Pilot und Seiteneffektkontrollen als getrenntes erlaubtes Paket. Der AST-Workflow liegt auch in PR #103; vor Änderungen Scope prüfen oder auf ein anderes belegtes Arbeitspaket ausweichen. Geschützte Referenzquelle und Live-Nachweis bleiben offen.
 - **Unverändert verbindlich:** Draft-PR, kein Merge, kein Force-Push, keine kostenpflichtigen Dienste, keine Abschwächung von Kontrollen, keine Secrets/Schutzregeln/Produktivabläufe eigenmächtig ändern.
