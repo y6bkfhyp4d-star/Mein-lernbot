@@ -6,7 +6,7 @@ export function gitBlobHash(bytes){
 }
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {createSandboxParsers,validateAstResult,astLabels} from './neryx-sandbox.mjs';
+import {createSandboxParsers,validateAstResult,astLabels,sandboxErrorReason} from './neryx-sandbox.mjs';
 export {validateAstResult};
 
 // PR contents are fetched as inert blobs, never checked out or executed.
@@ -93,8 +93,10 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
   if(!['added','modified','renamed','copied','changed'].includes(f.status)){row.reason='unsupported-change-status';continue;}
   if(!/\.(js|mjs|cjs|json|yml|yaml|py|rb)$/.test(path)){row.reason='unsupported-type';continue;}
   if(!/^[a-f0-9]{40}$/i.test(f.sha||'')){row.reason='invalid-sha';continue;}
+  let failure='blob-fetch-failed';
   try{
    const blob=await get('/git/blobs/'+f.sha);
+   failure='blob-invalid';
    if(blob.encoding!=='base64'||typeof blob.content!=='string'||blob.content.length>96000||!Number.isInteger(blob.size)||blob.size<0||blob.size>70000||used+blob.size>500000){row.reason='size-or-encoding';continue;}
    // Buffer.from(..., 'base64') silently ignores invalid characters: reject corruption.
    if(blob.sha!==undefined&&blob.sha!==f.sha)throw Error('Blob SHA mismatch');
@@ -103,23 +105,28 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
    const bytes=Buffer.from(encoded,'base64');
    if(bytes.length!==blob.size||bytes.includes(0)||bytes.toString('base64')!==encoded)throw Error('Invalid bytes');
    if(gitBlobHash(bytes)!==f.sha.toLowerCase())throw Error('Git blob content hash mismatch');
+   failure='source-encoding-invalid';
    const source=bytes.toString('utf8');
    if(!Buffer.from(source,'utf8').equals(bytes))throw Error('Invalid UTF8');
    used+=bytes.length;
    let matches=[];
+   failure='parser-run-failed';
    if(/\.py$/.test(path)){
     const parsed=pythonSyntax(source);
+    failure='parser-result-invalid';
     if(!parsed||typeof parsed.parsed!=='boolean')throw Error('invalid python syntax result');
     if(!parsed.parsed)matches=[{rule:'PY000',line:Number.isInteger(parsed.line)&&parsed.line>0?parsed.line:1,label:'Python-Syntaxfehler',kind:'confirmed'}];
     row.reason='python-ast-parse';
    }else if(/\.rb$/.test(path)){
-    if(typeof rubySyntax!=='function')throw Error('Ruby sandbox unavailable');
+    if(typeof rubySyntax!=='function'){row.status='error';row.reason='ruby-parser-unavailable';continue;}
     const parsed=rubySyntax(source);
+    failure='parser-result-invalid';
     if(!parsed||typeof parsed.parsed!=='boolean'||(parsed.parsed?parsed.line!==null:parsed.line!==1))throw Error('Ruby syntax not verified');
     if(!parsed.parsed)matches=[{rule:'RB000',line:1,label:'Ruby-Syntaxfehler (Dateiebene)',kind:'confirmed'}];
     row.reason='ruby-syntax-check';
    }else if(/\.json$/.test(path)){
     const parsed=jsonSyntax(source);
+    failure='parser-result-invalid';
     if(!parsed||typeof parsed.parsed!=='boolean'||(parsed.parsed?parsed.line!==null:parsed.line!==1))throw Error('invalid JSON syntax result');
     if(!parsed.parsed){
      matches=[{rule:'JSON000',line:1,label:'JSON-Syntaxfehler',kind:'confirmed'}];
@@ -128,13 +135,16 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
    }else if(/\.ya?ml$/.test(path)){
     // Psych.parse_stream creates an AST only: no YAML object deserialization.
     const parsed=yamlSyntax(source);
+    failure='parser-result-invalid';
     if(!parsed||typeof parsed.parsed!=='boolean')throw Error('invalid YAML syntax result');
     if(!parsed.parsed)matches.push({rule:'YAML000',line:Number.isInteger(parsed.line)&&parsed.line>0?parsed.line:1,label:'YAML-Syntaxfehler',kind:'confirmed'});
     const markers=[[/pull_request_target\s*:/,'CI-Trigger pull_request_target'],[/\b(?:contents|actions|pull-requests)\s*:\s*write\b/,'CI-Schreibrechte'],[/\$\{\{[^\n]*github\.event\./,'Unvertrauenswürdiger Event-Ausdruck']];
     for(const [re,label] of markers)if(re.test(source))matches.push({rule:'YAML-WARN',line:1,label,kind:'heuristic'});
     row.reason='yaml-ast-parse';
    }else if(ast){
-    const data=validateAstResult(ast(path,source));
+    const raw=ast(path,source);
+    failure='parser-result-invalid';
+    const data=validateAstResult(raw);
     // A .js file can be JSX, Flow, or another dialect. No authoritative
     // language-mode metadata is available; do not assert a universal syntax error.
     if(!data.parsed&&path.endsWith('.js')){
@@ -146,13 +156,15 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
     row.reason=data.parsed?'ast':'ast-syntax-error';
    }else{
     // JS000 from vm.Script is unreliable for ESM; never report it as confirmed syntax.
-    matches=analyze(path,source).filter(v=>v.rule!=='JS000').map(v=>({rule:v.rule,line:v.line,label:labels[v.rule]||'Heuristischer Hinweis',kind:'heuristic'}));
+    const raw=analyze(path,source);
+    failure='parser-result-invalid';
+    matches=raw.filter(v=>v.rule!=='JS000').map(v=>({rule:v.rule,line:v.line,label:labels[v.rule]||'Heuristischer Hinweis',kind:'heuristic'}));
     row.reason='heuristic-only';
    }
    row.status=row.reason==='heuristic-only'?'skipped':'checked';
    row.findings=matches.slice(0,40).map(v=>({rule:v.rule,line:v.line,label:v.label,kind:v.kind}));
    if(matches.length>40){row.status='skipped';row.reason='findings-truncated';}
-  }catch{row.status='error';row.reason='fetch-or-analyzer-error';}
+  }catch(error){row.status='error';row.reason=sandboxErrorReason(error)??failure;}
  }
  const fresh=await get('/pulls/'+number);
  if(fresh?.head?.sha!==initialHead||fresh?.state!=='open'||fresh?.base?.ref!=='main'||fresh?.changed_files!==initialCount||fresh?.base?.sha!==initialBase)throw Error('PR changed during review');

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSandboxParsers,validateSandboxStage} from '../../.github/scripts/neryx-sandbox.mjs';
+import {createSandboxParsers,validateSandboxStage,sandboxErrorReason} from '../../.github/scripts/neryx-sandbox.mjs';
 import {tmpdir} from 'node:os';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,symlinkSync,linkSync} from 'node:fs';
 import {join} from 'node:path';
@@ -27,7 +27,8 @@ test('candidate sandbox rejects failures, invalid results and cleanup errors wit
  for(const mode of ['run','invalid','cleanup']){
   let calls=0;
   const p=createSandboxParsers({stage:stageFor(t),invoke:args=>{calls++;if(mode==='run'&&args[0]==='run'||mode==='cleanup'&&args[0]==='rm')throw Error('synthetic');return Buffer.from(args[0]==='ps'?'':mode==='invalid'?'{"parsed":false,"line":0}':'{"parsed":true,"line":null}');}});
-  assert.throws(()=>p.yamlSyntax('x: 1'),/Sandbox parser or cleanup failed/);
+  const reason={run:'sandbox-run-failed',invalid:'sandbox-result-invalid',cleanup:'sandbox-cleanup-failed'}[mode];
+  assert.throws(()=>p.yamlSyntax('x: 1'),error=>sandboxErrorReason(error)===reason&&!error.message.includes('synthetic'));
   assert.equal(calls,3);
  }
 });

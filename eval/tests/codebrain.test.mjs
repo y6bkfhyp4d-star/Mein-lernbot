@@ -43,6 +43,24 @@ test('flags are heuristic and never show source or token',async()=>{
  assert.doesNotMatch(text,/PRIVATE-INPUT|secret-never-print/);
  assert.match(text,/heuristisch|Heuristischer|Heuristik/i);
 });
+test('scan reports fixed diagnostics for download, parser and response errors',async()=>{
+ const opts=mock([entry('script.mjs')]);
+ const run=()=>{throw Error('SYNTHETIC_PRIVATE_DETAIL');};
+ const cases=[
+  [{request:async(url,params)=>url.includes('/git/blobs/')?run():opts.request(url,params)},'blob-fetch-failed'],
+  [{ast:run},'parser-run-failed'],
+  [{ast:()=>null},'parser-result-invalid']
+ ];
+ for(const [args,reason] of cases){
+  const r=await inspect({...opts,...args});
+  assert.equal(r.rows[0].status,'error');
+  assert.equal(r.rows[0].reason,reason);
+  assert.equal(r.checked,0);
+  assert.equal(r.complete,false);
+  assert.equal(r.blocking,false);
+  assert.doesNotMatch(render(r),/SYNTHETIC_PRIVATE_DETAIL|secret-never-print/);
+ }
+});
 test('plain JavaScript without AST is not counted as checked',async()=>{
  for(const ext of ['js','mjs','cjs']){
   const opts=mock([entry('script.'+ext),entry('config.json','b'.repeat(40))],{['b'.repeat(40)]:'{}'});
@@ -289,7 +307,7 @@ test('malformed base64 does not silently decode as verified Git content',async()
  }});
  assert.equal(r.complete,false);
  assert.equal(r.rows[0].status,'error');
- assert.equal(r.rows[0].reason,'fetch-or-analyzer-error');
+ assert.equal(r.rows[0].reason,'blob-invalid');
 });
 test('Git blob response SHA mismatch fails closed',async()=>{
  const opts=mock([entry('safe.js')]);
@@ -376,7 +394,7 @@ test('AST result contract rejects malformed, unknown and contradictory findings'
   const r=await inspect({...mock([entry('invalid.mjs')]),ast:()=>data});
   assert.equal(r.complete,false);
   assert.equal(r.rows[0].status,'error');
-  assert.equal(r.rows[0].reason,'fetch-or-analyzer-error');
+  assert.equal(r.rows[0].reason,'parser-result-invalid');
  }
 });
 test('AST result contract retains valid findings and overflow sentinel',async()=>{
@@ -586,13 +604,13 @@ test('manual CLI process reaches the scan and fails closed on rejected input',t=
   "childProcess.execFileSync=(exe,args,options)=>{",
   " assert.equal(exe,'/usr/bin/docker');",
   " if(args[0]==='run'){assert.deepEqual(JSON.parse(options.input),{path:'probe.mjs',source});record('docker-run');return Buffer.from(JSON.stringify(invalid?{parsed:false,findings:[{rule:'AST000',line:1}]}:{parsed:true,findings:[]}));}",
-  " if(args[0]==='rm'||args[0]==='ps'){record('docker-'+args[0]);return Buffer.alloc(0);}",
+  " if(args[0]==='rm'||args[0]==='ps'){record('docker-'+args[0]);if(args[0]==='rm'&&process.env.NERYX_CLI_CASE==='cleanup')throw Error('PRIVATE_DOCKER_DETAIL');return Buffer.alloc(0);}",
   " throw Error('Unexpected mock process');",
   "};",
   "syncBuiltinESMExports();"
  ].join('\n'));
  const scanner=fileURLToPath(new URL('../../.github/scripts/neryx-codebrain.mjs',import.meta.url));
- for(const mode of ['valid','invalid','no-stage']){
+ for(const mode of ['valid','invalid','cleanup','no-stage']){
   const trace=join(root,mode+'.trace'),summary=join(root,mode+'.md');
   writeFileSync(trace,'');
   const child=spawnSync(process.execPath,['--import',pathToFileURL(preload).href,scanner],{
@@ -603,14 +621,15 @@ test('manual CLI process reaches the scan and fails closed on rejected input',t=
   assert.equal(child.signal,null);
   assert.equal(child.status,mode==='valid'?0:1,child.stderr);
   const report=readFileSync(summary,'utf8');
-  assert.doesNotMatch(report+child.stdout+child.stderr,/synthetic-cli-token/);
+  assert.doesNotMatch(report+child.stdout+child.stderr,/synthetic-cli-token|PRIVATE_DOCKER_DETAIL/);
   if(mode==='no-stage'){
    assert.match(report,/Prüfung fehlgeschlagen: Check incomplete/);
    assert.equal(readFileSync(trace,'utf8'),'');
    continue;
   }
   assert.match(report,/PR #97 \| Commit a{40}/);
-  assert.match(child.stdout,/NERYX CodeBrain checked=1 total=1/);
+  assert.match(child.stdout,new RegExp('NERYX CodeBrain checked='+(mode==='cleanup'?0:1)+' total=1'));
+  if(mode==='cleanup')assert.match(report,/sandbox-cleanup-failed/);
   assert.deepEqual(readFileSync(trace,'utf8').trim().split('\n'),['pr','files','blob','docker-run','docker-rm','docker-ps','pr']);
   if(mode==='invalid')assert.match(report,/AST000/);
   else assert.doesNotMatch(report,/AST000/);

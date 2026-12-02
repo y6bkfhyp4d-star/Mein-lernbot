@@ -54,6 +54,14 @@ export function validateSandboxStage(stage){
  if(requiredFiles.some(path=>!found.has(path)))fail();
  return root;
 }
+// Export only fixed diagnostic codes, never subprocess errors or output.
+const sandboxFailures=new WeakMap();
+function sandboxFailure(reason){
+ const error=Error('Sandbox parser or cleanup failed');
+ sandboxFailures.set(error,reason);
+ return error;
+}
+export const sandboxErrorReason=error=>sandboxFailures.get(error);
 export function createSandboxParsers({stage,invoke=docker}){
  const root=validateSandboxStage(stage);
  function parse(language,source,path){
@@ -67,27 +75,31 @@ export function createSandboxParsers({stage,invoke=docker}){
    '--user','65534:65534','--memory',spec.memory,'--memory-swap',spec.memory,'--cpus','0.5',
    '--pids-limit',spec.pids,'--tmpfs','/tmp:rw,noexec,nosuid,nodev,size=1m',
    '--mount','type=bind,source='+root+',target=/parser,readonly','--entrypoint',spec.entry,spec.image,...spec.args];
-  let data,failed=false,attempted=false;
+  let data,reason='sandbox-stage-invalid',attempted=false,cleanupFailed=false;
   try{
    validateSandboxStage(root);
    attempted=true;
+   reason='sandbox-run-failed';
    const raw=invoke(args,input,15000,language==='js'?131072:4096);
+   reason='sandbox-result-invalid';
    data=JSON.parse(raw.toString('utf8'));
    if(language==='js'){
     if(Object.keys(data).sort().join(',')!=='findings,parsed'||data.findings.some(f=>Object.keys(f).sort().join(',')!=='line,rule'))throw Error('Bad AST shape');
     validateAstResult(data);
    }else if(!data||Object.keys(data).sort().join(',')!=='line,parsed'||typeof data.parsed!=='boolean'||(data.parsed?data.line!==null:!Number.isSafeInteger(data.line)||data.line<1))throw Error('Bad parser result');
-  }catch{failed=true;}
+   reason=null;
+  }catch{/* Preserve the fixed reason for the phase that failed. */}
   finally{
    if(attempted){
-    try{invoke(['rm','-f',name],'',10000,4096);}catch{failed=true;}
+    try{invoke(['rm','-f',name],'',10000,4096);}catch{cleanupFailed=true;}
     try{
      const remaining=invoke(['ps','-a','--filter','name=^/'+name+'$','--format','{{.Names}}'],'',10000,4096);
-     if(remaining.toString('utf8').trim()!=='')failed=true;
-    }catch{failed=true;}
+     if(remaining.toString('utf8').trim()!=='')cleanupFailed=true;
+    }catch{cleanupFailed=true;}
    }
   }
-  if(failed)throw Error('Sandbox parser or cleanup failed');
+  if(cleanupFailed)throw sandboxFailure(reason?'sandbox-parser-and-cleanup-failed':'sandbox-cleanup-failed');
+  if(reason)throw sandboxFailure(reason);
   return data;
  }
  return Object.freeze({rubySyntax:source=>parse('ruby',source),jsonSyntax:source=>parse('json',source),pythonSyntax:source=>parse('python',source),yamlSyntax:source=>parse('yaml',source),ast:(path,source)=>parse('js',source,path)});
