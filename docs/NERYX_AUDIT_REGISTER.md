@@ -69,3 +69,25 @@ Offen: gezielter Reparaturabgleich, unabhängige Neubewertung, fehlende Testdate
 
 ## Fortsetzung
 AP01–AP08 gemäß NERYX_MODULAR_DEVELOPMENT_PLAN.md. Zunächst Nachweisabgleich der bisherigen Reparaturen, danach begrenzte zulässige Verbesserungen mit Regressionstests. Kein Merge, keine Änderung an main, keine Abschwächung von Schutzmechanismen, keine zusätzlichen kostenpflichtigen Dienste. Dieses Register liegt bewusst außerhalb PR #97.
+
+## Nachweisabgleich 2026-12-02
+
+Die folgenden GitHub-Vergleiche und Workflow-Ergebnisse wurden im vorherigen Entwicklungsschritt tatsächlich abgerufen. Sie ersetzen keine unabhängige Neubewertung.
+
+| Befund | Commit | Bestätigte Änderung | CI | Restnachweis |
+| --- | --- | --- | --- | --- |
+| R-01 | e251515cfea9aa6b2242c6cc3775a8e9bd087741 | Drei Dateien geändert; CLI-Prozesstest im aktuellen Stand vorhanden | 5/5 erfolgreich | Authentifizierter Live-Test und unabhängige Neubewertung |
+| R-02 | ee82a2e54150c1336131f48c078844dc8b0049b8 | Bestehende Sandbox-Testdatei erweitert (81 Zeilen hinzugefügt, eine entfernt) | 5/5 erfolgreich | Gezielter Abgleich der tatsächlichen Testabdeckung |
+| R-03 | 5c01a544a4bf078ed7925de69e3e1c6c22e29bea | Zwei bestehende Testdateien geändert; zusätzliche Worker- und Manual-Contract-Tests im aktuellen Stand vorhanden | 5/5 erfolgreich | Unabhängige Neubewertung |
+| R-15 | dieselben drei Commits | Mehrere ursprüngliche Testlücken bearbeitet | siehe oben | Vollständiger Abgleich aller ursprünglichen Testlücken |
+
+### Historische CI-Referenzen
+
+- e251515: 46649984889, 46649985258, 46649984907, 46649984893, 46649984943.
+- ee82a2e: 46666749625, 46666749808, 46666749666, 46666749719, 46666749598.
+- 5c01a54: 46668437963, 46668437993, 46668438029, 46668438357, 46668438477.
+- Aktueller PR-Stand 9889eb3: 46738045413, 46738045293, 46738045241, 46738045203, 46738045157. Alle fünf erneut als erfolgreich abgerufen.
+
+Jede Nummer bezeichnet einen GitHub-Actions-Workflow-Lauf, nicht einen einzelnen Test. Abrufbare Referenz: https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/<Run-ID>.
+
+Status: Reparaturcommits und CI bestätigt; kein Befund endgültig geschlossen. Keine neuen Programmtests in diesem Dokumentationsschritt. Die historischen Registerzeilen bleiben unverändert. PR #97 bleibt Draft; keine Release-Freigabe. Nächster Schritt: verbleibende Nachweise und Dokumentationsabweichungen anhand aktueller Quellen abgleichen.
