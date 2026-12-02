@@ -1,7 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {inspectGitSnapshot,snapshotPasses,snapshotOutcome,snapshotMatchesFiles} from './codebrain-git-snapshot.mjs';
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {inspectGitSnapshot,snapshotPasses,snapshotOutcome,snapshotMatchesFiles,derivePrHeadInventory,assertPrRestInventory} from './codebrain-git-snapshot.mjs';
 const HEAD='a'.repeat(40), BASE='b'.repeat(40), MERGE='c'.repeat(40);
 function fixture({status='M',path='safe.js',source='const ok = 1;',head=HEAD}={}){
  const calls=[];
@@ -280,4 +284,59 @@ test('snapshot rejects missing or different merge identities before reading pare
    expectedMerge?.length===40?/merge snapshot identity mismatch/:/Invalid snapshot context/);
   assert.deepEqual(f.calls,expectedMerge?.length===40?[['rev-parse','HEAD']]:[]);
  }
+});
+
+test('real Git independently corroborates the merge-base to PR-head REST inventory',async t=>{
+ const cwd=mkdtempSync(join(tmpdir(),'neryx-inventory-'));
+ t.after(()=>rmSync(cwd,{recursive:true,force:true}));
+ const git=(args,maxBuffer=131072)=>execFileSync('git',['--no-replace-objects',...args],{cwd,maxBuffer,timeout:8000,
+  stdio:['ignore','pipe','pipe'],env:{PATH:process.env.PATH||'/usr/bin:/bin',GIT_CONFIG_NOSYSTEM:'1',
+  GIT_CONFIG_GLOBAL:'/dev/null',GIT_NO_LAZY_FETCH:'1',LANG:'C.UTF-8'}});
+ const id=ref=>git(['rev-parse',ref]).toString().trim();
+ const write=(path,data)=>writeFileSync(join(cwd,path),data);
+ const commit=message=>{git(['add','-A']);git(['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm',message]);};
+ git(['init','-q','--initial-branch=main']);
+ write('modified.txt','before\n');write('removed.txt','old\n');commit('ancestor');
+ const ancestor=id('HEAD');
+ git(['branch','topic']);
+ write('base-only.txt','not in PR\n');commit('base diverges');
+ const base=id('HEAD');
+ git(['switch','-q','topic']);
+ write('modified.txt','after\n');write('added.txt','new\n');rmSync(join(cwd,'removed.txt'));commit('head diverges');
+ const head=id('HEAD');
+ const metadata={state:'open',base:{ref:'main',sha:base},head:{sha:head},changed_files:3};
+ const adds={filename:'added.txt',status:'added',sha:id(head+':added.txt')};
+ const mod={filename:'modified.txt',status:'modified',sha:id(head+':modified.txt')};
+ const del={filename:'removed.txt',status:'removed',sha:id(ancestor+':removed.txt')};
+ const rows=[mod,del,adds]; // REST order is unrelated to Git order.
+ const expected=derivePrHeadInventory({base,head,git});
+ const fail={message:'PR REST inventory cannot be corroborated'};
+ await t.test('diverged base is excluded, additions/modifications/deletions agree',()=>{
+  assert.equal(expected.mergeBase,ancestor);
+  assert.notEqual(expected.mergeBase,base);
+  assert.deepEqual(expected.files.map(row=>row.filename),['added.txt','modified.txt','removed.txt']);
+  assert.doesNotThrow(()=>assertPrRestInventory({expected,metadata,files:rows}));
+ });
+ const conditional=[
+  ['omitted path despite self-consistent count',{metadata:{...metadata,changed_files:2},files:[mod,adds]}],
+  ['wrong path at the correct count',{files:[mod,del,{...adds,filename:'unrelated.txt'}]}],
+  ['duplicate path at the correct count',{files:[mod,del,mod]}],
+  ['wrong status at the correct path',{files:[{...mod,status:'removed'},del,adds]}],
+  ['wrong blob at the correct path',{files:[{...mod,sha:adds.sha},del,adds]}],
+  ['rename metadata is not the same Diff scope',{files:[mod,del,{...adds,status:'renamed',previous_filename:'removed.txt'}]}],
+  ['stale base metadata',{metadata:{...metadata,base:{ref:'main',sha:ancestor}}}],
+  ['stale head metadata',{metadata:{...metadata,head:{sha:ancestor}}}]
+ ];
+ for(const [name,change] of conditional)await t.test(name,()=>{
+  assert.throws(()=>assertPrRestInventory({expected,metadata,files:rows,...change}),fail);
+ });
+ await t.test('incomplete ancestry is not an authoritative inventory',()=>{
+  const shallow=mkdtempSync(join(tmpdir(),'neryx-shallow-'));
+  t.after(()=>rmSync(shallow,{recursive:true,force:true}));
+  // Local file transport creates an actual shallow boundary without network.
+  git(['clone','-q','--depth=1','--no-tags','file://'+cwd,shallow]);
+  const shallowGit=args=>git(['-C',shallow,...args]);
+  assert.equal(shallowGit(['rev-parse','--is-shallow-repository']).toString().trim(),'true');
+  assert.throws(()=>derivePrHeadInventory({base,head,git:shallowGit}),fail);
+ });
 });

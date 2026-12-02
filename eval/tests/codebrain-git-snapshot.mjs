@@ -7,6 +7,55 @@ import {createSandboxParsers} from '../../.github/scripts/neryx-sandbox.mjs';
 const SHA=/^[a-f0-9]{40}$/i;
 const run=(args,maxBuffer=131072)=>execFileSync('git',['--no-replace-objects',...args],{encoding:'buffer',maxBuffer,timeout:8000,killSignal:'SIGKILL',stdio:['ignore','pipe','pipe'],env:{PATH:process.env.PATH||'/usr/bin:/bin',LANG:'C.UTF-8',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_TERMINAL_PROMPT:'0',GIT_NO_LAZY_FETCH:'1'}});
 const safeFile=p=>typeof p==='string'&&p.length<241&&!/[\x00-\x1f\x7f\\]/.test(p)&&!p.startsWith('/')&&!p.split('/').some(x=>!x||x==='.'||x==='..');
+// Candidate-only inventory corroboration. Unlike the synthetic-merge adapter,
+// a REST PR list is compared to the PR head relative to its common ancestor.
+const inventoryFailure=()=>{throw Error('PR REST inventory cannot be corroborated');};
+export function derivePrHeadInventory({base,head,git=run}={}){
+ if(typeof base!=='string'||typeof head!=='string'||!SHA.test(base)||!SHA.test(head))inventoryFailure();
+ base=base.toLowerCase();head=head.toLowerCase();
+ try{
+  const read=args=>git(args).toString('utf8').trim();
+  if(read(['rev-parse','--is-shallow-repository'])!=='false'||
+   read(['rev-parse','--verify',base+'^{commit}'])!==base||
+   read(['rev-parse','--verify',head+'^{commit}'])!==head)inventoryFailure();
+  const mergeBase=read(['merge-base','--all',base,head]);
+  if(!SHA.test(mergeBase))inventoryFailure();
+  const raw=git(['diff','--raw','-z','--no-renames','--no-relative','--ignore-submodules=none',
+   '--no-ext-diff','--no-textconv','--no-color','--abbrev=40',mergeBase,head,'--'],131072);
+  const decoded=raw.toString('utf8');
+  if(!Buffer.from(decoded,'utf8').equals(raw))inventoryFailure();
+  const entries=decoded.split('\0');
+  if(entries.pop()!==''||entries.length===0||entries.length%2||entries.length>60)inventoryFailure();
+  const files=[],seen=new Set(),zero='0'.repeat(40);
+  const regular=mode=>mode==='100644'||mode==='100755';
+  for(let i=0;i<entries.length;i+=2){
+   const path=entries[i+1];
+   const meta=/^:([0-7]{6}) ([0-7]{6}) ([a-f0-9]{40}) ([a-f0-9]{40}) ([AMD])$/.exec(entries[i]);
+   if(!meta||!safeFile(path)||seen.has(path))inventoryFailure();
+   seen.add(path);
+   const [,oldMode,newMode,oldSha,newSha,change]=meta;
+   const before=regular(oldMode)&&oldSha!==zero, after=regular(newMode)&&newSha!==zero;
+   if(change==='A'?!(oldMode==='000000'&&oldSha===zero&&after):
+    change==='D'?!(before&&newMode==='000000'&&newSha===zero):!(before&&after))inventoryFailure();
+   files.push(Object.freeze({filename:path,status:{A:'added',M:'modified',D:'removed'}[change],sha:change==='D'?null:newSha}));
+  }
+  return Object.freeze({base,head,mergeBase,files:Object.freeze(files)});
+ }catch{inventoryFailure();}
+}
+export function assertPrRestInventory({expected,metadata,files}={}){
+ if(!expected||metadata?.state!=='open'||metadata.base?.ref!=='main'||
+  metadata.base?.sha!==expected.base||metadata.head?.sha!==expected.head||
+  !Array.isArray(files)||files.length!==expected.files.length||metadata.changed_files!==files.length)inventoryFailure();
+ const remaining=new Map(expected.files.map(row=>[row.filename,row]));
+ for(const file of files){
+  const entry=remaining.get(file?.filename);
+  // A deleted path has no head blob. Rename/copy counts are intentionally not
+  // equated with an add/delete model; those scopes are not yet comparable.
+  if(!entry||file.status!==entry.status||(entry.sha!==null&&file.sha!==entry.sha))inventoryFailure();
+  remaining.delete(entry.filename);
+ }
+ if(remaining.size)inventoryFailure();
+}
 export async function inspectGitSnapshot({repo,number,expectedHead,expectedBase,expectedMerge,git=run,ast=null,pythonSyntax,yamlSyntax,jsonSyntax,rubySyntax}){
  if(!/^[\w.-]+\/[\w.-]+$/.test(repo||'')||!Number.isSafeInteger(number)||number<1||!SHA.test(expectedHead||'')||!SHA.test(expectedBase||'')||!SHA.test(expectedMerge||''))throw Error('Invalid snapshot context');
  const txt=args=>git(args).toString('utf8').trim();
