@@ -689,3 +689,21 @@ test('direct scanner and snapshot CLI starts still fail closed under paths with 
   assert.equal(imported.stdout+imported.stderr,'');
  }
 });
+
+test('R-07 Git blob UTF-8 boundary preserves BOM and isolates malformed bytes',async()=>{
+ const good='b'.repeat(40);
+ const invalid=Buffer.concat([Buffer.from('// NERYX-ENCODING-MARKER '),Buffer.from([0xff])]);
+ const valid=Buffer.concat([Buffer.from([0xef,0xbb,0xbf]),Buffer.from('const value = "\uFFFD";')]);
+ const calls=[];
+ const result=await inspect({...mock([entry('bad.mjs'),entry('good.mjs',good)],{[SHA]:invalid,[good]:valid}),ast:(path,source)=>{
+  calls.push(path);
+  assert.deepEqual(Buffer.from(source),valid);
+  return cleanAst();
+ }});
+ assert.deepEqual(calls,['good.mjs']);
+ assert.deepEqual(result.rows.map(({status,reason,findings})=>[status,reason,findings.length]),
+  [['error','source-encoding-invalid',0],['checked','ast',0]]);
+ assert.equal(result.checked,1);
+ assert.equal(result.complete,false);
+ assert.doesNotMatch(render(result),/NERYX-ENCODING-MARKER/);
+});

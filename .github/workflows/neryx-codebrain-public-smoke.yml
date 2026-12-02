@@ -155,6 +155,18 @@ jobs:
         env:
           CODEBRAIN_DOCKER_STORAGE_PROBE: '1'
         run: node --test --test-name-pattern='R-13 real Docker Git storage boundary' eval/tests/codebrain-git-snapshot.test.mjs
+      - name: Verify bounded Git acquisition in real Docker (candidate only)
+        env:
+          CODEBRAIN_DOCKER_GIT_PROBE: '1'
+          CODEBRAIN_PR_NUMBER: ${{ github.event.pull_request.number }}
+          CODEBRAIN_PR_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          # One image pull for this calibration, not every PR update.
+          [[ "$CODEBRAIN_PR_NUMBER" == 97 && "$GITHUB_RUN_ATTEMPT" == 1 ]] || exit 0
+          [[ "$CODEBRAIN_PR_BEFORE" == 46493f2a2fb5c562532f9ee4fa62104de35e8a70 ]] || exit 0
+          docker pull --platform linux/amd64 buildpack-deps@sha256:7f1df9258f51f0379175ec1c069f66b5b93b4b86c8a2e796a084cfc689262160
+          node --test --test-name-pattern='R-13 real bounded Docker Git acquisition' eval/tests/codebrain-git-snapshot.test.mjs
       - name: Inspect local PR merge snapshot without any GitHub API
         env:
           CODEBRAIN_PR_NUMBER: ${{ github.event.pull_request.number }}

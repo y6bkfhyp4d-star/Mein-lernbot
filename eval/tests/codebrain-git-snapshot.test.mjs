@@ -487,34 +487,36 @@ test('R-09 shallow candidate mirror can prove only an observed base ancestry',t=
  assert.throws(()=>derivePrHeadInventory({base:head,head:base,git:mirror,ancestorOnly:true}),inventoryRejected);
 });
 
+const docker=(args,timeout=5000)=>execFileSync('/usr/bin/docker',args,{
+ timeout,killSignal:'SIGKILL',maxBuffer:16384,encoding:'utf8',stdio:['ignore','pipe','pipe'],
+ env:{PATH:'/usr/bin:/bin',LANG:'C.UTF-8'}
+});
+const runLimitedDocker=async({image,entrypoint,args,memory='64m',scratch='2m',network='none'},check)=>{
+ const name='neryx-r13-'+randomUUID();
+ try{
+  const id=docker(['create','--name',name,'--pull','never','--platform','linux/amd64','--init','--ipc','none',
+   '--network',network,'--read-only','--cap-drop','ALL','--security-opt','no-new-privileges:true','--user','65534:65534',
+   '--memory',memory,'--memory-swap',memory,'--cpus','0.5','--pids-limit','16',
+   '--tmpfs','/scratch:rw,noexec,nosuid,nodev,size='+scratch+',uid=65534,gid=65534,mode=0700',
+   // Docker may retain its default POSIX message-queue mount with IPC none.
+   '--tmpfs','/dev/mqueue:ro,noexec,nosuid,nodev,size=4k,mode=0555',
+   '--env','HOME=/scratch','--env','TMPDIR=/scratch','--env','XDG_CACHE_HOME=/scratch/cache',
+   '--entrypoint',entrypoint,image,...args]).trim();
+  assert.match(id,/^[a-f0-9]{64}$/);
+  await check(id);
+ }finally{
+  let removed,remaining;
+  try{removed=docker(['rm','-f',name],10000);}catch{}
+  try{remaining=docker(['ps','-aq','--filter','name=^/'+name+'$'],10000);}catch{}
+  assert.equal(typeof removed,'string','forced cleanup must succeed');
+  assert.equal(remaining?.trim(),'','cleanup verification must find no container');
+ }
+};
+
 test('R-13 real Docker Git storage boundary',{skip:process.env.CODEBRAIN_DOCKER_STORAGE_PROBE!=='1',timeout:45000},async t=>{
  // Same already-pulled image as the snapshot. No GitHub network, host mounts or dependency install.
  const image='node@sha256:12f54cafa58d0e96554ae05871e29663ff7241836377dc9a7916449b8adb062c';
- const docker=(args,timeout=5000)=>execFileSync('/usr/bin/docker',args,{
-  timeout,killSignal:'SIGKILL',maxBuffer:16384,encoding:'utf8',stdio:['ignore','pipe','pipe'],
-  env:{PATH:'/usr/bin:/bin',LANG:'C.UTF-8'}
- });
- const run=async(source,check)=>{
-  const name='neryx-r13-'+randomUUID();
-  try{
-   const id=docker(['create','--name',name,'--pull','never','--platform','linux/amd64','--init','--ipc','none',
-    '--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges:true','--user','65534:65534',
-    '--memory','64m','--memory-swap','64m','--cpus','0.5','--pids-limit','16',
-    '--tmpfs','/scratch:rw,noexec,nosuid,nodev,size=2m,uid=65534,gid=65534,mode=0700',
-    // Docker may retain its default POSIX message-queue mount with IPC none.
-    '--tmpfs','/dev/mqueue:ro,noexec,nosuid,nodev,size=4k,mode=0555',
-    '--env','HOME=/scratch','--env','TMPDIR=/scratch','--env','XDG_CACHE_HOME=/scratch/cache',
-    '--entrypoint','/usr/local/bin/node',image,'-e',source]).trim();
-   assert.match(id,/^[a-f0-9]{64}$/);
-   await check(id);
-  }finally{
-   let removed,remaining;
-   try{removed=docker(['rm','-f',name],10000);}catch{}
-   try{remaining=docker(['ps','-aq','--filter','name=^/'+name+'$'],10000);}catch{}
-   assert.equal(typeof removed,'string','forced cleanup must succeed');
-   assert.equal(remaining?.trim(),'','cleanup verification must find no container');
-  }
- };
+ const run=(source,check)=>runLimitedDocker({image,entrypoint:'/usr/local/bin/node',args:['-e',source]},check);
  await t.test('kernel refuses cumulative writes outside and beyond the assigned storage',async()=>{
   const source=`
 const fs=require('node:fs'),assert=require('node:assert/strict');
@@ -587,5 +589,80 @@ process.stdout.write(JSON.stringify({tmpfsBytes:mount.bsize*mount.blocks,enospc:
    assert.equal(docker(['inspect','--format','{{.State.Running}}',id]).trim(),'true');
   });
   console.log('NERYX_R13_TIMED_OUT_CONTAINER_REMOVED_AND_ABSENT');
+ });
+});
+
+test('R-13 real bounded Docker Git acquisition',{skip:process.env.CODEBRAIN_DOCKER_GIT_PROBE!=='1',timeout:85000},async t=>{
+ // Official linux/amd64 image, pinned to the registry manifest.
+ const image='buildpack-deps@sha256:7f1df9258f51f0379175ec1c069f66b5b93b4b86c8a2e796a084cfc689262160';
+ const run=(script,check,limits)=>runLimitedDocker({image,entrypoint:'/bin/bash',args:['-c',script],...limits},check);
+ const setup=`
+set -euo pipefail
+export LANG=C PATH=/usr/bin:/bin GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 GIT_NO_LAZY_FETCH=1
+for path in / /tmp /var/tmp /etc /dev /dev/shm /dev/mqueue /run; do
+  if [[ -w "$path" ]]; then echo "unexpected writable path: $path" >&2; exit 21; fi
+done
+[[ -w /scratch ]] && [[ "$(stat -f -c %T /scratch)" == tmpfs ]]
+git init -q --bare --template= /scratch/objects.git
+`;
+ await t.test('fixed historical objects prove ancestry in the same hard-capped Git store',async()=>{
+  const script=setup+`
+base=8521b8f3a2cd466e236f827446e18e111face056
+head=46493f2a2fb5c562532f9ee4fa62104de35e8a70
+[[ "$(cat /sys/fs/cgroup/memory.max)" == 134217728 ]]
+[[ "$(cat /sys/fs/cgroup/memory.swap.max)" == 0 ]]
+[[ "$(cat /sys/fs/cgroup/pids.max)" == 16 ]]
+read -r quota period </sys/fs/cgroup/cpu.max
+[[ "$quota" =~ ^[0-9]+$ && "$period" =~ ^[0-9]+$ ]]
+(( quota * 2 == period ))
+SECONDS=0
+for depth in 64 128; do
+  left=$((30-SECONDS))
+  (( left >= 1 )) || exit 22
+  timeout --kill-after=3s "$left" git -C /scratch/objects.git -c fetch.fsckObjects=true -c http.followRedirects=false \\
+    -c protocol.allow=never -c protocol.https.allow=always fetch -q --no-tags --no-recurse-submodules \\
+    --no-write-fetch-head --depth="$depth" --filter=blob:none https://github.com/y6bkfhyp4d-star/Mein-lernbot.git "$base" "$head"
+  printf 'NERYX_R13_GIT_STAGE depth=%s finalKiB=%s elapsedSeconds=%s\\n' "$depth" "$(du -sk /scratch/objects.git | cut -f1)" "$SECONDS"
+  if git -C /scratch/objects.git --no-replace-objects merge-base --is-ancestor "$base" "$head"; then
+    count="$(git -C /scratch/objects.git --no-replace-objects diff --raw --no-renames --no-textconv --no-ext-diff "$base" "$head" -- | wc -l)"
+    [[ "$count" == 30 ]]
+    printf 'NERYX_R13_GIT_PROVED depth=%s paths=%s\\n' "$depth" "$count"
+    exit 0
+  fi
+done
+echo 'NERYX_R13_GIT_INCONCLUSIVE - ancestry not proved within one budget' >&2
+exit 23
+`;
+  await run(script,id=>{
+   const cfg=JSON.parse(docker(['inspect','--format','{{json .HostConfig}}',id]));
+   const mounts=JSON.parse(docker(['inspect','--format','{{json .Mounts}}',id]));
+   assert.equal(cfg.ReadonlyRootfs,true);
+   assert.equal(cfg.IpcMode,'none');
+   assert.deepEqual(Object.keys(cfg.Tmpfs).sort(),['/dev/mqueue','/scratch']);
+   assert.ok(cfg.Tmpfs['/dev/mqueue'].split(',').includes('ro'));
+   assert.ok(cfg.Tmpfs['/scratch'].split(',').includes('size=64m'));
+   assert.ok(mounts.every(mount=>mount.Type==='tmpfs'&&
+    (mount.Destination==='/scratch'||(mount.Destination==='/dev/mqueue'&&!mount.RW))));
+   const output=docker(['start','-a',id],35000);
+   assert.match(output,/NERYX_R13_GIT_STAGE depth=64 /);
+   assert.match(output,/NERYX_R13_GIT_PROVED depth=(64|128) paths=30/);
+   console.log(output.trim());
+  },{memory:'128m',scratch:'64m',network:'bridge'});
+ });
+ await t.test('real Git rejects a loose object beyond its small tmpfs quota',async()=>{
+  await run(setup+`
+if output="$(dd if=/dev/urandom bs=64K count=48 status=none | git -C /scratch/objects.git hash-object -w --stdin 2>&1)"; then
+  echo 'unexpected successful oversized Git object' >&2
+  exit 24
+fi
+case "$output" in
+  *"No space left on device"*) echo NERYX_R13_GIT_OBJECT_ENOSPC ;;
+  *) printf 'unexpected Git error: %s\\n' "$output" >&2; exit 25 ;;
+esac
+`,id=>{
+   const output=docker(['start','-a',id]);
+   assert.equal(output.trim(),'NERYX_R13_GIT_OBJECT_ENOSPC');
+   console.log(output.trim());
+  },{});
  });
 });
