@@ -5,7 +5,7 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 ## Aktueller Stand
 
 - Draft-[PR #97](https://github.com/y6bkfhyp4d-star/Mein-lernbot/pull/97), Basis `8521b8f3a2cd466e236f827446e18e111face056`, maximal 30 geänderte Dateien. Main bleibt unverändert.
-- Aktueller Arbeitscheckpoint: [`b5cc31cdb40e111370bd2695eb25401e7c926f46`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/b5cc31cdb40e111370bd2695eb25401e7c926f46), Tree `dbac80155aabc261a9e58aefc6e9212a2690b632`. Öffentlicher Parser nutzt das Restzeitbudget; manuelle Vorgaben und Cleanup unverändert.
+- Aktueller Arbeitscheckpoint: [`46493f2a2fb5c562532f9ee4fa62104de35e8a70`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/46493f2a2fb5c562532f9ee4fa62104de35e8a70), Tree `81bfb618da8b5456b587e5b68b3c1bb67ba72bd0`. Realer Kandidatenversuch für harte tmpfs-/RAM-Grenzen; laufender Git-Fetch bleibt unverändert.
 - Vorgänger `571a58a`: zwei GitHub-Runner reproduzieren das Node-Parser-Image; Kandidatenvergleich, positive Seiteneffektkontrollen und R-05-Diagnose bestätigt. Das ist keine unabhängige Freigabe.
 
 ## Hauptziele und Abnahmepunkte
@@ -60,10 +60,12 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 
 | R-13: Restzeit und Abbruch; R-17: konkreter Beschluss | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `a108bd9` | Optionaler Launcher-Vertrag, Kandidatentests; kein neuer Workflow | `b5cc31c`, lokal geprüft; kein Überschnitt mit PR #103 |
 
+| R-13: Docker-Gesamtquote und kontrollierte Überschreitung; R-17: Governance | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `b5cc31c` | Bestehender Snapshot-Job und zwei Kandidatentestdateien | `46493f2`, keine Berührung mit PR #103 |
+
 ## Übergabe der aktuellen Runde
 
-- **Abgeschlossen:** Parser-Restzeit, HTTP-Retry-/Abbruchnachweise und realer Prozessgruppen-Test. Begrenzung, Messung und Überwachung getrennt dokumentiert. R-17-Vorlage benennt Pfad, Ref, Komponenten, unabhängige Freigabe und Rückbau.
-- **Als Nächstes:** R-13-Teilabnahme schließen, keine bloße Messwertoptimierung. Harte Git-Gesamtquote bei begründetem Bedarf mit einzig schreibbarem Docker-tmpfs, separater Containergrenze und echtem Beweis untersuchen. Alternativ R-15 oder nächster belegter offener Befund. R-17 bleibt bis zur ausdrücklichen Pilotfreigabe gesperrt.
+- **Abgeschlossen:** Harter Ressourcenversuch in echtem Docker im Kandidatenpfad; Oberfläche des öffentlichen Live-Fetch unverändert. R-17: Aktueller Lab-Ref, nicht vorhandener Signer-Workflow und nicht nachgewiesene Freigabe-/Environment-Trennung im Auditregister.
+- **Als Nächstes:** R-13 nur in einem neuen bounded Fetch-Pilot integrieren, wenn das vorhandene Image und ein begrenzter Ausgabe-/Netzpfad nachweisbar geeignet sind. Andernfalls nächster sicherheitsrelevanter offener Befund, etwa R-15. R-17 wartet auf konkreten Signer, unabhängige Freigabe, geprüfte Kostenfreiheit und ausdrückliche Autorisierung.
 - **Unverändert verbindlich:** Draft-PR, kein Merge, kein Force-Push, keine kostenpflichtigen Dienste, keine Abschwächung von Kontrollen, keine Secrets/Schutzregeln/Produktivabläufe eigenmächtig ändern.
 
 ## Gemeinsame Ursachen und Arbeitsnachweise
@@ -87,3 +89,5 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 **Budget-Nachweise:** Baseline `c8f6418`: 188 KiB fertiger Git-Speicher, 14,66 s anonymer Probe, 27/30 geprüft. Endzustand, beobachtete Spitze und harte Grenze getrennt führen. Schichtgrenzen beibehalten, auch wenn ein gemeinsames Gesamtbudget Abbrüche koordiniert. Funktion, Sicherheit, Effizienz und Einsatzbereitschaft getrennt bewerten; einzelne Runner-Laufzeiten nicht als allgemeinen Effizienzgewinn ausgeben.
 
 **Effizienzvergleich:** Bei einem relevanten Laufzeitproblem A/B im selben Runner mit gleichen SHAs, Eingabebytes und vorbereiteten Images; Reihenfolge wechseln, Messwerte und Streuung erfassen. Keine zusätzlichen Actions-Läufe nur zur Bestätigung eines unveränderten Baseline-Logs. Eine vermiedene Retry-Wartezeit wurde im gepinnten Stub nachgewiesen; keine allgemeine Echtzeitersparnis behaupten.
+
+**Entscheidung zwischen Varianten:** Vor Opt-in-Live-Fetch erst eingebaute OS-/Containergrenzen in einem kurzen realen Probe-Lauf belegen; Überwacher nicht als Quote werten. Nur eine Variante integrieren, wenn Sicherheitsgewinn, Laufzeit, Wartung und Kosten gegenüber dem Stand messbar sinnvoll sind. Geschlossene Mechanismen nicht erneut allein für höhere Testzahlen prüfen.
