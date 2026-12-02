@@ -1,6 +1,6 @@
 // Candidate sandbox launcher. Fixed images, no shell, no fallback.
 import {execFileSync} from 'node:child_process';
-import {createHash,randomUUID} from 'node:crypto';
+import {createHash,createPublicKey,randomUUID,verify as verifySignature} from 'node:crypto';
 import {realpathSync,lstatSync,readdirSync,constants,openSync,fstatSync,readSync,closeSync} from 'node:fs';
 import {join} from 'node:path';
 
@@ -49,6 +49,38 @@ export function verifyParserImageReference({expectedParser,expectedBuildCommit,r
  if(!bytes.equals(Buffer.from(JSON.stringify(canonical)+'\n'))||
   referenceFields.some(k=>observation[k]!==canonical[k]))fail();
  return Object.freeze(canonical);
+}
+// Draft trust-boundary model, not an attestation format or a production launch path.
+export function planVerifiedParserImageStart({trustedPolicy,referenceBytes,observation,proofBytes,signatureBytes}={}){
+ const fail=()=>{throw Error('Parser image build proof verification failed');};
+ const numeric=(value,max)=>typeof value==='string'&&value.length<=max&&/^[1-9][0-9]*$/.test(value);
+ if(!trustedPolicy||!numeric(trustedPolicy.repositoryId,20)||!numeric(trustedPolicy.runId,20)||
+  !numeric(trustedPolicy.runAttempt,6)||!isLowerHex(trustedPolicy.workflowCommit,40)||
+  trustedPolicy.sourceRef!=='refs/heads/main'||typeof trustedPolicy.workflowPath!=='string'||
+  trustedPolicy.workflowPath.length>128||!/^\.github\/workflows\/[a-z0-9._-]+\.ya?ml$/.test(trustedPolicy.workflowPath)||
+  typeof trustedPolicy.attestorPublicKey!=='string'||trustedPolicy.attestorPublicKey.length>512||
+  !trustedPolicy.attestorPublicKey.startsWith('-----BEGIN PUBLIC KEY-----\n')||
+  !(proofBytes instanceof Uint8Array)||proofBytes.byteLength<1||proofBytes.byteLength>2048||
+  !(signatureBytes instanceof Uint8Array)||signatureBytes.byteLength!==64)fail();
+ const proof=Buffer.from(proofBytes), signature=Buffer.from(signatureBytes);
+ let reference;
+ try{reference=verifyParserImageReference({
+  expectedParser:trustedPolicy.parser,expectedBuildCommit:trustedPolicy.buildCommit,
+  trustedReferenceSha256:trustedPolicy.referenceSha256,referenceBytes,observation
+ });}catch{fail();}
+ const expected={schema:'neryx.parser-image-build-proof.draft.v1',repositoryId:trustedPolicy.repositoryId,
+  workflowPath:trustedPolicy.workflowPath,workflowCommit:trustedPolicy.workflowCommit,sourceRef:trustedPolicy.sourceRef,
+  buildCommit:reference.buildCommit,runId:trustedPolicy.runId,runAttempt:trustedPolicy.runAttempt,
+  referenceSha256:trustedPolicy.referenceSha256,imageId:reference.imageId};
+ if(!proof.equals(Buffer.from(JSON.stringify(expected)+'\n')))fail();
+ let valid=false;
+ try{
+  const key=createPublicKey(trustedPolicy.attestorPublicKey);
+  valid=key.asymmetricKeyType==='ed25519'&&verifySignature(null,proof,key,signature);
+ }catch{fail();}
+ if(!valid)fail();
+ // Never take a tag, a path or Docker arguments from evidence. Caller integration is separate.
+ return Object.freeze({parser:reference.parser,platform:reference.platform,imageId:reference.imageId});
 }
 const env=()=>({PATH:'/usr/bin:/bin',LANG:'C.UTF-8'});
 function docker(args,input,timeout,maxBuffer){
