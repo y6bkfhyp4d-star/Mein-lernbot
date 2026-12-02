@@ -33,11 +33,13 @@ export function validateSandboxStage(stage){
  const fail=()=>{throw Error('Invalid sandbox stage');};
  if(typeof stage!=='string'||!stage.startsWith('/')||/[,\r\n]/.test(stage))fail();
  const root=realpathSync(stage);
- if(root!==stage||root==='/'||!lstatSync(root).isDirectory())fail();
+ if(root!==stage||root==='/')fail();
  const found=new Set();
  let total=0;
  function walk(relative){
   const dir=relative?join(root,relative):root;
+  const directory=lstatSync(dir);
+  if(!directory.isDirectory()||(directory.mode&0o022))fail();
   const names=readdirSync(dir);
   if(names.length>32)fail();
   for(const name of names){

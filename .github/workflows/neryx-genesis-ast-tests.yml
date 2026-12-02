@@ -412,6 +412,53 @@ jobs:
           assert.ok(p.ast('sample.mjs','eval("synthetic")').findings.some(f=>f.rule==='AST001'));
           assert.equal(list(),'');
           console.log('NERYX_LAUNCHER_ACORN_OK');
+          // Mock only GitHub transport. The five adapters use the real Docker launcher.
+          import {inspect,gitBlobHash} from './.github/scripts/neryx-codebrain.mjs';
+          const sources={
+            'ordinary.mjs':'export const value = 1; console.log("NERYX_INERT_STDOUT");',
+            'ordinary.py':'print("NERYX_INERT_STDOUT")',
+            'ordinary.rb':'puts "NERYX_INERT_STDOUT"',
+            'ordinary.yml':'name: ordinary',
+            'ordinary.json':'{"ordinary":true}'
+          };
+          const blobs=new Map();
+          const files=Object.entries(sources).map(([filename,value])=>{
+            const bytes=Buffer.from(value,'utf8'),sha=gitBlobHash(bytes);
+            blobs.set(sha,{sha,encoding:'base64',size:bytes.length,content:bytes.toString('base64')});
+            return {filename,sha,status:'added'};
+          });
+          const head='a'.repeat(40),base='b'.repeat(40);
+          let reads=0;
+          const request=async(url,options)=>{
+            assert.equal(options.headers.Authorization,'Bearer synthetic-only');
+            const path=new URL(url).pathname;
+            if(path.endsWith('/pulls/97/files'))return Response.json(files);
+            if(path.endsWith('/pulls/97')){
+              reads++;
+              return Response.json({state:'open',base:{ref:'main',sha:base},head:{sha:head},changed_files:files.length});
+            }
+            const blob=blobs.get(path.split('/').at(-1));
+            assert.ok(path.includes('/git/blobs/')&&blob);
+            return Response.json(blob);
+          };
+          const called=[];
+          const observed=Object.fromEntries(Object.entries(p).map(([name,adapter])=>[name,(...args)=>{
+            called.push(name);
+            return adapter(...args);
+          }]));
+          const scanned=await inspect({repo:'example/repo',number:97,token:'synthetic-only',request,...observed});
+          assert.deepEqual(called,['ast','pythonSyntax','rubySyntax','yamlSyntax','jsonSyntax']);
+          assert.equal(scanned.sha,head);
+          assert.equal(reads,2);
+          assert.equal(scanned.checked,5);
+          assert.equal(scanned.complete,true);
+          assert.equal(scanned.blocking,false);
+          assert.deepEqual(scanned.rows.map(row=>[row.status,row.reason,row.findings.length]),[
+            ['checked','ast',0],['checked','python-ast-parse',0],['checked','ruby-syntax-check',0],
+            ['checked','yaml-ast-parse',0],['checked','json-parse',0]
+          ]);
+          assert.equal(list(),'');
+          console.log('NERYX_SCANNER_REAL_DOCKER_MOCK_TRANSPORT_OK');
           const helper=join(stage,'neryx-python-syntax.py');
           renameSync(helper,helper+'.disabled');
           try {

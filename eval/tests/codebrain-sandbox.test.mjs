@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createSandboxParsers,validateSandboxStage,sandboxErrorReason} from '../../.github/scripts/neryx-sandbox.mjs';
 import {tmpdir} from 'node:os';
-import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,symlinkSync,linkSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,symlinkSync,linkSync,chmodSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 function stageFor(t){
@@ -49,6 +49,20 @@ test('stage rejects extra files, symlinks, hardlinks and missing required files'
  rmSync(optional);
  rmSync(join(stage,'analyzer.mjs'));
  assert.throws(()=>validateSandboxStage(stage),/Invalid sandbox stage/);
+});
+test('stage rejects group or world writable directories before starting Docker',t=>{
+ const stage=stageFor(t);
+ const calls=[];
+ const launch=createSandboxParsers({stage,invoke:args=>{calls.push(args[0]);return Buffer.from('');}});
+ for(const [path,mode] of [[stage,0o775],[join(stage,'node_modules/acorn/dist'),0o757]]){
+  chmodSync(path,mode);
+  try{
+   assert.throws(()=>validateSandboxStage(stage),/Invalid sandbox stage/);
+   assert.throws(()=>launch.pythonSyntax('x = 1'),e=>sandboxErrorReason(e)==='sandbox-stage-invalid');
+  }finally{chmodSync(path,0o755);}
+ }
+ assert.deepEqual(calls,[]);
+ assert.equal(validateSandboxStage(stage),stage);
 });
 test('stage is checked again before each container invocation',t=>{
  const stage=stageFor(t);

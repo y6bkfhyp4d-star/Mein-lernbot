@@ -218,8 +218,8 @@ test('Python syntax checker labels confirmed syntax errors without source leakag
  assert.equal(result.rows[0].findings[0].kind,'confirmed');
  assert.doesNotMatch(render(result),/SECRET_IN_PYTHON/);
 });
-test('Python valid parse is a checked file, never a code execution',async()=>{
- const result=await inspect({...mock([entry('safe.py')],{[SHA]:'open("unsafe-file","w").write("NO")'}),pythonSyntax:()=>({parsed:true,line:null})});
+test('mocked Python adapter success is counted as a checked file',async()=>{
+ const result=await inspect({...mock([entry('safe.py')],{[SHA]:'value = 1'}),pythonSyntax:()=>({parsed:true,line:null})});
  assert.equal(result.complete,true);
  assert.equal(result.rows[0].reason,'python-ast-parse');
  assert.equal(result.rows[0].findings.length,0);
