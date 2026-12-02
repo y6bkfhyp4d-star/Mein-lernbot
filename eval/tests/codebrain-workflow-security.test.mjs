@@ -209,3 +209,15 @@ test('public smoke filter includes the files that supply its parser and workflow
  const checks=source.split('\n').find(line=>line.includes('run: node --test eval/tests/codebrain.test.mjs'));
  assert.match(checks??'',/\beval\/tests\/codebrain-workflow-security\.test\.mjs\b/);
 });
+
+test('manual stage reads parser inputs and npm metadata from the dispatch commit',()=>{
+ const steps=workflowStructure(read('.github/workflows/neryx-codebrain.yml')).jobs['codebrain-manual'].steps;
+ const run=steps.find(s=>s.name==='Prepare pinned sandbox images and minimal trusted parser stage')?.run;
+ assert.match(run,/for source in \.github\/scripts\/neryx-python-syntax\.py \.github\/scripts\/neryx-yaml-syntax\.rb eval\/genesis-ast\/analyzer\.mjs eval\/genesis-ast\/codebrain-worker\.mjs; do/);
+ assert.match(run,/git --no-replace-objects cat-file blob "\$GITHUB_SHA:\$source"/);
+ assert.match(run,/for name in package\.json package-lock\.json; do/);
+ assert.match(run,/git --no-replace-objects cat-file blob "\$GITHUB_SHA:eval\/genesis-ast\/\$name"/);
+ assert.match(run,/cd "\$deps" && npm ci --ignore-scripts --no-audit --no-fund/);
+ assert.match(run,/cp -R "\$deps\/node_modules\/acorn" "\$stage\/node_modules\/"/);
+ assert.doesNotMatch(run,/cp.*(?:\.github\/scripts\/|eval\/genesis-ast\/)/);
+});

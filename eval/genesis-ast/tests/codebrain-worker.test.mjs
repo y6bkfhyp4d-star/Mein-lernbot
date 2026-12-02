@@ -33,6 +33,16 @@ test('separate AST worker leaves a cross-process marker untouched for script-com
  assertParsed(astWorkerDefault('untrusted.mjs',source));
  assertInert(marker);
 });
+test('real AST worker leaves a private marker absent for plain module code',t=>{
+ const dir=mkdtempSync(join(tmpdir(),'neryx-worker-plain-'));
+ t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ const marker=join(dir,'ordinary-marker');
+ const source='import {writeFileSync} from "node:fs";\nwriteFileSync('+JSON.stringify(marker)+',"ordinary");\n';
+ assert.equal(existsSync(marker),false);
+ const result=astWorkerDefault('ordinary.mjs',source);
+ assert.equal(result.parsed,true);
+ assert.equal(existsSync(marker),false,'input must not create the marker');
+});
 test('separate AST worker parses an exit canary without terminating with its exit code',()=>{
  assertParsed(astWorkerDefault('untrusted.mjs','eval("process.exit(73)");'));
 });

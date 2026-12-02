@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,realpathSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,realpathSync,existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -237,6 +237,18 @@ test('real isolated Python AST parsing does not execute the submitted script',as
  assert.equal(result.complete,true);
  assert.equal(result.blocking,false);
  assert.equal(result.rows[0].findings.length,0);
+});
+test('real Python parser leaves a private file marker absent after a silent input',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'neryx-python-probe-'));
+ t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ const marker=join(dir,'ordinary-marker');
+ const source='from pathlib import Path\nPath('+JSON.stringify(marker)+').write_text("ordinary", encoding="utf-8")\n';
+ assert.equal(existsSync(marker),false);
+ const r=await inspect(mock([entry('ordinary.py')],{[SHA]:source}));
+ assert.equal(r.checked,1);
+ assert.equal(r.complete,true);
+ assert.equal(r.rows[0].reason,'python-ast-parse');
+ assert.equal(existsSync(marker),false,'input must not create the marker');
 });
 test('real isolated Python AST parsing catches malformed code',async()=>{
  const result=await inspect(mock([entry('real.py')],{[SHA]:'def invalid(:\n pass'}));
