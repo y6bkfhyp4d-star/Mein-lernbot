@@ -61,8 +61,22 @@ test('AST worker caps raw stdin bytes before JSON parsing',()=>{
   input:' '.repeat(130001),encoding:'utf8',timeout:2500,maxBuffer:16384
  });
  assert.equal(output.status,1);
- assert.match(output.stderr,/AST worker failed/);
+ assert.equal(output.stderr,'AST worker failed: input-size\n');
  assert.equal(output.stdout,'');
+});
+
+
+test('AST worker distinguishes invalid JSON, request shape and source size without echoing input',()=>{
+ const helper=fileURLToPath(new URL('../codebrain-worker.mjs',import.meta.url));
+ const cases=[['{"PRIVATE_INPUT', 'input-json'],[JSON.stringify({path:'PRIVATE_INPUT',source:42}),'input-shape'],[JSON.stringify({path:'sample.mjs',source:'ä'.repeat(35001)}),'source-size']];
+ for(const [input,phase] of cases){
+  const child=spawnSync(process.execPath,[helper],{input,encoding:'utf8',timeout:2500,maxBuffer:16384});
+  assert.ifError(child.error);
+  assert.equal(child.signal,null);
+  assert.equal(child.status,1);
+  assert.equal(child.stdout,'');
+  assert.equal(child.stderr,'AST worker failed: '+phase+'\n');
+ }
 });
 
 // Positive control: only the fixed synthetic canary may be executed by this
