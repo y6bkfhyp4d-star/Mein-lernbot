@@ -201,7 +201,7 @@ jobs:
           set -e
           test "$rc" = 1
           test ! -s "$stage-output.json"
-          grep -Fxq 'AST worker failed' "$stage-error.txt"
+          grep -Fxq 'AST worker failed: source-size' "$stage-error.txt"
           rm -f "$stage-input.json" "$stage-output.json" "$stage-error.txt"
           echo NERYX_ISOLATED_ACORN_SYNTHETIC_OK
       - name: Compare isolated and host parser results on fixed synthetic corpus
