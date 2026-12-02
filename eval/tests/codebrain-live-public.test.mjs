@@ -9,7 +9,7 @@ import {githubRateLimitDiagnostic,formatGithubRateLimitDiagnostic,isPublicApiRat
 import {appendFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
-import {assertPrRestInventory,derivePublicPrInventory} from './codebrain-git-snapshot.mjs';
+import {assertPrRestInventory,acquirePublicPrInventory} from './codebrain-git-snapshot.mjs';
 import {requestWithRateLimitRetry} from './codebrain-rate-limit-retry.mjs';
 
 // Only this unprivileged diagnostic adds a transport-level inventory check.
@@ -260,10 +260,10 @@ test('anonymously inspect triggering public PR via GitHub REST API', {skip:proce
  let expected, inventoryOutcome;
  if(pilot){
   try{
-   expected=derivePublicPrInventory({directory:process.env.CODEBRAIN_INVENTORY_GIT_DIR,
+   expected=acquirePublicPrInventory({repo,
     base:process.env.CODEBRAIN_PR_BASE_SHA,head:process.env.CODEBRAIN_PR_HEAD_SHA});
   }catch{
-   console.warn('::warning::NERYX INVENTORY INCONCLUSIVE - pinned Git ancestry not proved');
+   console.warn('::warning::NERYX INVENTORY INCONCLUSIVE - container acquisition, ancestry or cleanup not verified');
    notCorroborated();
   }
  }

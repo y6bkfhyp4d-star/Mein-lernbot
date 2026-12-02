@@ -40,58 +40,13 @@ jobs:
           node-version: '22'
       - name: Verify scanner safeguards offline first
         run: node --test eval/tests/codebrain.test.mjs eval/tests/codebrain-rate-limit-diagnostics.test.mjs eval/tests/codebrain-rate-limit-retry.test.mjs eval/tests/codebrain-workflow-security.test.mjs
-      - name: Acquire bounded public Git ancestry for the PR 97 inventory pilot
+      - name: Prepare pinned Git image for PR 97 inventory
         env:
           CODEBRAIN_PR_NUMBER: ${{ github.event.pull_request.number }}
-          CODEBRAIN_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          CODEBRAIN_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
           [[ "$CODEBRAIN_PR_NUMBER" == 97 ]] || exit 0
-          [[ "$GITHUB_REPOSITORY" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]
-          [[ "$CODEBRAIN_PR_BASE_SHA" =~ ^[a-f0-9]{40}$ && "$CODEBRAIN_PR_HEAD_SHA" =~ ^[a-f0-9]{40}$ ]]
-          dir="$(mktemp -d "$RUNNER_TEMP/neryx-inventory.XXXXXX")"
-          clean_git=(env -i PATH=/usr/bin:/bin LANG=C.UTF-8 GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 /usr/bin/git)
-          "${clean_git[@]}" -C "$dir" init --bare --template= -q
-          meter=()
-          if [[ -x /usr/bin/time ]]; then
-            meter=(/usr/bin/time -f 'NERYX_INVENTORY_FETCH elapsedSec=%e maxRssKiB=%M userSec=%U sysSec=%S')
-          fi
-          (
-            ulimit -f 65536
-            exec timeout --kill-after=3s 30s "${meter[@]}" "${clean_git[@]}" -C "$dir" -c fetch.fsckObjects=true -c http.followRedirects=false \
-              -c protocol.allow=never -c protocol.https.allow=always fetch --no-tags --no-recurse-submodules \
-              --no-write-fetch-head --depth=64 --filter=blob:none "https://github.com/$GITHUB_REPOSITORY.git" \
-              "$CODEBRAIN_PR_BASE_SHA" "$CODEBRAIN_PR_HEAD_SHA"
-          ) &
-          fetch_pid=$!
-          peak=0
-          exceeded=0
-          while kill -0 "$fetch_pid" 2>/dev/null; do
-            sample="$(du -sk -- "$dir" 2>/dev/null | cut -f1)" || sample=''
-            if [[ "$sample" =~ ^[0-9]+$ ]]; then
-              if (( sample > peak )); then peak="$sample"; fi
-              if (( sample > 65536 )); then
-                exceeded=1
-                kill -TERM "$fetch_pid" 2>/dev/null || true
-                break
-              fi
-            fi
-            sleep 0.2
-          done
-          status=0
-          wait "$fetch_pid" || status=$?
-          final="$(du -sk -- "$dir" | cut -f1)" || final=''
-          if [[ "$final" =~ ^[0-9]+$ ]]; then
-            if (( final > peak )); then peak="$final"; fi
-            printf 'NERYX_INVENTORY_GIT_STORE_KIB=%s\n' "$final"
-          fi
-          printf 'NERYX_INVENTORY_GIT_SAMPLED_PEAK_KIB=%s\n' "$peak"
-          if [[ "$status" != 0 || "$exceeded" != 0 || ! "$final" =~ ^[0-9]+$ ]] || (( peak > 65536 )); then
-            echo '::warning::NERYX INVENTORY INCONCLUSIVE - Git acquisition unavailable or outside budget'
-            exit 1
-          fi
-          printf 'CODEBRAIN_INVENTORY_GIT_DIR=%s\n' "$dir" >> "$GITHUB_ENV"
+          timeout --kill-after=3s 60s docker pull --platform linux/amd64 buildpack-deps@sha256:7f1df9258f51f0379175ec1c069f66b5b93b4b86c8a2e796a084cfc689262160
       - name: Install pinned Acorn parser for public diagnosis
         working-directory: eval/genesis-ast
         run: npm ci --ignore-scripts --no-audit --no-fund
@@ -174,6 +129,85 @@ jobs:
           CODEBRAIN_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           CODEBRAIN_PR_MERGE_SHA: ${{ github.sha }}
         run: node eval/tests/codebrain-git-snapshot.mjs
+
+      - name: Verify actual Ruby empty and comment-only input
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {createSandboxParsers} from './.github/scripts/neryx-sandbox.mjs';
+          const p=createSandboxParsers({stage:process.env.CODEBRAIN_SANDBOX_STAGE});
+          assert.deepEqual(p.rubySyntax(''),{parsed:true,line:null});
+          assert.deepEqual(p.rubySyntax(' \n# ordinary\n'),{parsed:true,line:null});
+          assert.deepEqual(p.rubySyntax('def'),{parsed:false,line:1});
+          const left=execFileSync('/usr/bin/docker',['ps','-aq','--filter','name=^/neryx-parser-'],{timeout:10000,maxBuffer:4096});
+          assert.equal(left.toString('utf8').trim(),'');
+          console.log('NERYX_RUBY_EMPTY_AND_COMMENT_ONLY_OK');
+          JS
+      - name: Probe unsigned OCI archive import on the candidate runner
+        env:
+          CODEBRAIN_PR_NUMBER: ${{ github.event.pull_request.number }}
+          CODEBRAIN_PR_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          [[ "$CODEBRAIN_PR_NUMBER" == 97 && "$GITHUB_RUN_ATTEMPT" == 1 ]] || exit 0
+          [[ "$CODEBRAIN_PR_BEFORE" == ff01d685e23d08ef3498849bebfcc9c6a815d8e3 ]] || exit 0
+          root="$(mktemp -d "$RUNNER_TEMP/neryx-oci.XXXXXX")"
+          expected=sha256:b6789a3141721d03a6cda32e7de1a0291678ccd9b8842fadb813186ced6e8a05
+          image_ids() { timeout 8s docker image ls --all --quiet --no-trunc; }
+          ids="$(image_ids)" || { rm -rf "$root"; exit 1; }
+          if grep -Fxq "$expected" <<<"$ids"; then rm -rf "$root"; exit 1; fi
+          cleanup() {
+            local status=$?
+            trap - EXIT
+            if ids="$(image_ids)"; then
+              if grep -Fxq "$expected" <<<"$ids"; then timeout 8s docker image rm "$expected" >/dev/null || status=1; fi
+            else status=1; fi
+            if ids="$(image_ids)"; then
+              if grep -Fxq "$expected" <<<"$ids"; then status=1; fi
+            else status=1; fi
+            rm -rf "$root"
+            exit "$status"
+          }
+          trap cleanup EXIT
+          python3 - "$root/image.tar" <<'PY'
+          import io, tarfile, hashlib, json, pathlib, sys
+          def pack(entries):
+              b=io.BytesIO()
+              with tarfile.open(fileobj=b,mode='w',format=tarfile.USTAR_FORMAT) as tar:
+                  for name,data in sorted(entries.items()):
+                      info=tarfile.TarInfo(name); info.mode=0o400; info.size=len(data)
+                      tar.addfile(info,io.BytesIO(data))
+              return b.getvalue()
+          def wire(x): return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+          def digest(x): return 'sha256:'+hashlib.sha256(x).hexdigest()
+          def desc(t,x): return dict(mediaType=t,size=len(x),digest=digest(x))
+          layer=pack({'fixture-marker.txt':b'Non-executable NERYX storage fixture\n'})
+          config=wire(dict(architecture='amd64',os='linux',config={},rootfs=dict(type='layers',diff_ids=[digest(layer)])))
+          kind='application/vnd.oci.image.manifest.v1+json'
+          manifest=wire(dict(schemaVersion=2,mediaType=kind,config=desc('application/vnd.oci.image.config.v1+json',config),
+                       layers=[desc('application/vnd.oci.image.layer.v1.tar',layer)]))
+          index=wire(dict(schemaVersion=2,mediaType='application/vnd.oci.image.index.v1+json',
+                         manifests=[dict(desc(kind,manifest),platform=dict(os='linux',architecture='amd64'))]))
+          archive=pack({'oci-layout':wire(dict(imageLayoutVersion='1.0.0')),'index.json':index,
+                        **{'blobs/sha256/'+digest(x).split(':')[1]:x for x in [layer,config,manifest]}})
+          assert len(archive)==20480
+          assert digest(archive)=='sha256:b8ea4d2c42f1fc3ddcb1ebbb01d7e320ac017df7164e0cc10e30ac6870298e39'
+          assert digest(manifest)=='sha256:f3faae2da27ea0891b7774b4dbfa087d133036ab92a60b25f39f5b1855dbab76'
+          assert digest(config)=='sha256:b6789a3141721d03a6cda32e7de1a0291678ccd9b8842fadb813186ced6e8a05'
+          pathlib.Path(sys.argv[1]).write_bytes(archive)
+          PY
+          chmod 400 "$root/image.tar"
+          if ! timeout --kill-after=2s 10s docker image load --input "$root/image.tar" >"$root/import.log" 2>&1; then
+            echo '::warning::NERYX OCI IMPORT INCONCLUSIVE - runner importer rejected the bounded fixture'
+            head -c 1024 "$root/import.log"
+            exit 0
+          fi
+          test "$(timeout 8s docker image inspect --format '{{.Id}} {{.Os}} {{.Architecture}}' "$expected")" = "$expected linux amd64"
+          timeout 8s docker image rm "$expected" >/dev/null
+          ids="$(image_ids)"
+          if grep -Fxq "$expected" <<<"$ids"; then exit 1; fi
+          echo "NERYX_OCI_FIXTURE_IMPORTED_CONFIG_ID=$expected"
 
   parser-image-helpers:
     name: Python and YAML parser images (${{ matrix.slot }})

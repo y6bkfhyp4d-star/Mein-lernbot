@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {mkdtempSync,writeFileSync,rmSync,chmodSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {inspectGitSnapshot,snapshotPasses,snapshotOutcome,snapshotMatchesFiles,derivePrHeadInventory,derivePublicPrInventory,assertPrRestInventory} from './codebrain-git-snapshot.mjs';
+import {inspectGitSnapshot,snapshotPasses,snapshotOutcome,snapshotMatchesFiles,derivePrHeadInventory,derivePublicPrInventory,acquirePublicPrInventory,assertPrRestInventory} from './codebrain-git-snapshot.mjs';
 const HEAD='a'.repeat(40), BASE='b'.repeat(40), MERGE='c'.repeat(40);
 function fixture({status='M',path='safe.js',source='const ok = 1;',head=HEAD}={}){
  const calls=[];
@@ -664,5 +664,41 @@ esac
    assert.equal(output.trim(),'NERYX_R13_GIT_OBJECT_ENOSPC');
    console.log(output.trim());
   },{});
+ });
+});
+
+test('container inventory frame refuses bad output and unverified cleanup',async t=>{
+ const repo='y6bkfhyp4d-star/Mein-lernbot', base='b'.repeat(40),head='a'.repeat(40),sha='c'.repeat(40);
+ const raw=Buffer.from(':100644 100755 '+sha+' '+sha+' M\0actual.txt\0');
+ const frame=(body=raw,ids=[base,head],size=body.length)=>Buffer.concat([Buffer.from(
+  ['NERYX-GIT-1',...ids,String(size),''].join('\0')),body]);
+ for(const [name,wire,failed,expected] of [
+  ['verified frame and cleanup',frame(),null,true],
+  ['foreign head',frame(raw,[base,sha]),null,false],
+  ['truncated payload',frame(raw,[base,head],raw.length+1),null,false],
+  ['trailing non-inventory bytes',frame(Buffer.concat([raw,Buffer.from('noise')])),null,false],
+  ['oversized daemon output',Buffer.alloc(131073),null,false],
+  ['invalid UTF-8 bytes',frame(Buffer.concat([raw.subarray(0,-1),Buffer.from([255,0])])),null,false],
+  ['failed fetch',frame(),'run',false],
+  ['failed removal',frame(),'rm',false],
+  ['leftover container',frame(),'leftover',false]
+ ])await t.test(name,()=>{
+  const seen=[];
+  const acquire=()=>acquirePublicPrInventory({repo,base,head,invoke:(args,timeout,maxBytes)=>{
+   seen.push(args[0]);
+   if(args[0]===failed)throw Error('fixture aborted');
+   if(args[0]==='run'){
+    assert.equal(timeout,35000);assert.equal(maxBytes,131072);
+    for(const flag of ['--read-only','--init','--log-driver','--pids-limit','--memory-swap'])assert.ok(args.includes(flag));
+    for(const flag of ['--privileged','--mount','--volume','-v'])assert.ok(!args.includes(flag));
+    assert.deepEqual(args.slice(-4),[base,head,'https://github.com/'+repo+'.git','130000']);
+    return wire;
+   }
+   assert.equal(timeout,10000);assert.equal(maxBytes,4096);
+   return Buffer.from(failed==='leftover'&&args[0]==='ps'?'id\n':'');
+  }});
+  if(expected)assert.deepEqual(acquire().files,[{filename:'actual.txt',status:'modified',sha,beforeSha:sha,beforeMode:'100644',mode:'100755'}]);
+  else assert.throws(acquire,inventoryRejected);
+  assert.deepEqual(seen,['run','rm','ps']);
  });
 });

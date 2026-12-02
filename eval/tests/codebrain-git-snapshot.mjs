@@ -1,6 +1,7 @@
 // Offline verification of the GitHub Actions synthetic merge commit.
 // No GitHub API, no credentials. Never execute inspected source.
 import {execFileSync} from 'node:child_process';
+import {randomUUID} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {inspect,render,gitBlobHash} from '../../.github/scripts/neryx-codebrain.mjs';
 import {createSandboxParsers} from '../../.github/scripts/neryx-sandbox.mjs';
@@ -31,27 +32,109 @@ export function derivePrHeadInventory({base,head,git=run,ancestorOnly=false}={})
   if(!SHA.test(mergeBase))inventoryFailure();
   const raw=git(['diff','--raw','-z','--no-renames','--no-relative','--ignore-submodules=none',
    '--no-ext-diff','--no-textconv','--no-color','--abbrev=40',mergeBase,head,'--'],131072);
-  if(raw.length===0)return Object.freeze({base,head,mergeBase,files:Object.freeze([])});
-  const decoded=raw.toString('utf8');
-  if(!Buffer.from(decoded,'utf8').equals(raw))inventoryFailure();
-  const entries=decoded.split('\0');
-  if(entries.pop()!==''||entries.length===0||entries.length%2||entries.length>2*maxGitTransitions)inventoryFailure();
-  const files=[],seen=new Set(),zero='0'.repeat(40);
-  const regular=mode=>mode==='100644'||mode==='100755';
-  for(let i=0;i<entries.length;i+=2){
-   const path=entries[i+1];
-   const meta=/^:([0-7]{6}) ([0-7]{6}) ([a-f0-9]{40}) ([a-f0-9]{40}) ([AMD])$/.exec(entries[i]);
-   if(!meta||!safeFile(path)||seen.has(path))inventoryFailure();
-   seen.add(path);
-   const [,oldMode,newMode,oldSha,newSha,change]=meta;
-   const before=regular(oldMode)&&oldSha!==zero, after=regular(newMode)&&newSha!==zero;
-   if(change==='A'?!(oldMode==='000000'&&oldSha===zero&&after):
-    change==='D'?!(before&&newMode==='000000'&&newSha===zero):!(before&&after))inventoryFailure();
-   files.push(Object.freeze({filename:path,status:{A:'added',M:'modified',D:'removed'}[change],sha:change==='D'?null:newSha,beforeSha:change==='A'?null:oldSha,
-    beforeMode:change==='A'?null:oldMode,mode:change==='D'?null:newMode}));
-  }
-  return Object.freeze({base,head,mergeBase,files:Object.freeze(files)});
+  return verifyRawGitInventory({base,head,mergeBase,raw});
  }catch{inventoryFailure();}
+}
+function verifyRawGitInventory({base,head,mergeBase,raw}){
+ if(!Buffer.isBuffer(raw)||raw.length>131072)inventoryFailure();
+ if(raw.length===0)return Object.freeze({base,head,mergeBase,files:Object.freeze([])});
+ const decoded=raw.toString('utf8');
+ if(!Buffer.from(decoded,'utf8').equals(raw))inventoryFailure();
+ const entries=decoded.split('\0');
+ if(entries.pop()!==''||entries.length===0||entries.length%2||entries.length>2*maxGitTransitions)inventoryFailure();
+ const files=[],seen=new Set(),zero='0'.repeat(40);
+ const regular=mode=>mode==='100644'||mode==='100755';
+ for(let i=0;i<entries.length;i+=2){
+  const path=entries[i+1];
+  const meta=/^:([0-7]{6}) ([0-7]{6}) ([a-f0-9]{40}) ([a-f0-9]{40}) ([AMD])$/.exec(entries[i]);
+  if(!meta||!safeFile(path)||seen.has(path))inventoryFailure();
+  seen.add(path);
+  const [,oldMode,newMode,oldSha,newSha,change]=meta;
+  const before=regular(oldMode)&&oldSha!==zero, after=regular(newMode)&&newSha!==zero;
+  if(change==='A'?!(oldMode==='000000'&&oldSha===zero&&after):
+   change==='D'?!(before&&newMode==='000000'&&newSha===zero):!(before&&after))inventoryFailure();
+  files.push(Object.freeze({filename:path,status:{A:'added',M:'modified',D:'removed'}[change],sha:change==='D'?null:newSha,beforeSha:change==='A'?null:oldSha,
+   beforeMode:change==='A'?null:oldMode,mode:change==='D'?null:newMode}));
+ }
+ return Object.freeze({base,head,mergeBase,files:Object.freeze(files)});
+}
+const publicGitImage='buildpack-deps@sha256:7f1df9258f51f0379175ec1c069f66b5b93b4b86c8a2e796a084cfc689262160';
+const publicGitRoot='https://github.com/y6bkfhyp4d-star/Mein-lernbot.git';
+const inventoryMagic='NERYX-GIT-1';
+const publicDiffCap=130000;
+// The fixed container exports only authorized event IDs and bounded diff bytes.
+// A successful Docker exit plus cleanup is necessary, never sufficient for REST coverage.
+const publicGitScript=String.raw`
+set -euo pipefail
+export PATH=/usr/bin:/bin LANG=C GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 GIT_NO_LAZY_FETCH=1
+base="$1"
+head="$2"
+repo="$3"
+cap="$4"
+for path in / /tmp /var/tmp /etc /dev /dev/shm /dev/mqueue /run; do
+ [[ ! -w "$path" ]] || exit 21
+done
+[[ -w /scratch ]] && [[ "$(stat -f -c %T /scratch)" == tmpfs ]]
+git init -q --bare --template= /scratch/objects.git
+cd /scratch/objects.git
+SECONDS=0
+for stage in --depth=64 --deepen=64; do
+ left=$((30-SECONDS))
+ (( left >= 1 )) || exit 22
+ timeout --kill-after=3s "$left" git --no-replace-objects -c fetch.fsckObjects=true -c http.followRedirects=false \
+  -c protocol.allow=never -c protocol.https.allow=always fetch -q --no-tags --no-recurse-submodules \
+  --no-write-fetch-head "$stage" --filter=blob:none "$repo" "+$base:refs/neryx/base" "+$head:refs/neryx/head"
+ [[ "$(git --no-replace-objects rev-parse --verify refs/neryx/base^{commit})" == "$base" ]]
+ [[ "$(git --no-replace-objects rev-parse --verify refs/neryx/head^{commit})" == "$head" ]]
+ if git --no-replace-objects merge-base --is-ancestor "$base" "$head"; then
+  (ulimit -f 128; git --no-replace-objects diff --raw -z --no-renames --no-relative --ignore-submodules=none \
+    --no-ext-diff --no-textconv --no-color --abbrev=40 "$base" "$head" -- > /scratch/diff)
+  size="$(wc -c < /scratch/diff)"
+  (( size <= cap )) || exit 24
+  printf 'NERYX-GIT-1\0%s\0%s\0%s\0' "$base" "$head" "$size"
+  cat /scratch/diff
+  exit 0
+ fi
+done
+exit 23
+`;
+function readPublicWire({wire,base,head}){
+ if(!Buffer.isBuffer(wire)||wire.length>131072)inventoryFailure();
+ const prefix=Buffer.from(inventoryMagic+'\0'+base+'\0'+head+'\0');
+ if(!wire.subarray(0,prefix.length).equals(prefix))inventoryFailure();
+ const tail=wire.subarray(prefix.length), zero=tail.indexOf(0);
+ if(zero<1||zero>6)inventoryFailure();
+ const length=tail.subarray(0,zero).toString('utf8');
+ const raw=tail.subarray(zero+1);
+ if(!/^(?:0|[1-9][0-9]{0,5})$/.test(length)||Number(length)!==raw.length||raw.length>publicDiffCap)inventoryFailure();
+ return verifyRawGitInventory({base,head,mergeBase:base,raw});
+}
+function callPublicDocker(args,timeout,maxBuffer){
+ return execFileSync('/usr/bin/docker',args,{encoding:'buffer',timeout,maxBuffer,killSignal:'SIGKILL',
+  stdio:['ignore','pipe','pipe'],env:{PATH:'/usr/bin:/bin',LANG:'C.UTF-8'}});
+}
+export function acquirePublicPrInventory({repo,base,head,invoke=callPublicDocker}={}){
+ if(repo!=='y6bkfhyp4d-star/Mein-lernbot'||typeof base!=='string'||typeof head!=='string'||
+  !SHA.test(base)||!SHA.test(head))inventoryFailure();
+ base=base.toLowerCase();head=head.toLowerCase();
+ const name='neryx-inventory-'+randomUUID();
+ let expected,removed=false,absent=false;
+ try{
+  const args=['run','--name',name,'--pull','never','--platform','linux/amd64','--init','--ipc','none','--network','bridge',
+   '--read-only','--cap-drop','ALL','--security-opt','no-new-privileges:true','--user','65534:65534',
+   '--memory','128m','--memory-swap','128m','--cpus','0.5','--pids-limit','16','--log-driver','none',
+   '--tmpfs','/scratch:rw,noexec,nosuid,nodev,size=64m,uid=65534,gid=65534,mode=0700',
+   '--tmpfs','/dev/mqueue:ro,noexec,nosuid,nodev,size=4k,mode=0555',
+   '--env','HOME=/scratch','--env','TMPDIR=/scratch','--env','XDG_CACHE_HOME=/scratch/cache',
+   '--entrypoint','/bin/bash',publicGitImage,'-c',publicGitScript,'neryx-inventory',base,head,publicGitRoot,String(publicDiffCap)];
+  expected=readPublicWire({wire:invoke(args,35000,131072),base,head});
+ }catch{/* No source, stderr or result escapes a refused acquisition. */}
+ finally{
+  try{removed=Buffer.isBuffer(invoke(['rm','-f',name],10000,4096));}catch{}
+  try{const r=invoke(['ps','-aq','--filter','name=^/'+name+'$'],10000,4096);absent=Buffer.isBuffer(r)&&r.toString('utf8').trim()==='';}catch{}
+ }
+ if(!expected||!removed||!absent)inventoryFailure();
+ return expected;
 }
 export function derivePublicPrInventory({directory,base,head}={}){
  if(typeof directory!=='string'||!directory.startsWith('/')||/[\x00-\x1f]/.test(directory))inventoryFailure();

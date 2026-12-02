@@ -253,44 +253,16 @@ test('helper pilot keeps mount-free runtime controls and commit-bound inputs',()
  assert.doesNotMatch(run,/--mount|--volume|--push/);
 });
 
-test('candidate Git inventory mirror is bounded, detached from checkout config and has no credentials',()=>{
- const steps=workflowStructure(read('.github/workflows/neryx-codebrain-public-smoke.yml')).jobs['codebrain-public-smoke'].steps;
- const before=steps.find(s=>s.name==='Acquire bounded public Git ancestry for the PR 97 inventory pilot');
+test('public Git inventory uses the pinned container, not a host mirror',()=>{
+ const workflow=read('.github/workflows/neryx-codebrain-public-smoke.yml');
+ const steps=workflowStructure(workflow).jobs['codebrain-public-smoke'].steps;
+ const before=steps.find(s=>s.name==='Prepare pinned Git image for PR 97 inventory');
  const live=steps.find(s=>s.run==='node --test eval/tests/codebrain-live-public.test.mjs');
  assert.ok(steps.indexOf(before)<steps.indexOf(live));
- assert.equal(before.env.CODEBRAIN_PR_HEAD_SHA,live.env.CODEBRAIN_PR_HEAD_SHA);
- assert.equal(before.env.CODEBRAIN_PR_BASE_SHA,live.env.CODEBRAIN_PR_BASE_SHA);
- for(const key of ['env -i','init --bare --template=','GIT_CONFIG_NOSYSTEM=1','GIT_CONFIG_GLOBAL=/dev/null',
-  'fetch.fsckObjects=true','http.followRedirects=false','protocol.allow=never','protocol.https.allow=always',
-  '--no-recurse-submodules','--depth=64','--filter=blob:none','timeout --kill-after=3s 30s','ulimit -f 65536']){
-  assert.ok(before.run.includes(key),key);
- }
+ assert.match(before.run,/timeout --kill-after=3s 60s docker pull --platform linux\/amd64 buildpack-deps@sha256:[a-f0-9]{64}/);
+ assert.doesNotMatch(workflow,/CODEBRAIN_INVENTORY_GIT_DIR/);
+ assert.match(read('eval/tests/codebrain-live-public.test.mjs'),/expected=acquirePublicPrInventory\(\{repo,/);
 });
-
-test('R-13 Git acquisition refuses an oversized sample even with a small final store',async t=>{
- const steps=workflowStructure(read('.github/workflows/neryx-codebrain-public-smoke.yml')).jobs['codebrain-public-smoke'].steps;
- const script=steps.find(s=>s.name==='Acquire bounded public Git ancestry for the PR 97 inventory pilot').run;
- for(const overflow of [false,true])await t.test(overflow?'peak exceeds cap':'in-budget positive control',t=>{
-  const root=mkdtempSync(join(tmpdir(),'neryx-git-budget-'));
-  t.after(()=>rmSync(root,{recursive:true,force:true}));
-  const bin=join(root,'bin');
-  mkdirSync(bin);
-  writeFileSync(join(bin,'timeout'),"#!/usr/bin/bash\ntrap 'exit 143' TERM\nsleep 0.4\n",{mode:0o700});
-  writeFileSync(join(bin,'du'),"#!/usr/bin/bash\nif [[ ! -e \"$DU_STATE\" ]]; then touch \"$DU_STATE\"; printf '%s\\t%s\\n' \"$DU_FIRST\" \"$3\"; else printf '188\\t%s\\n' \"$3\"; fi\n",{mode:0o700});
-  const envFile=join(root,'env');
-  const result=spawnSync('/usr/bin/bash',['-c',script],{
-   env:{PATH:bin+':/usr/bin:/bin',LANG:'C.UTF-8',CODEBRAIN_PR_NUMBER:'97',GITHUB_REPOSITORY:'fixture/repo',
-    CODEBRAIN_PR_BASE_SHA:'a'.repeat(40),CODEBRAIN_PR_HEAD_SHA:'b'.repeat(40),RUNNER_TEMP:root,GITHUB_ENV:envFile,
-    DU_STATE:join(root,'state'),DU_FIRST:overflow?'65537':'180'},timeout:4000,maxBuffer:16384,encoding:'utf8'
-  });
-  assert.ifError(result.error);
-  assert.equal(result.status,overflow?1:0,result.stderr);
-  assert.equal(existsSync(envFile),!overflow);
-  assert.match(result.stdout,/NERYX_INVENTORY_GIT_STORE_KIB=188/);
-  assert.ok(result.stdout.includes('NERYX_INVENTORY_GIT_SAMPLED_PEAK_KIB='+(overflow?'65537':'188')));
- });
-});
-
 test('R-13 real timeout forwards cancellation to ordinary Git-style child processes',t=>{
  const root=mkdtempSync(join(tmpdir(),'neryx-process-group-'));
  t.after(()=>rmSync(root,{recursive:true,force:true}));
