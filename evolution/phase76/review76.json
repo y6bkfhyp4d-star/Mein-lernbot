@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 4,
+  "cursor": 9,
   "entities": [
     {
       "checked_at": "2026-12-02T16:37:11+00:00",
@@ -48,7 +48,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q82037"
     },
     {
-      "checked_at": "2026-11-28T09:15:29+00:00",
+      "checked_at": "2026-12-02T22:16:08+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -57,7 +57,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q12725"
     },
     {
-      "checked_at": "2026-11-28T09:15:29+00:00",
+      "checked_at": "2026-12-02T22:16:08+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -66,7 +66,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q11461"
     },
     {
-      "checked_at": "2026-11-28T09:15:29+00:00",
+      "checked_at": "2026-12-02T22:16:08+00:00",
       "classes": [
         "fundamentale Wechselwirkung",
         "physikalisches Phänomen",
@@ -79,7 +79,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q11412"
     },
     {
-      "checked_at": "2026-11-28T09:15:29+00:00",
+      "checked_at": "2026-12-02T22:16:08+00:00",
       "classes": [
         "geografischer Mantel",
         "Geosphäre",
@@ -92,7 +92,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q3230"
     },
     {
-      "checked_at": "2026-11-28T15:11:48+00:00",
+      "checked_at": "2026-12-02T22:16:08+00:00",
       "classes": [
         "anatomical structure class type"
       ],
@@ -1002,13 +1002,6 @@
   ],
   "runs": [
     {
-      "at": "2026-11-25T09:41:58+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
-    {
       "at": "2026-11-25T15:28:08+00:00",
       "checked": 5,
       "error_count": 3,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-02T16:37:11+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-02T22:16:08+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
