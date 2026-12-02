@@ -5,7 +5,7 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 ## Aktueller Stand
 
 - Draft-[PR #97](https://github.com/y6bkfhyp4d-star/Mein-lernbot/pull/97), Basis `8521b8f3a2cd466e236f827446e18e111face056`, maximal 30 geänderte Dateien. Main bleibt unverändert.
-- Aktueller Arbeitscheckpoint: [`217863e229bf0d4fd497ba02f80b2ed59ab480a9`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/217863e229bf0d4fd497ba02f80b2ed59ab480a9), Tree `47e49ca790785f46b7d1e2eb7f2c5db21bef2bcd`. Draft-Startübergabe prüft die Freigabe erneut; der öffentliche REST-Diagnosepfad prüft Einzelantworten. Keine Änderung des manuellen Pfads.
+- Aktueller Arbeitscheckpoint: [`7e9d90ee00f62cf8f0a7ceb576dda85484be544d`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/7e9d90ee00f62cf8f0a7ceb576dda85484be544d), Tree `d00d09cc89fa62dd40720697098b4552f66de19c`. R-09 vergleicht im Kandidatentest REST-Metadaten gegen ein unabhängiges, lokal aus echten Git-Objekten abgeleitetes Inventar. Keine Live-Umschaltung.
 - Vorgänger `571a58a`: zwei GitHub-Runner reproduzieren das Node-Parser-Image; Kandidatenvergleich, positive Seiteneffektkontrollen und R-05-Diagnose bestätigt. Das ist keine unabhängige Freigabe.
 
 ## Hauptziele und Abnahmepunkte
@@ -50,10 +50,12 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 
 | R-17: Freigabe vor Übergabe; R-09: öffentlicher REST-Transport | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `d87865d` | Draft-Vertrag, Sandbox-Tests und öffentlicher REST-Smoke; keine Workflowänderung | `217863e`, lokal geprüft; keine Überschneidung mit PR #103 |
 
+| R-09: Git-Gegeninventar; R-17: Freigabezeitpunkt | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `217863e` | Zwei bestehende Snapshot-Dateien; R-17 Architekturentscheidung | `7e9d90e`, lokal geprüft; kein Überschnitt mit PR #103 |
+
 ## Übergabe der aktuellen Runde
 
-- **Abgeschlossen:** Freigabe-Lebenszyklus im Draft und R-09-Transportvertrag im öffentlichen Diagnosepfad. Messwerte und beobachtete Garantien stehen im Auditregister.
-- **Als Nächstes:** Geschützte Quelle und frische Freigabe am OCI-Start-Piloten verbindlich nachweisen. Nur wenn Verifier, Freigabequelle und Ausführungskontext unabhängig vom Kandidaten bestimmt sind, ein standardattestiertes Image im getrennten Prüfpfad starten. Bei Blockade R-09: Ereignis-Head/Base als unabhängige Erwartung im Kandidatenpfad verankern oder R-13: Ressourcengrenzen. Der manuelle Pfad bleibt eingefroren.
+- **Abgeschlossen:** R-09-Abgleich mit einem echten lokalen Git-Verlauf und simulierten REST-Daten. R-17 legt den Autorisierungszeitpunkt und die Grenzen beim tatsächlichen Docker-Start fest. Laufzeiten, Abnahmekriterien und Prüfpfade stehen im Auditregister.
+- **Als Nächstes:** Für R-17 zunächst die unabhängig geschützte Autorität und einen einmaligen echten Start mit Standardattestierung nachweisen. Keine weiteren Draft-Signaturschemata ohne diese Voraussetzung. R-09 erst an den öffentlichen Kandidatenpfad anschließen, wenn Diff-Basis und begrenzte Beschaffung der vollständigen Historie überprüfbar sind; sonst R-13 (Ressourcengrenzen). Keine Änderung am manuellen Pfad.
 - **Unverändert verbindlich:** Draft-PR, kein Merge, kein Force-Push, keine kostenpflichtigen Dienste, keine Abschwächung von Kontrollen, keine Secrets/Schutzregeln/Produktivabläufe eigenmächtig ändern.
 
 ## Gemeinsame Ursachen und Arbeitsnachweise
@@ -66,4 +68,6 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 
 **Erprobte Arbeitsweise:** Gleiche Verträge über eine parametrisierte Matrix prüfen. Hier deckt eine gemeinsame Testlogik die Freigabe- und Signaturfälle für alle drei Parser ab. Zuerst die gezielte Regression, danach die nötigen Vertragssuiten und vollständige Integration am exakten Head. Vorhandene Nachweise nur erneut anführen, wenn die betreffende Komponente, Eingabe und Ausführungsumgebung nachweislich noch gelten; nie alte CI als neuen Lauf ausgeben. Aufwand bei größeren Paketen mit Umfang, echten Laufzeiten soweit gemessen, gewonnenen Garantien und Blockaden notieren. Wiederkehrend automatisierbar sind read-only Head-, Diff- und CI-Abgleich sowie deterministische Vertragstests. Bei unverändertem Fehler ohne neue Hypothese keine Wiederholungsschleife.
 
-Aktuelles Beispiel: Gezielte Verträge vor der gesamten lokalen Suite testen. Für kritische neue Entscheidungen einen passenden Mutationstest in einer temporären Kopie ausführen, sofern er überprüfbar neue Aussagekraft bringt; keine unveränderte Prüfung ohne Anlass wiederholen. Benannte Teiltests isolieren das Ergebnis. Messwerte und Einschränkungen stehen im Auditregister, nicht doppelt hier.
+**Gezielte Mutationstests:** Je Mutation Sicherheitsanforderung, genau eine temporäre Änderung, erwarteten benannten Fehler und unveränderte Kontrollfälle festlegen. Zuerst normal grün, dann isoliert mutieren, Ergebnis prüfen und Änderung verwerfen. Pro kleinem Patch nur die risikorelevante Auswahl. An Meilensteinen (erste geschützte Aktivierung, Änderung der Vertrauensgrenze, erneutes unabhängiges Audit) breiter prüfen; keine Mutanten in PR- oder Produktionsdateien veröffentlichen.
+
+**Abfragebudget:** Einen vollständigen Check-Runs-Abruf pro relevantem Prüfzeitpunkt und Commit bevorzugen. Nur Logs entscheidender Jobs nachladen. Belege nur für identische SHA, Eingaben und Umgebung wiederverwenden. Vor Schreibzugriffen Branch-Stand und Überschneidungen weiterhin frisch prüfen. Aktuelle Freigabe, Ablauf und Widerruf niemals aus Evidence-Cache ableiten. Aufwand und Aussagekraft nur im Auditregister erfassen.
