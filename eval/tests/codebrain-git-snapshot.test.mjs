@@ -501,6 +501,8 @@ test('R-13 real Docker Git storage boundary',{skip:process.env.CODEBRAIN_DOCKER_
     '--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges:true','--user','65534:65534',
     '--memory','64m','--memory-swap','64m','--cpus','0.5','--pids-limit','16',
     '--tmpfs','/scratch:rw,noexec,nosuid,nodev,size=2m,uid=65534,gid=65534,mode=0700',
+    // Docker may retain its default POSIX message-queue mount with IPC none.
+    '--tmpfs','/dev/mqueue:ro,noexec,nosuid,nodev,size=4k,mode=0555',
     '--env','HOME=/scratch','--env','TMPDIR=/scratch','--env','XDG_CACHE_HOME=/scratch/cache',
     '--entrypoint','/usr/local/bin/node',image,'-e',source]).trim();
    assert.match(id,/^[a-f0-9]{64}$/);
@@ -528,10 +530,10 @@ const [quota,period]=cgroup('cpu.max').split(/ +/).map(Number);
 assert.equal(quota/period,0.5);
 for(const parent of ['/','/tmp','/var/tmp','/etc','/dev','/dev/shm','/dev/mqueue','/run','/proc','/sys']){
  const path=(parent==='/'?'':parent)+'/neryx-storage-probe';
- assert.throws(()=>fs.writeFileSync(path,'',{flag:'wx'}),err=>['EACCES','EROFS','ENOENT','EPERM','ENXIO'].includes(err.code));
+ assert.throws(()=>fs.writeFileSync(path,'',{flag:'wx'}),err=>['EACCES','EROFS','ENOENT','EPERM','ENXIO'].includes(err.code),path);
 }
 for(const path of ['/etc/hosts','/etc/hostname','/etc/resolv.conf']){
- assert.throws(()=>fs.accessSync(path,fs.constants.W_OK),err=>['EACCES','EROFS','ENOENT','EPERM'].includes(err.code));
+ assert.throws(()=>fs.accessSync(path,fs.constants.W_OK),err=>['EACCES','EROFS','ENOENT','EPERM'].includes(err.code),path);
 }
 const gitAvailable=fs.existsSync('/usr/bin/git');
 if(gitAvailable)execFileSync('/usr/bin/git',['init','--bare','--template=','-q',root+'/repo'],{
@@ -550,8 +552,11 @@ process.stdout.write(JSON.stringify({tmpfsBytes:mount.bsize*mount.blocks,enospc:
    assert.equal(cfg.ReadonlyRootfs,true);
    assert.equal(cfg.IpcMode,'none');
    assert.equal(cfg.NetworkMode,'none');
-   assert.deepEqual(Object.keys(cfg.Tmpfs),['/scratch']);
-   assert.ok(mounts.every(mount=>mount.Type==='tmpfs'&&mount.Destination==='/scratch'));
+   assert.deepEqual(Object.keys(cfg.Tmpfs).sort(),['/dev/mqueue','/scratch']);
+   assert.ok(cfg.Tmpfs['/scratch'].split(',').includes('rw'));
+   assert.ok(cfg.Tmpfs['/dev/mqueue'].split(',').includes('ro'));
+   assert.ok(mounts.every(mount=>mount.Type==='tmpfs'&&
+    (mount.Destination==='/scratch'||(mount.Destination==='/dev/mqueue'&&!mount.RW))));
    const result=JSON.parse(docker(['start','-a',id]));
    assert.equal(result.tmpfsBytes,2*1024*1024);
    assert.equal(result.enospc,true);
