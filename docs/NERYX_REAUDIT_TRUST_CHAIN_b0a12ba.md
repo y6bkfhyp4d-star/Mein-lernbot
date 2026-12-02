@@ -57,3 +57,7 @@ Prüft getrennt und berichtet pro Übergang: Quellfundstelle, Beleg, nicht gepr�
 | [eval/tests/codebrain-sandbox.test.mjs](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/b0a12ba981c4066c04deb7a17788cc8402b36810/eval/tests/codebrain-sandbox.test.mjs) | `edac9cbac12340a33461f956b6584a3155717b8d` | 20065 |
 | [eval/tests/codebrain-workflow-security.test.mjs](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/b0a12ba981c4066c04deb7a17788cc8402b36810/eval/tests/codebrain-workflow-security.test.mjs) | `d1063bf1da4bcea306098ff2f40548bac440837c` | 14367 |
 | [eval/tests/codebrain.test.mjs](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/b0a12ba981c4066c04deb7a17788cc8402b36810/eval/tests/codebrain.test.mjs) | `0bba46759687a8a4077ea615637da14d70ad0e65` | 34434 |
+
+## CI-Nachtrag am exakten Head
+
+Alle vier neuen signierten Fixture-Tests stehen als bestanden im [AST-Lauf](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46966025655). Der tatsächliche Docker-Launcher-Schritt im selben Lauf ist erfolgreich, aber nicht mit dem neuen Startdeskriptor verdrahtet. Die getrennten Node-, Python- und YAML-Kandidaten-Image-Vergleiche sowie der [Offline-Snapshot](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46966025751) sind ebenfalls grün. Diese Tests bestätigen Kandidaten- und Prototypverhalten, keine unabhängige Freigabe und keinen authentifizierten Startpfad.
