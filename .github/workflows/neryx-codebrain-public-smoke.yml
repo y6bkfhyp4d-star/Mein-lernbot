@@ -151,6 +151,10 @@ jobs:
           cp -R eval/genesis-ast/node_modules/acorn "$stage/node_modules/"
           chmod -R a+rX "$stage"
           printf 'CODEBRAIN_SANDBOX_STAGE=%s\n' "$stage" >> "$GITHUB_ENV"
+      - name: Prove Git storage boundary with real Docker (candidate only)
+        env:
+          CODEBRAIN_DOCKER_STORAGE_PROBE: '1'
+        run: node --test --test-name-pattern='R-13 real Docker Git storage boundary' eval/tests/codebrain-git-snapshot.test.mjs
       - name: Inspect local PR merge snapshot without any GitHub API
         env:
           CODEBRAIN_PR_NUMBER: ${{ github.event.pull_request.number }}

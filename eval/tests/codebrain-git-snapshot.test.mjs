@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createHash} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
+import {setTimeout as delay} from 'node:timers/promises';
 import {execFileSync} from 'node:child_process';
 import {mkdtempSync,writeFileSync,rmSync,chmodSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -484,4 +485,102 @@ test('R-09 shallow candidate mirror can prove only an observed base ancestry',t=
  assert.equal(expected.files[0].filename,'head.txt');
  assert.throws(()=>derivePrHeadInventory({base:grandparent,head,git:mirror,ancestorOnly:true}),inventoryRejected);
  assert.throws(()=>derivePrHeadInventory({base:head,head:base,git:mirror,ancestorOnly:true}),inventoryRejected);
+});
+
+test('R-13 real Docker Git storage boundary',{skip:process.env.CODEBRAIN_DOCKER_STORAGE_PROBE!=='1',timeout:45000},async t=>{
+ // Same already-pulled image as the snapshot. No GitHub network, host mounts or dependency install.
+ const image='node@sha256:12f54cafa58d0e96554ae05871e29663ff7241836377dc9a7916449b8adb062c';
+ const docker=(args,timeout=5000)=>execFileSync('/usr/bin/docker',args,{
+  timeout,killSignal:'SIGKILL',maxBuffer:16384,encoding:'utf8',stdio:['ignore','pipe','pipe'],
+  env:{PATH:'/usr/bin:/bin',LANG:'C.UTF-8'}
+ });
+ const run=async(source,check)=>{
+  const name='neryx-r13-'+randomUUID();
+  try{
+   const id=docker(['create','--name',name,'--pull','never','--platform','linux/amd64','--init','--ipc','none',
+    '--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges:true','--user','65534:65534',
+    '--memory','64m','--memory-swap','64m','--cpus','0.5','--pids-limit','16',
+    '--tmpfs','/scratch:rw,noexec,nosuid,nodev,size=2m,uid=65534,gid=65534,mode=0700',
+    '--env','HOME=/scratch','--env','TMPDIR=/scratch','--env','XDG_CACHE_HOME=/scratch/cache',
+    '--entrypoint','/usr/local/bin/node',image,'-e',source]).trim();
+   assert.match(id,/^[a-f0-9]{64}$/);
+   await check(id);
+  }finally{
+   let removed,remaining;
+   try{removed=docker(['rm','-f',name],10000);}catch{}
+   try{remaining=docker(['ps','-aq','--filter','name=^/'+name+'$'],10000);}catch{}
+   assert.equal(typeof removed,'string','forced cleanup must succeed');
+   assert.equal(remaining?.trim(),'','cleanup verification must find no container');
+  }
+ };
+ await t.test('kernel refuses cumulative writes outside and beyond the assigned storage',async()=>{
+  const source=`
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const {execFileSync}=require('node:child_process');
+const root='/scratch', mount=fs.statfsSync(root);
+assert.equal(mount.type,0x01021994);
+assert.equal(mount.bsize*mount.blocks,2*1024*1024);
+const cgroup=name=>fs.readFileSync('/sys/fs/cgroup/'+name,'utf8').trim();
+assert.equal(cgroup('memory.max'),'67108864');
+assert.equal(cgroup('memory.swap.max'),'0');
+assert.equal(cgroup('pids.max'),'16');
+const [quota,period]=cgroup('cpu.max').split(/ +/).map(Number);
+assert.equal(quota/period,0.5);
+for(const parent of ['/','/tmp','/var/tmp','/etc','/dev','/dev/shm','/dev/mqueue','/run','/proc','/sys']){
+ const path=(parent==='/'?'':parent)+'/neryx-storage-probe';
+ assert.throws(()=>fs.writeFileSync(path,'',{flag:'wx'}),err=>['EACCES','EROFS','ENOENT','EPERM','ENXIO'].includes(err.code));
+}
+for(const path of ['/etc/hosts','/etc/hostname','/etc/resolv.conf']){
+ assert.throws(()=>fs.accessSync(path,fs.constants.W_OK),err=>['EACCES','EROFS','ENOENT','EPERM'].includes(err.code));
+}
+const gitAvailable=fs.existsSync('/usr/bin/git');
+if(gitAvailable)execFileSync('/usr/bin/git',['init','--bare','--template=','-q',root+'/repo'],{
+ timeout:1500,maxBuffer:4096,stdio:['ignore','pipe','pipe'],
+ env:{PATH:'/usr/bin:/bin',HOME:root,TMPDIR:root,GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null'}
+});
+const half=Buffer.alloc(1280*1024,65);
+fs.writeFileSync(root+'/first',half);
+assert.throws(()=>fs.writeFileSync(root+'/second',half),{code:'ENOSPC'});
+assert.equal(fs.statSync(root+'/first').size,half.length);
+process.stdout.write(JSON.stringify({tmpfsBytes:mount.bsize*mount.blocks,enospc:true,gitAvailable}));
+`;
+  await run(source,id=>{
+   const cfg=JSON.parse(docker(['inspect','--format','{{json .HostConfig}}',id]));
+   const mounts=JSON.parse(docker(['inspect','--format','{{json .Mounts}}',id]));
+   assert.equal(cfg.ReadonlyRootfs,true);
+   assert.equal(cfg.IpcMode,'none');
+   assert.equal(cfg.NetworkMode,'none');
+   assert.deepEqual(Object.keys(cfg.Tmpfs),['/scratch']);
+   assert.ok(mounts.every(mount=>mount.Type==='tmpfs'&&mount.Destination==='/scratch'));
+   const result=JSON.parse(docker(['start','-a',id]));
+   assert.equal(result.tmpfsBytes,2*1024*1024);
+   assert.equal(result.enospc,true);
+   assert.equal(typeof result.gitAvailable,'boolean');
+   console.log('NERYX_R13_TMPFS '+JSON.stringify(result));
+  });
+ });
+ await t.test('memory cgroup rejects a bounded over-allocation',async()=>{
+  const source="const blocks=[];for(let i=0;i<32;i++)blocks.push(Buffer.alloc(4*1024*1024,7));process.exit(0);";
+  await run(source,id=>{
+   docker(['start',id]);
+   assert.equal(docker(['wait',id]).trim(),'137');
+   assert.equal(docker(['inspect','--format','{{.State.OOMKilled}}',id]).trim(),'true');
+   console.log('NERYX_R13_CGROUP_OOM_CONFIRMED');
+  });
+ });
+ await t.test('timed-out client is followed by daemon cleanup of a running parent and child',async()=>{
+  const source="const p=require('node:child_process').spawn('/bin/sleep',['30'],{stdio:'ignore'});p.once('spawn',()=>console.log('child-ready'));setInterval(()=>{},1000);";
+  await run(source,async id=>{
+   docker(['start',id]);
+   let ready=false;
+   for(let i=0;i<20&&!ready;i++){
+    ready=docker(['logs',id]).trim()==='child-ready';
+    if(!ready)await delay(50);
+   }
+   assert.equal(ready,true);
+   assert.throws(()=>docker(['wait',id],400),{code:'ETIMEDOUT'});
+   assert.equal(docker(['inspect','--format','{{.State.Running}}',id]).trim(),'true');
+  });
+  console.log('NERYX_R13_TIMED_OUT_CONTAINER_REMOVED_AND_ABSENT');
+ });
 });

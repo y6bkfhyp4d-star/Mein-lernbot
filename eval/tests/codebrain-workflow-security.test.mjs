@@ -321,3 +321,11 @@ test('R-13 real timeout forwards cancellation to ordinary Git-style child proces
  assert.ifError(result.error);
  assert.equal(result.status,0,result.stderr);
 });
+
+test('real storage quota probe stays in the already isolated snapshot job',()=>{
+ const jobs=workflowStructure(read('.github/workflows/neryx-codebrain-public-smoke.yml')).jobs;
+ const step=jobs['codebrain-snapshot-smoke'].steps.find(step=>step.name==='Prove Git storage boundary with real Docker (candidate only)');
+ assert.deepEqual(step.env,{CODEBRAIN_DOCKER_STORAGE_PROBE:'1'});
+ assert.equal(step.run,"node --test --test-name-pattern='R-13 real Docker Git storage boundary' eval/tests/codebrain-git-snapshot.test.mjs");
+ assert.ok(!jobs['codebrain-public-smoke'].steps.some(step=>step.env?.CODEBRAIN_DOCKER_STORAGE_PROBE));
+});
