@@ -41,7 +41,7 @@ export const astWorkerDefault=(path,source)=>{
 };
 const labels={JS001:'Dynamische Ausführung',JS002:'Dynamische Kompilierung',JS003:'HTML-Zuweisung',JS004:'Speicherlöschung',JS005:'document.write',JS006:'Mögliche doppelte Funktion',SEC001:'Möglicher privater Schlüssel'};
 
-export async function inspect({repo,number,token,request=fetch,analyze=analyzeSource,ast=null,anonymous=false,pythonSyntax=pythonSyntaxDefault,yamlSyntax=yamlSyntaxDefault,rubySyntax=null,jsonSyntax=source=>{try{JSON.parse(source);return {parsed:true,line:null};}catch(e){if(!(e instanceof SyntaxError))throw e;return {parsed:false,line:1};}}}){
+export async function inspect({repo,number,token,request=fetch,analyze=analyzeSource,ast=null,anonymous=false,pythonSyntax=pythonSyntaxDefault,yamlSyntax=yamlSyntaxDefault,rubySyntax=null,jsonSyntax=source=>{try{JSON.parse(source.replace(/^\uFEFF/,''));return {parsed:true,line:null};}catch(e){if(!(e instanceof SyntaxError))throw e;return {parsed:false,line:1};}}}){
  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!Number.isInteger(number)||number<1||number>1000000||(!anonymous&&!token))throw Error('Ungültiger Auftrag');
  const base='https://api.github.com/repos/'+repo;
  const get=async path=>{
