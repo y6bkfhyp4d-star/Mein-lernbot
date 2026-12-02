@@ -210,7 +210,7 @@ function sandboxFailure(reason){
  return error;
 }
 export const sandboxErrorReason=error=>sandboxFailures.get(error);
-export function createSandboxParsers({stage,invoke=docker}){
+export function createSandboxParsers({stage,invoke=docker,remainingRunMs}){
  // This baseline detects later changes; trust in initial bytes comes from stage creation.
  const {root,fingerprint}=inspectSandboxStage(stage,true);
  function parse(language,source,path){
@@ -227,9 +227,12 @@ export function createSandboxParsers({stage,invoke=docker}){
   let data,reason='sandbox-stage-invalid',attempted=false,cleanupFailed=false;
   try{
    if(inspectSandboxStage(root,true).fingerprint!==fingerprint)throw Error('Invalid sandbox stage');
-   attempted=true;
    reason='sandbox-run-failed';
-   const raw=invoke(args,input,15000,language==='js'?131072:4096);
+   const available=remainingRunMs===undefined?15000:remainingRunMs();
+   if(!Number.isSafeInteger(available)||available<1)throw Error('No sandbox run budget');
+   attempted=true;
+   // Only the run uses the caller's remaining budget. Cleanup keeps its independent limits.
+   const raw=invoke(args,input,Math.min(15000,available),language==='js'?131072:4096);
    reason='sandbox-result-invalid';
    data=JSON.parse(raw.toString('utf8'));
    if(language==='js'){

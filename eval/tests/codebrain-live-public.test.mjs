@@ -18,7 +18,7 @@ const notCorroborated=()=>{throw Error('PR REST inventory cannot be corroborated
 class PublicBudgetError extends Error{
  constructor(kind){super('Public scan resource budget exceeded: '+kind);this.kind=kind;}
 }
-function publicScanBudget({now=()=>performance.now(),ms=60_000,byteLimit=6*1024*1024,requestLimit=34}={}){
+function publicScanBudget({now=()=>performance.now(),ms=60_000,byteLimit=6*1024*1024,requestLimit=34,waitFor=delay}={}){
  const expires=now()+ms;
  let bytes=0,requests=0,failure;
  const stop=kind=>{failure??=new PublicBudgetError(kind);throw failure;};
@@ -43,7 +43,8 @@ function publicScanBudget({now=()=>performance.now(),ms=60_000,byteLimit=6*1024*
   },
   async sleep(wait){
    if(wait>=remaining())stop('deadline');
-   await delay(wait);
+   if(requests>=requestLimit)stop('requests');
+   await waitFor(wait);
    remaining();
   },
   stats:()=>({bytes,requests})
@@ -229,6 +230,25 @@ test('R-13 public candidate budgets cannot become successful scan results',async
  });
 });
 
+test('R-13 discarded HTTP responses release their bodies and retries use the same cap',async t=>{
+ const repo='fixture/snapshot',number=97,url='https://api.github.com/repos/'+repo+'/pulls/97';
+ for(const requestLimit of [1,2])await t.test(requestLimit===1?'retry is refused at the request cap':'retry counts but cancelled bodies are not decoded',async()=>{
+  let called=0,cancelled=0,slept=0;
+  const budget=publicScanBudget({now:()=>slept,ms:2000,requestLimit,waitFor:async ms=>{slept+=ms;}});
+  const request=publicRequest({repo,number,budget,fetchResponse:async()=>{
+   called++;
+   const body=new ReadableStream({cancel(){cancelled++;}});
+   return called===1?new Response(body,{status:429,headers:{'retry-after':'1'}}):new Response(body,{status:503});
+  }});
+  if(requestLimit===1)await assert.rejects(request(url,{headers:{}}),{message:'Public scan resource budget exceeded: requests'});
+  else assert.equal((await request(url,{headers:{}})).status,503);
+  assert.equal(called,requestLimit);
+  assert.equal(cancelled,requestLimit);
+  assert.equal(slept,requestLimit===1?0:1000);
+  assert.deepEqual(budget.stats(),{bytes:0,requests:requestLimit});
+ });
+});
+
 test('anonymously inspect triggering public PR via GitHub REST API', {skip:process.env.CODEBRAIN_LIVE_PUBLIC!=='1'}, async(t)=>{
  const repo=process.env.GITHUB_REPOSITORY;
  const number=Number(process.env.CODEBRAIN_PR_NUMBER);
@@ -255,7 +275,7 @@ test('anonymously inspect triggering public PR via GitHub REST API', {skip:proce
   if(response.status===403||response.status===429)denial=githubRateLimitDiagnostic(response);
   return response;
  };
- const parsers=createSandboxParsers({stage:process.env.CODEBRAIN_SANDBOX_STAGE});
+ const parsers=createSandboxParsers({stage:process.env.CODEBRAIN_SANDBOX_STAGE,remainingRunMs:budget?.remaining});
  let result;
  try{
   result=await inspect({repo,number,anonymous:true,request,...parsers});

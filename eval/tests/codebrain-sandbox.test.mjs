@@ -411,3 +411,33 @@ for(const profile of profiles)test('image authorization handoff: '+profile,async
  ];
  for(const [name,check] of scenarios)await t.test(name,()=>check(handoffFixture(profile)));
 });
+
+test('R-13 candidate deadline shortens Docker run without reducing cleanup',async t=>{
+ const stage=stageFor(t);
+ for(const [name,remainingRunMs,timeouts] of [
+  ['manual default keeps the same run and cleanup timeouts',undefined,[15000,10000,10000]],
+  ['positive remaining budget shortens only the run',()=>250,[250,10000,10000]],
+  ['zero remaining budget never invokes Docker',()=>0,[]],
+  ['caller cannot extend the existing cap',()=>30000,[15000,10000,10000]]
+ ])await t.test(name,()=>{
+  const calls=[];
+  const parsers=createSandboxParsers({stage,remainingRunMs,invoke:(args,input,timeout)=>{
+   calls.push([args[0],timeout]);
+   if(args[0]==='run')return Buffer.from('{"parsed":true,"line":null}');
+   return Buffer.from('');
+  }});
+  if(timeouts.length)assert.deepEqual(parsers.jsonSyntax('{}'),{parsed:true,line:null});
+  else assert.throws(()=>parsers.jsonSyntax('{}'));
+  assert.deepEqual(calls,timeouts.map((time,i)=>[['run','rm','ps'][i],time]));
+ });
+ await t.test('short run failure still performs both cleanup operations',()=>{
+  const calls=[];
+  const parsers=createSandboxParsers({stage,remainingRunMs:()=>1,invoke:(args,input,timeout)=>{
+   calls.push([args[0],timeout]);
+   if(args[0]==='run')throw Error('fixture short run timeout');
+   return Buffer.from('');
+  }});
+  assert.throws(()=>parsers.jsonSyntax('{}'));
+  assert.deepEqual(calls,[['run',1],['rm',10000],['ps',10000]]);
+ });
+});

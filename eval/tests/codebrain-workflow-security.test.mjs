@@ -208,7 +208,7 @@ test('public live probe requires sandbox adapters before inspecting external blo
  assert.match(steps[i-1].run,/CODEBRAIN_SANDBOX_STAGE/);
  assert.match(steps[i-1].run,/docker pull --platform linux\/amd64/);
  const live=read('eval/tests/codebrain-live-public.test.mjs');
- assert.match(live,/createSandboxParsers\(\{stage:process.env.CODEBRAIN_SANDBOX_STAGE\}\)/);
+ assert.match(live,/createSandboxParsers\(\{stage:process.env.CODEBRAIN_SANDBOX_STAGE,remainingRunMs:budget\?\.remaining\}\)/);
  assert.match(live,/anonymous:true,request,\.\.\.parsers/);
  assert.doesNotMatch(live,/astWorkerDefault|pythonSyntaxDefault|yamlSyntaxDefault/);
 });
@@ -289,4 +289,35 @@ test('R-13 Git acquisition refuses an oversized sample even with a small final s
   assert.match(result.stdout,/NERYX_INVENTORY_GIT_STORE_KIB=188/);
   assert.ok(result.stdout.includes('NERYX_INVENTORY_GIT_SAMPLED_PEAK_KIB='+(overflow?'65537':'188')));
  });
+});
+
+test('R-13 real timeout forwards cancellation to ordinary Git-style child processes',t=>{
+ const root=mkdtempSync(join(tmpdir(),'neryx-process-group-'));
+ t.after(()=>rmSync(root,{recursive:true,force:true}));
+ const leader=[
+  'trap \'wait "$child" || true; touch "$ROOT/leader-stopped"; exit 143\' TERM',
+  '/usr/bin/bash -c "$WORKER" &',
+  'child=$!',
+  'wait "$child"'
+ ].join('\n');
+ const worker=[
+  'trap \'touch "$ROOT/worker-stopped"; exit 0\' TERM',
+  'touch "$ROOT/ready"',
+  'while true; do sleep 0.1; done'
+ ].join('\n');
+ const launcher=[
+  '/usr/bin/timeout --kill-after=0.5s 3s /usr/bin/bash -c "$LEADER" &',
+  'supervisor=$!',
+  'for ((i=0;i<100;i++)); do [[ -f "$ROOT/ready" ]] && break; sleep 0.01; done',
+  'if [[ ! -f "$ROOT/ready" ]]; then kill -TERM "$supervisor" 2>/dev/null || true; wait "$supervisor"; exit 41; fi',
+  'kill -TERM "$supervisor" || exit 42',
+  'status=0; wait "$supervisor" || status=$?',
+  '[[ "$status" != 0 && -f "$ROOT/worker-stopped" && -f "$ROOT/leader-stopped" ]]'
+ ].join('\n');
+ const result=spawnSync('/usr/bin/bash',['-c',launcher],{
+  env:{PATH:'/usr/bin:/bin',LANG:'C',ROOT:root,LEADER:leader,WORKER:worker},
+  timeout:5000,maxBuffer:16384,encoding:'utf8'
+ });
+ assert.ifError(result.error);
+ assert.equal(result.status,0,result.stderr);
 });
