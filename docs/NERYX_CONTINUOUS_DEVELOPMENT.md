@@ -5,7 +5,7 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 ## Aktueller Stand
 
 - Draft-[PR #97](https://github.com/y6bkfhyp4d-star/Mein-lernbot/pull/97), Basis `8521b8f3a2cd466e236f827446e18e111face056`, maximal 30 geänderte Dateien. Main bleibt unverändert.
-- Aktueller Arbeitscheckpoint: [`7e9d90ee00f62cf8f0a7ceb576dda85484be544d`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/7e9d90ee00f62cf8f0a7ceb576dda85484be544d), Tree `d00d09cc89fa62dd40720697098b4552f66de19c`. R-09 vergleicht im Kandidatentest REST-Metadaten gegen ein unabhängiges, lokal aus echten Git-Objekten abgeleitetes Inventar. Keine Live-Umschaltung.
+- Aktueller Arbeitscheckpoint: [`292a9eefe8015e6121f0aca8fa27bcf9f212b45c`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/292a9eefe8015e6121f0aca8fa27bcf9f212b45c), Tree `c0ccbc7d69fe21c3de939a24ada1b37094f528ec`. Gemeinsame R-05/R-09-Sonderfälle mit echten Git-Objekten; keine Live-Umschaltung.
 - Vorgänger `571a58a`: zwei GitHub-Runner reproduzieren das Node-Parser-Image; Kandidatenvergleich, positive Seiteneffektkontrollen und R-05-Diagnose bestätigt. Das ist keine unabhängige Freigabe.
 
 ## Hauptziele und Abnahmepunkte
@@ -52,10 +52,12 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 
 | R-09: Git-Gegeninventar; R-17: Freigabezeitpunkt | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `217863e` | Zwei bestehende Snapshot-Dateien; R-17 Architekturentscheidung | `7e9d90e`, lokal geprüft; kein Überschnitt mit PR #103 |
 
+| R-05/R-09: Inventar-Sonderfälle; R-17: geschützter Pilot | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `7e9d90e` | Zwei bestehende Snapshot-Dateien, R-17 Read-only-Abgleich | `292a9ee`, lokal geprüft; PR #103 unverändert |
+
 ## Übergabe der aktuellen Runde
 
-- **Abgeschlossen:** R-09-Abgleich mit einem echten lokalen Git-Verlauf und simulierten REST-Daten. R-17 legt den Autorisierungszeitpunkt und die Grenzen beim tatsächlichen Docker-Start fest. Laufzeiten, Abnahmekriterien und Prüfpfade stehen im Auditregister.
-- **Als Nächstes:** Für R-17 zunächst die unabhängig geschützte Autorität und einen einmaligen echten Start mit Standardattestierung nachweisen. Keine weiteren Draft-Signaturschemata ohne diese Voraussetzung. R-09 erst an den öffentlichen Kandidatenpfad anschließen, wenn Diff-Basis und begrenzte Beschaffung der vollständigen Historie überprüfbar sind; sonst R-13 (Ressourcengrenzen). Keine Änderung am manuellen Pfad.
+- **Abgeschlossen:** Gültig-leer, Löschidentität, exakte Umbenennungen und Repo-Grenzfälle im gemeinsamen R-05/R-09-Testaufbau. Keine Änderung des Gates. R-17: sichtbare Regeln und fehlende Pilotvoraussetzungen abgeglichen.
+- **Als Nächstes:** R-09-Gegenprüfung zunächst für einen nachgewiesen vergleichbaren, ressourcenbegrenzten öffentlichen Kandidatenlauf integrieren; reale REST-Zeilen mit Löschung/Rename prüfen. Separat nur nach geschützter Autorität einen standardattestierten Node-Start belegen. Falls Voraussetzungen fehlen: R-13 Ressourcengrenzen. Kein weiterer synthetischer Freigabeprototyp, kein manueller Wechsel.
 - **Unverändert verbindlich:** Draft-PR, kein Merge, kein Force-Push, keine kostenpflichtigen Dienste, keine Abschwächung von Kontrollen, keine Secrets/Schutzregeln/Produktivabläufe eigenmächtig ändern.
 
 ## Gemeinsame Ursachen und Arbeitsnachweise
@@ -71,3 +73,5 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 **Gezielte Mutationstests:** Je Mutation Sicherheitsanforderung, genau eine temporäre Änderung, erwarteten benannten Fehler und unveränderte Kontrollfälle festlegen. Zuerst normal grün, dann isoliert mutieren, Ergebnis prüfen und Änderung verwerfen. Pro kleinem Patch nur die risikorelevante Auswahl. An Meilensteinen (erste geschützte Aktivierung, Änderung der Vertrauensgrenze, erneutes unabhängiges Audit) breiter prüfen; keine Mutanten in PR- oder Produktionsdateien veröffentlichen.
 
 **Abfragebudget:** Einen vollständigen Check-Runs-Abruf pro relevantem Prüfzeitpunkt und Commit bevorzugen. Nur Logs entscheidender Jobs nachladen. Belege nur für identische SHA, Eingaben und Umgebung wiederverwenden. Vor Schreibzugriffen Branch-Stand und Überschneidungen weiterhin frisch prüfen. Aktuelle Freigabe, Ablauf und Widerruf niemals aus Evidence-Cache ableiten. Aufwand und Aussagekraft nur im Auditregister erfassen.
+
+**Gemeinsame Sonderfälle:** Die temporäre Git-Historie für R-05/R-09 wiederverwenden, wenn unterschiedliche Befunde dieselbe Inventargrenze betreffen. Nur neue oder noch nicht integrierte Risiken ergänzen. Beim Start einer realen Integration vorhandene CI-Belege nur für identischen Scope nutzen, aktuelle PR-Identität und Freigabe frisch prüfen. Vergleiche CI-Kosten über bestehende Jobs, keine zusätzliche Matrix ohne konkrete Abnahmefrage.
