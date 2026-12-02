@@ -65,7 +65,7 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 ## Übergabe der aktuellen Runde
 
 - **Abgeschlossen:** Harter Ressourcenversuch in echtem Docker im Kandidatenpfad; Oberfläche des öffentlichen Live-Fetch unverändert. R-17: Aktueller Lab-Ref, nicht vorhandener Signer-Workflow und nicht nachgewiesene Freigabe-/Environment-Trennung im Auditregister.
-- **Als Nächstes:** R-13 nur in einem neuen bounded Fetch-Pilot integrieren, wenn das vorhandene Image und ein begrenzter Ausgabe-/Netzpfad nachweisbar geeignet sind. Andernfalls nächster sicherheitsrelevanter offener Befund, etwa R-15. R-17 wartet auf konkreten Signer, unabhängige Freigabe, geprüfte Kostenfreiheit und ausdrückliche Autorisierung.
+- **Als Nächstes:** Den sicheren Abbruch der öffentlichen R-09-Git-Abstammungsprüfung untersuchen; bestätigten Docker-Teil nicht unnötig wiederholen. Keine Tiefen-/Zeitlimits allein für einen grünen Status erhöhen. R-13-Live-Fetch bleibt offen: Das verwendete Node-Image enthält kein Git. R-17 wartet auf konkreten Signer, unabhängige Freigabe, geprüfte Kostenfreiheit und ausdrückliche Autorisierung.
 - **Unverändert verbindlich:** Draft-PR, kein Merge, kein Force-Push, keine kostenpflichtigen Dienste, keine Abschwächung von Kontrollen, keine Secrets/Schutzregeln/Produktivabläufe eigenmächtig ändern.
 
 ## Gemeinsame Ursachen und Arbeitsnachweise
