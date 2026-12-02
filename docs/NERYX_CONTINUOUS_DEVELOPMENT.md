@@ -1,0 +1,33 @@
+# NERYX: fortlaufende Entwicklung und Nachweise
+
+Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister](./NERYX_AUDIT_REGISTER.md) enthält die historischen Befunde und ihre Nachweisgrenzen. Nicht als Ausführungsanweisung für fremde Systeme oder als Freigabe behandeln.
+
+## Aktueller Stand
+
+- Draft-[PR #97](https://github.com/y6bkfhyp4d-star/Mein-lernbot/pull/97), Basis `8521b8f3a2cd466e236f827446e18e111face056`, maximal 30 geänderte Dateien. Main bleibt unverändert.
+- Aktueller Arbeitscheckpoint: [`507b6c01078aa69e1889f79190afb2c93dd5969f`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/507b6c01078aa69e1889f79190afb2c93dd5969f), Tree `ae9273fa8933a3de6f7ccca0764fa21b3eada7bf`. R-08 hat eine lokale Prozessregression und einen Fix. Neue CI separat bestätigen.
+- Vorgänger `571a58a`: zwei GitHub-Runner reproduzieren das Node-Parser-Image; Kandidatenvergleich, positive Seiteneffektkontrollen und R-05-Diagnose bestätigt. Das ist keine unabhängige Freigabe.
+
+## Hauptziele und Abnahmepunkte
+
+| Rang | Ziel | Teilziele und objektive Abnahme | Zustand / Abhängigkeit |
+| --- | --- | --- | --- |
+| P0 | Vertrauenswürdige Referenzen und unveränderliche Parser (R-17) | Referenzschema trennt freigegebenen Quellcommit, Plattform, Basis-, Eingabe- und Image-Digest. Abweichend, fehlend oder aus nicht autorisierter Quelle muss vor Start abgelehnt werden. Produktionsumschaltung erst mit geschützter Referenz, vertrauenswürdigem Build und echten Integrationsnachweisen. | Node-Pilot nachgewiesen. Zuerst Referenzprüfung im Draft mit synthetischen Inputs. Keine produktive Referenz hinterlegen oder Main-Pfad umstellen. |
+| P1 | CI- und Scanner-Vertrauensgrenzen (R-04/R-19/R-09) | Nachweisen, welcher Checkout, Trigger, Commit und Berechtigungsumfang je Prüflauf gemeint ist. Für jeden Lauf Kandidaten-CI, echte Integration und unabhängige Prüfung getrennt ausweisen. | Statischer Abgleich und Main-Ruleset-Abruf erfolgt. Authentifizierter Live-Dispatch und vollständiger Schutzabgleich bleiben offen; keine geschützte Konfiguration ändern. |
+| P1 | Nichtausführung, Fehlerpfade und Ressourcen (R-02/R-03/R-11/R-13/R-15/R-20) | Nur belegte Lücken priorisieren. Regression muss konkrete Garantien oder kontrollierte Seiteneffekte beobachten; Zeit-/Größenlimits, Dateigrenze und fehlgeschlagene Prüfungen dürfen nicht zu grünem Gate führen. | Positive Marker und Docker-Integration vorhanden; keine allgemeine Nichtausführungsgarantie. Nächstes kleines Arbeitspaket wählen, wenn P0 blockiert. |
+| P2 | Prüfergebnis und Betriebsdiagnose (R-05/R-08/R-10/R-21) | Ausgabe erklärt belegte Zustände; legitime Syntaxdiagnose bleibt erhalten; Import startet keinen CLI-Scan; fehlende Konfiguration darf nicht still erfolgreich enden. | R-05 und R-10 bearbeitet. R-08-Pfadregression am aktuellen Checkpoint lokal grün; exakte CI nachsehen. Keine weitergehende Aussage zu allen Plattformen/Startmodi. |
+| P3 | Unabhängige erneute Prüfung | Unveränderliches Paket mit Head/Basis/Tree, vollständigem 30-Dateien-Inventar, Kontextdateien, Testprotokoll, offenen Risiken und Reviewer-Auftrag. Abschluss erst, wenn die Reparaturbasis feststeht. | Zwischenpaket vorhanden. Finales Paket danach erstellen, nicht extern versenden. Keine Freigabe oder Merge aus grünem CI ableiten. |
+
+## Arbeits- und Stopppunkte
+
+1. PR, Head und aktive Checks lesen. Priorität nach tatsächlichem Risiko, Nutzen und Abhängigkeiten wählen. Wenn der erwartete Stand oder die Berechtigung unklar ist, nicht überschreiben.
+2. Pro geplanter Runde höchstens ein klar begrenztes Arbeitspaket. Vorab Erfolgskriterium festlegen. Bei Blockade einmal auf ein anderes offenes, erlaubtes Paket wechseln statt dieselbe Aktion mehrfach zu versuchen.
+3. Gegenprüfen: Hilft die Änderung gegen das konkrete Risiko? Welcher Test wäre vor der Änderung fehlgeschlagen? Was wurde simuliert, was tatsächlich integriert? Lassen sich Scope und Folgekosten weiter verkleinern? Nur den kleinsten belastbaren Fix behalten.
+4. Vom exakt geprüften Stand committen (kein Force-Push), CI an der neuen SHA prüfen, Nachweise und nächsten Schritt hier oder im Auditregister ergänzen. Fehlende Checks als offen markieren; keine neuen Durchläufe allein wegen einer unveränderten Warteschlange.
+5. Updates nur bei Meilenstein, neuem Risiko, nötiger Entscheidung oder konkretem Blocker. Pausieren, wenn die nächsten Schritte eine Freigabe benötigen, der Nutzer stoppt, PR #97 nicht mehr Draft ist oder zwei Runden keinen sinnvollen erlaubten Schritt ergeben.
+
+## Übergabe der aktuellen Runde
+
+- **Abgeschlossen:** R-08: Scanner und Snapshot nutzen eine korrekt kodierte Pfad-URL. Alte Version beendete die neue lokale Regression ohne Scan mit Exit 0; neue Version erreicht den kontrollierten Exit 1. Import bleibt ohne CLI-Ausführung. Drei gezielte Tests grün. Fixtures: echte Node-Prozesse auf synthetischen lokalen Dateien; kein GitHub-Live-Test und kein Docker.
+- **Als Nächstes:** Zuerst CI für `507b6c0` verifizieren. Danach P0: Referenzformat und Ablehnung von Abweichungen rein als Draft-Probe, ohne Änderung an Main, produktivem Startpfad, Freigaben oder Secrets. Falls kein sinnvoller P0-Schritt ohne Freigabe möglich ist, P1 nach Risiko fortsetzen.
+- **Unverändert verbindlich:** Draft-PR, kein Merge, kein Force-Push, keine kostenpflichtigen Dienste, keine Abschwächung von Kontrollen, keine Secrets/Schutzregeln/Produktivabläufe eigenmächtig ändern.
