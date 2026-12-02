@@ -224,10 +224,10 @@ const referenceDigest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const referenceWire=data=>Buffer.from(JSON.stringify(data)+'\n');
 function referenceFixture(parser='node-acorn'){
  const bases={'node-acorn':pinnedNode,'python-ast':pinnedPython,'yaml-psych':pinnedRuby};
- const observation={schema:'neryx.parser-image-reference.v1',parser,platform:'linux/amd64',buildCommit:'a'.repeat(40),
-  baseImage:bases[parser],inputsSha256:'b'.repeat(64),imageId:'sha256:'+'c'.repeat(64)};
+ const observation={schema:'neryx.parser-image-reference.v2',parser,platform:'linux/amd64',buildCommit:'a'.repeat(40),
+  parserVersion:'8.15.0',baseImage:bases[parser],inputsSha256:'b'.repeat(64),imageId:'sha256:'+'c'.repeat(64)};
  const referenceBytes=referenceWire(observation);
- return {expectedParser:parser,referenceBytes,trustedReferenceSha256:referenceDigest(referenceBytes),observation};
+ return {expectedParser:parser,expectedBuildCommit:observation.buildCommit,referenceBytes,trustedReferenceSha256:referenceDigest(referenceBytes),observation};
 }
 test('image reference accepts matching canonical evidence for all three parser profiles',()=>{
  for(const profile of ['node-acorn','python-ast','yaml-psych']){
@@ -239,7 +239,7 @@ test('image reference accepts matching canonical evidence for all three parser p
 });
 test('image reference rejects missing or changed observations and anchors',()=>{
  const args=referenceFixture();
- const fields={buildCommit:'d'.repeat(40),imageId:'sha256:'+'d'.repeat(64),inputsSha256:'d'.repeat(64),
+ const fields={buildCommit:'d'.repeat(40),parserVersion:'9.0.0',imageId:'sha256:'+'d'.repeat(64),inputsSha256:'d'.repeat(64),
   baseImage:pinnedPython,platform:'linux/arm64',parser:'python-ast',schema:'other'};
  const failure={message:'Parser image reference verification failed'};
  for(const [key,value] of Object.entries(fields)){
@@ -248,7 +248,7 @@ test('image reference rejects missing or changed observations and anchors',()=>{
   assert.throws(()=>verifyParserImageReference({...args,observation:incomplete}),failure);
  }
  for(const change of [{referenceBytes:undefined},{trustedReferenceSha256:undefined},{trustedReferenceSha256:'f'.repeat(64)},
-  {observation:undefined},{expectedParser:'python-ast'},{observation:{...args.observation,extra:true}}]){
+  {observation:undefined},{expectedBuildCommit:undefined},{expectedBuildCommit:'d'.repeat(40)},{expectedParser:'python-ast'},{observation:{...args.observation,extra:true}}]){
   assert.throws(()=>verifyParserImageReference({...args,...change}),failure);
  }
  const altered={...args.observation,imageId:'sha256:'+'d'.repeat(64)};
@@ -260,8 +260,14 @@ test('image reference rejects noncanonical or disallowed references even when ha
  const valid=args.referenceBytes.toString('utf8');
  const cases=[Buffer.from(valid.replace('"schema":','"parser":"node-acorn","schema":')),Buffer.from(' '+valid),
   Buffer.from([255]),Buffer.alloc(2049),referenceWire({...args.observation,baseImage:pinnedPython}),
-  referenceWire({...args.observation,imageId:'not-a-digest'})];
+  referenceWire({...args.observation,imageId:'not-a-digest'}),referenceWire({...args.observation,parserVersion:'unversioned'}),
+  referenceWire({...args.observation,schema:'neryx.parser-image-reference.v1'})];
  for(const referenceBytes of cases)assert.throws(()=>verifyParserImageReference({
   ...args,referenceBytes,trustedReferenceSha256:referenceDigest(referenceBytes)
  }),fail);
+});
+
+test('image reference rejects a stale build even when the stale evidence and pin agree',()=>{
+ const args=referenceFixture('python-ast');
+ assert.throws(()=>verifyParserImageReference({...args,expectedBuildCommit:'d'.repeat(40)}),{message:'Parser image reference verification failed'});
 });

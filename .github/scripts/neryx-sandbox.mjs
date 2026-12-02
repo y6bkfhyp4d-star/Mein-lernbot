@@ -25,13 +25,13 @@ const specs=Object.freeze({
 // Candidate-only verifier. The caller must obtain the pin from a separately trusted
 // source and measure the observation. This function does not authenticate either source.
 const referenceProfiles=Object.freeze({'node-acorn':'js','python-ast':'python','yaml-psych':'yaml'});
-const referenceFields=['schema','parser','platform','buildCommit','baseImage','inputsSha256','imageId'];
+const referenceFields=['schema','parser','platform','buildCommit','parserVersion','baseImage','inputsSha256','imageId'];
 const isLowerHex=(x,len)=>typeof x==='string'&&x.length===len&&/^[a-f0-9]+$/.test(x);
-export function verifyParserImageReference({expectedParser,referenceBytes,trustedReferenceSha256,observation}={}){
+export function verifyParserImageReference({expectedParser,expectedBuildCommit,referenceBytes,trustedReferenceSha256,observation}={}){
  const fail=()=>{throw Error('Parser image reference verification failed');};
  if(typeof expectedParser!=='string'||!Object.hasOwn(referenceProfiles,expectedParser)||
   !(referenceBytes instanceof Uint8Array)||referenceBytes.byteLength<1||referenceBytes.byteLength>2048||
-  !isLowerHex(trustedReferenceSha256,64))fail();
+  !isLowerHex(trustedReferenceSha256,64)||!isLowerHex(expectedBuildCommit,40))fail();
  const bytes=Buffer.from(referenceBytes);
  if(createHash('sha256').update(bytes).digest('hex')!==trustedReferenceSha256)fail();
  let reference;
@@ -40,9 +40,10 @@ export function verifyParserImageReference({expectedParser,referenceBytes,truste
  const shape=data=>data&&typeof data==='object'&&!Array.isArray(data)&&
   Object.keys(data).length===referenceFields.length&&referenceFields.every(k=>Object.hasOwn(data,k));
  if(!shape(reference)||!shape(observation)||
-  reference.schema!=='neryx.parser-image-reference.v1'||reference.parser!==expectedParser||
+  reference.schema!=='neryx.parser-image-reference.v2'||reference.parser!==expectedParser||
   reference.platform!=='linux/amd64'||reference.baseImage!==specs[referenceProfiles[expectedParser]].image||
-  !isLowerHex(reference.buildCommit,40)||!isLowerHex(reference.inputsSha256,64)||
+  reference.buildCommit!==expectedBuildCommit||!isLowerHex(reference.inputsSha256,64)||
+  typeof reference.parserVersion!=='string'||!/^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(reference.parserVersion)||
   typeof reference.imageId!=='string'||!/^sha256:[a-f0-9]{64}$/.test(reference.imageId))fail();
  const canonical=Object.fromEntries(referenceFields.map(k=>[k,reference[k]]));
  if(!bytes.equals(Buffer.from(JSON.stringify(canonical)+'\n'))||

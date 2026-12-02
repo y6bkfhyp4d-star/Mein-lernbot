@@ -103,3 +103,159 @@ jobs:
           CODEBRAIN_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           CODEBRAIN_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: node eval/tests/codebrain-git-snapshot.mjs
+
+  parser-image-helpers:
+    name: Python and YAML parser images (${{ matrix.slot }})
+    if: github.event.pull_request.number == 97
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [a, b]
+    outputs:
+      a: ${{ matrix.slot == 'a' && steps.build.outputs.record || '' }}
+      b: ${{ matrix.slot == 'b' && steps.build.outputs.record || '' }}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - name: Build and verify both helper images without a host mount
+        id: build
+        run: |
+          set -euo pipefail
+          umask 022
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          root="$(mktemp -d "$RUNNER_TEMP/neryx-helper-images.XXXXXX")"
+          prefix="neryx-helper-candidate:$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          probe="neryx-helper-probe-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          trap 'docker rm -f "$probe" >/dev/null 2>&1 || true; docker image rm "$prefix-python" "$prefix-yaml" >/dev/null 2>&1 || true; rm -rf -- "$root"' EXIT
+          docker buildx version
+          docker version --format '{{.Server.Version}}'
+          epoch=1735689600
+          for kind in python yaml; do
+            case "$kind" in
+              python) base='python@sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20'; mem=64m ;;
+              yaml) base='ruby@sha256:a9ec8f8f22bdcfff3747e9080fedce2b86f487bdec856ca56464ec63603e49c9'; mem=64m ;;
+            esac
+            work="$root/$kind"
+            mkdir -p "$work/parser"
+            helper="neryx-$kind-syntax"
+            if [[ "$kind" == python ]]; then helper="$helper.py"; else helper="$helper.rb"; fi
+            git --no-replace-objects cat-file blob "$GITHUB_SHA:.github/scripts/$helper" > "$work/parser/$helper"
+            printf 'FROM %s\nCOPY --chown=0:0 parser/ /parser/\nLABEL org.opencontainers.image.revision="%s"\n' "$base" "$GITHUB_SHA" > "$work/Dockerfile"
+            find "$work" -exec touch -h -d "@$epoch" {} +
+            inputs="$(cd "$work"; sha256sum Dockerfile "parser/$helper" | sha256sum | cut -d' ' -f1)"
+            docker pull --platform linux/amd64 "$base"
+            docker buildx build --builder default --platform linux/amd64 --no-cache --pull=false --network=none \
+              --build-arg "SOURCE_DATE_EPOCH=$epoch" --provenance=false --sbom=false --tag "$prefix-$kind" "$work"
+            image="$(docker image inspect --format '{{.Id}}' "$prefix-$kind")"
+            [[ "$image" =~ ^sha256:[a-f0-9]{64}$ ]]
+            flags=(--name "$probe" --pull never --platform linux/amd64 --network none --read-only
+              --cap-drop ALL --security-opt no-new-privileges:true --user 65534:65534
+              --memory "$mem" --memory-swap "$mem" --cpus 0.5 --pids-limit 16
+              --tmpfs /tmp:rw,noexec,nosuid,nodev,size=1m)
+            attempt() {
+              timeout --kill-after=5s 15s docker run -i --rm "${flags[@]}" --entrypoint "$1" "$image" "${@:2}"
+            }
+            if [[ "$kind" == python ]]; then
+              version="$(attempt /usr/local/bin/python3 -I -S -c 'import platform; print(platform.python_version())')"
+              printf '%s\n' 'from pathlib import Path' 'Path("/tmp/neryx-observation").write_text("ordinary")' |
+                attempt /bin/sh -ec '
+                  absent() { test ! -e /tmp/neryx-observation; }
+                  absent
+                  touch /tmp/neryx-observation
+                  if absent; then exit 1; fi
+                  rm /tmp/neryx-observation
+                  absent
+                  /usr/local/bin/python3 -I -S /parser/neryx-python-syntax.py
+                  absent
+                ' > "$root/ok.json"
+              printf '%s\n' 'def ordinary(:' | attempt /usr/local/bin/python3 -I -S "/parser/$helper" > "$root/bad.json"
+              profile=python-ast
+            else
+              version="$(attempt /usr/local/bin/ruby -W0 -rpsych -e 'print Psych::VERSION')"
+              attempt /usr/local/bin/ruby -W0 -e 'puts RUBY_VERSION'
+              guard="$(cat <<'RUBY'
+          require "psych"
+          stop = Class.new(StandardError)
+          guard = Module.new
+          [:load, :safe_load, :unsafe_load, :load_file, :safe_load_file, :unsafe_load_file].each do |method|
+            guard.define_method(method) { |*| raise stop }
+          end
+          Psych.singleton_class.prepend(guard)
+          nodes = Module.new
+          nodes.define_method(:to_ruby) { |*| raise stop }
+          Psych::Nodes::Node.prepend(nodes)
+          if ARGV.shift == "control"
+            begin
+              Psych.safe_load("--- ordinary")
+              abort "control not detected"
+            rescue stop
+              puts "YAML_GUARD_CONTROL_OK"
+            end
+          else
+            load "/parser/neryx-yaml-syntax.rb"
+          end
+          RUBY
+              )"
+              test "$(attempt /usr/local/bin/ruby -W0 -e "$guard" control </dev/null)" = YAML_GUARD_CONTROL_OK
+              printf '%s\n' '--- !neryx-observation' 'value: ordinary' |
+                attempt /usr/local/bin/ruby -W0 -e "$guard" parse > "$root/ok.json"
+              printf '%s\n' 'ordinary: [' | attempt /usr/local/bin/ruby -W0 "/parser/$helper" > "$root/bad.json"
+              profile=yaml-psych
+            fi
+            [[ "$version" =~ ^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$ ]]
+            python3 - "$root/ok.json" "$root/bad.json" <<'PY'
+          import json, sys
+          with open(sys.argv[1]) as f: good=json.load(f)
+          with open(sys.argv[2]) as f: bad=json.load(f)
+          if good != {"parsed": True, "line": None} or set(bad) != {"parsed","line"} or bad["parsed"] is not False or type(bad["line"]) is not int or bad["line"] < 1:
+              raise SystemExit("helper parse contract mismatch")
+          PY
+            printf '%s %s %s %s %s\n' "$profile" "$version" "$base" "$inputs" "$image" > "$root/$kind.record"
+            echo "NERYX_HELPER_IMAGE_CHECK_OK $profile runtime=$version image=$image"
+          done
+          test -z "$(docker ps -a --filter "name=^/$probe$" --format '{{.Names}}')"
+          record="$(printf '%s %s ' "$GITHUB_SHA" "$(sha256sum /proc/sys/kernel/random/boot_id | cut -d' ' -f1)"; tr '\n' ' ' < "$root/python.record"; cat "$root/yaml.record")"
+          printf 'record=%s\n' "$record" >> "$GITHUB_OUTPUT"
+
+  parser-image-helpers-compare:
+    name: Compare Python and YAML parser images from separate runners
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: [parser-image-helpers]
+    if: ${{ !cancelled() && needs.parser-image-helpers.result != 'skipped' }}
+    steps:
+      - name: Reject stale, missing, or mismatched helper evidence
+        env:
+          A: ${{ needs.parser-image-helpers.outputs.a }}
+          B: ${{ needs.parser-image-helpers.outputs.b }}
+          BUILD_STATUS: ${{ needs.parser-image-helpers.result }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re
+          def fields(record, source):
+              parts=record.split()
+              if len(record)>1024 or len(parts)!=12 or parts[0]!=source or not re.fullmatch(r"[a-f0-9]{40}",source) or not re.fullmatch(r"[a-f0-9]{64}",parts[1]):
+                  return None
+              pins=("python@sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20","ruby@sha256:a9ec8f8f22bdcfff3747e9080fedce2b86f487bdec856ca56464ec63603e49c9")
+              for offset, profile, pin in zip((2,7), ("python-ast","yaml-psych"), pins):
+                  name,version,base,inputs,image=parts[offset:offset+5]
+                  if name!=profile or base!=pin or not re.fullmatch(r"\d{1,3}\.\d{1,3}\.\d{1,3}",version) or not re.fullmatch(r"[a-f0-9]{64}",inputs) or not re.fullmatch(r"sha256:[a-f0-9]{64}",image):
+                      return None
+              return parts
+          def agree(a,b,source):
+              x,y=fields(a,source),fields(b,source)
+              return bool(x and y and x[1]!=y[1] and x[2:]==y[2:])
+          a,b,source=os.environ["A"],os.environ["B"],os.environ["GITHUB_SHA"]
+          if os.environ["BUILD_STATUS"]!="success" or not agree(a,b,source):
+              raise SystemExit("helper image evidence incomplete or mismatched")
+          parts=b.split()
+          parts[-1]=parts[-1][:-1]+("1" if parts[-1][-1]=="0" else "0")
+          stale=("1" if source[0]=="0" else "0")+source[1:]
+          if agree(a,"",source) or agree(a," ".join(parts),source) or agree(a,b,stale) or agree(a,a,source):
+              raise SystemExit("helper evidence negative control failed")
+          print("NERYX_HELPER_IMAGE_RUNNER_AGREEMENT",source,*a.split()[2:])
+          PY

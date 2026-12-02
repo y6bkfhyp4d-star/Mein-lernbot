@@ -101,23 +101,42 @@ test('Python and YAML parser helpers do not run or deserialize analyzed source',
    assert.ok(mapping(w)&&mapping(w.on)&&mapping(w.permissions)&&mapping(w.jobs));
    assert.deepEqual(Object.keys(w.on),[manual?'workflow_dispatch':'pull_request']);
    assert.deepEqual(w.permissions,manual?{contents:'read','pull-requests':'read'}:{});
-   const ids=manual?['codebrain-manual']:['codebrain-public-smoke','codebrain-snapshot-smoke'];
+   const ids=manual?['codebrain-manual']:['codebrain-public-smoke','codebrain-snapshot-smoke','parser-image-helpers','parser-image-helpers-compare'];
    assert.deepEqual(Object.keys(w.jobs).sort(),ids.sort());
    assert.equal(Object.hasOwn(w,'env'),false);
    for(const [id,job] of Object.entries(w.jobs)){
      assert.ok(mapping(job));
-     // No alternate runner, job-level token elevation, reusable workflow,
-     // environment secrets, service container or matrix expansion.
-     const allowed=new Set(['name','if','runs-on','timeout-minutes','steps']);
+     // No alternate runner, job-level permissions, services or environment secrets.
+     // Only the two fixed helper jobs may add output/dependency wiring.
+     const build=id==='parser-image-helpers',compare=id==='parser-image-helpers-compare';
+     const allowed=new Set(['name','if','runs-on','timeout-minutes','steps',
+       ...(build?['strategy','outputs']:[]),...(compare?['needs']:[])]);
      assert.ok(Object.keys(job).every(k=>allowed.has(k)),id+' unexpected job key');
      assert.equal(job['runs-on'],'ubuntu-24.04');
      assert.equal(job['timeout-minutes'],'5');
      if(manual)assert.equal(job.if,"github.ref == 'refs/heads/main'");
-     else assert.equal(Object.hasOwn(job,'if'),false);
+     else if(build){
+       assert.equal(job.if,'github.event.pull_request.number == 97');
+       assert.deepEqual(job.strategy,{'fail-fast':'false',matrix:{slot:['a','b']}});
+       assert.deepEqual(job.outputs,{
+         a:"${{ matrix.slot == 'a' && steps.build.outputs.record || '' }}",
+         b:"${{ matrix.slot == 'b' && steps.build.outputs.record || '' }}"
+       });
+     }else if(compare){
+       assert.equal(job.if,"${{ !cancelled() && needs.parser-image-helpers.result != 'skipped' }}");
+       assert.deepEqual(job.needs,['parser-image-helpers']);
+     }else assert.equal(Object.hasOwn(job,'if'),false);
      assert.ok(Array.isArray(job.steps)&&job.steps.length>0);
      for(const step of job.steps){
        assert.ok(mapping(step));
-       assert.ok(Object.keys(step).every(k=>['name','uses','with','run','working-directory','env'].includes(k)));
+       assert.ok(Object.keys(step).every(k=>['name','uses','with','run','working-directory','env',...(build?['id']:[])].includes(k)));
+       if(Object.hasOwn(step,'id'))assert.equal(step.id,'build');
+       if(build)assert.equal(Object.hasOwn(step,'env'),false);
+       if(compare)assert.deepEqual(step.env,{
+         A:'${{ needs.parser-image-helpers.outputs.a }}',
+         B:'${{ needs.parser-image-helpers.outputs.b }}',
+         BUILD_STATUS:'${{ needs.parser-image-helpers.result }}'
+       });
        assert.notEqual(Object.hasOwn(step,'uses'),Object.hasOwn(step,'run'));
        if(step.uses){
          assert.ok(mapping(step.with));
@@ -220,4 +239,13 @@ test('manual stage reads parser inputs and npm metadata from the dispatch commit
  assert.match(run,/cd "\$deps" && npm ci --ignore-scripts --no-audit --no-fund/);
  assert.match(run,/cp -R "\$deps\/node_modules\/acorn" "\$stage\/node_modules\/"/);
  assert.doesNotMatch(run,/cp.*(?:\.github\/scripts\/|eval\/genesis-ast\/)/);
+});
+
+test('helper pilot keeps mount-free runtime controls and commit-bound inputs',()=>{
+ const jobs=workflowStructure(read('.github/workflows/neryx-codebrain-public-smoke.yml')).jobs;
+ const run=jobs['parser-image-helpers'].steps.find(s=>s.id==='build').run;
+ for(const fixed of ['git --no-replace-objects cat-file blob','--no-cache','--pull never','--network none','--read-only',
+  '--cap-drop ALL','--security-opt no-new-privileges:true','--user 65534:65534','--memory-swap "$mem"','--cpus 0.5',
+  '--pids-limit 16','noexec,nosuid,nodev','timeout --kill-after=5s 15s'])assert.ok(run.includes(fixed),fixed);
+ assert.doesNotMatch(run,/--mount|--volume|--push/);
 });
