@@ -1,6 +1,7 @@
 // Offline verification of the GitHub Actions synthetic merge commit.
 // No GitHub API, no credentials. Never execute inspected source.
 import {execFileSync} from 'node:child_process';
+import {pathToFileURL} from 'node:url';
 import {inspect,render,gitBlobHash} from '../../.github/scripts/neryx-codebrain.mjs';
 import {createSandboxParsers} from '../../.github/scripts/neryx-sandbox.mjs';
 const SHA=/^[a-f0-9]{40}$/i;
@@ -137,7 +138,7 @@ export function snapshotCompletionNote({counts}){
   ?'0 prüfbare Dateien (nur nicht unterstützte oder gelöschte Dateien); Gate bleibt INCOMPLETE.'
   :'';
 }
-if(process.argv[1]&&import.meta.url===new URL('file://'+process.argv[1]).href){
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  try{
   const number=Number(process.env.CODEBRAIN_PR_NUMBER);
   const parsers=createSandboxParsers({stage:process.env.CODEBRAIN_SANDBOX_STAGE});

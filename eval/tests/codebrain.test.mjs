@@ -664,3 +664,28 @@ test('manual CLI process reaches the scan and fails closed on rejected input',t=
   else assert.doesNotMatch(report,/AST000/);
  }
 });
+
+test('direct scanner and snapshot CLI starts still fail closed under paths with # or %',t=>{
+ const root=mkdtempSync(join(tmpdir(),'neryx-cli-'));
+ t.after(()=>rmSync(root,{recursive:true,force:true}));
+ const copy=join(root,'with # and % chars');
+ const paths=['.github/scripts/neryx-codebrain.mjs','.github/scripts/neryx-sandbox.mjs','eval/genesis/code-analyzer.mjs','eval/tests/codebrain-git-snapshot.mjs'];
+ for(const path of paths){
+  const dst=join(copy,path);
+  mkdirSync(join(dst,'..'),{recursive:true});
+  writeFileSync(dst,readFileSync(new URL('../../'+path,import.meta.url)));
+ }
+ const env={PATH:process.env.PATH||'/usr/bin:/bin',LANG:'C.UTF-8'};
+ const cases=[[paths[0],/NERYX CodeBrain: Check incomplete/],[paths[3],/NERYX SNAPSHOT: verification incomplete/]];
+ for(const [path,failure] of cases){
+  const main=join(copy,path);
+  const started=spawnSync(process.execPath,[main],{env,encoding:'utf8',timeout:5000});
+  assert.ifError(started.error);
+  assert.equal(started.status,1);
+  assert.match(started.stderr,failure);
+  const imported=spawnSync(process.execPath,['--input-type=module','-e','await import('+JSON.stringify(pathToFileURL(main).href)+');'],{env,encoding:'utf8',timeout:5000});
+  assert.ifError(imported.error);
+  assert.equal(imported.status,0,imported.stderr);
+  assert.equal(imported.stdout+imported.stderr,'');
+ }
+});

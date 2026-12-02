@@ -5,7 +5,7 @@ export function gitBlobHash(bytes){
  return createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 }
 import {execFileSync} from 'node:child_process';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createSandboxParsers,validateAstResult,astLabels,sandboxErrorReason} from './neryx-sandbox.mjs';
 export {validateAstResult};
 
@@ -182,7 +182,7 @@ export function render(r){
  lines.push('','Ein grüner Lauf garantiert weder Korrektheit noch Sicherheit.');
  return lines.join('\n')+'\n';
 }
-if(process.argv[1]&&import.meta.url===new URL('file://'+process.argv[1]).href){
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  try{
   const parsers=createSandboxParsers({stage:process.env.CODEBRAIN_SANDBOX_STAGE});
   const r=await inspect({repo:process.env.GITHUB_REPOSITORY,number:Number(process.env.PR_NUMBER),token:process.env.GH_TOKEN,...parsers});
