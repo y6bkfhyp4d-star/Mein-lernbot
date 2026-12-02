@@ -728,6 +728,8 @@ jobs:
           prefix="neryx-parser-candidate:$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           probe="neryx-image-probe-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           trap 'docker rm -f "$probe" >/dev/null 2>&1 || true; docker image rm "$prefix-a" "$prefix-b" >/dev/null 2>&1 || true; rm -rf -- "$root"' EXIT
+          docker buildx version
+          docker version --format '{{.Server.Version}}'
           epoch=1735689600
           for copy in a b; do
             work="$root/$copy"
@@ -742,12 +744,10 @@ jobs:
             cp -R "$work/deps/node_modules/acorn" "$work/context/parser/node_modules/"
             printf 'FROM %s\nCOPY --chown=0:0 parser/ /parser/\nLABEL org.opencontainers.image.revision="%s"\n' "$base" "$GITHUB_SHA" > "$work/context/Dockerfile"
             find "$work/context" -exec touch -h -d "@$epoch" {} +
-            docker buildx build --platform linux/amd64 --no-cache --pull=false --network=none \
+            docker buildx build --builder default --platform linux/amd64 --no-cache --pull=false --network=none \
               --build-arg "SOURCE_DATE_EPOCH=$epoch" --provenance=false --sbom=false \
-              --tag "$prefix-$copy" --output "type=docker,dest=$work/image.tar,rewrite-timestamp=true" "$work/context"
-            docker load -i "$work/image.tar"
+              --tag "$prefix-$copy" "$work/context"
             docker image inspect --format '{{.Id}}' "$prefix-$copy" > "$work/id"
-            rm -f -- "$work/image.tar"
           done
           cmp "$root/a/id" "$root/b/id"
           image="$(cat "$root/a/id")"
