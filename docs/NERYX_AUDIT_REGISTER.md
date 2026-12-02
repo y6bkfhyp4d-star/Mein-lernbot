@@ -276,3 +276,5 @@ Der [fortlaufende Entwicklungsplan](./NERYX_CONTINUOUS_DEVELOPMENT.md) enthält 
 **Nachweis:** 19 ausgewählte lokale Validator-/Launcher-Vertragstests grün, darunter Profilabgleich, geänderte oder fehlende Felder, falsche Referenzbytes und inkonsistentes Format. Docker war lokal nicht verfügbar; Launcher-Aufrufe waren simuliert. CI separat prüfen. Keine echten PR-Artefakte als vertrauenswürdig akzeptiert.
 
 **Nächster Scope:** Python-/YAML-Image-Pilot und geeignete positive Kontrollen im Kandidatenpfad. `neryx-genesis-ast-tests.yml` liegt auch in PR #103; vor Workflowänderungen Besitz und Änderungen abgleichen. Diese Runde rührt den Workflow nicht an. R-17 bleibt offen.
+
+**CI-Nachtrag:** Der [AST-Lauf](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46963877945) auf `dfcf3fb` protokolliert alle drei neuen Referenztests als erfolgreich; beide Node-Image-Builds und der Runner-Vergleich sind ebenfalls grün. Es bleibt ein synthetischer Nachweis des Referenzvertrags, kein Nachweis geschützter Herkunft oder produktiver Nutzung.
