@@ -5,7 +5,7 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 ## Aktueller Stand
 
 - Draft-[PR #97](https://github.com/y6bkfhyp4d-star/Mein-lernbot/pull/97), Basis `8521b8f3a2cd466e236f827446e18e111face056`, maximal 30 geänderte Dateien. Main bleibt unverändert.
-- Aktueller Arbeitscheckpoint: [`b0a12ba981c4066c04deb7a17788cc8402b36810`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/b0a12ba981c4066c04deb7a17788cc8402b36810), Tree `78da9aa3aac0532a974be3f7d575b99abbdea1bb`. Synthetischer signierter Build-/Startnachweis; keine Produktionsfreigabe.
+- Aktueller Arbeitscheckpoint: [`df6fad451e75f5052d94a32eff4dc921f6095fce`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/df6fad451e75f5052d94a32eff4dc921f6095fce), Tree `77bf9ff71435f1172ce6299b3b96fb0c14e35393`. Dreiprofil-Freigabematrix und exakte Merge-SHA für den Offline-Snapshot; keine Produktionsfreigabe.
 - Vorgänger `571a58a`: zwei GitHub-Runner reproduzieren das Node-Parser-Image; Kandidatenvergleich, positive Seiteneffektkontrollen und R-05-Diagnose bestätigt. Das ist keine unabhängige Freigabe.
 
 ## Hauptziele und Abnahmepunkte
@@ -44,10 +44,22 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 
 | R-17: signierter Build-/Startnachweis als Draft-Probe | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `1f0b2674e3cf63693a54c81f9de5eaedd5615e3c` | Sandbox-Prototyp und Tests; keine Workflows, Produktionsschlüssel oder Freigaben | Draft-Probe in `b0a12ba`, lokal grün, 2026-12-02 |
 
-| R-17: Freigabeherkunft und Widerruf; R-09: Snapshot-Identität | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `b0a12ba981c4066c04deb7a17788cc8402b36810` | Draft-Vertrag und Offline-Snapshot, kein AST- oder manueller Workflow | In Arbeit, 2026-12-02 |
+| R-17: Freigabeherkunft und Widerruf; R-09: Snapshot-Identität | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `b0a12ba981c4066c04deb7a17788cc8402b36810` | Draft-Vertrag und Offline-Snapshot, kein AST- oder manueller Workflow | Draft-Umsetzung in `df6fad4`, lokal grün, 2026-12-02 |
 
 ## Übergabe der aktuellen Runde
 
 - **Abgeschlossen:** R-08: Scanner und Snapshot nutzen eine korrekt kodierte Pfad-URL. Alte Version beendete die neue lokale Regression ohne Scan mit Exit 0; neue Version erreicht den kontrollierten Exit 1. Import bleibt ohne CLI-Ausführung. Drei gezielte Tests grün. Fixtures: echte Node-Prozesse auf synthetischen lokalen Dateien; kein GitHub-Live-Test und kein Docker.
-- **Als Nächstes:** Signatur-Vertragstests auf diesem Commit bestätigen, dann R-09: Commit/Tree/Blob-Bindung der Scanpfade abgleichen. R-17 bleibt offen bis zur getrennten Freigabe und Integration des geschützten Verifiers samt Referenz. [Re-Audit-Zwischenpaket](./NERYX_REAUDIT_TRUST_CHAIN_b0a12ba.md) aktualisieren, sobald eine neue verifizierte Basis feststeht.
+- **Als Nächstes:** Exakte CI für `df6fad4` verifizieren. Danach auf den nächsten belegten, erlaubten Befund gehen, etwa R-13 (Ressourcengrenzen). Produktiver Verifier/Referenz und REST-Tree-Bindung bleiben getrennte Entscheidungen; den manuellen Pfad nicht umstellen. PR #103 vor Workflowänderungen erneut abgleichen.
 - **Unverändert verbindlich:** Draft-PR, kein Merge, kein Force-Push, keine kostenpflichtigen Dienste, keine Abschwächung von Kontrollen, keine Secrets/Schutzregeln/Produktivabläufe eigenmächtig ändern.
+
+## Gemeinsame Ursachen und Arbeitsnachweise
+
+| Abhängigkeit | Betroffene Befunde | Gemeinsames Abnahmekriterium |
+| --- | --- | --- |
+| Geschützte Quelle für Verifier, Referenz und Freigabe | R-04, R-17, R-19 | Kandidaten können weder Freigabe ausstellen noch den Prüfer bestimmen; aktuelle Freigabe, Artefakt und späterer Start sind gebunden. Ohne geschützte Freigabe bleibt der produktive Pfad unverändert. |
+| Unveränderliche Eingabe- und Ergebnisidentität | R-05, R-09, R-10 | Exakte Commit-/Tree-/Blob-Zuordnung je Pfad; bestätigte Befunde und fehlende Abdeckung werden nicht zu einem grünen Gate umgedeutet. |
+| Beobachtbare Parsergrenzen und Fehlersicherheit | R-02, R-03, R-11, R-13, R-15, R-20 | Grenzfälle und kontrollierte Seiteneffekte mit geeigneten Positivkontrollen; Simulation, echte Integration und unabhängige Prüfung getrennt. |
+
+**Erprobte Arbeitsweise:** Gleiche Verträge über eine parametrisierte Matrix prüfen. Hier deckt eine gemeinsame Testlogik die Freigabe- und Signaturfälle für alle drei Parser ab. Zuerst die gezielte Regression, danach die nötigen Vertragssuiten und vollständige Integration am exakten Head. Vorhandene Nachweise nur erneut anführen, wenn die betreffende Komponente, Eingabe und Ausführungsumgebung nachweislich noch gelten; nie alte CI als neuen Lauf ausgeben. Aufwand bei größeren Paketen mit Umfang, echten Laufzeiten soweit gemessen, gewonnenen Garantien und Blockaden notieren. Wiederkehrend automatisierbar sind read-only Head-, Diff- und CI-Abgleich sowie deterministische Vertragstests. Bei unverändertem Fehler ohne neue Hypothese keine Wiederholungsschleife.
+
+Aktuelles Beispiel: 6 vorhandene Dateien, 25 Snapshot- und 23 ausgewählte Sandbox-/Freigabetests lokal; keine neuen Dienste oder Jobs. Launcher- und Helper-Buildlogik bytegleich abgeglichen. Der geschützte Produktionsanker bleibt die wichtigste offene Abhängigkeit.
