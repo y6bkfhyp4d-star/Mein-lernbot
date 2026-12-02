@@ -42,6 +42,8 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 
 | R-17: Python/YAML Image-Pilot und Referenzalter | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `dfcf3fb6a967d629d79c472bccb7ad33cf7ce516` | Öffentlicher Smoke, dessen Vertragstest und Sandbox-Referenzvalidator; AST-Workflow aus PR #103 unberührt | Pilot und Vergleich grün in `1f0b267`, 2026-12-02 |
 
+| R-17: signierter Build-/Startnachweis als Draft-Probe | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `1f0b2674e3cf63693a54c81f9de5eaedd5615e3c` | Sandbox-Prototyp und Tests; keine Workflows, Produktionsschlüssel oder Freigaben | In Arbeit, 2026-12-02 |
+
 ## Übergabe der aktuellen Runde
 
 - **Abgeschlossen:** R-08: Scanner und Snapshot nutzen eine korrekt kodierte Pfad-URL. Alte Version beendete die neue lokale Regression ohne Scan mit Exit 0; neue Version erreicht den kontrollierten Exit 1. Import bleibt ohne CLI-Ausführung. Drei gezielte Tests grün. Fixtures: echte Node-Prozesse auf synthetischen lokalen Dateien; kein GitHub-Live-Test und kein Docker.
