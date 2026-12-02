@@ -192,3 +192,28 @@ Der neue Startabgleich übernimmt keinen fremden Vertrauensbeweis: Er misst die 
 **Lokal:** 16 ausgewählte Launcher-Vertragstests grün, Docker-Aufrufe simuliert; die neue Gleichlängen-Regression schlug mit dem alten Launcher fehl. CI für diesen Folgecommit separat prüfen. R-17 weiterhin teilweise bearbeitet.
 
 **CI-Nachtrag für `5eb33cb`:** GitHub meldet die Launcher-Vertragstests und den Schritt mit echten Docker-Parsern im [AST-Lauf](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46955826932) als abgeschlossen und erfolgreich. Der [Offline-Snapshot](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46955826689) war ebenfalls grün. Gesamtstatus des AST-Laufs beim Abruf noch laufend. Dies belegt die Kandidaten-Integration am neuen Stand, nicht den authentifizierten manuellen Live-Pfad oder unabhängige Verifikation.
+
+### R-17: Architekturentscheidung und Herkunftsnachweis
+
+Bedrohungsmodell: Die zu prüfenden PR-Bytes sind nicht vertrauenswürdig. Der manuelle Workflow auf geschütztem main, der Git-Objektspeicher, die geprüfte Runner-Umgebung und der Docker-Daemon bilden die Vertrauensbasis. Kandidaten-CI und vom PR gelieferte Prüfsummen zählen nicht als unabhängige Vertrauensanker. Ein kompromittierter Runner oder Docker-Daemon liegt außerhalb der aktuellen Garantie.
+
+| Ansatz | Wirkung und Grenzen | Entscheidung |
+| --- | --- | --- |
+| Referenz aus dem Dispatch-Commit und dem npm-Lockfile | Prüfsummen stammen nicht vom Ziel-PR. Git-Objektbytes statt Arbeitskopie; Acorn getrennt aus dem commitgebundenen Lockfile installiert, Skripte deaktiviert. Identität ist keine Aussage über Fehlerfreiheit des freigegebenen Inhalts. | In [`44bdc0e`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/44bdc0ec6996863fcaad3ebecec895e1c91ce6dc) umgesetzt; keine neuen Dienste. |
+| Separates Referenzmanifest | Nützlich für Artefakt-Übergabe, aber nur aus einem geschützten Vertrauensbereich; von derselben veränderlichen Stage abgeleitete Prüfsummen belegen keine Herkunft. | Erst beim Artefakt-Nachweis nötig; nicht redundant für einzelne Git-Dateien pflegen. |
+| Reproduzierbarer Build | Gepinnte Basisimages, Lockfile, Buildwerkzeug und normalisierte Zeit-/Dateimetadaten. Reproduzierbarkeit erst behaupten, wenn zwei saubere Builds unabhängig übereinstimmen. | Für die nächste Architektur als Abnahmekriterium vorgesehen, noch nicht durchgeführt. |
+| Unveränderliches Parser-Artefakt ohne Host-Bind-Mount | Parsercode und Abhängigkeiten liegen im Image; Start nur per geprüftem Digest. Damit entfällt für diese Dateien der Wechsel zwischen Host-Pfadprüfung und Mount. Der Builder und Docker bleiben Teil der Vertrauensbasis. | Bevorzugte Zielarchitektur: auf geschütztem CI-Runner lokal bauen und nutzen, ohne Pflicht zu einer externen Registry. Keine Umstellung oder neue Pipeline in diesem Commit. |
+
+Der lokale Funktionstest führte die aktuelle Vorbereitung aus: echtes Git und npm, Docker-Pull simuliert. Vier kopierte Parserdateien stimmten bytegleich mit den Git-Blobs überein, auch bei einer absichtlich abweichenden Arbeitskopie. Der separate Installationslauf nutzte das commitgebundene Lockfile. Der Startabgleich aus `5eb33cb` bleibt erhalten. Der tatsächliche authentifizierte Dispatch und das Prüf-/Mount-Zeitfenster bleiben offen.
+
+Quellen: [Docker Bind-Mounts](https://docs.docker.com/engine/storage/bind-mounts/), [reproduzierbare Docker-Builds](https://docs.docker.com/build/building/reproducible-builds/), [npm-Lockfile](https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json), [SLSA-Artefaktverifikation](https://slsa.dev/spec/v1.1/verifying-artifacts).
+
+### EVID-01: Kontrollierte Seiteneffekte ohne stdout
+
+Normale synthetische JavaScript- und Python-Eingaben enthalten je eine harmlose Dateimarker-Operation in einem privaten Testordner. Die echten Host-Parser liefern einen gültigen Parse; die Marker bleiben abwesend. Python: GitHub-REST simuliert; Node: echter Worker mit Acorn; beide ohne Docker. Diese Tests erkennen genau den beobachteten Seiteneffekt und erweitern die bisherige stdout-Probe. Sie belegen keine allgemeine Nichtausführung, keine Beobachtung anderer Seiteneffekte und keine zusätzliche Garantie für Container oder YAML/JSON. Keine fremden Eingaben absichtlich ausgeführt.
+
+### R-10 / GEM-F01: AST-Vertrag
+
+[`d293023`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/d2930232e2183209fba3565c183ed12208ef0ab3) behebt den Widerspruch zwischen Analyzer und Validator: Eine echte Syntaxdiagnose und unabhängige Quellenwarnungen können zusammen ausgegeben werden. Ein technischer Parserfehler bleibt ein Fehler; bei unbekanntem .js-Dialekt bleibt die Syntaxdiagnose heuristisch. Die Syntaxdiagnose bleibt auch beim Ausgabelimit erhalten. Zwei gezielte Regressionen schlugen vor dem Fix fehl und bestanden danach; 11 ausgewählte Scanner-/Worker-Tests insgesamt grün, teils Adapter-Mocks, teils echte Node-/Acorn-Prozesse. Keine echten Schlüssel in den Testdaten.
+
+CI trennt die Commits: Für `44bdc0e` meldete die isolierte öffentliche Git-Akquisition einen unvollständigen Lauf; die genaue Ursache ist im Log nicht aufgeschlüsselt. Diese Prüfung bleibt unverändert. Kandidaten-CI für `d293023` gesondert nachweisen. Unabhängige Neubewertung ausstehend; PR #97 bleibt Draft, main unverändert.
