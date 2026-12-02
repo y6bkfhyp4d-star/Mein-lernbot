@@ -9,8 +9,8 @@ def main():
     if len(data) > 70000:
         raise ValueError("input-limit")
     try:
-        source = data.decode("utf-8", errors="strict")
-        ast.parse(source, filename="<untrusted-source>", mode="exec")
+        data.decode("utf-8", errors="strict")
+        ast.parse(data, filename="<untrusted-source>", mode="exec")
         result = {"parsed": True, "line": None}
     except SyntaxError as err:
         result = {"parsed": False, "line": max(1, int(err.lineno or 1))}
