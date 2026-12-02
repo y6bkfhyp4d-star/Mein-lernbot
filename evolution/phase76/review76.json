@@ -1,9 +1,9 @@
 {
   "changes": [],
-  "cursor": 88,
+  "cursor": 4,
   "entities": [
     {
-      "checked_at": "2026-11-28T03:18:01+00:00",
+      "checked_at": "2026-12-02T16:37:11+00:00",
       "classes": [
         "Planetensystem"
       ],
@@ -14,7 +14,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q544"
     },
     {
-      "checked_at": "2026-11-28T03:18:01+00:00",
+      "checked_at": "2026-12-02T16:37:11+00:00",
       "classes": [
         "innerer Planet",
         "oberer Planet"
@@ -26,7 +26,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q111"
     },
     {
-      "checked_at": "2026-11-28T03:18:01+00:00",
+      "checked_at": "2026-12-02T16:37:11+00:00",
       "classes": [
         "biologischer Vorgang"
       ],
@@ -37,7 +37,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q11982"
     },
     {
-      "checked_at": "2026-11-28T09:15:29+00:00",
+      "checked_at": "2026-12-02T16:37:11+00:00",
       "classes": [
         "Taxon"
       ],
@@ -989,7 +989,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q11452"
     },
     {
-      "checked_at": "2026-11-28T03:18:01+00:00",
+      "checked_at": "2026-12-02T16:37:11+00:00",
       "classes": [
         "Asteroid"
       ],
@@ -1001,13 +1001,6 @@
     }
   ],
   "runs": [
-    {
-      "at": "2026-11-25T03:24:58+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
     {
       "at": "2026-11-25T09:41:58+00:00",
       "checked": 5,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-02T10:51:42+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-02T16:37:11+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
