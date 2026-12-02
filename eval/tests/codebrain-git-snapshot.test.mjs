@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {mkdtempSync,writeFileSync,rmSync,chmodSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {inspectGitSnapshot,snapshotPasses,snapshotOutcome,snapshotMatchesFiles,derivePrHeadInventory,assertPrRestInventory} from './codebrain-git-snapshot.mjs';
@@ -286,7 +286,7 @@ test('snapshot rejects missing or different merge identities before reading pare
  }
 });
 
-test('real Git independently corroborates the merge-base to PR-head REST inventory',async t=>{
+function inventoryHistory(t){
  const cwd=mkdtempSync(join(tmpdir(),'neryx-inventory-'));
  t.after(()=>rmSync(cwd,{recursive:true,force:true}));
  const git=(args,maxBuffer=131072)=>execFileSync('git',['--no-replace-objects',...args],{cwd,maxBuffer,timeout:8000,
@@ -296,6 +296,12 @@ test('real Git independently corroborates the merge-base to PR-head REST invento
  const write=(path,data)=>writeFileSync(join(cwd,path),data);
  const commit=message=>{git(['add','-A']);git(['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm',message]);};
  git(['init','-q','--initial-branch=main']);
+ return {cwd,git,id,write,commit};
+}
+const inventoryRejected={message:'PR REST inventory cannot be corroborated'};
+const prMetadata=(base,head,count)=>({state:'open',base:{ref:'main',sha:base},head:{sha:head},changed_files:count});
+test('real Git independently corroborates the merge-base to PR-head REST inventory',async t=>{
+ const {cwd,git,id,write,commit}=inventoryHistory(t);
  write('modified.txt','before\n');write('removed.txt','old\n');commit('ancestor');
  const ancestor=id('HEAD');
  git(['branch','topic']);
@@ -304,18 +310,18 @@ test('real Git independently corroborates the merge-base to PR-head REST invento
  git(['switch','-q','topic']);
  write('modified.txt','after\n');write('added.txt','new\n');rmSync(join(cwd,'removed.txt'));commit('head diverges');
  const head=id('HEAD');
- const metadata={state:'open',base:{ref:'main',sha:base},head:{sha:head},changed_files:3};
+ const metadata=prMetadata(base,head,3);
  const adds={filename:'added.txt',status:'added',sha:id(head+':added.txt')};
  const mod={filename:'modified.txt',status:'modified',sha:id(head+':modified.txt')};
  const del={filename:'removed.txt',status:'removed',sha:id(ancestor+':removed.txt')};
  const rows=[mod,del,adds]; // REST order is unrelated to Git order.
  const expected=derivePrHeadInventory({base,head,git});
- const fail={message:'PR REST inventory cannot be corroborated'};
+ const fail=inventoryRejected;
  await t.test('diverged base is excluded, additions/modifications/deletions agree',()=>{
   assert.equal(expected.mergeBase,ancestor);
   assert.notEqual(expected.mergeBase,base);
   assert.deepEqual(expected.files.map(row=>row.filename),['added.txt','modified.txt','removed.txt']);
-  assert.doesNotThrow(()=>assertPrRestInventory({expected,metadata,files:rows}));
+  assert.equal(assertPrRestInventory({expected,metadata,files:rows}),'MATCHED');
  });
  const conditional=[
   ['omitted path despite self-consistent count',{metadata:{...metadata,changed_files:2},files:[mod,adds]}],
@@ -323,6 +329,8 @@ test('real Git independently corroborates the merge-base to PR-head REST invento
   ['duplicate path at the correct count',{files:[mod,del,mod]}],
   ['wrong status at the correct path',{files:[{...mod,status:'removed'},del,adds]}],
   ['wrong blob at the correct path',{files:[{...mod,sha:adds.sha},del,adds]}],
+  ['wrong earlier blob for a deleted path',{files:[mod,{...del,sha:adds.sha},adds]}],
+  ['missing earlier blob for a deleted path',{files:[mod,{...del,sha:undefined},adds]}],
   ['rename metadata is not the same Diff scope',{files:[mod,del,{...adds,status:'renamed',previous_filename:'removed.txt'}]}],
   ['stale base metadata',{metadata:{...metadata,base:{ref:'main',sha:ancestor}}}],
   ['stale head metadata',{metadata:{...metadata,head:{sha:ancestor}}}]
@@ -338,5 +346,94 @@ test('real Git independently corroborates the merge-base to PR-head REST invento
   const shallowGit=args=>git(['-C',shallow,...args]);
   assert.equal(shallowGit(['rev-parse','--is-shallow-repository']).toString().trim(),'true');
   assert.throws(()=>derivePrHeadInventory({base,head,git:shallowGit}),fail);
+ });
+});
+
+test('R-05/R-09 distinguish an empty inventory from a failure without passing the run',t=>{
+ const {git,id,write,commit}=inventoryHistory(t);
+ write('original.txt','content\n');commit('anchor');
+ const base=id('HEAD');
+ git(['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--allow-empty','-qm','same tree']);
+ const head=id('HEAD');
+ const metadata=prMetadata(base,head,0), expected=derivePrHeadInventory({base,head,git});
+ assert.notEqual(head,base);
+ assert.equal(assertPrRestInventory({expected,metadata,files:[]}),'VALID_EMPTY');
+ for(const files of [undefined,null,{}])assert.throws(()=>assertPrRestInventory({expected,metadata,files}),inventoryRejected);
+ assert.throws(()=>derivePrHeadInventory({base,head:'f'.repeat(40),git}),inventoryRejected);
+ assert.equal(snapshotOutcome({checked:0,blocking:false,complete:true,rows:[]}),'INCOMPLETE');
+});
+
+test('R-09 normalizes only unambiguous exact-content renames',async t=>{
+ const {cwd,git,id,write,commit}=inventoryHistory(t);
+ write('old name.txt','unique\n');
+ write('same-a.txt','duplicate\n');
+ write('same-b.txt','duplicate\n');
+ write('modified-old.txt','original bytes\n');
+ write('retained.txt','copy source\n');
+ commit('anchor');
+ const base=id('HEAD');
+ git(['mv','old name.txt','new:name.txt']);commit('one exact rename');
+ const exact=id('HEAD'), expected=derivePrHeadInventory({base,head:exact,git});
+ const renamed={filename:'new:name.txt',previous_filename:'old name.txt',status:'renamed',sha:id(exact+':new:name.txt')};
+ await t.test('space and colon paths match an exact rename',()=>{
+  assert.equal(assertPrRestInventory({expected,metadata:prMetadata(base,exact,1),files:[renamed]}),'MATCHED');
+ });
+ await t.test('incorrect or repeated rename does not consume independent paths',()=>{
+  for(const rows of [[{...renamed,previous_filename:'retained.txt'}],[{...renamed,sha:'a'.repeat(40)}],[renamed,renamed]]){
+   assert.throws(()=>assertPrRestInventory({expected,metadata:prMetadata(base,exact,rows.length),files:rows}),inventoryRejected);
+  }
+ });
+ rmSync(join(cwd,'modified-old.txt'));write('modified-new.txt','replacement bytes\n');commit('changed-content move');
+ const modified=id('HEAD');
+ await t.test('rename with changed content remains uncorroborated',()=>{
+  const other={filename:'modified-new.txt',previous_filename:'modified-old.txt',status:'renamed',sha:id(modified+':modified-new.txt')};
+  assert.throws(()=>assertPrRestInventory({expected:derivePrHeadInventory({base,head:modified,git}),
+   metadata:prMetadata(base,modified,2),files:[renamed,other]}),inventoryRejected);
+ });
+ git(['switch','-q','--detach',base]);
+ git(['mv','same-a.txt','target-a.txt']);git(['mv','same-b.txt','target-b.txt']);commit('indistinguishable moves');
+ const ambiguous=id('HEAD'), dups=['a','b'].map(s=>({filename:'target-'+s+'.txt',previous_filename:'same-'+s+'.txt',status:'renamed',sha:id(ambiguous+':target-'+s+'.txt')}));
+ await t.test('ambiguous identical sources remain uncorroborated',()=>{
+  assert.throws(()=>assertPrRestInventory({expected:derivePrHeadInventory({base,head:ambiguous,git}),metadata:prMetadata(base,ambiguous,2),files:dups}),inventoryRejected);
+ });
+ git(['switch','-q','--detach',base]);
+ write('copy.txt','copy source\n');commit('copy bytes');
+ const copy=id('HEAD');
+ await t.test('source of a copy cannot be inferred from endpoint trees',()=>{
+  assert.throws(()=>assertPrRestInventory({expected:derivePrHeadInventory({base,head:copy,git}),metadata:prMetadata(base,copy,1),
+   files:[{filename:'copy.txt',previous_filename:'retained.txt',status:'copied',sha:id(copy+':copy.txt')}]}),inventoryRejected);
+ });
+});
+
+test('R-09 classifies true Git graph, mode and path boundaries',async t=>{
+ const {cwd,git,id,write,commit}=inventoryHistory(t);
+ write('mode.txt','mode only\n');commit('anchor');
+ const base=id('HEAD');
+ await t.test('regular executable-bit change binds the same blob at both ends',()=>{
+  chmodSync(join(cwd,'mode.txt'),0o755);
+  git(['update-index','--chmod=+x','mode.txt']);
+  git(['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','mode only']);
+  const head=id('HEAD'), sha=id(head+':mode.txt');
+  assert.deepEqual(derivePrHeadInventory({base,head,git}).files,[{filename:'mode.txt',status:'modified',sha,beforeSha:sha}]);
+ });
+ await t.test('gitlink is not regular parser input',()=>{
+  git(['switch','-q','--detach',base]);
+  git(['update-index','--add','--cacheinfo','160000,'+base+',module']);
+  git(['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','gitlink']);
+  assert.throws(()=>derivePrHeadInventory({base,head:id('HEAD'),git}),inventoryRejected);
+ });
+ await t.test('control characters in a path are rejected',()=>{
+  git(['switch','-q','--detach',base]);write('two\nlines.txt','harmless data\n');commit('unusual path');
+  assert.throws(()=>derivePrHeadInventory({base,head:id('HEAD'),git}),inventoryRejected);
+ });
+ await t.test('two genuine merge bases fail closed',()=>{
+  const tree=id(base+'^{tree}');
+  const node=parents=>git(['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit-tree',tree,
+   ...parents.flatMap(p=>['-p',p]),'-m','node '+parents.join(' ')]).toString().trim();
+  const a=node([base]);
+  const b=git(['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit-tree',tree,'-p',base,'-m','different node']).toString().trim();
+  const left=node([a,b]),right=node([b,a]);
+  assert.equal(git(['merge-base','--all',left,right]).toString().trim().split('\n').length,2);
+  assert.throws(()=>derivePrHeadInventory({base:left,head:right,git}),inventoryRejected);
  });
 });

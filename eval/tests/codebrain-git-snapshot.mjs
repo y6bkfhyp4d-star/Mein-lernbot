@@ -22,6 +22,7 @@ export function derivePrHeadInventory({base,head,git=run}={}){
   if(!SHA.test(mergeBase))inventoryFailure();
   const raw=git(['diff','--raw','-z','--no-renames','--no-relative','--ignore-submodules=none',
    '--no-ext-diff','--no-textconv','--no-color','--abbrev=40',mergeBase,head,'--'],131072);
+  if(raw.length===0)return Object.freeze({base,head,mergeBase,files:Object.freeze([])});
   const decoded=raw.toString('utf8');
   if(!Buffer.from(decoded,'utf8').equals(raw))inventoryFailure();
   const entries=decoded.split('\0');
@@ -37,7 +38,7 @@ export function derivePrHeadInventory({base,head,git=run}={}){
    const before=regular(oldMode)&&oldSha!==zero, after=regular(newMode)&&newSha!==zero;
    if(change==='A'?!(oldMode==='000000'&&oldSha===zero&&after):
     change==='D'?!(before&&newMode==='000000'&&newSha===zero):!(before&&after))inventoryFailure();
-   files.push(Object.freeze({filename:path,status:{A:'added',M:'modified',D:'removed'}[change],sha:change==='D'?null:newSha}));
+   files.push(Object.freeze({filename:path,status:{A:'added',M:'modified',D:'removed'}[change],sha:change==='D'?null:newSha,beforeSha:change==='A'?null:oldSha}));
   }
   return Object.freeze({base,head,mergeBase,files:Object.freeze(files)});
  }catch{inventoryFailure();}
@@ -45,16 +46,34 @@ export function derivePrHeadInventory({base,head,git=run}={}){
 export function assertPrRestInventory({expected,metadata,files}={}){
  if(!expected||metadata?.state!=='open'||metadata.base?.ref!=='main'||
   metadata.base?.sha!==expected.base||metadata.head?.sha!==expected.head||
-  !Array.isArray(files)||files.length!==expected.files.length||metadata.changed_files!==files.length)inventoryFailure();
+  !Array.isArray(files)||files.length>30||metadata.changed_files!==files.length)inventoryFailure();
  const remaining=new Map(expected.files.map(row=>[row.filename,row]));
+ const counts=new Map();
+ for(const entry of expected.files){
+  if(entry.status==='modified')continue;
+  const sha=entry.status==='added'?entry.sha:entry.beforeSha;
+  const pair=counts.get(sha)??{added:0,removed:0};
+  pair[entry.status]++;
+  counts.set(sha,pair);
+ }
  for(const file of files){
   const entry=remaining.get(file?.filename);
-  // A deleted path has no head blob. Rename/copy counts are intentionally not
-  // equated with an add/delete model; those scopes are not yet comparable.
-  if(!entry||file.status!==entry.status||(entry.sha!==null&&file.sha!==entry.sha))inventoryFailure();
+  if(!entry)inventoryFailure();
+  if(file.status==='renamed'){
+   const source=remaining.get(file.previous_filename), pair=counts.get(entry.sha);
+   // Normalize only an unchanged one-to-one delete/add pair with verified IDs.
+   if(source?.status!=='removed'||entry.status!=='added'||source.beforeSha!==entry.sha||
+    file.sha!==entry.sha||pair?.added!==1||pair?.removed!==1)inventoryFailure();
+   remaining.delete(source.filename);
+  }else{
+   // A deletion binds the earlier ID only; it is not eligible for content scan.
+   const sha=entry.status==='removed'?entry.beforeSha:entry.sha;
+   if(file.status!==entry.status||file.sha!==sha||Object.hasOwn(file,'previous_filename'))inventoryFailure();
+  }
   remaining.delete(entry.filename);
  }
  if(remaining.size)inventoryFailure();
+ return expected.files.length===0?'VALID_EMPTY':'MATCHED';
 }
 export async function inspectGitSnapshot({repo,number,expectedHead,expectedBase,expectedMerge,git=run,ast=null,pythonSyntax,yamlSyntax,jsonSyntax,rubySyntax}){
  if(!/^[\w.-]+\/[\w.-]+$/.test(repo||'')||!Number.isSafeInteger(number)||number<1||!SHA.test(expectedHead||'')||!SHA.test(expectedBase||'')||!SHA.test(expectedMerge||''))throw Error('Invalid snapshot context');
