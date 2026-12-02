@@ -5,7 +5,7 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 ## Aktueller Stand
 
 - Draft-[PR #97](https://github.com/y6bkfhyp4d-star/Mein-lernbot/pull/97), Basis `8521b8f3a2cd466e236f827446e18e111face056`, maximal 30 geänderte Dateien. Main bleibt unverändert.
-- Aktueller Arbeitscheckpoint: [`df6fad451e75f5052d94a32eff4dc921f6095fce`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/df6fad451e75f5052d94a32eff4dc921f6095fce), Tree `77bf9ff71435f1172ce6299b3b96fb0c14e35393`. Dreiprofil-Freigabematrix und exakte Merge-SHA für den Offline-Snapshot; keine Produktionsfreigabe.
+- Aktueller Arbeitscheckpoint: [`d87865dd94e8d7fce4e6a6000e68e8f9f9930ab4`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/d87865dd94e8d7fce4e6a6000e68e8f9f9930ab4), Tree `82a69c8d930ac5dd29e97970b30f34f6afb6e34e`. Draft-Verifier trennt aktuellen Anker und Nachweispaket. Kein produktiver Starterwechsel.
 - Vorgänger `571a58a`: zwei GitHub-Runner reproduzieren das Node-Parser-Image; Kandidatenvergleich, positive Seiteneffektkontrollen und R-05-Diagnose bestätigt. Das ist keine unabhängige Freigabe.
 
 ## Hauptziele und Abnahmepunkte
@@ -46,10 +46,12 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 
 | R-17: Freigabeherkunft und Widerruf; R-09: Snapshot-Identität | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `b0a12ba981c4066c04deb7a17788cc8402b36810` | Draft-Vertrag und Offline-Snapshot, kein AST- oder manueller Workflow | Draft-Umsetzung in `df6fad4`, lokal grün, 2026-12-02 |
 
+| R-17: Autoritätstrennung und benannte Teiltests; R-09: Stichprobe | Nexus / manueller Auftrag | feature/neryx-codebrain-v1-readonly; Basis `df6fad4` | Draft-Verifier und Sandbox-Tests; R-09 nur lesend | `d87865d` in PR #97; PR #103 unverändert, 2026-12-02 |
+
 ## Übergabe der aktuellen Runde
 
-- **Abgeschlossen:** R-08: Scanner und Snapshot nutzen eine korrekt kodierte Pfad-URL. Alte Version beendete die neue lokale Regression ohne Scan mit Exit 0; neue Version erreicht den kontrollierten Exit 1. Import bleibt ohne CLI-Ausführung. Drei gezielte Tests grün. Fixtures: echte Node-Prozesse auf synthetischen lokalen Dateien; kein GitHub-Live-Test und kein Docker.
-- **Als Nächstes:** Exakte CI für `df6fad4` verifizieren. Danach auf den nächsten belegten, erlaubten Befund gehen, etwa R-13 (Ressourcengrenzen). Produktiver Verifier/Referenz und REST-Tree-Bindung bleiben getrennte Entscheidungen; den manuellen Pfad nicht umstellen. PR #103 vor Workflowänderungen erneut abgleichen.
+- **Abgeschlossen:** Draft-Ankertrennung und benannte Teiltests für Node, Python und YAML; zusätzlicher R-09-Abgleich des Vorgänger-Repository-Stands. Die Anforderungs-/Nachweismatrix steht im Auditregister.
+- **Als Nächstes:** Geschützte Freigabequelle und unabhängigen Verifier ohne Änderungen am manuellen Produktionspfad entwerfen; vor einem Start-Piloten OCI-Subject, Plattformmanifest und lokal gestartete Config-ID Ende zu Ende binden. Falls diese Voraussetzung blockiert ist: separater R-09-Kandidatenvertrag für REST-Inventargrenzen oder R-13 (Ressourcengrenzen). Abnahme: fail-closed vor Nutzung der Daten; GitHub- und Offline-Nachweise nicht vermischen.
 - **Unverändert verbindlich:** Draft-PR, kein Merge, kein Force-Push, keine kostenpflichtigen Dienste, keine Abschwächung von Kontrollen, keine Secrets/Schutzregeln/Produktivabläufe eigenmächtig ändern.
 
 ## Gemeinsame Ursachen und Arbeitsnachweise
@@ -62,4 +64,4 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 
 **Erprobte Arbeitsweise:** Gleiche Verträge über eine parametrisierte Matrix prüfen. Hier deckt eine gemeinsame Testlogik die Freigabe- und Signaturfälle für alle drei Parser ab. Zuerst die gezielte Regression, danach die nötigen Vertragssuiten und vollständige Integration am exakten Head. Vorhandene Nachweise nur erneut anführen, wenn die betreffende Komponente, Eingabe und Ausführungsumgebung nachweislich noch gelten; nie alte CI als neuen Lauf ausgeben. Aufwand bei größeren Paketen mit Umfang, echten Laufzeiten soweit gemessen, gewonnenen Garantien und Blockaden notieren. Wiederkehrend automatisierbar sind read-only Head-, Diff- und CI-Abgleich sowie deterministische Vertragstests. Bei unverändertem Fehler ohne neue Hypothese keine Wiederholungsschleife.
 
-Aktuelles Beispiel: 6 vorhandene Dateien, 25 Snapshot- und 23 ausgewählte Sandbox-/Freigabetests lokal; keine neuen Dienste oder Jobs. Launcher- und Helper-Buildlogik bytegleich abgeglichen. Der geschützte Produktionsanker bleibt die wichtigste offene Abhängigkeit.
+Aktuelles Beispiel: Benannte `node:test`-Teiltests halten Referenz- und Freigabeprüfungen pro Profil einzeln erkennbar. Ein bewusst fehlschlagender Teiltest in einer temporären Kopie hat die übrigen Fälle nicht verhindert. Diese Struktur bleibt die Voreinstellung für Manipulationsmatrizen. Die gemessenen Zeiten und Grenzen stehen nur im Auditregister; daraus folgt keine Laufzeitersparnis.
