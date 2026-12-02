@@ -148,3 +148,12 @@ Nächster Fokus: Worker-CI am exakten Commit auswerten, danach Status und Abdeck
 ### CI-Nachtrag zum Folgecommit
 
 - [`af472fc` / AST-Workflow](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46952457738): Der Schritt mit echtem Acorn-Worker im Docker-Container ist erfolgreich. Der gesamte AST-Job war beim Abruf noch nicht abgeschlossen. Kein externer Re-Audit.
+
+### Priorisierte Nachprüfung: Vertrauensgrenzen und Smoke-Abdeckung
+
+- **R-04 / R-19 (Vertrauensgrenze, zuerst):** Kandidaten-Workflows führen PR-eigene Tests aus und sind nicht unabhängig. Der manuelle Pfad bleibt statisch getrennt: Dispatch-Commit auf main, Leserechte, kein PR-Checkout dort. Das [Main-Ruleset](https://github.com/y6bkfhyp4d-star/Mein-lernbot/rules/27848423) wurde aktiv abgerufen; die CodeBrain-Smoke-Jobs sind in diesem Ruleset nicht als Pflichtchecks aufgeführt. Erweiterte Branch-Protection- und Runner-Einstellungen sowie der authentifizierte Live-Dispatch bleiben offen. Keine Regeln geändert.
+- **R-16 (konkrete CI-Abdeckungslücke):** [`5c0ab39`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/5c0ab3976300aadf0267552eda59f8560a2637bb) erfasst Änderungen an den Parser-Helfern, dem AST-Verzeichnis, am Heuristik-Analyzer und manuellen Workflow. Der Workflow-Vertragstest wird im bestehenden unprivilegierten Job ausgeführt. Neue Regression vor dem Fix fehlgeschlagen und danach bestanden; insgesamt 4 gezielte lokale Prüfungen grün. Keine Berechtigungsänderung. CI des Folgecommits gesondert nachweisen.
+- **AST #442:** [Workflow](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46952457738) für `af472fc` vollständig abgeschlossen und erfolgreich. Echte Acorn-/Docker-Probe und Launcher-Integration mit synthetischen Fällen erfolgreich. Nicht gleichbedeutend mit unabhängigem Re-Audit oder authentifiziertem Live-Dispatch.
+- **Nächster Fokus:** R-02/R-03/R-15: Nichtausführungsvertrag und Grenzen der Testbelege. Danach R-17/R-10/R-11/R-13: Stage-, Ergebnis- und Ressourcenverträge. Keine endgültige Schließung durch grüne Kandidaten-CI.
+
+[Commitgebundenes Audit-Zwischenpaket](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/104215dbc2f418482b4dc8040bdc891b101bf983/docs/NERYX_REAUDIT_CHECKPOINT_5c0ab39.md): alle 30 geänderten Dateien und Kontextreferenzen; die finale Übergabe folgt auf dem späteren Reparaturstand. Unabhängig erneut verifiziert: weiterhin 0 von 36.
