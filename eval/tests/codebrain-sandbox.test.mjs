@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSandboxParsers,validateSandboxStage,sandboxErrorReason,verifyParserImageReference,createDraftParserImageVerifier} from '../../.github/scripts/neryx-sandbox.mjs';
+import {createSandboxParsers,validateSandboxStage,sandboxErrorReason,verifyParserImageReference,createDraftParserImageVerifier,createDraftParserImageHandoff} from '../../.github/scripts/neryx-sandbox.mjs';
 import {tmpdir} from 'node:os';
 import {createHash,generateKeyPairSync,sign} from 'node:crypto';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,symlinkSync,linkSync,chmodSync} from 'node:fs';
@@ -349,4 +349,65 @@ for(const profile of profiles)test('image build proof and approval: '+profile,as
   referenceSha256:'e'.repeat(64),imageId:imageId('e')};
  for(const [key,value] of Object.entries(fields))cases.push(['signed proof mismatch: '+key,()=>reject(envelope({...statement,[key]:value}))]);
  for(const [name,fn] of cases)await t.test(name,fn);
+});
+
+function handoffFixture(profile){
+ const accepted=proofFixture(profile);
+ const rotated=proofFixture(profile,{generation:'4',buildCommit:'b'.repeat(40),observedId:imageId('d')});
+ let read=()=>accepted.currentAnchor;
+ const calls=[];
+ const completed=Symbol('accepted by test consumer');
+ const handoff=createDraftParserImageHandoff({
+  resolveCurrentAnchor(){calls.push('resolve');return read();},
+  consumeVerifiedImage(value){calls.push(value);return completed;}
+ });
+ const setResolver=next=>{read=next;};
+ return {accepted,rotated,calls,completed,handoff,setResolver};
+}
+for(const profile of profiles)test('image authorization handoff: '+profile,async t=>{
+ const approveThen=(fixture,next)=>{
+  let first=true;
+  fixture.setResolver(()=>{
+   if(!first)return next();
+   first=false;
+   return fixture.accepted.currentAnchor;
+  });
+ };
+ const scenarios=[
+  ['positive: fresh authority and exact verified identity',f=>{
+   assert.equal(f.handoff({...f.accepted.evidence,image:'ignored-tag',argv:['ignored']}),f.completed);
+   assert.deepEqual(f.calls,['resolve','resolve',{parser:profile,platform:'linux/amd64',imageId:f.accepted.evidence.observation.imageId}]);
+   assert.ok(Object.isFrozen(f.calls[2]));
+  }],
+  ['invalid evidence needs only the initial read',f=>{
+   assert.throws(()=>f.handoff({...f.accepted.evidence,proofBytes:undefined}),proofFailure);
+   assert.deepEqual(f.calls,['resolve']);
+  }],
+  ['lost authority on final read',f=>{
+   approveThen(f,()=>undefined);
+   assert.throws(()=>f.handoff(f.accepted.evidence),proofFailure);
+   assert.deepEqual(f.calls,['resolve','resolve']);
+  }],
+  ['authority error on final read is opaque',f=>{
+   approveThen(f,()=>{throw Error('fixture-only-detail');});
+   assert.throws(()=>f.handoff(f.accepted.evidence),proofFailure);
+   assert.deepEqual(f.calls,['resolve','resolve']);
+  }],
+  ...['generation','policySha256','publicKey'].map(field=>['authority changed on final read: '+field,f=>{
+   approveThen(f,()=>({...f.accepted.currentAnchor,[field]:f.rotated.currentAnchor[field]}));
+   assert.throws(()=>f.handoff(f.accepted.evidence),proofFailure);
+   assert.deepEqual(f.calls,['resolve','resolve']);
+  }]),
+  ['complete rotation between calls; no cached decision',f=>{
+   assert.equal(f.handoff(f.accepted.evidence),f.completed);
+   f.calls.length=0;
+   f.setResolver(()=>f.rotated.currentAnchor);
+   assert.throws(()=>f.handoff(f.accepted.evidence),proofFailure);
+   assert.deepEqual(f.calls,['resolve']);
+   f.calls.length=0;
+   assert.equal(f.handoff(f.rotated.evidence),f.completed);
+   assert.deepEqual(f.calls,['resolve','resolve',{parser:profile,platform:'linux/amd64',imageId:f.rotated.evidence.observation.imageId}]);
+  }]
+ ];
+ for(const [name,check] of scenarios)await t.test(name,()=>check(handoffFixture(profile)));
 });

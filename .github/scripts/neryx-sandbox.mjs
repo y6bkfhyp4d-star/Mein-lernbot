@@ -83,12 +83,33 @@ function verifyDraftApproval(trustAnchor,policyBytes,policySignature){
 }
 // Draft only. A protected caller must resolve the authoritative current pin before
 // creating a verifier. An untrusted caller controlling this argument remains out of scope.
-export function createDraftParserImageVerifier(currentTrustAnchor){
+function copyDraftTrustAnchor(currentTrustAnchor){
  const {publicKey,policySha256,generation}=currentTrustAnchor??{};
  if(typeof publicKey!=='string'||publicKey.length>512||!publicKey.startsWith('-----BEGIN PUBLIC KEY-----\n')||
   !isLowerHex(policySha256,64)||!isBoundedDecimal(generation,20))failBuildProof();
- const anchor=Object.freeze({publicKey,policySha256,generation});
+ return Object.freeze({publicKey,policySha256,generation});
+}
+export function createDraftParserImageVerifier(currentTrustAnchor){
+ const anchor=copyDraftTrustAnchor(currentTrustAnchor);
  return evidence=>planVerifiedParserImageStart(anchor,evidence);
+}
+// Candidate-only contract. A protected synchronous resolver must either return the
+// authoritative current pin or fail; cached approvals are not an authority.
+// The consumer is a trusted dependency. This is not a Docker adapter or an atomic
+// revocation barrier: a production launcher must coordinate that final handoff.
+export function createDraftParserImageHandoff({resolveCurrentAnchor,consumeVerifiedImage}={}){
+ if(typeof resolveCurrentAnchor!=='function'||typeof consumeVerifiedImage!=='function')failBuildProof();
+ const resolve=()=>{
+  try{return copyDraftTrustAnchor(resolveCurrentAnchor());}catch{failBuildProof();}
+ };
+ return evidence=>{
+  const before=resolve();
+  const verified=planVerifiedParserImageStart(before,evidence);
+  const current=resolve();
+  if(current.generation!==before.generation||current.policySha256!==before.policySha256||
+   current.publicKey!==before.publicKey)failBuildProof();
+  return consumeVerifiedImage(verified);
+ };
 }
 function planVerifiedParserImageStart(trustAnchor,{policyBytes,policySignature,referenceBytes,observation,proofBytes,signatureBytes}={}){
  const fail=failBuildProof;
