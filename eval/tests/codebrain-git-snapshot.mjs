@@ -7,10 +7,11 @@ import {createSandboxParsers} from '../../.github/scripts/neryx-sandbox.mjs';
 const SHA=/^[a-f0-9]{40}$/i;
 const run=(args,maxBuffer=131072)=>execFileSync('git',['--no-replace-objects',...args],{encoding:'buffer',maxBuffer,timeout:8000,killSignal:'SIGKILL',stdio:['ignore','pipe','pipe'],env:{PATH:process.env.PATH||'/usr/bin:/bin',LANG:'C.UTF-8',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_TERMINAL_PROMPT:'0',GIT_NO_LAZY_FETCH:'1'}});
 const safeFile=p=>typeof p==='string'&&p.length<241&&!/[\x00-\x1f\x7f\\]/.test(p)&&!p.startsWith('/')&&!p.split('/').some(x=>!x||x==='.'||x==='..');
-export async function inspectGitSnapshot({repo,number,expectedHead,expectedBase,git=run,ast=null,pythonSyntax,yamlSyntax,jsonSyntax,rubySyntax}){
- if(!/^[\w.-]+\/[\w.-]+$/.test(repo||'')||!Number.isSafeInteger(number)||number<1||!SHA.test(expectedHead||'')||!SHA.test(expectedBase||''))throw Error('Invalid snapshot context');
+export async function inspectGitSnapshot({repo,number,expectedHead,expectedBase,expectedMerge,git=run,ast=null,pythonSyntax,yamlSyntax,jsonSyntax,rubySyntax}){
+ if(!/^[\w.-]+\/[\w.-]+$/.test(repo||'')||!Number.isSafeInteger(number)||number<1||!SHA.test(expectedHead||'')||!SHA.test(expectedBase||'')||!SHA.test(expectedMerge||''))throw Error('Invalid snapshot context');
  const txt=args=>git(args).toString('utf8').trim();
  const merge=txt(['rev-parse','HEAD']);
+ if(!SHA.test(merge)||merge.toLowerCase()!==expectedMerge.toLowerCase())throw Error('PR merge snapshot identity mismatch');
  const parents=txt(['rev-list','--parents','-n','1',merge]).split(' ');
  if(parents.length!==3||parents.some(x=>!SHA.test(x))||parents[0]!==merge)throw Error('Invalid merge parent inventory');
  const [,base,head]=parents;
@@ -142,7 +143,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  try{
   const number=Number(process.env.CODEBRAIN_PR_NUMBER);
   const parsers=createSandboxParsers({stage:process.env.CODEBRAIN_SANDBOX_STAGE});
-  const data=await inspectGitSnapshot({repo:process.env.GITHUB_REPOSITORY,number,expectedHead:process.env.CODEBRAIN_PR_HEAD_SHA,expectedBase:process.env.CODEBRAIN_PR_BASE_SHA,...parsers});
+  const data=await inspectGitSnapshot({repo:process.env.GITHUB_REPOSITORY,number,expectedHead:process.env.CODEBRAIN_PR_HEAD_SHA,expectedBase:process.env.CODEBRAIN_PR_BASE_SHA,expectedMerge:process.env.CODEBRAIN_PR_MERGE_SHA,...parsers});
   const evidence=snapshotEvidence({scope:'SYNTHETIC_MERGE_DIFF',...data});
   const note=snapshotCompletionNote(evidence);
   console.log('NERYX_SCAN_EVIDENCE '+JSON.stringify(evidence));

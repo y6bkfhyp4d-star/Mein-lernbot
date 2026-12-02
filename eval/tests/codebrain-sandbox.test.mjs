@@ -225,7 +225,7 @@ const referenceWire=data=>Buffer.from(JSON.stringify(data)+'\n');
 function referenceFixture(parser='node-acorn'){
  const bases={'node-acorn':pinnedNode,'python-ast':pinnedPython,'yaml-psych':pinnedRuby};
  const observation={schema:'neryx.parser-image-reference.v2',parser,platform:'linux/amd64',buildCommit:'a'.repeat(40),
-  parserVersion:'8.15.0',baseImage:bases[parser],inputsSha256:'b'.repeat(64),imageId:'sha256:'+'c'.repeat(64)};
+  parserVersion:{'node-acorn':'8.15.0','python-ast':'3.12.16','yaml-psych':'5.2.2'}[parser],baseImage:bases[parser],inputsSha256:'b'.repeat(64),imageId:'sha256:'+'c'.repeat(64)};
  const referenceBytes=referenceWire(observation);
  return {expectedParser:parser,expectedBuildCommit:observation.buildCommit,referenceBytes,trustedReferenceSha256:referenceDigest(referenceBytes),observation};
 }
@@ -272,54 +272,59 @@ test('image reference rejects a stale build even when the stale evidence and pin
  assert.throws(()=>verifyParserImageReference({...args,expectedBuildCommit:'d'.repeat(40)}),{message:'Parser image reference verification failed'});
 });
 
-function proofFixture(){
- const ref=referenceFixture('yaml-psych');
- const trusted=generateKeyPairSync('ed25519'), unrelated=generateKeyPairSync('ed25519');
- const trustedPolicy={repositoryId:'1234',workflowPath:'.github/workflows/parser-build.yml',workflowCommit:'d'.repeat(40),
+
+function proofFixture(profile){
+ const ref=referenceFixture(profile);
+ const approver=generateKeyPairSync('ed25519'), builder=generateKeyPairSync('ed25519');
+ const unrelated=generateKeyPairSync('ed25519');
+ const pem=pair=>pair.publicKey.export({type:'spki',format:'pem'});
+ const acceptedPolicy={schema:'neryx.parser-approval.draft.v1',state:'active',generation:'3',repositoryId:'1234',
+  workflowPath:'.github/workflows/parser-build.yml',workflowCommit:'d'.repeat(40),
   sourceRef:'refs/heads/main',buildCommit:ref.expectedBuildCommit,runId:'4567',runAttempt:'2',parser:ref.expectedParser,
-  referenceSha256:ref.trustedReferenceSha256,attestorPublicKey:trusted.publicKey.export({type:'spki',format:'pem'})};
- const statement={schema:'neryx.parser-image-build-proof.draft.v1',repositoryId:'1234',
+  referenceSha256:ref.trustedReferenceSha256,attestorPublicKey:pem(builder)};
+ const statement={schema:'neryx.parser-image-build-proof.draft.v2',approvalGeneration:'3',repositoryId:'1234',
   workflowPath:'.github/workflows/parser-build.yml',workflowCommit:'d'.repeat(40),sourceRef:'refs/heads/main',
   buildCommit:'a'.repeat(40),runId:'4567',runAttempt:'2',referenceSha256:ref.trustedReferenceSha256,
   imageId:ref.observation.imageId};
- const envelope=(fields,key=trusted.privateKey)=>{
+ const envelope=(fields,key=builder.privateKey)=>{
   const proofBytes=referenceWire(fields);
   return {proofBytes,signatureBytes:sign(null,proofBytes,key)};
  };
- return {ref,statement,envelope,unrelated,args:{trustedPolicy,referenceBytes:ref.referenceBytes,
-  observation:ref.observation,...envelope(statement)}};
+ const approval=(fields,key=approver.privateKey)=>{
+  const policyBytes=referenceWire(fields);
+  return {policyBytes,policySignature:sign(null,policyBytes,key)};
+ };
+ const signed=approval(acceptedPolicy);
+ const anchor=(s,generation='3')=>({generation,policySha256:referenceDigest(s.policyBytes),publicKey:pem(approver)});
+ return {ref,statement,acceptedPolicy,envelope,approval,anchor,unrelated,args:{
+  trustAnchor:anchor(signed),referenceBytes:ref.referenceBytes,observation:ref.observation,...signed,...envelope(statement)
+ }};
 }
-test('image build proof returns only a pinned start descriptor for a matching signed fixture',()=>{
- const {ref,args}=proofFixture();
+for(const profile of ['node-acorn','python-ast','yaml-psych'])test('image build proof and approval matrix: '+profile,()=>{
+ const {ref,statement,acceptedPolicy,envelope,approval,anchor,unrelated,args}=proofFixture(profile);
  const launch=planVerifiedParserImageStart(args);
- assert.deepEqual(launch,{parser:'yaml-psych',platform:'linux/amd64',imageId:ref.observation.imageId});
+ assert.deepEqual(launch,{parser:profile,platform:'linux/amd64',imageId:ref.observation.imageId});
  assert.ok(Object.isFrozen(launch));
-});
-test('image build proof rejects a missing, corrupt or self-signed fixture',()=>{
- const {statement,envelope,unrelated,args}=proofFixture();
+ const fail={message:'Parser image build proof verification failed'};
  const bad=Buffer.from(args.signatureBytes);bad[0]^=1;
- const fail={message:'Parser image build proof verification failed'};
- for(const change of [{proofBytes:undefined},{signatureBytes:undefined},{signatureBytes:bad},
-  envelope(statement,unrelated.privateKey),{proofBytes:Buffer.alloc(2049)},{trustedPolicy:undefined}]){
-  assert.throws(()=>planVerifiedParserImageStart({...args,...change}),fail);
- }
-});
-test('image build proof rejects genuinely signed but wrong build contexts',()=>{
- const {statement,envelope,args}=proofFixture();
- const fail={message:'Parser image build proof verification failed'};
- const changes={repositoryId:'9876',workflowPath:'.github/workflows/different.yml',workflowCommit:'e'.repeat(40),
-  sourceRef:'refs/pull/97/merge',buildCommit:'e'.repeat(40),runId:'4566',runAttempt:'1',
+ const modified={...args.observation,imageId:'sha256:'+'e'.repeat(64)};
+ const revoked=approval({...acceptedPolicy,state:'revoked'});
+ const old=approval({...acceptedPolicy,generation:'2'});
+ const newer=approval({...acceptedPolicy,generation:'4'});
+ const wrongRoot=approval(acceptedPolicy,unrelated.privateKey);
+ const cases=[
+  {proofBytes:undefined},{signatureBytes:undefined},{signatureBytes:bad},{policyBytes:undefined},
+  {policySignature:undefined},{trustAnchor:undefined},envelope(statement,unrelated.privateKey),
+  {proofBytes:Buffer.alloc(2049)},{observation:modified},{referenceBytes:referenceWire(modified),observation:modified},
+  wrongRoot,{...revoked,trustAnchor:anchor(revoked)},{...old,trustAnchor:anchor(old)},
+  {...newer,trustAnchor:anchor(newer,'4')},newer,
+  {trustAnchor:{...args.trustAnchor,generation:'4'}}
+ ];
+ for(const change of cases)assert.throws(()=>planVerifiedParserImageStart({...args,...change}),fail);
+ const fields={repositoryId:'9876',workflowPath:'.github/workflows/different.yml',workflowCommit:'e'.repeat(40),
+  sourceRef:'refs/pull/97/merge',buildCommit:'e'.repeat(40),runId:'4566',runAttempt:'1',approvalGeneration:'2',
   referenceSha256:'e'.repeat(64),imageId:'sha256:'+'e'.repeat(64)};
- for(const [key,value] of Object.entries(changes)){
+ for(const [key,value] of Object.entries(fields)){
   assert.throws(()=>planVerifiedParserImageStart({...args,...envelope({...statement,[key]:value})}),fail,key);
  }
- assert.throws(()=>planVerifiedParserImageStart({...args,
-  trustedPolicy:{...args.trustedPolicy,runAttempt:'3'}}),fail);
-});
-test('image build proof rejects a changed observed artifact with the original valid signature',()=>{
- const {args}=proofFixture();
- const changed={...args.observation,imageId:'sha256:'+'e'.repeat(64)};
- const fail={message:'Parser image build proof verification failed'};
- assert.throws(()=>planVerifiedParserImageStart({...args,observation:changed}),fail);
- assert.throws(()=>planVerifiedParserImageStart({...args,referenceBytes:referenceWire(changed),observation:changed}),fail);
 });

@@ -102,6 +102,7 @@ jobs:
           CODEBRAIN_PR_NUMBER: ${{ github.event.pull_request.number }}
           CODEBRAIN_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           CODEBRAIN_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CODEBRAIN_PR_MERGE_SHA: ${{ github.sha }}
         run: node eval/tests/codebrain-git-snapshot.mjs
 
   parser-image-helpers:

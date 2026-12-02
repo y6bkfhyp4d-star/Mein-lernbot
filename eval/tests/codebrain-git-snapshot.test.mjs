@@ -25,7 +25,7 @@ function fixture({status='M',path='safe.js',source='const ok = 1;',head=HEAD}={}
 }
 test('offline snapshot reuses CodeBrain on local Git blobs without any GitHub API',async()=>{
  const f=fixture();
- const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:f.git,ast:()=>({parsed:true,findings:[]})});
+ const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedMerge:MERGE,expectedBase:BASE,git:f.git,ast:()=>({parsed:true,findings:[]})});
  assert.equal(data.result.checked,1);
  assert.equal(data.result.complete,true);
  assert.equal(data.result.sha,HEAD);
@@ -35,7 +35,7 @@ test('offline snapshot reuses CodeBrain on local Git blobs without any GitHub AP
 });
 test('offline snapshot without an AST reports incomplete JavaScript coverage',async()=>{
  const f=fixture();
- const {result}=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:f.git});
+ const {result}=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedMerge:MERGE,expectedBase:BASE,git:f.git});
  assert.equal(result.checked,0);
  assert.equal(result.complete,false);
  assert.equal(result.rows[0].status,'skipped');
@@ -44,26 +44,26 @@ test('offline snapshot without an AST reports incomplete JavaScript coverage',as
 });
 test('snapshot fails closed if the checked-out PR head differs from event',async()=>{
  const f=fixture({head:'e'.repeat(40)});
- await assert.rejects(()=>inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:f.git}),/head or base mismatch/);
+ await assert.rejects(()=>inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedMerge:MERGE,expectedBase:BASE,git:f.git}),/head or base mismatch/);
  assert.ok(!f.calls.some(x=>x[0]==='cat-file'));
 });
 test('deleted files are visibly skipped, not called checked',async()=>{
  const f=fixture({status:'D'});
- const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:f.git});
+ const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedMerge:MERGE,expectedBase:BASE,git:f.git});
  assert.equal(data.result.complete,false);
  assert.equal(data.result.checked,0);
  assert.equal(data.result.rows[0].status,'skipped');
 });
 test('unsafe filenames stop snapshot parsing before reading blobs',async()=>{
  const f=fixture({path:'../unsafe.js'});
- await assert.rejects(()=>inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:f.git}),/Unsupported git diff entry/);
+ await assert.rejects(()=>inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedMerge:MERGE,expectedBase:BASE,git:f.git}),/Unsupported git diff entry/);
  assert.ok(!f.calls.some(x=>x[0]==='cat-file'));
 });
 
 test('snapshot uses AST syntax results and blocks malformed JavaScript',async()=>{
  const f=fixture({path:'broken.mjs',source:'export const broken = ;'});
  let called=0;
- const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:f.git,ast:(file,source)=>{
+ const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedMerge:MERGE,expectedBase:BASE,git:f.git,ast:(file,source)=>{
   called++;
   assert.equal(file,'broken.mjs');
   assert.match(source,/broken/);
@@ -76,14 +76,14 @@ test('snapshot uses AST syntax results and blocks malformed JavaScript',async()=
 });
 test('snapshot AST worker errors cannot be reported as successful checks',async()=>{
  const f=fixture();
- const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:f.git,ast:()=>{throw Error('worker unavailable');}});
+ const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedMerge:MERGE,expectedBase:BASE,git:f.git,ast:()=>{throw Error('worker unavailable');}});
  assert.equal(data.result.complete,false);
  assert.equal(data.result.rows[0].status,'error');
 });
 
 test('snapshot refuses green status when AST findings exceed the reporting cap',async()=>{
  const f=fixture();
- const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:f.git,ast:()=>({
+ const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedMerge:MERGE,expectedBase:BASE,git:f.git,ast:()=>({
   parsed:true,findings:Array.from({length:41},(_,i)=>({rule:'AST001',line:i+1}))
  })});
  assert.equal(data.result.rows[0].reason,'findings-truncated');
@@ -120,7 +120,7 @@ test('snapshot result counters, completeness and statuses must agree before pass
 
 test('C27 snapshot reads a supported 64KB JS file rather than silently skipping it',async()=>{
  const f=fixture({path:'large.test.mjs',source:'const x=1;\n'+'// safe data\n'.repeat(5000)});
- const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:f.git,
+ const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedMerge:MERGE,expectedBase:BASE,git:f.git,
   ast:()=>({parsed:true,findings:[]})});
  assert.equal(data.result.rows[0].status,'checked');
  assert.equal(data.result.checked,1);
@@ -128,11 +128,11 @@ test('C27 snapshot reads a supported 64KB JS file rather than silently skipping 
 });
 test('C27 unsupported files are disclosed as partial, while over-limit files still fail closed',async()=>{
  const unsupported=fixture({path:'docs/readme.md'});
- const skipped=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:unsupported.git});
+ const skipped=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedMerge:MERGE,expectedBase:BASE,git:unsupported.git});
  assert.equal(skipped.result.rows[0].reason,'unsupported-type');
  assert.equal(snapshotOutcome(skipped.result),'INCOMPLETE');
  const large=fixture({path:'too-large.js',source:'// payload\n'.repeat(7200)});
- const result=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:large.git});
+ const result=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedMerge:MERGE,expectedBase:BASE,git:large.git});
  assert.equal(result.result.rows[0].reason,'size-or-encoding');
  assert.equal(snapshotPasses(result.result),false);
 });
@@ -192,7 +192,7 @@ test('C35 every Git change must have exactly one correctly classified result row
 test('C35 unsupported Git status and duplicate or invalid UTF8 paths fail before blob reads',async()=>{
  for(const diff of [Buffer.from('T\0safe.js\0'),Buffer.from('M\0safe.js\0M\0safe.js\0'),Buffer.from([77,0,255,0])]){
   const f=fixture();
-  await assert.rejects(()=>inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:args=>args[0]==='diff'?diff:f.git(args)}),/Unsupported git diff entry|Invalid git diff encoding/);
+  await assert.rejects(()=>inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedMerge:MERGE,expectedBase:BASE,git:args=>args[0]==='diff'?diff:f.git(args)}),/Unsupported git diff entry|Invalid git diff encoding/);
   assert.ok(!f.calls.some(x=>x[0]==='cat-file'));
  }
 });
@@ -201,7 +201,7 @@ test('C36 correct blob bytes reach the analyzer, corrupted bytes never do',async
  for(const source of ['', 'const x=1;', '// Grüße 🌍\n']){
   const f=fixture({source});
   let calls=0;
-  const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:f.git,ast:(file,actual)=>{
+  const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedMerge:MERGE,expectedBase:BASE,git:f.git,ast:(file,actual)=>{
    calls++;assert.equal(actual,source);return {parsed:true,findings:[]};
   }});
   assert.equal(calls,1);
@@ -210,7 +210,7 @@ test('C36 correct blob bytes reach the analyzer, corrupted bytes never do',async
  const f=fixture({source:'const x=1;'});
  for(const wrong of ['const x=2;','short']){
   let calls=0;
-  const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:args=>args[0]==='cat-file'&&args[1]==='blob'?Buffer.from(wrong):f.git(args),ast:()=>{calls++;return {parsed:true,findings:[]};}});
+  const data=await inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedMerge:MERGE,expectedBase:BASE,git:args=>args[0]==='cat-file'&&args[1]==='blob'?Buffer.from(wrong):f.git(args),ast:()=>{calls++;return {parsed:true,findings:[]};}});
   assert.equal(calls,0);
   assert.equal(data.result.rows[0].status,'error');
   assert.equal(snapshotPasses(data.result),false);
@@ -220,13 +220,13 @@ test('C36 correct blob bytes reach the analyzer, corrupted bytes never do',async
 test('snapshot rejects wrong base, missing base and extra merge parents before reading blobs',async()=>{
  for(const [expectedBase,extra] of [['d'.repeat(40),false],[undefined,false],[BASE,true]]){
   const f=fixture();
-  await assert.rejects(()=>inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase,git:args=>args[0]==='rev-list'&&extra?Buffer.from([MERGE,BASE,HEAD,'d'.repeat(40)].join(' ')+'\n'):f.git(args)}),/Invalid snapshot context|Invalid merge parent inventory|head or base mismatch/);
+  await assert.rejects(()=>inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedMerge:MERGE,expectedBase,git:args=>args[0]==='rev-list'&&extra?Buffer.from([MERGE,BASE,HEAD,'d'.repeat(40)].join(' ')+'\n'):f.git(args)}),/Invalid snapshot context|Invalid merge parent inventory|head or base mismatch/);
   assert.ok(!f.calls.some(x=>x[0]==='cat-file'));
  }
 });
 test('snapshot rejects a changed HEAD even after successful analysis',async()=>{
  const f=fixture();let reads=0;
- await assert.rejects(()=>inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,git:args=>args[0]==='rev-parse'&&args[1]==='HEAD'&&++reads===2?Buffer.from('d'.repeat(40)+'\n'):f.git(args)}),/HEAD changed/);
+ await assert.rejects(()=>inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedMerge:MERGE,expectedBase:BASE,git:args=>args[0]==='rev-parse'&&args[1]==='HEAD'&&++reads===2?Buffer.from('d'.repeat(40)+'\n'):f.git(args)}),/HEAD changed/);
 });
 
 test('evidence separates coverage, findings and gate without claiming security',async()=>{
@@ -271,4 +271,13 @@ test('snapshot reports zero eligible files separately without passing the gate',
  }
  for(const rows of [[error],[docs,error]])assert.equal(snapshotCompletionNote(make(rows)),'');
  assert.equal(snapshotCompletionNote(make([docs,checked],1)),'');
+});
+
+test('snapshot rejects missing or different merge identities before reading parents or blobs',async()=>{
+ for(const expectedMerge of [undefined,'invalid','d'.repeat(40)]){
+  const f=fixture();
+  await assert.rejects(()=>inspectGitSnapshot({repo:'example/repo',number:97,expectedHead:HEAD,expectedBase:BASE,expectedMerge,git:f.git}),
+   expectedMerge?.length===40?/merge snapshot identity mismatch/:/Invalid snapshot context/);
+  assert.deepEqual(f.calls,expectedMerge?.length===40?[['rev-parse','HEAD']]:[]);
+ }
 });

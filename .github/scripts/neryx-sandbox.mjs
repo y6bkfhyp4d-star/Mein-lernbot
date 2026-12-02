@@ -50,10 +50,42 @@ export function verifyParserImageReference({expectedParser,expectedBuildCommit,r
   referenceFields.some(k=>observation[k]!==canonical[k]))fail();
  return Object.freeze(canonical);
 }
+// Synthetic authority boundary only. The pin and key must be obtained independently of the candidate.
+const failBuildProof=()=>{throw Error('Parser image build proof verification failed');};
+const isBoundedDecimal=(value,max)=>typeof value==='string'&&value.length<=max&&/^[1-9][0-9]*$/.test(value);
+function requireEd25519Signature(pem,bytes,signature){
+ if(typeof pem!=='string'||pem.length>512||!pem.startsWith('-----BEGIN PUBLIC KEY-----\n')||
+  !(signature instanceof Uint8Array)||signature.byteLength!==64)failBuildProof();
+ let valid=false;
+ try{
+  const key=createPublicKey(pem);
+  valid=key.asymmetricKeyType==='ed25519'&&verifySignature(null,bytes,key,Buffer.from(signature));
+ }catch{failBuildProof();}
+ if(!valid)failBuildProof();
+}
+function verifyDraftApproval(trustAnchor,policyBytes,policySignature){
+ if(!trustAnchor||!isLowerHex(trustAnchor.policySha256,64)||!isBoundedDecimal(trustAnchor.generation,20)||
+  !(policyBytes instanceof Uint8Array)||policyBytes.byteLength<1||policyBytes.byteLength>4096)failBuildProof();
+ const bytes=Buffer.from(policyBytes);
+ if(createHash('sha256').update(bytes).digest('hex')!==trustAnchor.policySha256)failBuildProof();
+ requireEd25519Signature(trustAnchor.publicKey,bytes,policySignature);
+ let policy;
+ try{policy=JSON.parse(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes));}
+ catch{failBuildProof();}
+ const fields=['schema','state','generation','repositoryId','workflowPath','workflowCommit','sourceRef','buildCommit',
+  'runId','runAttempt','parser','referenceSha256','attestorPublicKey'];
+ if(!policy||typeof policy!=='object'||Array.isArray(policy)||
+  Object.keys(policy).length!==fields.length||!fields.every(key=>Object.hasOwn(policy,key))||
+  policy.schema!=='neryx.parser-approval.draft.v1'||policy.state!=='active'||policy.generation!==trustAnchor.generation)failBuildProof();
+ const canonical=Object.fromEntries(fields.map(key=>[key,policy[key]]));
+ if(!bytes.equals(Buffer.from(JSON.stringify(canonical)+'\n')))failBuildProof();
+ return canonical;
+}
 // Draft trust-boundary model, not an attestation format or a production launch path.
-export function planVerifiedParserImageStart({trustedPolicy,referenceBytes,observation,proofBytes,signatureBytes}={}){
- const fail=()=>{throw Error('Parser image build proof verification failed');};
- const numeric=(value,max)=>typeof value==='string'&&value.length<=max&&/^[1-9][0-9]*$/.test(value);
+export function planVerifiedParserImageStart({trustAnchor,policyBytes,policySignature,referenceBytes,observation,proofBytes,signatureBytes}={}){
+ const fail=failBuildProof;
+ const numeric=isBoundedDecimal;
+ const trustedPolicy=verifyDraftApproval(trustAnchor,policyBytes,policySignature);
  if(!trustedPolicy||!numeric(trustedPolicy.repositoryId,20)||!numeric(trustedPolicy.runId,20)||
   !numeric(trustedPolicy.runAttempt,6)||!isLowerHex(trustedPolicy.workflowCommit,40)||
   trustedPolicy.sourceRef!=='refs/heads/main'||typeof trustedPolicy.workflowPath!=='string'||
@@ -68,7 +100,7 @@ export function planVerifiedParserImageStart({trustedPolicy,referenceBytes,obser
   expectedParser:trustedPolicy.parser,expectedBuildCommit:trustedPolicy.buildCommit,
   trustedReferenceSha256:trustedPolicy.referenceSha256,referenceBytes,observation
  });}catch{fail();}
- const expected={schema:'neryx.parser-image-build-proof.draft.v1',repositoryId:trustedPolicy.repositoryId,
+ const expected={schema:'neryx.parser-image-build-proof.draft.v2',approvalGeneration:trustedPolicy.generation,repositoryId:trustedPolicy.repositoryId,
   workflowPath:trustedPolicy.workflowPath,workflowCommit:trustedPolicy.workflowCommit,sourceRef:trustedPolicy.sourceRef,
   buildCommit:reference.buildCommit,runId:trustedPolicy.runId,runAttempt:trustedPolicy.runAttempt,
   referenceSha256:trustedPolicy.referenceSha256,imageId:reference.imageId};

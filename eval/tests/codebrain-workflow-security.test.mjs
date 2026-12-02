@@ -181,6 +181,7 @@ test('offline snapshot must receive the event base and head identities',()=>{
  const scan=w.jobs['codebrain-snapshot-smoke'].steps.find(s=>s.run==='node eval/tests/codebrain-git-snapshot.mjs');
  assert.equal(scan.env.CODEBRAIN_PR_BASE_SHA,'${{ github.event.pull_request.base.sha }}');
  assert.equal(scan.env.CODEBRAIN_PR_HEAD_SHA,'${{ github.event.pull_request.head.sha }}');
+ assert.equal(scan.env.CODEBRAIN_PR_MERGE_SHA,'${{ github.sha }}');
 });
 
 test('manual scanner requires sandbox adapters and stages images before token-bearing scan',()=>{
