@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 19,
+  "cursor": 24,
   "entities": [
     {
       "checked_at": "2026-12-02T16:37:11+00:00",
@@ -215,7 +215,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q9128"
     },
     {
-      "checked_at": "2026-11-29T03:15:46+00:00",
+      "checked_at": "2026-12-03T16:41:25+00:00",
       "classes": [
         "Zustandsgröße"
       ],
@@ -226,7 +226,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q11466"
     },
     {
-      "checked_at": "2026-11-29T03:15:46+00:00",
+      "checked_at": "2026-12-03T16:41:25+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -235,7 +235,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q3294789"
     },
     {
-      "checked_at": "2026-11-29T03:15:46+00:00",
+      "checked_at": "2026-12-03T16:41:25+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -244,7 +244,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q9444"
     },
     {
-      "checked_at": "2026-11-29T03:15:46+00:00",
+      "checked_at": "2026-12-03T16:41:25+00:00",
       "classes": [
         "Wissenschaftsdisziplin",
         "Einzelwissenschaft",
@@ -258,7 +258,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q1069"
     },
     {
-      "checked_at": "2026-11-29T09:15:33+00:00",
+      "checked_at": "2026-12-03T16:41:25+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -1002,13 +1002,6 @@
   ],
   "runs": [
     {
-      "at": "2026-11-26T03:22:54+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
-    {
       "at": "2026-11-26T09:38:22+00:00",
       "checked": 5,
       "error_count": 3,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-03T10:58:55+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-03T16:41:25+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
