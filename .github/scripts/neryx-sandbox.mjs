@@ -204,15 +204,31 @@ function inspectSandboxStage(stage,content){
 export const validateSandboxStage=stage=>inspectSandboxStage(stage,false).root;
 // Export only fixed diagnostic codes, never subprocess errors or output.
 const sandboxFailures=new WeakMap();
-function sandboxFailure(reason){
+function sandboxFailure(reason,detail){
  const error=Error('Sandbox parser or cleanup failed');
- sandboxFailures.set(error,reason);
+ sandboxFailures.set(error,Object.freeze({reason,...(detail?{detail}:{})}));
  return error;
 }
-export const sandboxErrorReason=error=>sandboxFailures.get(error);
+export const sandboxErrorReason=error=>sandboxFailures.get(error)?.reason;
+export const sandboxErrorDiagnostic=error=>sandboxFailures.get(error);
+const workerPhases=['input-read','input-size','input-json','input-shape','source-size','analysis','output'];
+const workerRecords=new Map(workerPhases.map(phase=>['AST worker failed: '+phase+'\n','ast-worker-'+phase]));
+const resourceDiagnostics=new Set(['sandbox-timeout','sandbox-output-limit','sandbox-work-budget','ast-worker-input-size','ast-worker-source-size']);
+const processDiagnostics=new Set([...workerRecords.values(),...resourceDiagnostics]);
+export const isSandboxProcessDiagnostic=value=>processDiagnostics.has(value);
+export const isSandboxResourceDiagnostic=value=>resourceDiagnostics.has(value);
+function processDiagnostic(language,error){
+ if(error?.code==='ETIMEDOUT')return 'sandbox-timeout';
+ if(error?.code==='ENOBUFS')return 'sandbox-output-limit';
+ // The trusted JS worker's entire fixed stderr record is matched, never echoed.
+ // Unrecognized, mixed or oversized output is just a generic process failure.
+ if(language==='js'&&error?.status===1&&Buffer.isBuffer(error.stderr)&&error.stderr.length<=64)
+  return workerRecords.get(error.stderr.toString('utf8'));
+}
 export function createSandboxParsers({stage,invoke=docker,remainingRunMs}){
  // This baseline detects later changes; trust in initial bytes comes from stage creation.
- const {root,fingerprint}=inspectSandboxStage(stage,true);
+ let root,fingerprint;
+ try{({root,fingerprint}=inspectSandboxStage(stage,true));}catch{throw sandboxFailure('sandbox-stage-invalid');}
  function parse(language,source,path){
   if(typeof source!=='string'||Buffer.byteLength(source)>70000)throw Error('Invalid sandbox input');
   if(language==='js'&&(typeof path!=='string'||path.length>240))throw Error('Invalid sandbox path');
@@ -224,12 +240,12 @@ export function createSandboxParsers({stage,invoke=docker,remainingRunMs}){
    '--user','65534:65534','--memory',spec.memory,'--memory-swap',spec.memory,'--cpus','0.5',
    '--pids-limit',spec.pids,'--tmpfs','/tmp:rw,noexec,nosuid,nodev,size=1m',
    '--mount','type=bind,source='+root+',target=/parser,readonly','--entrypoint',spec.entry,spec.image,...spec.args];
-  let data,reason='sandbox-stage-invalid',attempted=false,cleanupFailed=false;
+  let data,detail,reason='sandbox-stage-invalid',attempted=false,cleanupFailed=false;
   try{
    if(inspectSandboxStage(root,true).fingerprint!==fingerprint)throw Error('Invalid sandbox stage');
    reason='sandbox-run-failed';
    const available=remainingRunMs===undefined?15000:remainingRunMs();
-   if(!Number.isSafeInteger(available)||available<1)throw Error('No sandbox run budget');
+   if(!Number.isSafeInteger(available)||available<1){detail='sandbox-work-budget';throw Error('No sandbox run budget');}
    attempted=true;
    // Only the run uses the caller's remaining budget. Cleanup keeps its independent limits.
    const raw=invoke(args,input,Math.min(15000,available),language==='js'?131072:4096);
@@ -244,7 +260,9 @@ export function createSandboxParsers({stage,invoke=docker,remainingRunMs}){
     if(!data||Object.keys(data).sort().join(',')!=='line,parsed'||typeof data.parsed!=='boolean'||!validLine)throw Error('Bad parser result');
    }
    reason=null;
-  }catch{/* Preserve the fixed reason for the phase that failed. */}
+  }catch(error){
+   if(attempted&&reason==='sandbox-run-failed')detail=processDiagnostic(language,error);
+  }
   finally{
    if(attempted){
     try{invoke(['rm','-f',name],'',10000,4096);}catch{cleanupFailed=true;}
@@ -254,8 +272,8 @@ export function createSandboxParsers({stage,invoke=docker,remainingRunMs}){
     }catch{cleanupFailed=true;}
    }
   }
-  if(cleanupFailed)throw sandboxFailure(reason?'sandbox-parser-and-cleanup-failed':'sandbox-cleanup-failed');
-  if(reason)throw sandboxFailure(reason);
+  if(cleanupFailed)throw sandboxFailure(reason?'sandbox-parser-and-cleanup-failed':'sandbox-cleanup-failed',detail);
+  if(reason)throw sandboxFailure(reason,detail);
   return data;
  }
  return Object.freeze({rubySyntax:source=>parse('ruby',source),jsonSyntax:source=>parse('json',source),pythonSyntax:source=>parse('python',source),yamlSyntax:source=>parse('yaml',source),ast:(path,source)=>parse('js',source,path)});

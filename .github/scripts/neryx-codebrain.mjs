@@ -6,12 +6,37 @@ export function gitBlobHash(bytes){
 }
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {createSandboxParsers,validateAstResult,astLabels,sandboxErrorReason} from './neryx-sandbox.mjs';
+import {createSandboxParsers,validateAstResult,astLabels,sandboxErrorDiagnostic,isSandboxProcessDiagnostic,isSandboxResourceDiagnostic} from './neryx-sandbox.mjs';
 export {validateAstResult};
 
 // PR contents are fetched as inert blobs, never checked out or executed.
 const okPath=p=>typeof p==='string'&&p.length<241&&!/[\x00-\x1f\x7f\\]/.test(p)&&!p.startsWith('/')&&!p.split('/').some(x=>!x||x==='.'||x==='..');
 const clean=s=>String(s).replace(/[^\p{L}\p{N} ./_-]/gu,'_').slice(0,240);
+const scanFailures=new WeakMap();
+function scanFailure(code,message){
+ const error=Error(message);
+ scanFailures.set(error,code);
+ return error;
+}
+const rowReasons=new Set([
+ 'unsupported','invalid-path','not-added-or-modified','unsupported-change-status','unsupported-type','invalid-sha',
+ 'blob-fetch-failed','blob-invalid','size-or-encoding','source-encoding-invalid','parser-run-failed','parser-result-invalid',
+ 'python-ast-parse','ruby-parser-unavailable','ruby-syntax-check','json-parse','yaml-ast-parse','ambiguous-js-parser-rejection',
+ 'ast','ast-syntax-error','heuristic-only','findings-truncated','sandbox-stage-invalid','sandbox-run-failed',
+ 'sandbox-result-invalid','sandbox-parser-and-cleanup-failed','sandbox-cleanup-failed'
+]);
+const inputDiagnostics=new Set(['source-size-limit','scan-source-budget','blob-encoding-invalid','github-response-limit']);
+const isRowDiagnostic=value=>inputDiagnostics.has(value)||isSandboxProcessDiagnostic(value);
+function rowDiagnosis(row){
+ const reason=rowReasons.has(row.reason)?row.reason:'scan-incomplete';
+ const detail=isRowDiagnostic(row.detail)?row.detail:null;
+ const classification=reason==='unsupported-type'||reason==='not-added-or-modified'?'Nicht geprüft':
+  reason==='heuristic-only'||reason==='ambiguous-js-parser-rejection'?'Heuristischer Prüfpfad':
+  reason==='findings-truncated'||detail==='source-size-limit'||detail==='scan-source-budget'||detail==='github-response-limit'||
+   (reason==='sandbox-run-failed'&&isSandboxResourceDiagnostic(detail))?'Ressourcenlimit':
+  row.status==='checked'?'Geprüft':'Technischer Fehler';
+ return reason+(detail?' / '+detail:'')+'; '+classification;
+}
 export const parserEnv=()=>({PATH:process.env.PATH||'/usr/bin:/bin',LANG:'C.UTF-8'});
 // Bound the direct parser process even if it ignores SIGTERM. This does not
 // isolate or terminate arbitrary descendants; external sandboxing is separate.
@@ -42,18 +67,21 @@ export const astWorkerDefault=(path,source)=>{
 const labels={JS001:'Dynamische Ausführung',JS002:'Dynamische Kompilierung',JS003:'HTML-Zuweisung',JS004:'Speicherlöschung',JS005:'document.write',JS006:'Mögliche doppelte Funktion',SEC001:'Möglicher privater Schlüssel'};
 
 export async function inspect({repo,number,token,request=fetch,analyze=analyzeSource,ast=null,anonymous=false,pythonSyntax=pythonSyntaxDefault,yamlSyntax=yamlSyntaxDefault,rubySyntax=null,jsonSyntax=source=>{try{JSON.parse(source.replace(/^\uFEFF/,''));return {parsed:true,line:null};}catch(e){if(!(e instanceof SyntaxError))throw e;return {parsed:false,line:1};}}}){
- if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!Number.isInteger(number)||number<1||number>1000000||(!anonymous&&!token))throw Error('Ungültiger Auftrag');
+ if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!Number.isInteger(number)||number<1||number>1000000||(!anonymous&&!token))throw scanFailure('scan-invalid-context','Ungültiger Auftrag');
  const base='https://api.github.com/repos/'+repo;
  const get=async path=>{
   const response=await request(base+path,{headers:{...(anonymous?{}:{Authorization:'Bearer '+token}),Accept:'application/vnd.github+json'},redirect:'error',signal:AbortSignal.timeout(15000)});
-  if(response.redirected===true)throw Error('Unexpected GitHub redirect');
-  if(!response.ok)throw Error('GitHub HTTP '+response.status);
+  if(response.redirected===true)throw scanFailure('github-redirect-rejected','Unexpected GitHub redirect');
+  if(!response.ok){
+   const status=response.status;
+   throw scanFailure('github-http-error',Number.isInteger(status)&&status>=100&&status<=599?'GitHub HTTP '+status:'GitHub HTTP error');
+  }
   // GitHub file-list responses include patches; bound transport bytes before JSON.parse.
   // Limits: PR metadata 64 KiB, file list 4 MiB, individual blobs 96 KiB.
   const limit=path.includes('/git/blobs/')?98304:path.includes('/files?')?4194304:65536;
   if(response.headers?.get){
    const length=Number(response.headers.get('content-length'));
-   if(Number.isFinite(length)&&length>limit)throw Error('GitHub response too large');
+   if(Number.isFinite(length)&&length>limit)throw scanFailure('github-response-limit','GitHub response too large');
   }
   if(response.body?.getReader){
    const reader=response.body.getReader();
@@ -63,7 +91,7 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
      const {done,value}=await reader.read();
      if(done)break;
      total+=value.byteLength;
-     if(total>limit)throw Error('GitHub response too large');
+     if(total>limit)throw scanFailure('github-response-limit','GitHub response too large');
      chunks.push(value);
     }
    }catch(e){await reader.cancel().catch(()=>{});throw e;}
@@ -73,14 +101,14 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
   return response.json();
  };
  const pr=await get('/pulls/'+number);
- if(pr?.state!=='open'||pr?.base?.ref!=='main'||!/^[a-f0-9]{40}$/i.test(pr?.head?.sha||''))throw Error('PR nicht geeignet');
- if(!Number.isInteger(pr.changed_files)||pr.changed_files<1||pr.changed_files>30)throw Error('Leere oder zu große Dateiliste');
+ if(pr?.state!=='open'||pr?.base?.ref!=='main'||!/^[a-f0-9]{40}$/i.test(pr?.head?.sha||''))throw scanFailure('scan-pr-ineligible','PR nicht geeignet');
+ if(!Number.isInteger(pr.changed_files)||pr.changed_files<1||pr.changed_files>30)throw scanFailure('scan-inventory-count','Leere oder zu große Dateiliste');
  const initialHead=pr.head.sha, initialBase=pr.base.sha, initialCount=pr.changed_files;
  const files=await get('/pulls/'+number+'/files?per_page=100');
- if(!Array.isArray(files)||files.length!==initialCount)throw Error('Unvollständige Dateiliste');
+ if(!Array.isArray(files)||files.length!==initialCount)throw scanFailure('scan-inventory-incomplete','Unvollständige Dateiliste');
  const seen=new Set();
  for(const f of files){
-  if(!f||typeof f.filename!=='string'||seen.has(f.filename))throw Error('Invalid or duplicate file inventory');
+  if(!f||typeof f.filename!=='string'||seen.has(f.filename))throw scanFailure('scan-inventory-invalid','Invalid or duplicate file inventory');
   seen.add(f.filename);
  }
  const rows=[];let used=0;
@@ -97,7 +125,11 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
   try{
    const blob=await get('/git/blobs/'+f.sha);
    failure='blob-invalid';
-   if(blob.encoding!=='base64'||typeof blob.content!=='string'||blob.content.length>96000||!Number.isInteger(blob.size)||blob.size<0||blob.size>70000||used+blob.size>500000){row.reason='size-or-encoding';continue;}
+   if(blob.encoding!=='base64'||typeof blob.content!=='string'||!Number.isInteger(blob.size)||blob.size<0){
+    row.reason='size-or-encoding';row.detail='blob-encoding-invalid';continue;
+   }
+   if(blob.content.length>96000||blob.size>70000){row.reason='size-or-encoding';row.detail='source-size-limit';continue;}
+   if(used+blob.size>500000){row.reason='size-or-encoding';row.detail='scan-source-budget';continue;}
    // Buffer.from(..., 'base64') silently ignores invalid characters: reject corruption.
    if(blob.sha!==undefined&&blob.sha!==f.sha)throw Error('Blob SHA mismatch');
    const encoded=blob.content.replace(/[\r\n]/g,'');
@@ -175,10 +207,16 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
    row.status=row.reason==='heuristic-only'||row.reason==='ambiguous-js-parser-rejection'?'skipped':'checked';
    row.findings=matches.slice(0,40).map(v=>({rule:v.rule,line:v.line,label:v.label,kind:v.kind}));
    if(matches.length>40){row.status='skipped';row.reason='findings-truncated';}
-  }catch(error){row.status='error';row.reason=sandboxErrorReason(error)??failure;}
+  }catch(error){
+   const diagnostic=sandboxErrorDiagnostic(error);
+   const transportCode=scanFailures.get(error);
+   row.status='error';row.reason=diagnostic?.reason??failure;
+   if(diagnostic?.detail)row.detail=diagnostic.detail;
+   else if(transportCode==='github-response-limit')row.detail=transportCode;
+  }
  }
  const fresh=await get('/pulls/'+number);
- if(fresh?.head?.sha!==initialHead||fresh?.state!=='open'||fresh?.base?.ref!=='main'||fresh?.changed_files!==initialCount||fresh?.base?.sha!==initialBase)throw Error('PR changed during review');
+ if(fresh?.head?.sha!==initialHead||fresh?.state!=='open'||fresh?.base?.ref!=='main'||fresh?.changed_files!==initialCount||fresh?.base?.sha!==initialBase)throw scanFailure('scan-pr-changed','PR changed during review');
  return {number,sha:initialHead,rows,checked:rows.filter(x=>x.status==='checked').length,complete:rows.every(x=>x.status==='checked'),blocking:rows.some(x=>x.findings.some(f=>f.kind==='confirmed'))};
 }
 export function render(r){
@@ -188,7 +226,7 @@ export function render(r){
   'Keine bestätigten Syntaxfehler in geprüften Dateien festgestellt.':'Keine belastbare Syntaxaussage: keine Datei vollständig geprüft.';
  lines.push('**'+syntax+'**','','| Datei | Status | Hinweise |','|---|---|---|');
  for(const x of r.rows){
-  lines.push('| '+clean(x.file)+' | '+clean(x.status)+' ('+clean(x.reason)+') | '+x.findings.length+' |');
+  lines.push('| '+clean(x.file)+' | '+clean(x.status)+' ('+rowDiagnosis(x)+') | '+x.findings.length+' |');
   for(const v of x.findings){
    const position=Number.isSafeInteger(v.line)&&v.line>0?(v.rule==='YAML000'?' an Parserposition Zeile ':' in Zeile ')+v.line:' auf Dateiebene';
    lines.push('- '+clean(v.rule)+position+': '+clean(v.label)+' ('+(v.kind==='confirmed'?'bestätigter Syntaxfehler':'heuristische Warnung')+')');
@@ -207,7 +245,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   console.log('NERYX CodeBrain checked='+r.checked+' total='+r.rows.length);
   if(!r.complete||r.blocking)process.exitCode=1;
  }catch(e){
-  const detail=/^GitHub HTTP \d{3}$/.test(e.message)?e.message:'Check incomplete';
+  const code=sandboxErrorDiagnostic(e)?.reason??scanFailures.get(e)??'scan-incomplete';
+  const detail=(code==='github-http-error'?e.message:'Check incomplete')+' ['+code+']';
   console.error('NERYX CodeBrain: '+detail);
   if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# NERYX CodeBrain\n\nPrüfung fehlgeschlagen: '+detail+'\n');
   process.exitCode=1;

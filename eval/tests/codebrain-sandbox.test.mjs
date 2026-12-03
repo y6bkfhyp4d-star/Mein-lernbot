@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSandboxParsers,validateSandboxStage,sandboxErrorReason,verifyParserImageReference,createDraftParserImageVerifier,createDraftParserImageHandoff} from '../../.github/scripts/neryx-sandbox.mjs';
+import {createSandboxParsers,validateSandboxStage,sandboxErrorReason,sandboxErrorDiagnostic,verifyParserImageReference,createDraftParserImageVerifier,createDraftParserImageHandoff} from '../../.github/scripts/neryx-sandbox.mjs';
 import {tmpdir} from 'node:os';
 import {createHash,generateKeyPairSync,sign} from 'node:crypto';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,symlinkSync,linkSync,chmodSync} from 'node:fs';
@@ -440,4 +440,31 @@ test('R-13 candidate deadline shortens Docker run without reducing cleanup',asyn
   assert.throws(()=>parsers.jsonSyntax('{}'));
   assert.deepEqual(calls,[['run',1],['rm',10000],['ps',10000]]);
  });
+});
+
+test('R-20 translates only exact worker records and known resource failures',t=>{
+ const stage=stageFor(t);
+ const worker='AST worker failed: input-json\n';
+ for(const [language,properties,detail,cleanup] of [
+  ['ast',{status:1,stderr:Buffer.from(worker)},'ast-worker-input-json',true],
+  ['ast',{status:1,stderr:Buffer.from(worker+'DO-NOT-LOG-ME')},undefined,true],
+  ['ast',{status:125,stderr:Buffer.from(worker)},undefined,true],
+  ['pythonSyntax',{status:1,stderr:Buffer.from(worker)},undefined,true],
+  ['ast',{code:'ETIMEDOUT',stderr:Buffer.from('DO-NOT-LOG-ME')},'sandbox-timeout',true],
+  ['ast',{code:'ENOBUFS'},'sandbox-output-limit',false]
+ ]){
+  const calls=[];
+  const parsers=createSandboxParsers({stage,invoke:args=>{
+   calls.push(args[0]);
+   if(args[0]==='run')throw Object.assign(Error('DO-NOT-LOG-ME'),properties);
+   if(args[0]==='rm'&&!cleanup)throw Error('DO-NOT-LOG-ME');
+   return Buffer.alloc(0);
+  }});
+  assert.throws(()=>parsers[language](...(language==='ast'?['sample.mjs','export const x = 1;']:['x = 1'])),error=>{
+   assert.deepEqual(sandboxErrorDiagnostic(error),{reason:cleanup?'sandbox-run-failed':'sandbox-parser-and-cleanup-failed',...(detail?{detail}:{})});
+   assert.doesNotMatch(error.message,/DO-NOT-LOG-ME|AST worker failed/);
+   return true;
+  });
+  assert.deepEqual(calls,['run','rm','ps']);
+ }
 });

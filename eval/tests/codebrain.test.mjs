@@ -803,6 +803,7 @@ test('real CLI with pinned Docker parsers fails closed outside clean success',{
  const fixtures={
   clean:{'source.mjs':'export const value = 1;','source.py':'value=1\n','source.rb':'value=1\n','source.yml':'value: 1\n','source.json':'{"value":1}'},
   syntax:{'source.py':'def wrong(:\n'},
+  worker:{'source.mjs':'export const value = 1;'},
   transport:{'source.py':'value=1\n'},
   oversized:{'source.py':'#'.repeat(70001)},
   stage:{}
@@ -846,16 +847,17 @@ childProcess.execFileSync=(exe,args,options)=>{
  assert.equal(Object.hasOwn(options.env,'GH_TOKEN'),false);
  assert.equal(JSON.stringify(args).includes(token),false);
  assert.ok(['run','rm','ps'].includes(args[0]));
- const result=real(exe,args,options);
  record('docker-'+args[0]);
- return result;
+ // Only the test transport supplies a harmless invalid worker request.
+ return real(exe,args,mode==='worker'&&args[0]==='run'?{...options,input:'{'}:options);
 };
 syncBuiltinESMExports();
 `);
  for(const [mode,status,checked,total,reason] of [
   ['clean',0,5,5,null],['syntax',1,1,1,'PY000'],
-  ['transport',1,0,1,'blob-fetch-failed'],['oversized',1,0,1,'size-or-encoding'],
-  ['stage',1,0,0,'Check incomplete']
+  ['transport',1,0,1,'blob-fetch-failed'],['oversized',1,0,1,'source-size-limit'],
+  ['worker',1,0,1,'ast-worker-input-json'],
+  ['stage',1,0,0,'sandbox-stage-invalid']
  ]){
   await t.test(mode,()=>{
    const trace=join(root,mode+'.trace'),summary=join(root,mode+'.md');
@@ -871,17 +873,22 @@ syncBuiltinESMExports();
    assert.equal(result.status,status);
    const report=readFileSync(summary,'utf8');
    assert.equal((report+result.stdout+result.stderr+readFileSync(trace,'utf8')).includes(token),false);
-   const count=mode==='clean'?5:mode==='syntax'?1:0;
+   const count=mode==='clean'?5:['syntax','worker'].includes(mode)?1:0;
    const calls=readFileSync(trace,'utf8').trim().split('\n').filter(Boolean);
    const dockerCalls=['docker-run','docker-rm','docker-ps'];
    if(mode==='stage'){
-    assert.match(report,/Prüfung fehlgeschlagen: Check incomplete/);
+    assert.match(report,/Prüfung fehlgeschlagen: Check incomplete \[sandbox-stage-invalid\]/);
     assert.deepEqual(calls,[]);
    }else{
     assert.match(result.stdout,new RegExp('checked='+checked+' total='+total));
     if(mode==='clean')assert.match(report,/alle unterstützten Dateitypen geprüft/);
     if(reason)assert.match(report,new RegExp(reason));
     if(mode==='syntax')assert.match(report,/Bestätigte Syntaxfehler gefunden/);
+    if(mode==='worker'){
+     assert.match(report,/sandbox-run-failed \/ ast-worker-input-json; Technischer Fehler/);
+     assert.doesNotMatch(report+result.stdout+result.stderr,/AST worker failed:|AST000|SyntaxError/);
+    }
+    if(mode==='oversized')assert.match(report,/source-size-limit; Ressourcenlimit/);
     if(checked===0)assert.match(report,/Abdeckung: UNVOLLSTÄNDIG/);
     assert.deepEqual(calls,['pr','files',...(count?Array.from({length:count},()=>['blob',...dockerCalls]).flat():['blob']),'pr']);
    }
@@ -907,4 +914,13 @@ test('R-18 summary distinguishes coverage, syntax and security approval',async t
   assert.match(text,/Keine vollständige Codefreigabe/);
   if(!rubySyntax)assert.doesNotMatch(text,/Keine bestätigten Syntaxfehler/);
  });
+});
+
+test('R-18 partial coverage limits the statement to checked files',async()=>{
+ const opts=mock([entry('note.rb'),entry('notes.md','b'.repeat(40))],{[SHA]:'value = 1\n'});
+ const report=render(await inspect({...opts,rubySyntax:()=>({parsed:true,line:null})}));
+ assert.match(report,/Abdeckung: UNVOLLSTÄNDIG \(1 von 2 Dateien\)/);
+ assert.match(report,/Keine bestätigten Syntaxfehler in geprüften Dateien/);
+ assert.match(report,/unsupported-type; Nicht geprüft/);
+ assert.match(report,/Keine vollständige Codefreigabe/);
 });
