@@ -791,3 +791,104 @@ test('R-12 real Docker YAML distinguishes parser position and literal match',{
  assert.match(text,/YAML-WARN in Zeile 3:.*heuristische Warnung/);
  assert.doesNotMatch(text,/name: fixture|second: ok/);
 });
+
+test('real CLI with pinned Docker parsers fails closed outside clean success',{
+ skip:process.env.CODEBRAIN_DOCKER_CLI_PROBE!=='1',timeout:120000
+},async t=>{
+ const root=mkdtempSync(join(tmpdir(),'neryx-cli-docker-'));
+ t.after(()=>rmSync(root,{recursive:true,force:true}));
+ const scanner=fileURLToPath(new URL('../../.github/scripts/neryx-codebrain.mjs',import.meta.url));
+ const preload=join(root,'preload.mjs');
+ const token='synthetic-cli-docker-token-not-a-credential';
+ const fixtures={
+  clean:{'source.mjs':'export const value = 1;','source.py':'value=1\n','source.rb':'value=1\n','source.yml':'value: 1\n','source.json':'{"value":1}'},
+  syntax:{'source.py':'def wrong(:\n'},
+  transport:{'source.py':'value=1\n'},
+  oversized:{'source.py':'#'.repeat(70001)},
+  stage:{}
+ };
+ writeFileSync(preload,`
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {appendFileSync} from 'node:fs';
+import childProcess from 'node:child_process';
+import {syncBuiltinESMExports} from 'node:module';
+const mode=process.env.NERYX_CLI_MODE;
+const token=${JSON.stringify(token)};
+const data=${JSON.stringify({...fixtures,oversized:null})};
+data.oversized={'source.py':'#'.repeat(70001)};
+const blobs=new Map();
+const files=Object.entries(data[mode]).map(([filename,value])=>{
+ const bytes=Buffer.from(value);
+ const sha=createHash('sha1').update('blob '+bytes.length+'\\0').update(bytes).digest('hex');
+ blobs.set(sha,{sha,encoding:'base64',size:bytes.length,content:bytes.toString('base64')});
+ return {filename,status:'modified',sha};
+});
+const record=value=>appendFileSync(process.env.NERYX_CLI_TRACE,value+'\\n');
+const base='https://api.github.com/repos/example/repo';
+globalThis.fetch=async(url,options)=>{
+ assert.equal(options.headers.Authorization,'Bearer '+token);
+ if(url===base+'/pulls/97'){
+  record('pr');
+  return Response.json({state:'open',base:{ref:'main',sha:'b'.repeat(40)},head:{sha:'a'.repeat(40)},changed_files:files.length});
+ }
+ if(url===base+'/pulls/97/files?per_page=100'){record('files');return Response.json(files);}
+ const blob=blobs.get(url.slice((base+'/git/blobs/').length));
+ if(url.startsWith(base+'/git/blobs/')&&blob){
+  record('blob');
+  return mode==='transport'?new Response(null,{status:503}):Response.json(blob);
+ }
+ throw Error('Unexpected fixture URL');
+};
+const real=childProcess.execFileSync;
+childProcess.execFileSync=(exe,args,options)=>{
+ assert.equal(exe,'/usr/bin/docker');
+ assert.equal(Object.hasOwn(options.env,'GH_TOKEN'),false);
+ assert.equal(JSON.stringify(args).includes(token),false);
+ assert.ok(['run','rm','ps'].includes(args[0]));
+ const result=real(exe,args,options);
+ record('docker-'+args[0]);
+ return result;
+};
+syncBuiltinESMExports();
+`);
+ for(const [mode,status,checked,total,reason] of [
+  ['clean',0,5,5,null],['syntax',1,1,1,'PY000'],
+  ['transport',1,0,1,'blob-fetch-failed'],['oversized',1,0,1,'size-or-encoding'],
+  ['stage',1,0,0,'Check incomplete']
+ ]){
+  await t.test(mode,()=>{
+   const trace=join(root,mode+'.trace'),summary=join(root,mode+'.md');
+   writeFileSync(trace,'');
+   const result=spawnSync(process.execPath,['--import',pathToFileURL(preload).href,scanner],{
+    env:{PATH:process.env.PATH||'/usr/bin:/bin',LANG:'C.UTF-8',GITHUB_REPOSITORY:'example/repo',PR_NUMBER:'97',
+     GH_TOKEN:token,CODEBRAIN_SANDBOX_STAGE:mode==='stage'?join(root,'absent'):process.env.CODEBRAIN_SANDBOX_STAGE,
+     GITHUB_STEP_SUMMARY:summary,NERYX_CLI_TRACE:trace,NERYX_CLI_MODE:mode},
+    encoding:'utf8',timeout:35000,maxBuffer:16384
+   });
+   assert.ifError(result.error);
+   assert.equal(result.signal,null);
+   assert.equal(result.status,status);
+   const report=readFileSync(summary,'utf8');
+   assert.equal((report+result.stdout+result.stderr+readFileSync(trace,'utf8')).includes(token),false);
+   const count=mode==='clean'?5:mode==='syntax'?1:0;
+   const calls=readFileSync(trace,'utf8').trim().split('\n').filter(Boolean);
+   const dockerCalls=['docker-run','docker-rm','docker-ps'];
+   if(mode==='stage'){
+    assert.match(report,/Prüfung fehlgeschlagen: Check incomplete/);
+    assert.deepEqual(calls,[]);
+   }else{
+    assert.match(result.stdout,new RegExp('checked='+checked+' total='+total));
+    if(mode==='clean')assert.match(report,/alle unterstützten Dateitypen geprüft/);
+    if(reason)assert.match(report,new RegExp(reason));
+    if(mode==='syntax')assert.match(report,/Bestätigte Syntaxfehler gefunden/);
+    if(checked===0)assert.match(report,/Abdeckung: UNVOLLSTÄNDIG/);
+    assert.deepEqual(calls,['pr','files',...(count?Array.from({length:count},()=>['blob',...dockerCalls]).flat():['blob']),'pr']);
+   }
+   const left=spawnSync('/usr/bin/docker',['ps','-aq','--filter','name=^/neryx-parser-'],{encoding:'utf8',timeout:10000,maxBuffer:4096});
+   assert.ifError(left.error);
+   assert.equal(left.status,0);
+   assert.equal(left.stdout.trim(),'');
+  });
+ }
+});

@@ -118,6 +118,10 @@ jobs:
         env:
           CODEBRAIN_DOCKER_ENCODING_PROBE: '1'
         run: node --test --test-name-pattern='R-07 real Docker parsers|R-12 real Docker YAML' eval/tests/codebrain.test.mjs
+      - name: Exercise the actual CLI with Docker and fixture-only REST
+        env:
+          CODEBRAIN_DOCKER_CLI_PROBE: '1'
+        run: node --test --test-name-pattern='real CLI with pinned Docker' eval/tests/codebrain.test.mjs
       - name: Verify actual Ruby empty and comment-only input
         run: |
           node --input-type=module <<'JS'
