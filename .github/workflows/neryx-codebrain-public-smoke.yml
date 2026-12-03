@@ -279,6 +279,10 @@ jobs:
           print('NERYX_DOCKER_ARCHIVE_ROUNDTRIP bytes=%s archive=%s config=%s layer=%s' % evidence)
           PY
 
+      - name: Verify the shared work deadline preserves real Docker cleanup
+        env:
+          CODEBRAIN_DOCKER_DEADLINE_PROBE: '1'
+        run: node --test --test-name-pattern='R-13 real Docker timeout' eval/tests/codebrain-live-public.test.mjs
       - name: Prove Git storage boundary with real Docker (candidate only)
         env:
           CODEBRAIN_DOCKER_STORAGE_PROBE: '1'

@@ -8,6 +8,7 @@ import {inspect,render} from '../../.github/scripts/neryx-codebrain.mjs';
 import {githubRateLimitDiagnostic,formatGithubRateLimitDiagnostic,isPublicApiRateLimit} from './codebrain-rate-limit-diagnostics.mjs';
 import {appendFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {setTimeout as delay} from 'node:timers/promises';
 import {assertPrRestInventory,acquirePublicPrInventory} from './codebrain-git-snapshot.mjs';
 import {requestWithRateLimitRetry} from './codebrain-rate-limit-retry.mjs';
@@ -49,6 +50,15 @@ function publicScanBudget({now=()=>performance.now(),ms=60_000,byteLimit=6*1024*
   },
   stats:()=>({bytes,requests})
  });
+}
+function acquireWithinWorkDeadline(context,budget){
+ try{
+  return acquirePublicPrInventory({...context,remainingWorkMs:budget.remaining});
+ }finally{
+  // Do not return an inventory or hide deadline expiry during Git or cleanup.
+  // Container cleanup has its own bounds and does not consult the work clock.
+  budget.remaining();
+ }
 }
 async function boundedPublicResponse(response,limit,{json=false,budget}={}){
  const length=Number(response.headers.get('content-length'));
@@ -260,9 +270,15 @@ test('anonymously inspect triggering public PR via GitHub REST API', {skip:proce
  let expected, inventoryOutcome;
  if(pilot){
   try{
-   expected=acquirePublicPrInventory({repo,
-    base:process.env.CODEBRAIN_PR_BASE_SHA,head:process.env.CODEBRAIN_PR_HEAD_SHA});
-  }catch{
+   expected=acquireWithinWorkDeadline({repo,
+    base:process.env.CODEBRAIN_PR_BASE_SHA,head:process.env.CODEBRAIN_PR_HEAD_SHA},budget);
+  }catch(error){
+   if(error instanceof PublicBudgetError){
+    console.warn('::warning::NERYX PUBLIC SCAN INCOMPLETE - resource budget: '+error.kind);
+    if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+     '## Optional public API probe: INCOMPLETE (resource budget)\n\n');
+    throw error;
+   }
    console.warn('::warning::NERYX INVENTORY INCONCLUSIVE - container acquisition, ancestry or cleanup not verified');
    notCorroborated();
   }
@@ -331,4 +347,70 @@ test('anonymously inspect triggering public PR via GitHub REST API', {skip:proce
    '## Optional public API probe: REACHABLE (not a security approval)\n\n'+
    'The live public API responded; this does not certify source correctness or scanner coverage.\n\n');
  console.log('Public API smoke: PR='+number+' real files='+result.rows.length+', checked='+result.checked+', partial='+result.rows.filter(x=>x.status==='partial').length+', skipped='+result.rows.filter(x=>x.status==='skipped').length+', errors='+result.rows.filter(x=>x.status==='error').length+', complete='+result.complete);
+});
+
+test('R-13 one work deadline bounds Git without taking away cleanup',async t=>{
+ const repo='y6bkfhyp4d-star/Mein-lernbot',base='b'.repeat(40),head='a'.repeat(40);
+ const wire=Buffer.from(['NERYX-GIT-1',base,head,'0',''].join('\0'));
+ for(const [name,start,during,outcome] of [
+  ['time available; accept only after cleanup',25,null,null],
+  ['insufficient time before start',100,null,'deadline'],
+  ['Git uses up shared deadline',25,'run','deadline'],
+  ['cleanup outlives deadline, even valid inventory rejected',75,'rm','deadline']
+ ])await t.test(name,()=>{
+  let now=0;
+  const budget=publicScanBudget({now:()=>now,ms:100});
+  now=start;
+  const calls=[];
+  const acquire=()=>acquireWithinWorkDeadline({repo,base,head,invoke:(args,ms)=>{
+   calls.push([args[0],ms]);
+   if(during===args[0])now=100;
+   return args[0]==='run'?wire:Buffer.alloc(0);
+  }},budget);
+  if(outcome)assert.throws(acquire,{message:'Public scan resource budget exceeded: '+outcome});
+  else assert.deepEqual(acquire().files,[]);
+  assert.deepEqual(calls,start===100?[]:[['run',100-start],['rm',10000],['ps',10000]]);
+ });
+});
+
+test('R-13 real Docker timeout retains the independent cleanup path',{
+ skip:process.env.CODEBRAIN_DOCKER_DEADLINE_PROBE!=='1',timeout:30000
+},t=>{
+ const calls=[];
+ const budget=publicScanBudget({ms:2000});
+ const docker=(args,timeout,maxBuffer)=>execFileSync('/usr/bin/docker',args,{
+  timeout,maxBuffer,encoding:'buffer',killSignal:'SIGKILL',stdio:['ignore','pipe','pipe']
+ });
+ let childTimeout=false,seenRunning=false,name;
+ t.after(()=>{
+  if(name&&docker(['ps','-aq','--filter','name=^/'+name+'$'],1000,4096).length)
+   docker(['rm','-f',name],10000,4096);
+ });
+ assert.throws(()=>acquireWithinWorkDeadline({repo:'y6bkfhyp4d-star/Mein-lernbot',
+  base:'b'.repeat(40),head:'a'.repeat(40),invoke:(args,timeout,maxBuffer)=>{
+   calls.push(args[0]);
+   if(args[0]==='run'){
+    name=args[args.indexOf('--name')+1];
+    assert.ok(timeout<=2000&&timeout>0);
+    // Stand-in for a slow acquisition, not an actual Git/REST failure.
+    // Use only the already-pulled Python image and disable all networking.
+    const entry=args.indexOf('--entrypoint');
+    args[args.indexOf('--network')+1]='none';
+    args.splice(entry,args.length-entry,'--entrypoint','/bin/sleep',
+     'python@sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20','5');
+    try{return docker(args,timeout,maxBuffer);}catch(error){
+     childTimeout=error.code==='ETIMEDOUT';throw error;
+    }
+   }
+   assert.equal(timeout,10000);
+   if(args[0]==='rm')seenRunning=docker(['ps','-q','--filter','name=^/'+args[2]+'$'],1000,4096).length>0;
+   const result=docker(args,timeout,maxBuffer);
+   if(args[0]==='ps')assert.equal(result.toString('utf8').trim(),'');
+   return result;
+  }},budget),{message:'Public scan resource budget exceeded: deadline'});
+ assert.equal(childTimeout,true);
+ assert.equal(seenRunning,true);
+ assert.deepEqual(calls,['run','rm','ps']);
+ assert.equal(docker(['ps','-aq','--filter','name=^/'+name+'$'],1000,4096).toString('utf8').trim(),'');
+ console.log('NERYX_R13_WORK_DEADLINE_CLEANUP_CONFIRMED');
 });

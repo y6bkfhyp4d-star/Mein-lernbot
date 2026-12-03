@@ -113,10 +113,14 @@ function callPublicDocker(args,timeout,maxBuffer){
  return execFileSync('/usr/bin/docker',args,{encoding:'buffer',timeout,maxBuffer,killSignal:'SIGKILL',
   stdio:['ignore','pipe','pipe'],env:{PATH:'/usr/bin:/bin',LANG:'C.UTF-8'}});
 }
-export function acquirePublicPrInventory({repo,base,head,invoke=callPublicDocker}={}){
+export function acquirePublicPrInventory({repo,base,head,invoke=callPublicDocker,remainingWorkMs}={}){
  if(repo!=='y6bkfhyp4d-star/Mein-lernbot'||typeof base!=='string'||typeof head!=='string'||
   !SHA.test(base)||!SHA.test(head))inventoryFailure();
  base=base.toLowerCase();head=head.toLowerCase();
+ // Start only if the caller's work deadline has a usable remainder.
+ const remaining=remainingWorkMs===undefined?35000:remainingWorkMs();
+ if(!Number.isSafeInteger(remaining)||remaining<1)inventoryFailure();
+ const workTimeout=Math.min(35000,remaining);
  const name='neryx-inventory-'+randomUUID();
  let expected,removed=false,absent=false;
  try{
@@ -127,7 +131,7 @@ export function acquirePublicPrInventory({repo,base,head,invoke=callPublicDocker
    '--tmpfs','/dev/mqueue:ro,noexec,nosuid,nodev,size=4k,mode=0555',
    '--env','HOME=/scratch','--env','TMPDIR=/scratch','--env','XDG_CACHE_HOME=/scratch/cache',
    '--entrypoint','/bin/bash',publicGitImage,'-c',publicGitScript,'neryx-inventory',base,head,publicGitRoot,String(publicDiffCap)];
-  expected=readPublicWire({wire:invoke(args,35000,131072),base,head});
+  expected=readPublicWire({wire:invoke(args,workTimeout,131072),base,head});
  }catch{/* No source, stderr or result escapes a refused acquisition. */}
  finally{
   try{removed=Buffer.isBuffer(invoke(['rm','-f',name],10000,4096));}catch{}
