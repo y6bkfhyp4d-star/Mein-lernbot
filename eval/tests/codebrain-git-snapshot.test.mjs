@@ -568,10 +568,19 @@ process.stdout.write(JSON.stringify({tmpfsBytes:mount.bsize*mount.blocks,enospc:
  });
  await t.test('memory cgroup rejects a bounded over-allocation',async()=>{
   const source="const blocks=[];for(let i=0;i<32;i++)blocks.push(Buffer.alloc(4*1024*1024,7));process.exit(0);";
-  await run(source,id=>{
+  await run(source,async id=>{
    docker(['start',id]);
    assert.equal(docker(['wait',id]).trim(),'137');
-   assert.equal(docker(['inspect','--format','{{.State.OOMKilled}}',id]).trim(),'true');
+   // Exit status alone is not OOM evidence. Allow a short delay for the
+   // daemon to record the kill, without starting another container.
+   const deadline=performance.now()+1500;
+   let killed=false;
+   do {
+    const left=Math.max(1,Math.ceil(deadline-performance.now()));
+    killed=docker(['inspect','--format','{{.State.OOMKilled}}',id],left).trim()==='true';
+    if(!killed&&performance.now()<deadline)await delay(60);
+   } while(!killed&&performance.now()<deadline);
+   assert.equal(killed,true,'daemon did not confirm an OOM kill');
    console.log('NERYX_R13_CGROUP_OOM_CONFIRMED');
   });
  });
