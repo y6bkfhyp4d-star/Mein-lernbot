@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "17. Jahrhundert",
-    "18. Jahrhundert",
-    "Acetylsalicylsäure",
-    "Aliphatisch",
-    "Abiotischer Faktor",
-    "Aerobe Schwelle",
-    "Journal of Mammalogy",
-    "Kerndichteschätzer",
     "15. Jahrhundert",
     "2. Jahrhundert",
     "Abu Sahl al-Quhi",
@@ -89,49 +81,17 @@
     "12. Juli",
     "13. Juli",
     "14. Juli",
-    "15. Juli"
+    "15. Juli",
+    "14. Jahrhundert",
+    "16. Jahrhundert",
+    "1700er",
+    "1710er",
+    "Acetylgruppe",
+    "Acetylierung",
+    "1,2-Butadien",
+    "1,3-Butadien"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-23T03:14:44+00:00",
-      "excerpt": "Ein Adjektiv oder Eigenschaftswort ist ein Wort, das ohne weiteres ein Substantiv modifizieren, d. h. als Attribut fungieren kann, unbeschadet der Möglichkeit, dass es noch andere Funktionen im Satz wahrnehmen kann. Typische Adjektive bezeichnen Eigenschaften wie ‚gut‘ und Zustände wie ‚nass‘. Den Adjektiven vieler Sprachen sind folgende Funktionen gemeinsam: Sie verbinden sich definitionsgemäß mit einem appellativen Substantiv zu einer endozentrischen Konstruktion, wie in schneller Gepard. Das Adjektiv fungiert hier als Attribut. Sie bilden, oft mithilfe einer Kopula, das Prädikat eines Satzes, wie in der Gepard ist schnell. Das Adjektiv fungiert hier als Prädikatsnomen. Sie modifizieren ein Verb, wie in der Gepard läuft schnell. Das Adjektiv fungiert hier als adverbiale Bestimmung. In einer allgemeinen Systematik der Wortarten kann das",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Adjektiv",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Adjektiv"
-    },
-    {
-      "collected_at": "2026-11-23T03:14:44+00:00",
-      "excerpt": "Aktualgenese (spätlat. actualis „tätig“, „wirksam“ und -genese) ist ein aus der Gestaltpsychologie stammender Begriff. Dieser bezeichnet das Entstehen einer Wahrnehmung aus komplexeren, ganzheitlichen Vorgestalten bzw. den Prozess der Ausdifferenzierung von Wahrnehmungsinhalten. Beschränkt man den Begriff auf die menschliche Wahrnehmung, beschreibt die Aktualgenese, dass man ein komplexes Objekt (oder Reiz) nicht sofort vollständig erfasst, sondern in einem Prozess in einzelnen Schritten erfasst. Diese Schritte finden nicht bewusst statt. In einem weiteren Sinne kann man ebenso andere psychologische Vorgänge auf diese Weise beschreiben. Zum Beispiel die Entstehung von Gefühlsregungen: vom ersten Eindruck einer Situation werden mehrere Schritte durchlaufen, bis man sich des vollen Erlebnisses (Wahrnehmung der eigenen Gefühle, die die Situa",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aktualgenese",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aktualgenese"
-    },
-    {
-      "collected_at": "2026-11-23T09:41:54+00:00",
-      "excerpt": "Eine Absorberkammer ist in der EMV-Prüftechnik eine definierte Umgebung, an deren metallischen, elektrisch leitfähigen Wänden innen Absorber für elektromagnetische Wellen angebracht sind. Die Absorberkammer unterscheidet sich von den in der Akustik üblichen reflexionsarmen Räumen dadurch, dass die Absorber an ihren Wänden in der Lage sind, elektromagnetische Wellen und nicht Schallwellen zu absorbieren.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Absorberkammer",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Absorberkammer"
-    },
-    {
-      "collected_at": "2026-11-23T09:41:54+00:00",
-      "excerpt": "Chemische Absorption beschreibt die Aufnahme von Stoffen in das freie Volumen einer kondensierten Phase oder eines porösen Festkörpers. Ein aufgenommener Stoff wird dabei als Absorbat, das aufnehmende Medium als Absorbent oder Absorbens bezeichnet. Absorption ist von Adsorption, der Anreicherung von Stoffen an Grenzflächen kondensierter Phasen, zu unterscheiden. Absorption und Adsorption gehören jedoch beide zu den sogenannten Sorptionsprozessen. Weiterhin ist Absorption im hier diskutierten Sinne von der Absorption von Strahlung zu unterscheiden. Chemische Absorption wird heute unter anderem zur Reinigung von Industrieabluft eingesetzt, etwa bei Abluft von Galvanikanlagen oder zur Beseitigung von Gerüchen. Durch die gesetzlichen Vorgaben der Grenzwerte (etwa TA Luft) für bestimmte Stoffe, welche wiederholt verschärft wurden, wird die Abs",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Absorption_%28Chemie%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Absorption (Chemie)"
-    },
     {
       "collected_at": "2026-11-23T09:41:54+00:00",
       "excerpt": "Vorlage:Infobox Mond/Wartung/A_Fallen Adrastea (auch Jupiter XV) ist der zweitinnerste bekannte Jupitermond und der kleinste der Amalthea-Gruppe.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "11. Juli"
+    },
+    {
+      "collected_at": "2026-12-03T10:55:50+00:00",
+      "excerpt": "Das 17. Jahrhundert begann am 1. Januar 1601 und endete am 31. Dezember 1700. Die Weltbevölkerung zu Beginn dieses Jahrhunderts wird im Mittel auf 560 Millionen Menschen geschätzt, während sie zum Ende des Jahrhunderts schätzungsweise auf 600 Millionen Menschen anstieg. Die im 16. Jahrhundert begonnene Vernetzung aller Kontinente, u. a. durch ein globales Handelsnetz, intensivierte sich in diesem Jahrhundert weiter. Dabei traten die Niederländer als globale Handelsmacht hervor und drängten die iberischen Reiche zurück. Auch Frankreich und in zunehmendem Maße England engagierten sich im Welthandel. Der Einfluss der Europäer blieb im globalen Maßstab beschränkt, da China und Indien die weltweit größten Volkswirtschaften waren und das Osmanische Reich seine starke Position behielt. So charakterisierte ein frühneuzeitliches Gleichgewicht zwis",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/17._Jahrhundert",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "17. Jahrhundert"
+    },
+    {
+      "collected_at": "2026-12-03T10:55:50+00:00",
+      "excerpt": "Das 18. Jahrhundert begann am 1. Januar 1701 und endete am 31. Dezember 1800. Die Weltbevölkerung zu Beginn dieses Jahrhunderts wird im Mittel auf 600 Millionen Menschen geschätzt, während sie zum Ende des Jahrhunderts schätzungsweise auf 970 Millionen Menschen anstieg. Somit übertraf das weltweite Bevölkerungswachstum dieses Jahrhunderts das kumulierte Wachstum der vorherigen fünf Jahrhunderte. Während die globale Vernetzung aller Kontinente weiter voranschritt, wandelte sich der Globus von einer multipolaren Welt mit ihrem frühneuzeitlichen Gleichgewicht zu einer zunehmend europäisch dominierten Welt, wobei Großbritannien zum mächtigsten europäischen Akteur wurde. Diese Stellung erreichte es durch seine Vorreiterrolle im Welthandel und der Industrialisierung. Durch die Vernetzung Europas mit der Welt hatten europäische Konflikte vielfac",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/18._Jahrhundert",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "18. Jahrhundert"
+    },
+    {
+      "collected_at": "2026-12-03T10:55:50+00:00",
+      "excerpt": "Acetylsalicylsäure (Trivialname, auch Azetylsalizylsäure und Acetylsalizylsäure; kurz ASS) ist ein weit verbreiteter schmerzlindernder, entzündungshemmender, in geringerem Ausmaß auch fiebersenkender Arzneistoff aus der Gruppe der nichtsteroidalen Antirheumatika (NSAR), der als Thrombozytenaggregationshemmer (TAH) zudem die Verklumpung von Blutplättchen hemmt. ASS wird seit 1977 auf der Liste der unentbehrlichen Arzneimittel der WHO aufgeführt. Die chemische Substanz wird seit Anfang des 20. Jahrhunderts in diversen Produkten von Pharmaherstellern vertrieben. Die Bezeichnung Aspirin, die zunächst im englischsprachigen Raum und später teilweise auch international zum Synonym für ASS wurde, ist in vielen Staaten der Welt – darunter Deutschland, Österreich und der Schweiz – ein Markenname der Bayer AG oder ihrer Tochtergesellschaften für Med",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Acetylsalicyls%C3%A4ure",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Acetylsalicylsäure"
+    },
+    {
+      "collected_at": "2026-12-03T10:55:50+00:00",
+      "excerpt": "Aliphatische Kohlenwasserstoffe (altgriechisch ἄλειφαρ aleiphar, deutsch ‚fettig‘) sind organische chemische Verbindungen, die aus Kohlenstoff und Wasserstoff zusammengesetzt und nicht aromatisch sind. Damit sind sie eine Untergruppe der Kohlenwasserstoffe. Nach der IUPAC-Nomenklatur sind aliphatische Verbindungen „acyclische oder cyclische, gesättigte oder ungesättigte Kohlenstoffverbindungen, außer aromatischen Verbindungen.“ Die einfachste Gruppe aliphatischer Kohlenwasserstoffe sind die gesättigten Alkane; weiterhin zählen die ebenfalls gesättigten Cycloalkane sowie die ungesättigten Kohlenwasserstoffe der Alkene und Alkine zur Gruppe der Aliphaten. Wie alle reinen Kohlenwasserstoffe sind aliphatische Kohlenwasserstoffe unpolare, lipophile Verbindungen (also nicht wasserlöslich). Da laut IUPAC-Definition aliphatische Verbindungen den",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Aliphatische_Kohlenwasserstoffe",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Aliphatische Kohlenwasserstoffe"
     }
   ],
   "failed_titles": [
@@ -1609,19 +1609,6 @@
     "Abenteuer Forschung"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Alveolengängige Fraktion",
-        "Brownsche Bewegung",
-        "Adenosintriphosphat",
-        "Dynein"
-      ],
-      "time": "2026-11-25T21:14:58+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2000,6 +1987,19 @@
         "11. Juli"
       ],
       "time": "2026-12-03T04:39:07+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "17. Jahrhundert",
+        "18. Jahrhundert",
+        "Acetylsalicylsäure",
+        "Aliphatische Kohlenwasserstoffe"
+      ],
+      "time": "2026-12-03T10:55:50+00:00"
     }
   ],
   "schema": 1
