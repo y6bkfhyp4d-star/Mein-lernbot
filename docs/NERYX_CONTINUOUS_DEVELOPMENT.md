@@ -102,3 +102,10 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 **Parallelregel:** Maximal drei tatsächlich unabhängige Stränge zuerst. Getrennter Besitz für Erzeuger (A), Abstammungsnachweis (B) und inaktives Freigabedossier (C); D rückt bei freiem Platz nach. Ein Koordinator harmonisiert den Kandidaten-Commit mit frischer Branch-/Scope-Prüfung. Transportaustausch und Ergebnisprüfer separat testen; stabile Belege einmal lesen. Ohne passenden kontrollierten Vergleich keine Beschleunigung der parallelen Arbeitsweise behaupten.
 
 **Zeitprotokoll:** Künftig Workstream-Start, Abgabe, Integrations- und CI-Zeit getrennt aufzeichnen. Delegierte Überlappung von parallelen CI-Jobs unterscheiden. Nur gemessene Zeiten und Calls mit Scope vergleichen, keine seriellen Gegenwerte schätzen. A/B gemeinsam als kritischen Weg behandeln; C/D mit separatem Dateibesitz bearbeiten und nur durch den Koordinator CI bündeln.
+
+### Weiterentwicklung 2026-12-03
+
+- A/B bleiben ein technischer Strang mit fixem Inventarvertrag. R-09-Kandidatenabnahme abgeschlossen; der bestehende Fetch bleibt. Der kleinere Image-Kandidat scheidet vor dem Laufzeitvergleich aus, solange Austauschbarkeit nicht belegt ist.
+- C: Offline-Verifier, Fixture und Testausführung getrennt, zehn lokale Tests. Native OCI-Importfrage bis zu einem bereits zulässigen, geeigneten Backend stoppen. Kein weiterer Format-Prototyp mit geringerer Nachweiskraft.
+- D: R-07 und R-14 im Kandidatenpfad anhand echter gepinnter Docker-Parser nachgewiesen. Nächster unabhängiger Schritt R-12: YAML-Heuristik meldet aktuell stets Zeile 1. Präzise Fundstellen oder ausdrücklich „Dateiebene“ nachweisen, ohne heuristische Warnungen als Syntaxbefunde auszugeben.
+- Kompatibilitätsprüfung vor Downloads bewährt: kein zusätzlicher Image-Pull; danach nur eine notwendige CI-Runde für den Kandidatentest. Arbeitsstränge überlappten, kein serieller Gegenversuch. Repository-Abgleich begann 18:42:48 UTC, PR-Ref aktualisiert 18:44:47; Docker-Snapshot-Job 18:44:59–18:45:43. CI-Joblaufzeit ist keine Entwicklungszeit. Den aktuellen Abschluss und die exakten Nachweise führt das Auditregister.
