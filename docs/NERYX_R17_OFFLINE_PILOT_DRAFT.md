@@ -1,4 +1,4 @@
-# NERYX R-17: Inaktiver Workflow-Entwurf und lokaler OCI-Nachweis
+# NERYX R-17: Inaktiver Workflow-Entwurf und Archivnachweis
 
 **Nur zur Prüfung. Nicht in `.github/workflows` ablegen.** Kein Trigger, leere Berechtigungen, beide Jobs deaktiviert. Kein Signer wurde bereitgestellt; keine Attestierung veröffentlicht und kein Container durch diesen Entwurf gestartet.
 
@@ -28,7 +28,7 @@
       "permissions": {},
       "steps": [
         {
-          "name": "DISABLED UNTIL INDEPENDENT AUTHORITY AND REAL OCI IMPORT",
+          "name": "DISABLED UNTIL INDEPENDENT AUTHORITY AND APPROVED ARCHIVE PROFILE",
           "run": "exit 78"
         }
       ]
@@ -83,7 +83,15 @@ print(len(archive), *(digest(value) for value in (archive, manifest, config)))
 
 1. Geschützten Ref und exakten Signer-/Quellcommit bestätigen; unabhängig verwaltete aktuelle Freigabe und kostenfreien Einmalweg nachweisen. Producer und Consumer bleiben getrennte Standardrunner.
 2. Erst nach ausdrücklicher Genehmigung Herkunft über die exakten Archivbytes standardattestieren. Consumer prüft die erlaubte Signer-/Quellidentität, exakte Archivbytes sowie Manifest, Config und Layer. Referenzpins müssen vom unabhängigen Kontrollpunkt kommen.
-3. Derselbe verifizierte, unveränderliche Bytebestand geht an den bestätigten Importer. Der tatsächliche Daemon muss die erwartete volle Config-/Image-ID melden. Keine Tags, kein erneutes Öffnen eines unkontrollierten Pfads, kein Pull-Fallback. Auf dem lokalen Rechner war kein Container-Importer verfügbar; dieser End-to-End-Schritt ist offen.
+3. Derselbe verifizierte, unveränderliche Bytebestand geht an den bestätigten Importer. Der tatsächliche Daemon muss die erwartete volle Config-/Image-ID melden. Keine Tags, kein erneutes Öffnen eines unkontrollierten Pfads, kein Pull-Fallback. Der geschützte End-to-End-Schritt bleibt offen; die getrennten Kandidatenbelege stehen im Auditregister.
 4. Unmittelbar vor Dispatch aktuelle, unabhängige Zustimmung für genau Run-ID, erstes Attempt und Digests prüfen und einmalig verbrauchen. Bei Unklarheit kein Start, auch kein blinder Retry. Abnahme und Rollback aus dem Auditregister gelten weiter.
 
 [OCI Image Layout](https://github.com/opencontainers/image-spec/blob/main/image-layout.md) · [OCI Descriptors](https://github.com/opencontainers/image-spec/blob/main/descriptor.md)
+
+## Beschlussvorlage: Standard-Docker-Archiv für einen späteren Einmalpilot
+
+**Empfehlung:** Docker-kompatibles Archiv als primären Prüfpfad für das vorgesehene Docker-Ziel auswählen, nicht ein reines OCI-Archiv nachträglich umpacken. Erzeuger exportiert einmal mit dem etablierten `docker image save` auf einer festgelegten Engine. Genau diese Archivbytes sind später das Byte-Artefakt der Standardattestierung. Der Consumer verifiziert Herkunft, SHA-256, das eindeutige Single-Image-/Single-Platform-Profil, die Übereinstimmung beider Manifestansichten, Config-Digest und geordnete unkomprimierte Layer-DiffIDs, bevor er dieselben Bytes an `docker image load` übergibt. Kein Importcode ersetzt Docker. Der Start benutzt nur die volle geprüfte Image-ID mit `--pull never` und dem bereits festgelegten Sandboxprofil. Keine stillen Fallbacks.
+
+**Entscheidung noch nicht angefordert:** Review-Freigabe für einen einzigen attestierten Import und Start erst vorlegen, wenn der konkrete Signer-Commit auf dem geschützten Lab-Ref sowie die separat verwaltete frische Autoritätsquelle vorliegen. Nötig bleibt ausschließlich lesender Repository-Zugang plus OIDC- und Attestierungs-Schreibrecht im geschützten Erzeugerjob. Kein Registry-Schreibrecht, keine Erweiterung der Kandidatenrechte, keine öffentlichen Nachweise vor Freigabe. Einmalverbrauch vor Dispatch, bei uneindeutigem Ausgang kein Retry, keine nachträgliche Widerrufsgarantie für einen bereits erfolgten Start. Abrechnung muss vor Ausführung nachweislich 0 € Zusatzkosten ergeben.
+
+**Stopppunkte:** unbekannte Daemon-Version oder Archivvariante; inkonsistente Docker-/OCI-Metadaten, nicht erwartete Zusatzdaten, Größenüberschreitung, fehlende Quellfreigabe, nicht verifizierte Abwesenheit von Image/Tag/Container oder unklarer Startausgang. Nach Ladefehler nur exakt zugeordnetes Image/Tag entfernen, nicht global prunen. Unreferenzierte Daemon-Layer/Buildcache sind mit Image-Inventar allein nicht beweisbar; geschützter Pilot benötigt einen Wegwerf-Runner. Archivprüfung ist kein Sicherheitsbeweis für die Verarbeitung ausgepackter Dateisystem-Layer. Der historische reine OCI-Nachweis bleibt ein separater Offline-Vertrag.
