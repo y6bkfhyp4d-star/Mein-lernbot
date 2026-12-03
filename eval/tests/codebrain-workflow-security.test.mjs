@@ -261,7 +261,10 @@ test('public Git inventory uses the pinned container, not a host mirror',()=>{
  assert.ok(steps.indexOf(before)<steps.indexOf(live));
  assert.match(before.run,/timeout --kill-after=3s 60s docker pull --platform linux\/amd64 buildpack-deps@sha256:[a-f0-9]{64}/);
  assert.doesNotMatch(workflow,/CODEBRAIN_INVENTORY_GIT_DIR/);
- assert.match(read('eval/tests/codebrain-live-public.test.mjs'),/expected=acquirePublicPrInventory\(\{repo,/);
+ const liveSource=read('eval/tests/codebrain-live-public.test.mjs');
+ assert.match(liveSource,/expected=acquireWithinWorkDeadline\(\{repo,\s*base:process\.env\.CODEBRAIN_PR_BASE_SHA,head:process\.env\.CODEBRAIN_PR_HEAD_SHA\},budget\)/);
+ assert.match(liveSource,/acquirePublicPrInventory\(\{\.\.\.context,remainingWorkMs:budget\.remaining\}\)/);
+ assert.doesNotMatch(liveSource,/derivePublicPrInventory\s*\(/);
 });
 test('R-13 real timeout forwards cancellation to ordinary Git-style child processes',t=>{
  const root=mkdtempSync(join(tmpdir(),'neryx-process-group-'));
