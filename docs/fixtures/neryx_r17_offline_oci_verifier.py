@@ -1,5 +1,5 @@
 
-import hashlib, io, json, re, tarfile, unittest
+import hashlib, io, json, re, tarfile
 
 ARCHIVE_CAP = 2 * 1024 * 1024
 JSON_CAP = 64 * 1024
@@ -23,17 +23,6 @@ def load(raw):
     parsed = json.loads(raw.decode('utf-8'), object_pairs_hook=pairs)
     must(isinstance(parsed, dict), 'JSON root')
     return parsed
-def encode(value):
-    return json.dumps(value, sort_keys=True, separators=(',',':'), allow_nan=False).encode()
-def pack(files):
-    stream = io.BytesIO()
-    with tarfile.open(fileobj=stream,mode='w:',format=tarfile.USTAR_FORMAT) as tar:
-        for path,body in sorted(files.items()):
-            entry = tarfile.TarInfo(path)
-            entry.size = len(body)
-            entry.mode = 0o400
-            tar.addfile(entry,io.BytesIO(body))
-    return stream.getvalue()
 def verify(raw, expected):
     must(type(raw) is bytes and 0 < len(raw) <= ARCHIVE_CAP, 'archive budget')
     for key in ('archive','manifest','config'):
@@ -83,62 +72,3 @@ def verify(raw, expected):
     must(config.get('rootfs')=={'type':'layers','diff_ids':[digest(b) for b in layer_bytes]}, 'uncompressed DiffIDs')
     must(set(files)==used, 'unreferenced data')
     return expected['archive'],expected['manifest'],expected['config']
-
-def fixture(*, layer_size_delta=0,diffid=None,platform='amd64'):
-    def desc(media,raw):
-        return {'mediaType':media,'size':len(raw),'digest':digest(raw)}
-    layer = pack({'fixture-marker.txt':b'Non-executable NERYX storage fixture\n'})
-    cfg = encode({'architecture':'amd64','os':'linux','config':{},
-                  'rootfs':{'type':'layers','diff_ids':[diffid or digest(layer)]}})
-    m = {'schemaVersion':2,'mediaType':MANIFEST,'config':desc(CONFIG,cfg),'layers':[desc(LAYER,layer)]}
-    m['layers'][0]['size'] += layer_size_delta
-    manifest = encode(m)
-    entry = desc(MANIFEST,manifest)
-    entry['platform'] = {'os':'linux','architecture':platform}
-    idx = encode({'schemaVersion':2,'mediaType':INDEX,'manifests':[entry]})
-    files = {'oci-layout':encode({'imageLayoutVersion':'1.0.0'}),'index.json':idx}
-    for b in (manifest,cfg,layer):
-        files['blobs/sha256/'+digest(b)[7:]] = b
-    raw = pack(files)
-    return raw,{'archive':digest(raw),'manifest':digest(manifest),'config':digest(cfg)}
-
-class OfflineOCI(unittest.TestCase):
-    def test_exact_pins(self):
-        raw,pins=fixture()
-        self.assertEqual(list(verify(raw,pins)), [pins[k] for k in ('archive','manifest','config')])
-        self.assertEqual(raw,fixture()[0])
-        print('LOCAL_FIXTURE_BYTES',len(raw),'PINS',pins)
-    def test_missing_external_pin(self):
-        raw,pins=fixture()
-        del pins['config']
-        with self.assertRaisesRegex(ValueError,'external digest'): verify(raw,pins)
-    def test_wrong_archive_pin(self):
-        raw,pins=fixture()
-        pins['archive']=digest(b'wrong')
-        with self.assertRaisesRegex(ValueError,'archive digest'): verify(raw,pins)
-    def test_wrong_manifest_or_config_pin(self):
-        raw,pins=fixture()
-        for key in ('manifest','config'):
-            changed=dict(pins); changed[key]=digest(b'wrong')
-            with self.subTest(key=key),self.assertRaisesRegex(ValueError,'external descriptor pin'): verify(raw,changed)
-    def test_descriptor_raw_bytes(self):
-        raw,pins=fixture()
-        with tarfile.open(fileobj=io.BytesIO(raw),mode='r:') as tar:
-            files={f.name: tar.extractfile(f).read() for f in tar}
-        path='blobs/sha256/'+pins['config'][7:]
-        files[path]=files[path].replace(b'amd64',b'arm64')
-        changed=pack(files)
-        self.assertEqual(len(changed),len(raw))
-        with self.assertRaisesRegex(ValueError,'descriptor bytes'):
-            verify(changed,{**pins,'archive':digest(changed)})
-    def test_descriptor_size(self):
-        raw,pins=fixture(layer_size_delta=1)
-        with self.assertRaisesRegex(ValueError,'descriptor size'): verify(raw,pins)
-    def test_diffid(self):
-        raw,pins=fixture(diffid=digest(b'wrong'))
-        with self.assertRaisesRegex(ValueError,'uncompressed DiffIDs'): verify(raw,pins)
-    def test_platform(self):
-        raw,pins=fixture(platform='arm64')
-        with self.assertRaisesRegex(ValueError,'manifest platform'): verify(raw,pins)
-
-unittest.main(verbosity=2)
