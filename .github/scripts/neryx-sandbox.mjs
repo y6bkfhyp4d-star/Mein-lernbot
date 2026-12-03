@@ -238,7 +238,11 @@ export function createSandboxParsers({stage,invoke=docker,remainingRunMs}){
    if(language==='js'){
     if(Object.keys(data).sort().join(',')!=='findings,parsed'||data.findings.some(f=>Object.keys(f).sort().join(',')!=='line,rule'))throw Error('Bad AST shape');
     validateAstResult(data);
-   }else if(!data||Object.keys(data).sort().join(',')!=='line,parsed'||typeof data.parsed!=='boolean'||(data.parsed?data.line!==null:!Number.isSafeInteger(data.line)||data.line<1))throw Error('Bad parser result');
+   }else{
+    const hasLine=Number.isSafeInteger(data?.line)&&data.line>0;
+    const validLine=data?.parsed ? data.line===null : hasLine || (language==='yaml'&&data?.line===null);
+    if(!data||Object.keys(data).sort().join(',')!=='line,parsed'||typeof data.parsed!=='boolean'||!validLine)throw Error('Bad parser result');
+   }
    reason=null;
   }catch{/* Preserve the fixed reason for the phase that failed. */}
   finally{

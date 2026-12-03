@@ -13,6 +13,7 @@ begin
   Psych.parse_stream(source)
   result = {parsed: true, line: nil}
 rescue Psych::SyntaxError => err
-  result = {parsed: false, line: [1, err.line.to_i].max}
+  line = err.line
+  result = {parsed: false, line: line.is_a?(Integer) && line.positive? ? line : nil}
 end
 STDOUT.write(JSON.generate(result))

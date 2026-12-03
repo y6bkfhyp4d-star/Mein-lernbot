@@ -130,10 +130,10 @@ jobs:
           CODEBRAIN_PR_MERGE_SHA: ${{ github.sha }}
         run: node eval/tests/codebrain-git-snapshot.mjs
 
-      - name: Verify scanner UTF-8 boundary with five real Docker parsers
+      - name: Verify UTF-8 boundary and YAML diagnostics with real Docker parsers
         env:
           CODEBRAIN_DOCKER_ENCODING_PROBE: '1'
-        run: node --test --test-name-pattern='R-07 real Docker parsers' eval/tests/codebrain.test.mjs
+        run: node --test --test-name-pattern='R-07 real Docker parsers|R-12 real Docker YAML' eval/tests/codebrain.test.mjs
       - name: Verify actual Ruby empty and comment-only input
         run: |
           node --input-type=module <<'JS'

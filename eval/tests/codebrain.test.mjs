@@ -747,3 +747,47 @@ test('R-07 real Docker parsers preserve the scanner UTF-8 boundary',{
   assert.deepEqual(result.rows[0].findings.map(({rule,kind})=>[rule,kind]),[['JSON000','confirmed']]);
  });
 });
+
+test('R-12 YAML literal matches use their own line without becoming syntax findings',async()=>{
+ const source='name: test\r\n# placeholder\r\non:\r\n  pull_request_target:\r\npermissions:\r\n  contents: write\r\nname2: ${{ github.event.action }}\r\n';
+ const result=await inspect({...mock([entry('matrix.yml')],{[SHA]:source}),yamlSyntax:()=>({parsed:true,line:null})});
+ assert.equal(result.blocking,false);
+ assert.equal(result.complete,true);
+ assert.deepEqual(result.rows[0].findings.map(({rule,line,kind})=>[rule,line,kind]),[
+  ['YAML-WARN',4,'heuristic'],['YAML-WARN',6,'heuristic'],['YAML-WARN',7,'heuristic']
+ ]);
+ assert.match(render(result),/YAML-WARN in Zeile 4:.*heuristische Warnung/);
+});
+
+test('R-12 YAML has a file-level finding without a reliable parser position',async t=>{
+ for(const line of [null,0,9,1.5,'2']){
+  await t.test(String(line),async()=>{
+   const result=await inspect({...mock([entry('matrix.yml')],{[SHA]:'name: test\nbad: ]'}),yamlSyntax:()=>({parsed:false,line})});
+   assert.equal(result.blocking,true);
+   assert.equal(result.complete,true);
+   assert.deepEqual(result.rows[0].findings.map(({rule,line,kind})=>[rule,line,kind]),[['YAML000',null,'confirmed']]);
+   assert.match(render(result),/YAML000 auf Dateiebene:.*bestätigter Syntaxfehler/);
+  });
+ }
+});
+
+test('R-12 real Docker YAML distinguishes parser position and literal match',{
+ skip:process.env.CODEBRAIN_DOCKER_ENCODING_PROBE!=='1',timeout:45000
+},async()=>{
+ const {createSandboxParsers}=await import('../../.github/scripts/neryx-sandbox.mjs');
+ const parsers=createSandboxParsers({stage:process.env.CODEBRAIN_SANDBOX_STAGE});
+ const choices={
+  [SHA]:'name: fixture\npermissions:\n  contents: write\n',
+  ['b'.repeat(40)]:'name: fixture\nsecond: ok\nbad: ]\n'
+ };
+ const result=await inspect({...mock([entry('valid.yml'),entry('bad.yml','b'.repeat(40))],choices),...parsers});
+ assert.equal(result.complete,true);
+ assert.equal(result.blocking,true);
+ assert.deepEqual(result.rows.map(row=>row.findings.map(({rule,line,kind})=>[rule,line,kind])),[
+  [['YAML-WARN',3,'heuristic']],[['YAML000',3,'confirmed']]
+ ]);
+ const text=render(result);
+ assert.match(text,/YAML000 an Parserposition Zeile 3:.*bestätigter Syntaxfehler/);
+ assert.match(text,/YAML-WARN in Zeile 3:.*heuristische Warnung/);
+ assert.doesNotMatch(text,/name: fixture|second: ok/);
+});

@@ -137,9 +137,19 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
     const parsed=yamlSyntax(source);
     failure='parser-result-invalid';
     if(!parsed||typeof parsed.parsed!=='boolean')throw Error('invalid YAML syntax result');
-    if(!parsed.parsed)matches.push({rule:'YAML000',line:Number.isInteger(parsed.line)&&parsed.line>0?parsed.line:1,label:'YAML-Syntaxfehler',kind:'confirmed'});
+    // A parser position is not a root-cause location. Do not invent a
+    // position when the adapter has none or line conventions are ambiguous.
+    const conventionalLines=!/[\u0085\u2028\u2029]/.test(source);
+    const lineAt=offset=>1+(source.slice(0,offset).match(/\r\n|[\r\n]/g)?.length??0);
+    if(!parsed.parsed){
+     const line=conventionalLines&&Number.isSafeInteger(parsed.line)&&parsed.line>=1&&parsed.line<=lineAt(source.length)?parsed.line:null;
+     matches.push({rule:'YAML000',line,label:'YAML-Syntaxfehler',kind:'confirmed'});
+    }
     const markers=[[/pull_request_target\s*:/,'CI-Trigger pull_request_target'],[/\b(?:contents|actions|pull-requests)\s*:\s*write\b/,'CI-Schreibrechte'],[/\$\{\{[^\n]*github\.event\./,'Unvertrauenswürdiger Event-Ausdruck']];
-    for(const [re,label] of markers)if(re.test(source))matches.push({rule:'YAML-WARN',line:1,label,kind:'heuristic'});
+    for(const [re,label] of markers){
+     const match=re.exec(source);
+     if(match)matches.push({rule:'YAML-WARN',line:conventionalLines?lineAt(match.index):null,label,kind:'heuristic'});
+    }
     row.reason='yaml-ast-parse';
    }else if(ast){
     const raw=ast(path,source);
@@ -177,7 +187,10 @@ export function render(r){
  lines.push(r.blocking?'**Bestätigte Syntaxfehler gefunden: Prüfung nicht bestanden.**':'**Keine bestätigten Syntaxfehler in unterstützten Prüfungen festgestellt.**','','| Datei | Status | Hinweise |','|---|---|---|');
  for(const x of r.rows){
   lines.push('| '+clean(x.file)+' | '+clean(x.status)+' ('+clean(x.reason)+') | '+x.findings.length+' |');
-  for(const v of x.findings)lines.push('- '+clean(v.rule)+' in Zeile '+Number(v.line||0)+': '+clean(v.label)+' ('+(v.kind==='confirmed'?'bestätigter Syntaxfehler':'heuristische Warnung')+')');
+  for(const v of x.findings){
+   const position=Number.isSafeInteger(v.line)&&v.line>0?(v.rule==='YAML000'?' an Parserposition Zeile ':' in Zeile ')+v.line:' auf Dateiebene';
+   lines.push('- '+clean(v.rule)+position+': '+clean(v.label)+' ('+(v.kind==='confirmed'?'bestätigter Syntaxfehler':'heuristische Warnung')+')');
+  }
  }
  lines.push('','Ein grüner Lauf garantiert weder Korrektheit noch Sicherheit.');
  return lines.join('\n')+'\n';
