@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 24,
+  "cursor": 29,
   "entities": [
     {
       "checked_at": "2026-12-02T16:37:11+00:00",
@@ -267,7 +267,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q8072"
     },
     {
-      "checked_at": "2026-11-29T09:15:33+00:00",
+      "checked_at": "2026-12-03T22:10:51+00:00",
       "classes": [
         "Erfindung",
         "Maschine"
@@ -279,7 +279,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q68"
     },
     {
-      "checked_at": "2026-11-29T09:15:33+00:00",
+      "checked_at": "2026-12-03T22:10:51+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -288,7 +288,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q8366"
     },
     {
-      "checked_at": "2026-11-29T09:15:33+00:00",
+      "checked_at": "2026-12-03T22:10:51+00:00",
       "classes": [
         "IP network",
         "Rechnernetz",
@@ -302,7 +302,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q75"
     },
     {
-      "checked_at": "2026-11-29T09:15:33+00:00",
+      "checked_at": "2026-12-03T22:10:51+00:00",
       "classes": [
         "Art von Technologie",
         "Teilgebiet der Informatik",
@@ -315,7 +315,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q11660"
     },
     {
-      "checked_at": "2026-11-29T15:11:09+00:00",
+      "checked_at": "2026-12-03T22:10:51+00:00",
       "classes": [
         "Einzelwissenschaft",
         "Zertifizierung",
@@ -1002,13 +1002,6 @@
   ],
   "runs": [
     {
-      "at": "2026-11-26T09:38:22+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
-    {
       "at": "2026-11-26T15:26:23+00:00",
       "checked": 5,
       "error_count": 3,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-03T16:41:25+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-03T22:10:51+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
