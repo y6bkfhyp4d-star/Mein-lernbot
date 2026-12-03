@@ -120,3 +120,19 @@ Vor einer Freigabe noch erforderlich:
 **Bereits beobachtete Kandidatenbelege:** [`271d98e` Docker-Kontrolle](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47201844840/job/144595355716) belegt erfolgreiche Wiederherstellung des sichtbaren Imagebestands nach einem abgeschlossenen Load mit verworfener Bestätigung. Sie belegt keine transaktionale Rückabwicklung oder vollständige Blob-GC. Der [Moby-Loader](https://github.com/moby/moby/blob/v28.0.4/image/tarexport/load.go) registriert Layer und behandelt Images/Tags in nachfolgenden Schritten; ein Fehler zwischen den Phasen kann andere sichtbare Zustände hinterlassen. Beim Abgleich dürfen nur zuvor fehlende und eindeutig zum Lauf gehörende Tags/IDs und Container entfernt werden; keine globale Bereinigung. Legacy-Kompatibilitäts-JSON ist keine Freigabequelle und kein Ersatz für die Bindung der äußeren Archivbytes.
 
 **Freigabe-Stopppunkt:** Erst wenn alle oben genannten Voraussetzungen mit exakt zugeordneten Belegen vorliegen, fehlt ausschließlich die Entscheidung über den einen geschützten Versuch. Das ist heute nicht der Fall. Der mögliche spätere Umfang bleibt: lesende Inhalte, OIDC und Attestierung nur im geschützten Producer, kein Registry-Schreibrecht, keine Rechte für Kandidaten, keine eigenmächtige Ref-/Ruleset-Änderung. Bis dahin keine Aktivierung und keine Veröffentlichung.
+
+### Gemeinsamer Zustandsvertrag R-13/R-17
+
+**Zwei getrennte Nachweise führen: Operationszustand und sichtbarer Ressourcenbestand.** Ein Zustand der Docker-CLI, ein Diagnosecode oder ein leeres Inventar entscheidet den anderen Nachweis nicht.
+
+| Operationszustand | Zulässige Folgerung |
+| --- | --- |
+| Nicht übergeben | Kein Docker-Auftrag durch diesen Aufruf. Bei unklarer Übergabe stattdessen „unbekannt“. |
+| Nachweislich laufend | Kein Erfolg. Nur die bestätigte laufzugehörige Container-ID kann zur Beendigung adressiert werden. |
+| Bestätigt erfolgreich abgeschlossen | Erst zusätzlich Identität, erwartetes Ergebnis und erforderliche Bereinigung separat verifizieren. |
+| Bestätigt fehlgeschlagen | Kein Start und kein blinder Retry; sichtbar gewordene, eindeutig eigene Ressourcen begrenzt entfernen. |
+| Unbekannt (Timeout, fehlende Quittung, widersprüchliche Beobachtung) | Kein Erfolg, kein geschützter Start, keine Wiederholung. Momentane Abwesenheit ist keine Schranke gegen verspätetes Create oder noch laufenden Import. Isolierten Runner/Daemon nicht wiederverwenden, wenn Zustand nicht beweisbar. |
+
+Ressourcenstatus separat: eigener Bestand sichtbar/abwesend, fremd/widersprüchlich oder nicht ermittelbar. Sammle das Ausgangsinventar und binde Job/Lauf/Versuch an eindeutigen Namen/Label und nach Bestätigung an die volle ID im selben Daemon-Kontext. Lösche nur eindeutig eigene Ressourcen, mit eigener Frist und beobachteter Nachkontrolle. Kein Prune, kein pauschales Löschen, keine Ableitung unsichtbarer Layer-Transaktionen aus Taglisten. Zukünftiges Create/Start nur nach bestätigter ID kann verspätetes Starten entschärfen, garantiert aber weder atomaren Import noch Rollback. Die bestehenden Kandidatenmechanismen bleiben bewusst getrennt, weil sie Container bzw. Image-Import unterschiedlich behandeln; gemeinsamer Vertrag vor gemeinsamer Implementierung.
+
+Die Kontrolle mit absichtlichem Quittungsverlust begann **nach** einem erfolgreichen Load. Sie ist kein Referenzfall für unbekannte echte Daemon-Operationen. Keine neue Autorisierung durch dieses Dokument.
