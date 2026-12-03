@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "15. Jahrhundert",
-    "2. Jahrhundert",
-    "Abu Sahl al-Quhi",
-    "Ahmad Sandschar",
-    "(59239) Alhazen",
-    "Abdelhamid I. Sabra",
-    "Actinoide",
-    "Airbag",
     "Ammoniak",
     "ArXiv",
     "Adaptive Radiation",
@@ -89,49 +81,17 @@
     "Acetylgruppe",
     "Acetylierung",
     "1,2-Butadien",
-    "1,3-Butadien"
+    "1,3-Butadien",
+    "12. Jahrhundert",
+    "13. Jahrhundert",
+    "1. Jahrhundert",
+    "1. Jahrhundert v. Chr.",
+    "1000",
+    "Abu Ishaq as-Sabi",
+    "1157",
+    "8. Mai"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-23T09:41:54+00:00",
-      "excerpt": "Vorlage:Infobox Mond/Wartung/A_Fallen Adrastea (auch Jupiter XV) ist der zweitinnerste bekannte Jupitermond und der kleinste der Amalthea-Gruppe.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Adrastea_%28Mond%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Adrastea (Mond)"
-    },
-    {
-      "collected_at": "2026-11-23T09:41:54+00:00",
-      "excerpt": "Vorlage:Infobox Mond/Wartung/!A_Fallen Aegaeon (auch Saturn LIII) ist der neunte und einer der kleinsten inneren der 293 bekannten Monde des Planeten Saturn. Er ist der einzige bislang bekannte Mond von Saturns G-Ring.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aegaeon_%28Mond%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aegaeon (Mond)"
-    },
-    {
-      "collected_at": "2026-11-23T15:26:01+00:00",
-      "excerpt": "(433) Eros ist ein Asteroid vom Amor-I-Typ, der am 13. August 1898 vom deutschen Astronomen Gustav Witt und seinem Assistenten Felix Linke (1879–1959) an der Sternwarte der Urania in Berlin bei einer Helligkeit von 11 mag entdeckt wurde. Es war Witts zweite und letzte Asteroidenentdeckung. Auch Auguste Charlois am Observatoire de Nice hatte den Asteroiden in der gleichen Nacht sogar bereits etwa eine Stunde vor Witt fotografiert, die Entdeckung wurde aber erst drei Tage später bekanntgegeben. Charlois wurde nie als Entdecker anerkannt, im Gegenteil wurde er beschuldigt, die Ehre dieser wichtigen Entdeckung verpasst zu haben, weil er die Fotoplatte mit dem Asteroiden an den Tagen unmittelbar nach der Entdeckung, einem Sonntag bzw. einem Feiertag, nicht analysiert hatte. Möglicherweise erkannte Charlois (433) Eros auf seiner Fotoplatte aber",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/%28433%29_Eros",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "(433) Eros"
-    },
-    {
-      "collected_at": "2026-11-23T15:26:01+00:00",
-      "excerpt": "(90377) Sedna ist ein großes transneptunisches Objekt (TNO) jenseits des Kuipergürtels; es gehört aufgrund seiner Größe und Masse höchstwahrscheinlich zu den Zwergplaneten. Aufgrund des Perihels von 76 Astronomischen Einheiten (AE) kann es kein von Neptun gestreutes Objekt des Kuipergürtels (KBO) sein und wird von Mike Brown in die neue Klasse der „distant detached objects“ (DDOs, deutsch etwa „entfernte losgelöste Objekte“) eingeordnet.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/%2890377%29_Sedna",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "(90377) Sedna"
-    },
     {
       "collected_at": "2026-11-23T15:26:01+00:00",
       "excerpt": "Das 20. Jahrhundert begann am 1. Januar 1901 und endete mit dem 31. Dezember 2000. Das 20. Jahrhundert zählt zur Epoche der Neuzeit und war besonders durch den Imperialismus und die beiden Weltkriege sowie den daraus erwachsenden Niedergang der europäischen Kolonialreiche und den Kalten Krieg geprägt, ebenso von der exponentiellen Zunahme der Weltbevölkerung, der Automatisierung und der Digitalisierung von Wirtschaftsprozessen sowie der Polarisierung zwischen der Ersten und der Dritten Welt. Wichtige Technologien wie Kunststoffe, Elektronik, Raumfahrt und Antibiotika veränderten die Welt.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Aliphatische Kohlenwasserstoffe"
+    },
+    {
+      "collected_at": "2026-12-03T16:39:05+00:00",
+      "excerpt": "Das 15. Jahrhundert begann am 1. Januar 1401 und endete am 31. Dezember 1500. Die Weltbevölkerung zu Beginn dieses Jahrhunderts wird auf 350 bis 374 Millionen Menschen geschätzt, während die Schätzungen für das Jahrhundertende zwischen 425 und 540 Millionen Menschen liegen. Die europäischen Gesellschaften wurden immer differenzierter und wandelten sich. Die Renaissance und der Humanismus Italiens propagierten ein gewandeltes Menschenbild, bei dem der Mensch als Individuum im Zentrum stand. Die aufstrebende Geldwirtschaft und immer differenzierte Wirtschaftsstrukturen prägten die Ökonomie in den zahlreichen europäischen Reichen. Der damit einhergehende Bedeutungsverlust der Naturalwirtschaft und die Weiterentwicklung der Waffentechnik trugen zum Niedergang des Rittertums bei. Mit der Entdeckung der Seewege nach Amerika und Indien am Ende d",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/15._Jahrhundert",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "15. Jahrhundert"
+    },
+    {
+      "collected_at": "2026-12-03T16:39:05+00:00",
+      "excerpt": "Das 2. Jahrhundert begann am 1. Januar 101 und endete am 31. Dezember 200. Im Mittelmeerraum fällt es in die Epoche der Antike.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/2._Jahrhundert",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "2. Jahrhundert"
+    },
+    {
+      "collected_at": "2026-12-03T16:39:05+00:00",
+      "excerpt": "Abu Sahl Waidschan ibn Rustam al-Quhi, auch al-Kuhi Amoli (arabisch أبو سهل ويجن بن رستم القوهي, DMG Abū Sahl Waiǧan b. Rustam al-Qūhī; persisch ابوسهل بیژن کوهی, DMG Abū-Sahl Bīžan Kūhī; * um 940 aus Quh in Tabaristan, heute Iran; † um 1000) war ein persischer Astronom und Mathematiker. Al-Quhi bedeutet aus Quh, einem Dorf in Tabaristan Amol. Al-Quhi war neben Abu l-Wafa und as-Sidschzi ein bedeutender Astronom und Mathematiker, der in der Zeit der Machtübernahme der Buyiden-Dynastie an deren Hof in Bagdad lebte. 969/970 machte er mit as-Sidschzi und anderen auf Anordnung des Kalifen Adud ad-Daula Beobachtungen der Winter- und Sommersonnenwende in Schiraz. Auch unter dem Nachfolger-Kalifen Scharaf ad-Daula (der ab 983 regierte) war er am Hof in Bagdad und machte auf Anordnung des Kalifen in einem neu erbauten Observatorium (das 988 einge",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abu_Sahl_al-Quhi",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abu Sahl al-Quhi"
+    },
+    {
+      "collected_at": "2026-12-03T16:39:05+00:00",
+      "excerpt": "Muizz ad-Dunya wa-d-Din Abu l-Harith Ahmad Sandschar, kurz Sandschar (Sanǧar) (persisch معز الدنيا والدين أبو الحارث أحمد سنجر, DMG Muʿizz ad-Dunyā wa-’d-Dīn ʾAbū ’l-Ḥāriṯ ʾAḥmad Sanǧar, * 27. November 1084 oder 5. November 1086 in Sindschar; † 8. Mai 1157) war von 1118 bis 1157 der letzte Sultan der Seldschuken, welcher als Dynastieoberhaupt sowohl über den Irak als auch über Iran herrschte. Nach seiner sehr langen und erfolgreichen Regierungszeit ging die Kontrolle über die östlichen Reichsteile verloren und die Großseldschuken sanken zu einer von vielen (westiranischen) Lokalmächten herab.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Ahmad_Sandschar",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Ahmad Sandschar"
     }
   ],
   "failed_titles": [
@@ -1609,19 +1609,6 @@
     "Abenteuer Forschung"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Abgabe",
-        "Abwasserabgabe",
-        "Absolutadjektiv",
-        "Adjektivierung"
-      ],
-      "time": "2026-11-26T03:15:50+00:00"
-    },
     {
       "added": 0,
       "attempted": 5,
@@ -2000,6 +1987,19 @@
         "Aliphatische Kohlenwasserstoffe"
       ],
       "time": "2026-12-03T10:55:50+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "15. Jahrhundert",
+        "2. Jahrhundert",
+        "Abu Sahl al-Quhi",
+        "Ahmad Sandschar"
+      ],
+      "time": "2026-12-03T16:39:05+00:00"
     }
   ],
   "schema": 1
