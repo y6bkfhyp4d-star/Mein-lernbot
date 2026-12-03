@@ -1,4 +1,4 @@
-# NERYX · unabhängige Neubewertung R-07, R-09 und R-14
+# NERYX · unabhängige Neubewertung R-07, R-09, R-12 und R-14
 
 Dieses Paket bindet jeden Nachweis an den **tatsächlich geprüften Commit**. Kandidaten-CI ist keine geschützte Freigabe und keine unabhängige Auditabnahme. Nicht an externe Reviewer versandt.
 
@@ -15,3 +15,11 @@ Dieses Paket bindet jeden Nachweis an den **tatsächlich geprüften Commit**. Ka
 - [Gepinnter Ruby-Adapter bei `a16ddfb`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/a16ddfbe5b417de9c776c05430ca75afb465f21b/.github/scripts/neryx-sandbox.mjs). Im Snapshot-Job positive, negative und Cleanup-Kontrolle jeweils einzeln nachprüfen. Nicht aus einer grünen Jobfarbe auf einen ausgeführten Opt-in-Test schließen.
 
 **Unabhängige Fragestellung:** Stimmen Quellpfad, Testvoraussetzungen und tatsächliche Logmarker? Kann ein Fehler als vollständig erscheinen? Welches verbleibende Vertrauen in Runner, Docker, Referenzen und Prüfer wird vorausgesetzt? Endgültige Abnahme erst nach getrenntem Review; dafür keine Rechte, Branchregeln oder manuellen Prüfpfade ändern.
+
+## Ergänzung: R-12, YAML-Position und Aussagekraft
+
+**Gegenstand:** [`cf08f08`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/cf08f087b5ab13462f29a0f6e06d2a3090f90cbc), [Scanner](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/cf08f087b5ab13462f29a0f6e06d2a3090f90cbc/.github/scripts/neryx-codebrain.mjs), [Psych-Adapter](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/cf08f087b5ab13462f29a0f6e06d2a3090f90cbc/.github/scripts/neryx-yaml-syntax.rb), [Regressionen](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/cf08f087b5ab13462f29a0f6e06d2a3090f90cbc/eval/tests/codebrain.test.mjs).
+
+- Lokal reproduzierbar: `node --test --test-name-pattern='R-12 YAML' eval/tests/codebrain.test.mjs`. Texttreffer bei mehrzeiligem CRLF, nicht blockierende Warnungen und bestätigte Syntaxfehler ohne belastbare Zeile sind getrennte Fälle. Sieben Fälle waren am alten Stand rot und nach dem Fix grün.
+- [GitHub-Originaljob](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47178963501/job/144512541911): Opt-in `R-12 real Docker YAML` lief mit dem gepinnten Psych-Parser tatsächlich durch. Testdaten kamen aus simulierten PR-Antworten. Die heuristische Warnung und die bestätigte Parserablehnung lagen beide auf Zeile 3; Rollen und Berichtsbezeichnungen sind verschieden.
+- Abnahmegrenze: Die Psych-Position beschreibt den Parserkontext, nicht zwingend die Ursache. Texttreffer, auch in Kommentaren oder Strings, sind keine ausgeführten Workflow-Anweisungen. Wo die Position nicht belastbar ist, steht Dateiebene. Authentifizierter Live-Pfad und unabhängige Auditabnahme bleiben gesondert.
