@@ -6,7 +6,7 @@ export function gitBlobHash(bytes){
 }
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {createSandboxParsers,validateAstResult,astLabels,sandboxErrorDiagnostic,isSandboxProcessDiagnostic,isSandboxResourceDiagnostic} from './neryx-sandbox.mjs';
+import {createSandboxParsers,validateAstResult,validateSyntaxResult,astLabels,sandboxErrorDiagnostic,isSandboxProcessDiagnostic,isSandboxResourceDiagnostic} from './neryx-sandbox.mjs';
 export {validateAstResult};
 
 // PR contents are fetched as inert blobs, never checked out or executed.
@@ -146,20 +146,20 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
    if(/\.py$/.test(path)){
     const parsed=pythonSyntax(source);
     failure='parser-result-invalid';
-    if(!parsed||typeof parsed.parsed!=='boolean')throw Error('invalid python syntax result');
+    validateSyntaxResult('python',parsed);
     if(!parsed.parsed)matches=[{rule:'PY000',line:Number.isInteger(parsed.line)&&parsed.line>0?parsed.line:1,label:'Python-Syntaxfehler',kind:'confirmed'}];
     row.reason='python-ast-parse';
    }else if(/\.rb$/.test(path)){
     if(typeof rubySyntax!=='function'){row.status='error';row.reason='ruby-parser-unavailable';continue;}
     const parsed=rubySyntax(source);
     failure='parser-result-invalid';
-    if(!parsed||typeof parsed.parsed!=='boolean'||(parsed.parsed?parsed.line!==null:parsed.line!==1))throw Error('Ruby syntax not verified');
+    validateSyntaxResult('ruby',parsed);
     if(!parsed.parsed)matches=[{rule:'RB000',line:1,label:'Ruby-Syntaxfehler (Dateiebene)',kind:'confirmed'}];
     row.reason='ruby-syntax-check';
    }else if(/\.json$/.test(path)){
     const parsed=jsonSyntax(source);
     failure='parser-result-invalid';
-    if(!parsed||typeof parsed.parsed!=='boolean'||(parsed.parsed?parsed.line!==null:parsed.line!==1))throw Error('invalid JSON syntax result');
+    validateSyntaxResult('json',parsed);
     if(!parsed.parsed){
      matches=[{rule:'JSON000',line:1,label:'JSON-Syntaxfehler',kind:'confirmed'}];
     }
@@ -168,7 +168,7 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
     // Psych.parse_stream creates an AST only: no YAML object deserialization.
     const parsed=yamlSyntax(source);
     failure='parser-result-invalid';
-    if(!parsed||typeof parsed.parsed!=='boolean')throw Error('invalid YAML syntax result');
+    validateSyntaxResult('yaml',parsed);
     // A parser position is not a root-cause location. Do not invent a
     // position when the adapter has none or line conventions are ambiguous.
     const conventionalLines=!/[\u0085\u2028\u2029]/.test(source);

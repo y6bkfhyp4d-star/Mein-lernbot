@@ -178,7 +178,7 @@ export function assertPrRestInventory({expected,metadata,files}={}){
  return expected.files.length===0?'VALID_EMPTY':'MATCHED';
 }
 export async function inspectGitSnapshot({repo,number,expectedHead,expectedBase,expectedMerge,git=run,ast=null,pythonSyntax,yamlSyntax,jsonSyntax,rubySyntax}){
- if(!/^[\w.-]+\/[\w.-]+$/.test(repo||'')||!Number.isSafeInteger(number)||number<1||!SHA.test(expectedHead||'')||!SHA.test(expectedBase||'')||!SHA.test(expectedMerge||''))throw Error('Invalid snapshot context');
+ if(!/^[\w.-]+\/[\w.-]+$/.test(repo||'')||!Number.isSafeInteger(number)||number<1||number>1000000||!SHA.test(expectedHead||'')||!SHA.test(expectedBase||'')||!SHA.test(expectedMerge||''))throw Error('Invalid snapshot context');
  const txt=args=>git(args).toString('utf8').trim();
  const merge=txt(['rev-parse','HEAD']);
  if(!SHA.test(merge)||merge.toLowerCase()!==expectedMerge.toLowerCase())throw Error('PR merge snapshot identity mismatch');
@@ -187,6 +187,11 @@ export async function inspectGitSnapshot({repo,number,expectedHead,expectedBase,
  const [,base,head]=parents;
  if(base.toLowerCase()!==expectedBase.toLowerCase()||head.toLowerCase()!==expectedHead.toLowerCase())throw Error('PR merge snapshot head or base mismatch');
  const diff=git(['diff','--no-ext-diff','--no-textconv','--name-status','-z','--no-renames',base,merge],131072);
+ if(!Buffer.isBuffer(diff))throw Error('Invalid git diff output');
+ if(diff.length===0){
+  if(txt(['rev-parse','HEAD'])!==merge)throw Error('Snapshot HEAD changed during inspection');
+  return {result:{number,sha:head,rows:[],checked:0,complete:false,blocking:false},merge,base,head};
+ }
  const decoded=diff.toString('utf8');
  if(!Buffer.from(decoded,'utf8').equals(diff))throw Error('Invalid git diff encoding');
  const entries=decoded.split('\0');
@@ -250,13 +255,20 @@ export function snapshotMatchesFiles(result,files){
  return expected.size===0;
 }
 // Unsupported or deleted files remain disclosed; truncated or failed supported scans cannot pass.
+function validEvidenceFinding(f){
+ return !!f&&typeof f.rule==='string'&&!!f.rule&&typeof f.label==='string'&&
+  ['confirmed','heuristic'].includes(f.kind)&&(
+   (Number.isSafeInteger(f.line)&&f.line>0)||
+   (f.line===null&&((f.rule==='YAML000'&&f.kind==='confirmed')||(f.rule==='YAML-WARN'&&f.kind==='heuristic')))
+  );
+}
 export const snapshotPasses=r=>{
  if(!r||!Array.isArray(r.rows)||typeof r.complete!=='boolean'||typeof r.blocking!=='boolean')return false;
  const seen=new Set();
  for(const row of r.rows){
   if(!row||!safeFile(row.file)||seen.has(row.file)||!Array.isArray(row.findings)||row.findings.length>40)return false;
   seen.add(row.file);
-  if(row.findings.some(f=>!f||!['confirmed','heuristic'].includes(f.kind)||!Number.isSafeInteger(f.line)||f.line<1||typeof f.rule!=='string'||!f.rule||typeof f.label!=='string'))return false;
+  if(row.findings.some(f=>!validEvidenceFinding(f)))return false;
   if(row.status==='skipped'&&row.findings.length)return false;
  }
  if(r.blocking!==r.rows.some(x=>x.findings.some(f=>f.kind==='confirmed')))return false;
@@ -276,7 +288,7 @@ export function snapshotEvidence({scope,base,head,result,merge}){
  if(!['ENDPOINT_TREE_DIFF','SYNTHETIC_MERGE_DIFF'].includes(scope)||!SHA.test(base||'')||!SHA.test(head||'')||
  (scope==='SYNTHETIC_MERGE_DIFF'?!SHA.test(merge||''):merge!==undefined)||
  result?.sha!==head||!Number.isSafeInteger(result.number)||result.number<1||result.number>1000000||
- !Array.isArray(result.rows)||result.rows.length<1||result.rows.length>30)throw Error('Invalid evidence context');
+ !Array.isArray(result.rows)||(result.rows.length===0&&scope!=='SYNTHETIC_MERGE_DIFF')||result.rows.length>30)throw Error('Invalid evidence context');
  const counts={inventory:result.rows.length,checked:0,unsupported:0,deleted:0,incomplete:0,confirmed:0,heuristic:0};
  const excluded={documentation:0,otherUnsupported:0};
  const seen=new Set();
@@ -293,11 +305,11 @@ export function snapshotEvidence({scope,base,head,result,merge}){
   else if(row.status==='skipped'&&row.reason==='not-added-or-modified'&&!row.findings.length)counts.deleted++;
   else counts.incomplete++;
   for(const f of row.findings){
-   if(!f||!['confirmed','heuristic'].includes(f.kind)||!Number.isSafeInteger(f.line)||f.line<1||typeof f.rule!=='string'||!f.rule||typeof f.label!=='string')throw Error('Invalid evidence finding');
+   if(!validEvidenceFinding(f))throw Error('Invalid evidence finding');
    counts[f.kind]++;
   }
  }
- if(result.checked!==counts.checked||result.complete!==(counts.checked===counts.inventory)||result.blocking!==(counts.confirmed>0))throw Error('Inconsistent evidence counters');
+ if(result.checked!==counts.checked||result.complete!==(counts.inventory>0&&counts.checked===counts.inventory)||result.blocking!==(counts.confirmed>0))throw Error('Inconsistent evidence counters');
  const coverage=counts.incomplete||!counts.checked?'INCOMPLETE':counts.unsupported||counts.deleted?'PARTIAL_UNSUPPORTED':'COMPLETE';
  return Object.freeze({schema:'neryx.scan-evidence.v1',scope,base,head,...(merge?{merge}:{}),number:result.number,coverage,
   verdict:coverage==='INCOMPLETE'?'INCOMPLETE':counts.confirmed?'CONFIRMED_FINDINGS':'NO_CONFIRMED_FINDINGS',
@@ -305,6 +317,7 @@ export function snapshotEvidence({scope,base,head,result,merge}){
 }
 // Reporting only: a skip-only inventory does not make the gate pass.
 export function snapshotCompletionNote({counts}){
+ if(counts.inventory===0)return 'Gültig leeres Inventar: 0 prüfbare Dateien; Gate bleibt INCOMPLETE.';
  return counts.inventory>0&&counts.checked===0&&counts.incomplete===0&&counts.unsupported+counts.deleted===counts.inventory
   ?'0 prüfbare Dateien (nur nicht unterstützte oder gelöschte Dateien); Gate bleibt INCOMPLETE.'
   :'';

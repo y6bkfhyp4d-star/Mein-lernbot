@@ -711,3 +711,43 @@ test('container inventory frame refuses bad output and unverified cleanup',async
   assert.deepEqual(seen,['run','rm','ps']);
  });
 });
+
+test('R-05 valid empty merge diff has evidence but cannot pass the gate',async t=>{
+ const {snapshotEvidence,snapshotCompletionNote}=await import('./codebrain-git-snapshot.mjs');
+ const {git,id,write,commit}=inventoryHistory(t);
+ write('original.txt','content\n');commit('anchor');
+ const base=id('HEAD');
+ git(['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--allow-empty','-qm','same tree head']);
+ const head=id('HEAD');
+ const merge=git(['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit-tree',id('HEAD^{tree}'),'-p',base,'-p',head,'-m','synthetic merge']).toString('utf8').trim();
+ git(['checkout','-q','--detach',merge]);
+ const seen=[];
+ const context={repo:'example/repo',number:97,expectedHead:head,expectedMerge:merge,expectedBase:base,ast:()=>assert.fail('parser must not run')};
+ const data=await inspectGitSnapshot({...context,git:args=>{seen.push(args[0]);return git(args);}});
+ assert.deepEqual(seen,['rev-parse','rev-list','diff','rev-parse']);
+ const e=snapshotEvidence({scope:'SYNTHETIC_MERGE_DIFF',...data});
+ assert.equal(e.counts.inventory,0);
+ assert.equal(e.coverage,'INCOMPLETE');
+ assert.equal(e.gate,'INCOMPLETE');
+ assert.equal(e.verdict,'INCOMPLETE');
+ assert.equal(e.securityCertified,false);
+ assert.match(snapshotCompletionNote(e),/Gültig leeres Inventar/);
+ for(const replacement of [null,Buffer.from([0])])await assert.rejects(()=>inspectGitSnapshot({...context,git:args=>{
+  if(args[0]!=='diff')return git(args);
+  if(replacement)return replacement;
+  throw Error('diff failed');
+ }}),/diff failed|Invalid git diff entries/);
+ assert.throws(()=>snapshotEvidence({scope:'SYNTHETIC_MERGE_DIFF',...data,result:{...data.result,complete:true}}),/Inconsistent/);
+});
+
+test('R-10 accepts file-level YAML findings, not missing locations on arbitrary evidence',async()=>{
+ const {snapshotEvidence}=await import('./codebrain-git-snapshot.mjs');
+ const make=rule=>({scope:'ENDPOINT_TREE_DIFF',base:BASE,head:HEAD,result:{
+  number:97,sha:HEAD,checked:1,complete:true,blocking:true,rows:[
+   {file:'bad.yaml',status:'checked',reason:'yaml-ast-parse',findings:[{kind:'confirmed',rule,line:null,label:'fixture'}]}
+  ]
+ }});
+ assert.equal(snapshotEvidence(make('YAML000')).verdict,'CONFIRMED_FINDINGS');
+ assert.equal(snapshotEvidence(make('YAML000')).gate,'INCOMPLETE');
+ assert.throws(()=>snapshotEvidence(make('AST000')),/Invalid evidence finding/);
+});

@@ -15,6 +15,15 @@ export function validateAstResult(data){
  if((data.parsed&&syntax!==0)||(!data.parsed&&(syntax!==1||data.findings.some(f=>f.rule!=='AST000'&&f.rule!=='SEC001'))))throw Error('Inconsistent AST parse result');
  return data;
 }
+// Non-AST parsers share the same result contract at both trust boundaries.
+export function validateSyntaxResult(language,data){
+ if(!data||typeof data.parsed!=='boolean'||Object.keys(data).sort().join(',')!=='line,parsed')throw Error('Bad parser result');
+ const {parsed,line}=data;
+ const valid=parsed ? line===null : language==='ruby'||language==='json' ? line===1 :
+  (language==='yaml'&&line===null)||(Number.isSafeInteger(line)&&line>0);
+ if(!valid)throw Error('Bad parser result');
+ return data;
+}
 const specs=Object.freeze({
  python:{image:'python@sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20',entry:'/usr/local/bin/python3',args:['-I','-S','/parser/neryx-python-syntax.py'],memory:'64m',pids:'16'},
  ruby:{image:'ruby@sha256:a9ec8f8f22bdcfff3747e9080fedce2b86f487bdec856ca56464ec63603e49c9',entry:'/usr/local/bin/ruby',args:['--disable-gems','-W0','-e',"require 'json'; STDIN.binmode; s=STDIN.read(70001) || ''.b; raise 'input-limit' if s.bytesize>70000; s.force_encoding(Encoding::UTF_8); raise 'encoding' unless s.valid_encoding?; begin; RubyVM::InstructionSequence.compile(s,'<source>','<source>',1); result={parsed:true,line:nil}; rescue SyntaxError; result={parsed:false,line:1}; end; STDOUT.write(JSON.generate(result))"],memory:'64m',pids:'16'},
@@ -254,11 +263,7 @@ export function createSandboxParsers({stage,invoke=docker,remainingRunMs}){
    if(language==='js'){
     if(Object.keys(data).sort().join(',')!=='findings,parsed'||data.findings.some(f=>Object.keys(f).sort().join(',')!=='line,rule'))throw Error('Bad AST shape');
     validateAstResult(data);
-   }else{
-    const hasLine=Number.isSafeInteger(data?.line)&&data.line>0;
-    const validLine=data?.parsed ? data.line===null : hasLine || (language==='yaml'&&data?.line===null);
-    if(!data||Object.keys(data).sort().join(',')!=='line,parsed'||typeof data.parsed!=='boolean'||!validLine)throw Error('Bad parser result');
-   }
+   }else validateSyntaxResult(language,data);
    reason=null;
   }catch(error){
    if(attempted&&reason==='sandbox-run-failed')detail=processDiagnostic(language,error);

@@ -632,14 +632,14 @@ test('manual CLI process reaches the scan and fails closed on rejected input',t=
   "};",
   "childProcess.execFileSync=(exe,args,options)=>{",
   " assert.equal(exe,'/usr/bin/docker');",
-  " if(args[0]==='run'){assert.deepEqual(JSON.parse(options.input),{path:'probe.mjs',source});record('docker-run');if(process.env.NERYX_CLI_CASE==='combined')throw Object.assign(Error('PRIVATE_DOCKER_DETAIL'),{code:'ETIMEDOUT'});return Buffer.from(JSON.stringify(invalid?{parsed:false,findings:[{rule:'AST000',line:1}]}:{parsed:true,findings:[]}));}",
+  " if(args[0]==='run'){assert.deepEqual(JSON.parse(options.input),{path:'probe.mjs',source});record('docker-run');if(['combined','timeout'].includes(process.env.NERYX_CLI_CASE))throw Object.assign(Error('PRIVATE_DOCKER_DETAIL'),{code:'ETIMEDOUT'});if(process.env.NERYX_CLI_CASE==='abort')throw Object.assign(Error('PRIVATE_DOCKER_DETAIL'),{signal:'SIGKILL'});return Buffer.from(JSON.stringify(invalid?{parsed:false,findings:[{rule:'AST000',line:1}]}:{parsed:true,findings:[]}));}",
   " if(args[0]==='rm'||args[0]==='ps'){record('docker-'+args[0]);if(args[0]==='rm'&&['cleanup','combined'].includes(process.env.NERYX_CLI_CASE))throw Error('PRIVATE_DOCKER_DETAIL');return Buffer.alloc(0);}",
   " throw Error('Unexpected mock process');",
   "};",
   "syncBuiltinESMExports();"
  ].join('\n'));
  const scanner=fileURLToPath(new URL('../../.github/scripts/neryx-codebrain.mjs',import.meta.url));
- for(const mode of ['valid','invalid','cleanup','combined','no-stage']){
+ for(const mode of ['valid','invalid','cleanup','combined','timeout','abort','no-stage']){
   const trace=join(root,mode+'.trace'),summary=join(root,mode+'.md');
   writeFileSync(trace,'');
   const child=spawnSync(process.execPath,['--import',pathToFileURL(preload).href,scanner],{
@@ -657,8 +657,11 @@ test('manual CLI process reaches the scan and fails closed on rejected input',t=
    continue;
   }
   assert.match(report,/PR #97 \| Commit a{40}/);
-  assert.match(child.stdout,new RegExp('NERYX CodeBrain checked='+(['cleanup','combined'].includes(mode)?0:1)+' total=1'));
+  assert.match(child.stdout,new RegExp('NERYX CodeBrain checked='+(['cleanup','combined','timeout','abort'].includes(mode)?0:1)+' total=1'));
   if(mode==='cleanup')assert.match(report,/sandbox-cleanup-failed/);
+  if(mode==='timeout')assert.match(report,/sandbox-run-failed \/ sandbox-timeout; Ressourcenlimit/);
+  if(mode==='abort')assert.match(report,/sandbox-run-failed; Technischer Fehler/);
+  if(['timeout','abort'].includes(mode))assert.match(report,/Abdeckung: UNVOLLSTÄNDIG/);
   if(mode==='combined'){
    assert.match(report,/sandbox-parser-and-cleanup-failed \/ sandbox-timeout; Technischer Fehler/);
    assert.match(report,/Abdeckung: UNVOLLSTÄNDIG/);
@@ -764,7 +767,7 @@ test('R-12 YAML literal matches use their own line without becoming syntax findi
 });
 
 test('R-12 YAML has a file-level finding without a reliable parser position',async t=>{
- for(const line of [null,0,9,1.5,'2']){
+ for(const line of [null,9]){
   await t.test(String(line),async()=>{
    const result=await inspect({...mock([entry('matrix.yml')],{[SHA]:'name: test\nbad: ]'}),yamlSyntax:()=>({parsed:false,line})});
    assert.equal(result.blocking,true);
@@ -937,7 +940,7 @@ test('R-11 real Docker parser boundary checks all five adapters',{
  const docker=(args,input='',timeout=10000,maxBuffer=16384)=>execFileSync('/usr/bin/docker',args,{
   input,timeout,maxBuffer,killSignal:'SIGKILL',env:{PATH:'/usr/bin:/bin',LANG:'C.UTF-8'},stdio:['pipe','pipe','pipe']
  });
- const nesting='['.repeat(24)+'0'+']'.repeat(24);
+ const nesting='['.repeat(48)+'0'+']'.repeat(48);
  const matrix=[
   ['ast',`export const value = ${nesting};\n//`,'','export const = ;',192,32,131072],
   ['pythonSyntax',`value = ${nesting}\n#`,'','def wrong(:',64,16,4096],
@@ -984,5 +987,23 @@ test('R-11 real Docker parser boundary checks all five adapters',{
    assert.equal(cfg.Privileged,false);
   }
   for(const name of names)assert.equal(docker(['ps','-aq','--filter','name=^/'+name+'$']).toString('utf8').trim(),'');
+ });
+});
+
+test('R-10 contradictory or incomplete syntax adapter results cannot certify a file',async t=>{
+ for(const [ext,adapter] of [['py','pythonSyntax'],['yml','yamlSyntax'],['rb','rubySyntax'],['json','jsonSyntax']])await t.test(ext,async()=>{
+  for(const payload of [{parsed:true,line:1},{parsed:true},{parsed:true,line:null,extra:'SYNTHETIC-PRIVATE'},
+                        {parsed:false,line:0},{parsed:false,line:1.5},{parsed:false,line:'2'}]){
+   const result=await inspect({...mock([entry('valid.'+ext)]),[adapter]:()=>payload});
+   assert.equal(result.checked,0);
+   assert.equal(result.complete,false);
+   assert.equal(result.blocking,false);
+   assert.equal(result.rows[0].reason,'parser-result-invalid');
+   assert.deepEqual(result.rows[0].findings,[]);
+   assert.doesNotMatch(render(result),/SYNTHETIC-PRIVATE/);
+  }
+  const clean=await inspect({...mock([entry('valid.'+ext)]),[adapter]:()=>({parsed:true,line:null})});
+  assert.equal(clean.checked,1);
+  assert.equal(clean.complete,true);
  });
 });
