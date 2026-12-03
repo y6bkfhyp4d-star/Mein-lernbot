@@ -707,3 +707,43 @@ test('R-07 Git blob UTF-8 boundary preserves BOM and isolates malformed bytes',a
  assert.equal(result.complete,false);
  assert.doesNotMatch(render(result),/NERYX-ENCODING-MARKER/);
 });
+
+test('R-07 real Docker parsers preserve the scanner UTF-8 boundary',{
+ skip:process.env.CODEBRAIN_DOCKER_ENCODING_PROBE!=='1',timeout:120000
+},async t=>{
+ const {createSandboxParsers}=await import('../../.github/scripts/neryx-sandbox.mjs');
+ const parsers=createSandboxParsers({stage:process.env.CODEBRAIN_SANDBOX_STAGE});
+ const matrix=[
+  ['ast','mjs','export const value = "ä�";'],
+  ['pythonSyntax','py','value = "ä�"\n'],
+  ['rubySyntax','rb','value = "ä�"\n'],
+  ['yamlSyntax','yml','value: "ä�"\n'],
+  ['jsonSyntax','json','{"value":"ä�"}'],
+ ];
+ for(const [adapter,ext,source] of matrix){
+  await t.test(ext,async()=>{
+   const other='b'.repeat(40);
+   const filename='bom.'+ext;
+   const good=Buffer.concat([Buffer.from([0xef,0xbb,0xbf]),Buffer.from(source)]);
+   const bad=Buffer.concat([good,Buffer.from([0xff])]);
+   const calls=[];
+   const result=await inspect({...mock([entry(filename),entry('malformed.'+ext,other)],{[SHA]:good,[other]:bad}),
+    ...parsers,[adapter]:(...args)=>{
+     calls.push(Buffer.from(args.at(-1)));
+     return parsers[adapter](...args);
+    }
+   });
+   assert.deepEqual(calls,[good]);
+   assert.equal(result.checked,1);
+   assert.equal(result.complete,false);
+   assert.deepEqual(result.rows.map(({status,reason,findings})=>[status,status==='error'?reason:null,findings.length]),
+    [['checked',null,0],['error','source-encoding-invalid',0]]);
+  });
+ }
+ await t.test('json repeated BOM is a confirmed syntax finding',async()=>{
+  const result=await inspect({...mock([entry('two-boms.json')],{[SHA]:'\uFEFF\uFEFF{}'}),...parsers});
+  assert.equal(result.complete,true);
+  assert.equal(result.blocking,true);
+  assert.deepEqual(result.rows[0].findings.map(({rule,kind})=>[rule,kind]),[['JSON000','confirmed']]);
+ });
+});
