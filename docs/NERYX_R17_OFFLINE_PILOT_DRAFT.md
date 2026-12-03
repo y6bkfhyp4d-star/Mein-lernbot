@@ -106,3 +106,17 @@ Vor einer Freigabe noch erforderlich:
 2. Geschützter Consumer: Vertrauensanker und aktuelles Widerrufssignal nicht aus dem PR; frische und einmalig verbrauchte Freigabe für Branch/Run, erstes Attempt, Archiv/Config und erwarteten Startkontext. Ohne nachgewiesene Aktualität oder mit zweideutigem Import keine Freigabe. Kein Start über Tag oder Pull-Fallback.
 3. Isolierter Wegwerf-Runner und ordentliche Bereinigung: bestätigte Abwesenheit des bekannten Image-/Containerbestands; bei unklarem Daemon-Ausgang wegwerfen, nicht prunen, wiederverwenden oder automatisch erneut importieren. Ausrüstung und 0-€-Prüfung vor Ausführung.
 4. Projektentscheidung: nur einmalige geschützte Producer-Rechte für lesende Inhalte, OIDC und Attestierung. Kein zusätzliches Recht im Kandidatenjob, kein Default-Branch- oder Schutzregel-Change durch Nexus. Noch kein Freigabeersuchen und kein Dispatch.
+
+### Abschlusscheckliste: Was tatsächlich noch fehlt
+
+**Technische Voraussetzungen (noch offen, nicht bloß eine ausstehende Unterschrift):**
+
+- [ ] Geschützte, unabhängig abgeglichene Signer-Identität am exakten Ref/Commit sowie exakte Repository-, Runner-, Exporter- und Buildpolitik. Kandidaten-PR und seine Refs dürfen die Referenzwerte nicht bestimmen.
+- [ ] Aktuelle, separat verwaltete Autorität mit Widerruf, nachgewiesenem Schutz gegen veraltete Zustände und atomarem Einmalverbrauch für Run, ersten Versuch, Archivdigest und Startkontext. Bei nicht erreichbarer oder nicht vertrauenswürdiger Quelle geschlossen bleiben.
+- [ ] Wegwerf-Runner/Daemon mit nachvollziehbarer Scope-Isolation. Ein terminierter Docker-Client ist kein Daemon-Abbruch. Bei unklarem Import kein Start und kein Retry; der Runner wird verworfen, falls die vorhandenen Zustände nicht eindeutig als bereinigt nachgewiesen sind.
+- [ ] Gebundene Standardattestierung und geschützter Consumer überprüfen exakt dieselben Archivbytes, die der Loader erhält; eindeutige Docker-/OCI-Ansicht und geordnete DiffIDs; Prozessstart nur per voller ID ohne Pull-/Tag-Fallback. Builds und Laufkontext separat abnehmen.
+- [ ] Von Produktverantwortlichen bestätigtes Kosten- und Berechtigungsprofil. Keine technische Vorbereitungsprobe darf diese Voraussetzung umgehen.
+
+**Bereits beobachtete Kandidatenbelege:** [`271d98e` Docker-Kontrolle](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47201844840/job/144595355716) belegt erfolgreiche Wiederherstellung des sichtbaren Imagebestands nach einem abgeschlossenen Load mit verworfener Bestätigung. Sie belegt keine transaktionale Rückabwicklung oder vollständige Blob-GC. Der [Moby-Loader](https://github.com/moby/moby/blob/v28.0.4/image/tarexport/load.go) registriert Layer und behandelt Images/Tags in nachfolgenden Schritten; ein Fehler zwischen den Phasen kann andere sichtbare Zustände hinterlassen. Beim Abgleich dürfen nur zuvor fehlende und eindeutig zum Lauf gehörende Tags/IDs und Container entfernt werden; keine globale Bereinigung. Legacy-Kompatibilitäts-JSON ist keine Freigabequelle und kein Ersatz für die Bindung der äußeren Archivbytes.
+
+**Freigabe-Stopppunkt:** Erst wenn alle oben genannten Voraussetzungen mit exakt zugeordneten Belegen vorliegen, fehlt ausschließlich die Entscheidung über den einen geschützten Versuch. Das ist heute nicht der Fall. Der mögliche spätere Umfang bleibt: lesende Inhalte, OIDC und Attestierung nur im geschützten Producer, kein Registry-Schreibrecht, keine Rechte für Kandidaten, keine eigenmächtige Ref-/Ruleset-Änderung. Bis dahin keine Aktivierung und keine Veröffentlichung.
