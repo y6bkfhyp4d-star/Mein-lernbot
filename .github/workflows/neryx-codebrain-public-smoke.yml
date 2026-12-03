@@ -213,6 +213,84 @@ jobs:
           if grep -Fxq "$expected" <<<"$ids"; then exit 1; fi
           echo "NERYX_OCI_FIXTURE_IMPORTED_CONFIG_ID=$expected"
 
+      - name: Test Docker save and load with an inert local archive
+        env:
+          CODEBRAIN_PR_NUMBER: ${{ github.event.pull_request.number }}
+          CODEBRAIN_PR_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          [[ "$CODEBRAIN_PR_NUMBER" == 97 && "$GITHUB_RUN_ATTEMPT" == 1 ]] || exit 0
+          [[ "$CODEBRAIN_PR_BEFORE" == a16ddfbe5b417de9c776c05430ca75afb465f21b ]] || exit 0
+          python3 - <<'PY'
+          import gzip, hashlib, io, json, os, pathlib, resource, subprocess, tarfile, tempfile
+          cap = 1024 * 1024
+          def require(condition, label):
+              if not condition:
+                  raise RuntimeError(label)
+          def docker(*args, **kwargs):
+              return subprocess.run(['/usr/bin/docker', *args], check=True, timeout=30,
+                                    stdout=subprocess.PIPE, **kwargs).stdout
+          def image_ids():
+              return set(docker('image', 'ls', '-aq', '--no-trunc').decode().split())
+          def inspect(image):
+              return json.loads(docker('image', 'inspect', image))[0]
+          def sha(raw):
+              return 'sha256:' + hashlib.sha256(raw).hexdigest()
+          tag = 'neryx-inert-archive:' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']
+          original = image_ids()
+          image = None
+          evidence = None
+          with tempfile.TemporaryDirectory(prefix='neryx-docker-archive-') as tmp:
+              root = pathlib.Path(tmp)
+              context = root / 'context'
+              context.mkdir()
+              (context / 'Dockerfile').write_text('FROM scratch\nCOPY fixture.txt /fixture.txt\n')
+              (context / 'fixture.txt').write_text('Non-executable NERYX fixture ' + tag + '\n')
+              archive = root / 'image.tar'
+              try:
+                  docker('build', '--network=none', '--pull=false', '--platform=linux/amd64','-t', tag, str(context))
+                  before = inspect(tag)
+                  image = before['Id']
+                  require(image not in original, 'fixture ID must be new')
+                  require(before['Os']=='linux' and before['Architecture']=='amd64', 'fixture platform')
+                  def limit_archive():
+                      resource.setrlimit(resource.RLIMIT_FSIZE,(cap,cap))
+                  docker('image','save','-o',str(archive),tag,preexec_fn=limit_archive)
+                  with archive.open('rb') as f:
+                      raw = f.read(cap + 1)
+                  require(0 < len(raw) <= cap, 'archive size')
+                  with tarfile.open(fileobj=io.BytesIO(raw),mode='r:') as tar:
+                      def member(name):
+                          found=[entry for entry in tar.getmembers() if entry.name==name]
+                          require(len(found)==1 and found[0].isfile(), 'archive member')
+                          return tar.extractfile(found[0]).read(cap+1)
+                      manifest = json.loads(member('manifest.json'))
+                      require(len(manifest)==1 and manifest[0]['RepoTags']==[tag], 'single fixture manifest')
+                      config = member(manifest[0]['Config'])
+                      diff_ids = json.loads(config)['rootfs']['diff_ids']
+                      require(sha(config)==image and diff_ids==before['RootFS']['Layers'], 'config digest and recorded layers')
+                      require(len(diff_ids)==len(manifest[0]['Layers'])==1,'one fixture layer')
+                      layer = member(manifest[0]['Layers'][0])
+                      if layer.startswith(b'\x1f\x8b'):
+                          with gzip.GzipFile(fileobj=io.BytesIO(layer)) as gz:
+                              layer = gz.read(cap+1)
+                      require(len(layer)<=cap and sha(layer)==diff_ids[0], 'layer DiffID')
+                  docker('image','rm',tag)
+                  require(image not in image_ids(), 'source fixture still present')
+                  # Load the same immutable bytes that were hashed and inspected.
+                  docker('image','load',input=raw)
+                  after = inspect(tag)
+                  require((after['Id'],after['Os'],after['Architecture'],after['RootFS']['Layers'])==
+                          (image,'linux','amd64',diff_ids),'loaded identity')
+                  evidence = (len(raw),sha(raw),image,diff_ids[0])
+              finally:
+                  if image and image not in original and image in image_ids():
+                      docker('image','rm',image)
+                  require(image_ids()==original,'fixture cleanup')
+          require(evidence is not None, 'incomplete roundtrip')
+          print('NERYX_DOCKER_ARCHIVE_ROUNDTRIP bytes=%s archive=%s config=%s layer=%s' % evidence)
+          PY
+
   parser-image-helpers:
     name: Python and YAML parser images (${{ matrix.slot }})
     if: github.event.pull_request.number == 97
