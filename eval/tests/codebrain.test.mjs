@@ -632,14 +632,14 @@ test('manual CLI process reaches the scan and fails closed on rejected input',t=
   "};",
   "childProcess.execFileSync=(exe,args,options)=>{",
   " assert.equal(exe,'/usr/bin/docker');",
-  " if(args[0]==='run'){assert.deepEqual(JSON.parse(options.input),{path:'probe.mjs',source});record('docker-run');return Buffer.from(JSON.stringify(invalid?{parsed:false,findings:[{rule:'AST000',line:1}]}:{parsed:true,findings:[]}));}",
-  " if(args[0]==='rm'||args[0]==='ps'){record('docker-'+args[0]);if(args[0]==='rm'&&process.env.NERYX_CLI_CASE==='cleanup')throw Error('PRIVATE_DOCKER_DETAIL');return Buffer.alloc(0);}",
+  " if(args[0]==='run'){assert.deepEqual(JSON.parse(options.input),{path:'probe.mjs',source});record('docker-run');if(process.env.NERYX_CLI_CASE==='combined')throw Object.assign(Error('PRIVATE_DOCKER_DETAIL'),{code:'ETIMEDOUT'});return Buffer.from(JSON.stringify(invalid?{parsed:false,findings:[{rule:'AST000',line:1}]}:{parsed:true,findings:[]}));}",
+  " if(args[0]==='rm'||args[0]==='ps'){record('docker-'+args[0]);if(args[0]==='rm'&&['cleanup','combined'].includes(process.env.NERYX_CLI_CASE))throw Error('PRIVATE_DOCKER_DETAIL');return Buffer.alloc(0);}",
   " throw Error('Unexpected mock process');",
   "};",
   "syncBuiltinESMExports();"
  ].join('\n'));
  const scanner=fileURLToPath(new URL('../../.github/scripts/neryx-codebrain.mjs',import.meta.url));
- for(const mode of ['valid','invalid','cleanup','no-stage']){
+ for(const mode of ['valid','invalid','cleanup','combined','no-stage']){
   const trace=join(root,mode+'.trace'),summary=join(root,mode+'.md');
   writeFileSync(trace,'');
   const child=spawnSync(process.execPath,['--import',pathToFileURL(preload).href,scanner],{
@@ -657,8 +657,12 @@ test('manual CLI process reaches the scan and fails closed on rejected input',t=
    continue;
   }
   assert.match(report,/PR #97 \| Commit a{40}/);
-  assert.match(child.stdout,new RegExp('NERYX CodeBrain checked='+(mode==='cleanup'?0:1)+' total=1'));
+  assert.match(child.stdout,new RegExp('NERYX CodeBrain checked='+(['cleanup','combined'].includes(mode)?0:1)+' total=1'));
   if(mode==='cleanup')assert.match(report,/sandbox-cleanup-failed/);
+  if(mode==='combined'){
+   assert.match(report,/sandbox-parser-and-cleanup-failed \/ sandbox-timeout; Technischer Fehler/);
+   assert.match(report,/Abdeckung: UNVOLLSTÄNDIG/);
+  }
   assert.deepEqual(readFileSync(trace,'utf8').trim().split('\n'),['pr','files','blob','docker-run','docker-rm','docker-ps','pr']);
   if(mode==='invalid')assert.match(report,/AST000/);
   else assert.doesNotMatch(report,/AST000/);
@@ -923,4 +927,62 @@ test('R-18 partial coverage limits the statement to checked files',async()=>{
  assert.match(report,/Keine bestätigten Syntaxfehler in geprüften Dateien/);
  assert.match(report,/unsupported-type; Nicht geprüft/);
  assert.match(report,/Keine vollständige Codefreigabe/);
+});
+
+test('R-11 real Docker parser boundary checks all five adapters',{
+ skip:process.env.CODEBRAIN_DOCKER_ENCODING_PROBE!=='1',timeout:120000
+},async t=>{
+ const {execFileSync}=await import('node:child_process');
+ const {createSandboxParsers}=await import('../../.github/scripts/neryx-sandbox.mjs');
+ const docker=(args,input='',timeout=10000,maxBuffer=16384)=>execFileSync('/usr/bin/docker',args,{
+  input,timeout,maxBuffer,killSignal:'SIGKILL',env:{PATH:'/usr/bin:/bin',LANG:'C.UTF-8'},stdio:['pipe','pipe','pipe']
+ });
+ const nesting='['.repeat(24)+'0'+']'.repeat(24);
+ const matrix=[
+  ['ast',`export const value = ${nesting};\n//`,'','export const = ;',192,32,131072],
+  ['pythonSyntax',`value = ${nesting}\n#`,'','def wrong(:',64,16,4096],
+  ['rubySyntax',`value = ${nesting}\n#`,'','def',64,16,4096],
+  ['yamlSyntax',`value: ${nesting}\n#`,'','value: ]',64,16,4096],
+  ['jsonSyntax',`{"value":${nesting},"padding":"`,'"}','{"value":}',192,32,4096]
+ ];
+ for(const [method,start,end,bad,memory,pids,maxOutput] of matrix)await t.test(method,st=>{
+  const padding=70000-Buffer.byteLength(start+end);
+  const input=start+'ä'.repeat(Math.floor(padding/2))+(padding%2?'a':'')+end;
+  assert.equal(Buffer.byteLength(input),70000);
+  const operations=[],names=[],profiles=[];
+  st.after(()=>{
+   for(const name of names)if(docker(['ps','-aq','--filter','name=^/'+name+'$']).length)docker(['rm','-f',name]);
+  });
+  const parsers=createSandboxParsers({stage:process.env.CODEBRAIN_SANDBOX_STAGE,
+   invoke(args,stdin,timeout,maxBuffer){
+    operations.push([args[0],timeout,maxBuffer]);
+    if(args[0]==='run'){
+     const name=args[args.indexOf('--name')+1];
+     names.push(name);
+     const result=docker(args,stdin,timeout,maxBuffer);
+     profiles.push(JSON.parse(docker(['inspect','--format','{{json .HostConfig}}',name])));
+     return result;
+    }
+    return docker(args,stdin,timeout,maxBuffer);
+   }});
+  const parse=source=>method==='ast'?parsers.ast('boundary.mjs',source):parsers[method](source);
+  const good=parse(input),syntax=parse(bad);
+  assert.equal(good.parsed,true);
+  assert.equal(syntax.parsed,false);
+  if(method==='ast')assert.equal(syntax.findings[0].rule,'AST000');
+  assert.throws(()=>parse(input+'a'),/Invalid sandbox input/);
+  assert.deepEqual(operations,Array.from({length:2},()=>[
+   ['run',15000,maxOutput],['rm',10000,4096],['ps',10000,4096]
+  ]).flat());
+  for(const cfg of profiles){
+   assert.equal(cfg.Memory,memory*1024*1024);
+   assert.equal(cfg.MemorySwap,cfg.Memory);
+   assert.equal(cfg.NanoCpus,500000000);
+   assert.equal(cfg.PidsLimit,pids);
+   assert.equal(cfg.ReadonlyRootfs,true);
+   assert.equal(cfg.NetworkMode,'none');
+   assert.equal(cfg.Privileged,false);
+  }
+  for(const name of names)assert.equal(docker(['ps','-aq','--filter','name=^/'+name+'$']).toString('utf8').trim(),'');
+ });
 });

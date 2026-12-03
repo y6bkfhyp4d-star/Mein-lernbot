@@ -117,7 +117,7 @@ jobs:
       - name: Verify UTF-8 boundary and YAML diagnostics with real Docker parsers
         env:
           CODEBRAIN_DOCKER_ENCODING_PROBE: '1'
-        run: node --test --test-name-pattern='R-07 real Docker parsers|R-12 real Docker YAML' eval/tests/codebrain.test.mjs
+        run: node --test --test-name-pattern='R-07 real Docker parsers|R-12 real Docker YAML|R-11 real Docker parser' eval/tests/codebrain.test.mjs
       - name: Exercise the actual CLI with Docker and fixture-only REST
         env:
           CODEBRAIN_DOCKER_CLI_PROBE: '1'
