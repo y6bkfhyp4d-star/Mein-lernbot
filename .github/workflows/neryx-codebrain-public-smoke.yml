@@ -314,9 +314,6 @@ jobs:
           persist-credentials: false
       - name: Build and verify both helper images without a host mount
         id: build
-        env:
-          CANDIDATE_SLOT: ${{ matrix.slot }}
-          CANDIDATE_BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
           umask 022
@@ -346,8 +343,8 @@ jobs:
               --build-arg "SOURCE_DATE_EPOCH=$epoch" --provenance=false --sbom=false --tag "$prefix-$kind" "$work"
             image="$(docker image inspect --format '{{.Id}}' "$prefix-$kind")"
             [[ "$image" =~ ^sha256:[a-f0-9]{64}$ ]]
-            if [[ "$kind" == python && "$CANDIDATE_SLOT" == a && "$GITHUB_RUN_ATTEMPT" == 1 &&
-                  "$CANDIDATE_BEFORE" == cf08f087b5ab13462f29a0f6e06d2a3090f90cbc ]]; then
+            if [[ "$kind" == python && '${{ matrix.slot }}' == a && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
+               python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1])).get("before") not in sys.argv[2:])'                  "$GITHUB_EVENT_PATH" cf08f087b5ab13462f29a0f6e06d2a3090f90cbc ced8b3953555a6b8794a985d7b453a23794910f3; then
               python3 - "$prefix-$kind" "$image" "$work" <<'PY'
           import hashlib, io, json, pathlib, re, resource, subprocess, sys, tarfile
           tag, expected, work = sys.argv[1:]
@@ -428,7 +425,24 @@ jobs:
                   name,version=tag.split(':',1)
                   require(repos=={name:{version:layers[-1][7:]}},'legacy tag map')
                   used.add('repositories')
-              require(set(entries)==used,'unexpected archive entries')
+              # Moby 28 also emits one compatibility JSON record per layer.
+              # It must be a hash-addressed, bounded, linear v1 history and
+              # is never an alternate source of config or layer identity.
+              extra=set(entries)-used
+              require(len(extra) in (0,len(layers)),'unexpected archive entry count')
+              history={}
+              for name in extra:
+                  data,record=metadata(name)
+                  require(blob(sha(data))==name and isinstance(record,dict),'legacy record bytes')
+                  ident,parent=record.get('id',''),record.get('parent','')
+                  require(re.fullmatch(r'[0-9a-f]{64}',ident) and (parent=='' or re.fullmatch(r'[0-9a-f]{64}',parent)) and ident not in history,'legacy record identity')
+                  history[ident]=parent
+              next_parent=''
+              while history:
+                  children=[ident for ident,parent in history.items() if parent==next_parent]
+                  require(len(children)==1,'ambiguous legacy layer history')
+                  next_parent=children[0]
+                  del history[next_parent]
               # Moby classic emits plain tar layers here. Stop on another
               # profile instead of silently expanding unknown encodings.
               expanded=0
