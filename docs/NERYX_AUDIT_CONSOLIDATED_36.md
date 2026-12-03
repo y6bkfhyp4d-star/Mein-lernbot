@@ -1,6 +1,6 @@
 # NERYX · Konsolidierte Auditübersicht (36 Befunde)
 
-Stand: [Kandidatencommit `208e3fc`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/208e3fcca087eb83e5d456d28da7ca3c997e45b4), Draft PR #97. **K** = Kandidatenvertrag im genannten Umfang abgenommen; **N** = Nachweis/Integration fehlt; **I** = Implementierungs- oder Aufklärungsbedarf; **B** = geschützter Vertrauenspfad extern blockiert; **H** = Hypothese/historischer Befund. Keine dieser Kategorien bedeutet unabhängige Abnahme. Gemini-Querverweise zeigen Überschneidungen, keine Gleichsetzung.
+Stand: [Kandidatencommit `f08c7be`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/f08c7be0b58939ffece29b23143e170ca5bdc996), Draft PR #97. **K** = Kandidatenvertrag im genannten Umfang abgenommen; **N** = Nachweis/Integration fehlt; **I** = Implementierungs- oder Aufklärungsbedarf; **B** = geschützter Vertrauenspfad extern blockiert; **H** = Hypothese/historischer Befund. Unabhängige Sichtung und dynamische Wiederholung werden gesondert geführt. Gemini-Querverweise zeigen Überschneidungen, keine Gleichsetzung.
 
 | ID | Stand | Commit/Beleg | Noch erforderlich oder bewusst außerhalb |
 | --- | --- | --- | --- |
@@ -8,13 +8,13 @@ Stand: [Kandidatencommit `208e3fc`](https://github.com/y6bkfhyp4d-star/Mein-lern
 | R-02 | N | [ee82a2e](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/ee82a2e54150c1336131f48c078844dc8b0049b8), [CLI], [R11] | Fünf Parser real; Zuordnung sämtlicher ursprünglicher Kontrollen separat prüfen. |
 | R-03 | N | [5c01a54](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/5c01a544a4bf078ed7925de69e3e1c6c22e29bea), [Register] | Beobachtete Seiteneffekte sind kein allgemeiner Nichtausführungsbeweis. |
 | R-04 | B | [Regeln 27848423](https://github.com/y6bkfhyp4d-star/Mein-lernbot/rules/27848423), [R17] | Geschützte Quelle und tatsächlich wirksame Berechtigungen außerhalb der Kandidaten-CI. |
-| R-05 | N | [65b0b6e](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/65b0b6e66799dece9a1b1d15dbc157441c64aff5), [292a9ee](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/292a9ee), [Kernpaket] | Leere Inventare und fehlende AST-Abdeckung geprüft; allgemeine Integration offen. |
+| R-05 | K (Kandidaten-Gate-Fälle) | [f08c7be](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/f08c7be0b58939ffece29b23143e170ca5bdc996), [Neue Matrix], [Kernpaket] | Belegtes leeres Inventar, Doku/Löschung, fehlendes AST: kein voller Erfolg; geschützter Live-Pfad nicht übernommen. |
 | R-06 | N | [65b0b6e](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/65b0b6e66799dece9a1b1d15dbc157441c64aff5) | Heuristikqualität nicht aus der ausgeschlossenen Abdeckung ableiten. |
-| R-07 | K | [a16ddfb](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/a16ddfbe5b417de9c776c05430ca75afb465f21b), [UTF8] | Unabhängig wiederholbar; kein authentifizierter REST-Nachweis. |
+| R-07 | K + unabhängige Quellcode-/Belegsichtigung | [208e3fc](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/208e3fcca087eb83e5d456d28da7ca3c997e45b4), [Originalmarker](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47204509229/job/144604866260) | Eigenständige dynamische Wiederholung und geschützter authentifizierter Pfad nicht erfolgt. |
 | R-08 | K | [507b6c0](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/507b6c0), [Register] | Direkter Node-Einstieg mit Sonderzeichen; andere Plattformen nicht abgedeckt. |
 | R-09 | K (Pilot) | [9b410ad](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/9b410ad3733faa5dfc3d9b186bf6335af1ab9241), [Inventar] | Begrenzter Pilot bei beweisbarer Abstammung; nicht allgemeine Diff-/REST-Freigabe. |
-| R-10 | N | [d293023](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/d293023), [Register] | Analyse- und Validator-Endvertrag unabhängig abgleichen. |
-| R-11 | K (Grenzprobe), N (Maxima) | [R11] | Fünf Parser an der Bytegrenze; keine maximale Rekursion, Spitzen-RAM oder Garantie für beliebige Eingaben. |
+| R-10 | K (konsistenter Ergebnisvertrag im Kandidatenpfad) | [f08c7be](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/f08c7be0b58939ffece29b23143e170ca5bdc996), [Neue Matrix], [Kandidatenvertrag](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47209831128/job/144623941827) | AST-Meldungen und vier Syntaxadapter bleiben prüfbar; keine unabhängige Live-Freigabe. |
+| R-11 | K (getesteter Umfang), N (Maxima) | [Neue Matrix], [R11] | Fünf Parser bei 48 Ebenen, technische Abbrüche simuliert; maximale Rekursion, tatsächlicher Spitzen-RAM und allgemeine Daemon-/Ressourcengrenzen nicht behauptet. |
 | R-12 | K (YAML), N (Breite) | [cf08f08](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/cf08f087b5ab13462f29a0f6e06d2a3090f90cbc), [YAML] | Echte Psych-Position getestet; übrige heuristische Präzision nicht bestätigt. |
 | R-13 | K (Arbeitsfrist), N (Aggregate) | [Frist], [Register] | Daemon-Ruhezustand, kumulative CPU und Egress nicht nachgewiesen. |
 | R-14 | K | [a16ddfb](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/a16ddfbe5b417de9c776c05430ca75afb465f21b), [UTF8] | Leere/Kommentar-Ruby-Dateien, negative Syntax und Cleanup prüfbereit. |
@@ -29,10 +29,10 @@ Stand: [Kandidatencommit `208e3fc`](https://github.com/y6bkfhyp4d-star/Mein-lern
 | R-23 | H/N | [46493f2](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/46493f2), [Inventar] | Allgemeine Skalierungs- und Diff-Semantik nicht bewiesen. |
 | R-24 | I/N | [Archiv], [R11], [Register] | Reproduzierbarkeit/Heap für weitere Profile und Wartungsgrenzen getrennt. |
 | R-25 | H (positiv) | [Lockfile am Kandidaten](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/208e3fcca087eb83e5d456d28da7ca3c997e45b4/eval/genesis-ast/package-lock.json), [Register] | Kein aktueller Advisory- oder Lieferkettennachweis. |
-| GEM-F01 | N | R-10: [d293023](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/d293023) | Vollständiger Ergebnisvertrag über alle Adapter. |
+| GEM-F01 | K (Kandidatenvertrag) | R-10: [Neue Matrix], [Kandidatenvertrag](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47209831128/job/144623941827) | Widersprüchliche Ergebnisse bleiben unvollständig; unabhängig neu bewerten. |
 | GEM-F02 | K | R-20: [Diagnosepaket] | Feste Fehlerklassifikation unabhängig wiederholen. |
 | GEM-F03 | N | R-12/R-22: [YAML], [Register] | YAML-Meldungen belegt; Analyseannahmen breiter offen. |
-| GEM-F04 | N | R-05/R-13: [292a9ee](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/292a9ee), [Frist] | Leere/fehlende Abdeckung bleibt nicht grün; allgemeine Integration offen. |
+| GEM-F04 | K (Kandidaten-Gate-Fälle) | R-05/R-13: [Neue Matrix], [Frist] | Gültig leer und gescheiterte Akquisition sind verschieden; kein grünes leeres Gate. |
 | GEM-F05 | K (Diagnose) | R-20/R-21: [Diagnosepaket], [CLI] | Fehlender Ruby-Adapter klar erkannt; keine Fallback-Gleichwertigkeit. |
 | GEM-F06 | K (YAML-Vertrag), N (Breite) | R-12/R-20: [YAML], [Diagnosepaket] | Position/Diagnose prüfbereit; Qualität beliebiger Heuristiken offen. |
 | GEM-F07 | N | R-14/R-24: [UTF8], [R11] | Leere Ruby-Eingabe belegt; Heap und Wartbarkeit nicht vollständig. |
@@ -41,7 +41,7 @@ Stand: [Kandidatencommit `208e3fc`](https://github.com/y6bkfhyp4d-star/Mein-lern
 | GEM-F10 | N | R-02/R-15: [Kernpaket], [Diagnosepaket] | Fehlende ursprüngliche Testbelege extern neu abgleichen. |
 | GEM-F11 | N | R-01/R-13/R-15/R-25: [CLI], [Frist], [Register] | Authentifizierter Lauf, genaue Ressourcen- und Lieferkettenprüfung bleiben getrennt. |
 
-**Jetzt unabhängig wiederholbar:** R-07, R-14, R-18 und R-20 mit reproduzierbaren Positiv- und Negativkontrollen. R-09 nur ausdrücklich als kleiner Inventarpilot, R-12 nur für YAML-Diagnostik, R-11 nur für die nachstehend benannte Grenzprobe. [Kernpaket] und [Diagnosepaket] liefern Originaljobs, Kommandos und geprüfte Commitstände. Keine externe Übergabe oder Auditfreigabe erfolgt.
+**Nächste unabhängige Prüfungen:** R-14, R-18 und R-20. R-07 hat bereits eine unabhängige Quellcode- und Belegsichtigung am früheren Commit, ohne eigenen dynamischen Lauf. R-09/R-11/R-12 nur im angegebenen Umfang prüfen. R-17 bleibt zurückgestellt.
 
 [Register]: https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/409e8857432a6e39d01abd65bca812747f7dd838/docs/NERYX_AUDIT_REGISTER.md
 [Kernpaket]: https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/abf950fe070a8c8f7c27077784cbb2dc25265421/docs/NERYX_REAUDIT_R07_R09_R14.md
@@ -70,3 +70,10 @@ Stand: [Kandidatencommit `208e3fc`](https://github.com/y6bkfhyp4d-star/Mein-lern
 Alle fünf mit CPU-Rate 0,5, keinem Netzwerk und separatem Bereinigungsbudget. Die Profile sind nachgewiesene Konfiguration, keine Messung des höchsten RSS oder ausgeführter kumulativer CPU. 24 Ebenen sind ein gewählter harmloser Testfall, kein Parsermaximum. JS-Transport hat zusätzlich einen separaten serialisierten Grenzwert. Die ca. 2,12 s sind Gesamtlaufzeit dieser Matrix im Originaljob, keine obere Schranke pro Parser. Ein Parser-Timeout, Parserabsturz oder Ausgabeüberlauf aller fünf wurde nicht künstlich erzeugt.
 
 Der [kombinierte CLI-Test](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47204509229/job/144604866180) nutzt simuliertes REST und simuliertes Docker; er erwartet `sandbox-parser-and-cleanup-failed / sandbox-timeout`, Exit 1, keine abgeschlossene Abdeckung, beide Cleanup-Aufrufe und keine Rohdetails. Er ist **kein physischer Bereinigungsnachweis**. Die tatsächliche Timeout-/Cleanup-Grenzprobe bleibt im getrennten Docker-Job.
+
+
+### R-07: unabhängige Quellcode- und Nachweissichtung
+
+Nach der am 3. Dezember 2026 durch Cedric übermittelten Prüfung von ChatGPT besteht R-07 die unabhängige **Quellcode- und Nachweisprüfung im getesteten Kandidatenumfang** für [`208e3fc`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/208e3fcca087eb83e5d456d28da7ca3c997e45b4). [Originalprotokoll](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47204509229/job/144604866260): `21:15:11.3377061Z ok 1 - R-07 real Docker parsers preserve the scanner UTF-8 boundary`, davor erfolgreicher JSON-Doppel-BOM-Negativtest. Der Reviewer hat **keine eigene dynamische Wiederholung** und keinen geschützten authentifizierten Live-Lauf durchgeführt.
+
+[Neue Matrix]: https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47209831128/job/144623941322
