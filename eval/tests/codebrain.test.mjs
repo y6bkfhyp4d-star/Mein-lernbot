@@ -892,3 +892,19 @@ syncBuiltinESMExports();
   });
  }
 });
+
+test('R-18 summary distinguishes coverage, syntax and security approval',async t=>{
+ const opts=mock([entry('note.rb')],{[SHA]:'value = 1\n'});
+ for(const [name,rubySyntax,coverage,syntax] of [
+  ['complete without syntax findings',()=>({parsed:true,line:null}),/Abdeckung: alle unterstützten Dateitypen geprüft \(1 von 1 Dateien\)/,/Keine bestätigten Syntaxfehler in geprüften Dateien/],
+  ['complete but syntax blocks',()=>({parsed:false,line:1}),/Abdeckung: alle unterstützten Dateitypen geprüft \(1 von 1 Dateien\)/,/Bestätigte Syntaxfehler gefunden/],
+  ['no files checked',null,/Abdeckung: UNVOLLSTÄNDIG \(0 von 1 Dateien\)/,/Keine belastbare Syntaxaussage/]
+ ])await t.test(name,async()=>{
+  const text=render(await inspect({...opts,rubySyntax}));
+  assert.match(text,coverage);
+  assert.match(text,syntax);
+  assert.match(text,/Syntaxprüfung für JS, Python, Ruby, JSON und YAML/);
+  assert.match(text,/Keine vollständige Codefreigabe/);
+  if(!rubySyntax)assert.doesNotMatch(text,/Keine bestätigten Syntaxfehler/);
+ });
+});

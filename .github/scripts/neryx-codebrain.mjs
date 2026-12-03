@@ -182,9 +182,11 @@ export async function inspect({repo,number,token,request=fetch,analyze=analyzeSo
  return {number,sha:initialHead,rows,checked:rows.filter(x=>x.status==='checked').length,complete:rows.every(x=>x.status==='checked'),blocking:rows.some(x=>x.findings.some(f=>f.kind==='confirmed'))};
 }
 export function render(r){
- const lines=['# NERYX CodeBrain 1.4','','Keine API-KI. Syntaxprüfung für JS, Python, JSON und YAML; Sicherheitswarnungen bleiben heuristisch. Keine vollständige Codefreigabe.','','PR #'+r.number+' | Commit '+r.sha,'','**Abdeckung: '+(r.complete?'alle unterstützten Dateitypen geprüft':'UNVOLLSTÄNDIG')+'**'];
+ const lines=['# NERYX CodeBrain 1.4','','Keine API-KI. Syntaxprüfung für JS, Python, Ruby, JSON und YAML; Sicherheitswarnungen bleiben heuristisch. Keine vollständige Codefreigabe.','','PR #'+r.number+' | Commit '+r.sha,'','**Abdeckung: '+(r.complete?'alle unterstützten Dateitypen geprüft':'UNVOLLSTÄNDIG')+' ('+r.checked+' von '+r.rows.length+' Dateien)**'];
  if(r.rows.some(x=>x.reason==='heuristic-only'))lines.push('JavaScript ohne AST: nur heuristische Hinweise, keine bestätigte Syntaxprüfung.');
- lines.push(r.blocking?'**Bestätigte Syntaxfehler gefunden: Prüfung nicht bestanden.**':'**Keine bestätigten Syntaxfehler in unterstützten Prüfungen festgestellt.**','','| Datei | Status | Hinweise |','|---|---|---|');
+ const syntax=r.blocking?'Bestätigte Syntaxfehler gefunden: Prüfung nicht bestanden.':r.checked>0?
+  'Keine bestätigten Syntaxfehler in geprüften Dateien festgestellt.':'Keine belastbare Syntaxaussage: keine Datei vollständig geprüft.';
+ lines.push('**'+syntax+'**','','| Datei | Status | Hinweise |','|---|---|---|');
  for(const x of r.rows){
   lines.push('| '+clean(x.file)+' | '+clean(x.status)+' ('+clean(x.reason)+') | '+x.findings.length+' |');
   for(const v of x.findings){
