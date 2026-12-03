@@ -348,7 +348,7 @@ jobs:
             image="$(docker image inspect --format '{{.Id}}' "$prefix-$kind")"
             [[ "$image" =~ ^sha256:[a-f0-9]{64}$ ]]
             if [[ "$kind" == python && '${{ matrix.slot }}' == a && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
-               python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1])).get("before") not in sys.argv[2:])'                  "$GITHUB_EVENT_PATH" cf08f087b5ab13462f29a0f6e06d2a3090f90cbc ced8b3953555a6b8794a985d7b453a23794910f3; then
+               python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1])).get("before") not in sys.argv[2:])'                  "$GITHUB_EVENT_PATH" cf08f087b5ab13462f29a0f6e06d2a3090f90cbc ced8b3953555a6b8794a985d7b453a23794910f3 cfb58e8330787a4c9df3fafbc36d7c0dcc818777; then
               python3 - "$prefix-$kind" "$image" "$work" <<'PY'
           import hashlib, io, json, pathlib, re, resource, subprocess, sys, tarfile
           tag, expected, work = sys.argv[1:]
@@ -375,6 +375,41 @@ jobs:
               return value
           def limit():
               resource.setrlimit(resource.RLIMIT_FSIZE,(cap,cap))
+          def legacy_history(extra,layer_count):
+              require(len(extra) in (0,layer_count),'unexpected archive entry count')
+              history={}
+              for name,data,record in extra:
+                  require(blob(sha(data))==name and isinstance(record,dict),'legacy record bytes')
+                  ident,parent=record.get('id',''),record.get('parent','')
+                  require(record.get('os')=='linux' and record.get('architecture','amd64')=='amd64','legacy platform')
+                  require(re.fullmatch(r'[0-9a-f]{64}',ident) and (parent=='' or re.fullmatch(r'[0-9a-f]{64}',parent)) and ident not in history,'legacy record identity')
+                  history[ident]=parent
+              next_parent=''
+              while history:
+                  children=[ident for ident,parent in history.items() if parent==next_parent]
+                  require(len(children)==1,'ambiguous legacy layer history')
+                  next_parent=children[0]
+                  del history[next_parent]
+          def record(ident,parent='',os='linux'):
+              value={'id':ident*64,'parent':parent*64,'os':os}
+              body=json.dumps(value).encode()
+              return blob(sha(body)),body,value
+          first,last=record('a'),record('b','a')
+          legacy_history([],2)
+          legacy_history([first,last],2)
+          for label,records in (
+              ('incomplete',[first]),
+              ('additional',[first,last,record('c','b')]),
+              ('ambiguous',[first,record('b')]),
+              ('contradictory',[first,record('b','a','windows')]),
+              ('digest mismatch',[first,(last[0],b'different',last[2])]),
+          ):
+              try:
+                  legacy_history(records,2)
+              except RuntimeError as err:
+                  print('NERYX_LEGACY_REJECTED', label, str(err))
+              else:
+                  raise RuntimeError('invalid fixture accepted: '+label)
           archive=pathlib.Path(work)/'verified-image.tar'
           baseline=image_state()
           owned={expected+' '+tag}
@@ -432,21 +467,7 @@ jobs:
               # Moby 28 also emits one compatibility JSON record per layer.
               # It must be a hash-addressed, bounded, linear v1 history and
               # is never an alternate source of config or layer identity.
-              extra=set(entries)-used
-              require(len(extra) in (0,len(layers)),'unexpected archive entry count')
-              history={}
-              for name in extra:
-                  data,record=metadata(name)
-                  require(blob(sha(data))==name and isinstance(record,dict),'legacy record bytes')
-                  ident,parent=record.get('id',''),record.get('parent','')
-                  require(re.fullmatch(r'[0-9a-f]{64}',ident) and (parent=='' or re.fullmatch(r'[0-9a-f]{64}',parent)) and ident not in history,'legacy record identity')
-                  history[ident]=parent
-              next_parent=''
-              while history:
-                  children=[ident for ident,parent in history.items() if parent==next_parent]
-                  require(len(children)==1,'ambiguous legacy layer history')
-                  next_parent=children[0]
-                  del history[next_parent]
+              legacy_history([(name,*metadata(name)) for name in set(entries)-used],len(layers))
               # Moby classic emits plain tar layers here. Stop on another
               # profile instead of silently expanding unknown encodings.
               expanded=0
@@ -460,22 +481,37 @@ jobs:
           docker('image','rm',tag)
           absent=baseline-owned
           require(image_state()==absent,'image removal before load')
-          try:
-              digest=sha(raw)
-              docker('image','load',input=raw)
-              actual=inspect()
-              require(image_state()==baseline and (actual['Id'],actual['Os'],actual['Architecture'],actual['RootFS']['Layers'])==
-                      (expected,'linux','amd64',layers),'loaded parser identity')
-          except BaseException:
-              # A load can report failure after introducing the known image.
-              # Remove only the new ID or the exact run-owned tag; no prune.
-              state=image_state()
-              if owned & state:
+          digest=sha(raw)
+          class FixtureReceiptLost(RuntimeError):
+              pass
+          def remove_owned_state():
+              if owned & image_state():
                   docker('image','rm',tag)
-              elif expected+' <none>:<none>' in state:
+              if expected+' <none>:<none>' in image_state():
                   docker('image','rm',expected)
               require(image_state()==absent,'partial load cleanup not proven')
-              raise
+          def load_once(*,simulate_receipt_loss=False):
+              try:
+                  docker('image','load',input=raw)
+                  if simulate_receipt_loss:
+                      require(owned <= image_state(),'fixture did not introduce the expected image')
+                      raise FixtureReceiptLost()
+                  actual=inspect()
+                  require(image_state()==baseline and (actual['Id'],actual['Os'],actual['Architecture'],actual['RootFS']['Layers'])==
+                          (expected,'linux','amd64',layers),'loaded parser identity')
+              except BaseException:
+                  remove_owned_state()
+                  raise
+          try:
+              load_once(simulate_receipt_loss=True)
+          except FixtureReceiptLost:
+              # Deliberately injected after a finished benign load. Actual
+              # unknown outcomes do not enter this known test-control branch.
+              require(image_state()==absent,'receipt-loss cleanup')
+              print('NERYX_PARSER_ARCHIVE_CONTROLLED_RECEIPT_LOSS_CLEANUP_OK')
+          else:
+              raise RuntimeError('receipt-loss control did not fail')
+          load_once()
           print('NERYX_PARSER_ARCHIVE_RELOADED bytes=%s archive=%s manifest=%s config=%s layers=%s' %
                 (len(raw),digest,descrow['digest'],expected,len(layers)))
           PY
