@@ -1662,3 +1662,19 @@ test('explicit CommonJS accepts top-level return; ES module does not',()=>{
  assert.equal(analyzeAST('x.js','return;').parsed,true);
  assert.equal(analyzeAST('x.mjs','return;').parsed,false);
 });
+
+test('AST006 distinguishes Unicode declarations by lexical scope and reports their real line',async t=>{
+  const cases=[
+    ['same scope, Unicode name','function zählen(){}\nfunction zählen(){}',[2]],
+    ['different function scopes','function left(){ function grüßen(){} }\nfunction right(){ function grüßen(){} }',[]],
+    ['distinct Unicode spellings remain distinct','function café(){}\nfunction cafe\\u0301(){}',[]],
+    ['same scope after ECMAScript line separator','function zählen(){}\u2028function zählen(){}',[2]]
+  ];
+  for(const [name,source,lines] of cases){
+    await t.test(name,()=>{
+      const ast=analyzeAST('sample.cjs',source);
+      assert.equal(ast.parsed,true);
+      assert.deepEqual(has(ast,'AST006').map(f=>f.line),lines);
+    });
+  }
+});
