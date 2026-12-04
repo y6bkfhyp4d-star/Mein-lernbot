@@ -148,3 +148,9 @@ Zwei eng begrenzte Kandidatenverträge geschlossen: leeres synthetisches Snapsho
 ### 2026-12-04: Geplanter Nachcheck zum vorherigen Kandidaten
 
 Nur das ausstehende CI-Ergebnis bei `f08c7be` geklärt: [WebKit](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47209831083/job/144623941294) brach bei der Vorbereitung ab, kein Browsertestnachweis. Kein Kandidaten-Commit und kein Retry. #103 unverändert; #104 ist ein separater Autorisierungs-Lab-PR, keine Freigabe und keine Überschneidung mit diesem Nachcheck. Nächster sinnvoller Implementierungsschritt erst nach frischem Abgleich; R-17 bleibt zurückgestellt.
+
+### 2026-12-04 · Nachweisabgleich nach externer Sichtung
+
+- Drei getrennte Lesestränge: vorhandene Nichtausführungs- und CLI-Kontrollen; Host/Docker-Profile; Analysevertrag und CI-Triage. Das Zusammenführen bleibt beim Koordinator. Keine parallelen Änderungen derselben Dateien und kein behaupteter Zeitgewinn ohne Vergleich.
+- Im [zentralen Abgleich](./NERYX_AUDIT_CONSOLIDATED_36.md) für jeden übernommenen Beleg Grenze und mögliche Widerlegung benennen: Quellen-/Logsichtung, Simulationskontrolle und echter Integrationslauf nicht vermischen. Dieselben unveränderten Testlogs nicht für jeden überlappenden Befund erneut abrufen.
+- R-18/R-20 für die nächste unabhängige Sichtung bereit. WebKit ist ein weiterhin offener Infrastrukturbeleg. R-17 bleibt zurückgestellt. Keine Änderung des Entwicklungsrhythmus.

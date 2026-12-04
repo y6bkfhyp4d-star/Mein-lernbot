@@ -34,3 +34,12 @@ Dieses Paket bindet jeden Nachweis an den **tatsächlich geprüften Commit**. Ka
 ### R-07: unabhängige Quellcode- und Nachweissichtung
 
 Nach der am 3. Dezember 2026 durch Cedric übermittelten Prüfung von ChatGPT besteht R-07 die unabhängige **Quellcode- und Nachweisprüfung im getesteten Kandidatenumfang** für [`208e3fc`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/208e3fcca087eb83e5d456d28da7ca3c997e45b4). [Originalprotokoll](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47204509229/job/144604866260): `21:15:11.3377061Z ok 1 - R-07 real Docker parsers preserve the scanner UTF-8 boundary`, davor erfolgreicher JSON-Doppel-BOM-Negativtest. Der Reviewer hat **keine eigene dynamische Wiederholung** und keinen geschützten authentifizierten Live-Lauf durchgeführt.
+
+### R-14: unabhängige Quellcode- und Nachweissichtung am `f08c7be`
+
+Die über Cedric erhaltene ChatGPT-Sichtung stuft R-14 als bestanden **im getesteten Kandidatenumfang** ein. Der [Originaljob](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47209831128/job/144623941322) protokolliert `21:44:49.7568576Z NERYX_RUBY_EMPTY_AND_COMMENT_ONLY_OK`. Der Kontrollblock umfasst leere Datei, reine Kommentare, ungültige Syntax und festgestellte Containerabwesenheit. **Keine eigene dynamische Wiederholung durch den Reviewer**, kein geschützter authentifizierter Live-Lauf und kein Nachweis einer exakten Ruby-Fehlerposition.
+
+### Gezielte Gegenprüfungen desselben Kandidaten (keine vollständigen Reaudits)
+
+- **R-05:** [Originaljob](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47209831128/job/144623941322), `21:44:25.2685900Z`: gültig leer, fehlgeschlagener Git-Aufruf und ungültiger Diff bleiben getrennt; kein Fall öffnet das Gate. Kein Schluss auf den geschützten manuellen Pfad oder alle GEM-F04-Unterfälle.
+- **R-10:** [Snapshot](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47209831128/job/144623941322), `21:44:25.2688254Z`, und [Scanner-Matrix](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47209831128/job/144623941827), `21:44:46.5426209Z`: zeilenloser YAML-Dateibefund bleibt gültig; inkonsistente/unvollständige Parserantwort zählt nicht als geprüft. Scanner-Negativfälle nutzen eingespeiste Adapterantworten und sind kein realer Parserausfall.
