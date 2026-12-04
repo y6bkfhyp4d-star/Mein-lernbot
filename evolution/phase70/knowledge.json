@@ -1,11 +1,5 @@
 {
   "discovered_queue": [
-    "1,1,1-Trichlor-2-methyl-2-propanol",
-    "1-Butanol",
-    "Acta Crystallographica",
-    "Actinium(III)-bromid",
-    "3C 273",
-    "3C 48",
     "Allgemeines und Einzelnes",
     "Archaikum",
     "15. Februar",
@@ -89,39 +83,15 @@
     "BioRxiv",
     "Biologie",
     "Aeonium",
-    "Afrikanische Große Seen"
+    "Afrikanische Große Seen",
+    "Alkohole",
+    "CAS-Nummer",
+    "Aceton-Butanol-Ethanol-Gärung",
+    "Aldehyd",
+    "Acta Crystallographica Section A",
+    "England"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-23T21:08:07+00:00",
-      "excerpt": "Adenin ist eine der vier Nukleinbasen in DNA und in RNA, neben Cytosin, Guanin und Thymin bzw. Uracil (in RNA). Es ist eine heterocyclische organische Verbindung mit einem Puringrundgerüst und einer Aminogruppe in 6-Stellung. Das Desoxyadenosin in der DNA und das Adenosin in der RNA sind Nukleoside, die Adenin enthalten. Mit Thymin bzw. Uracil bildet es in der Watson-Crick-Basenpaarung zwei Wasserstoffbrücken.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Adenin",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Adenin"
-    },
-    {
-      "collected_at": "2026-11-23T21:08:07+00:00",
-      "excerpt": "Ein Aggregatzustand ist die Art der Verbindung und Verschiebbarkeit der kleinsten Teile, aus denen Materie zusammengesetzt ist. Anders formuliert sind Aggregatzustände fundamentale Erscheinungsformen von Materie, die sich jeweils sprunghaft in der Mobilität ihrer Atome und Moleküle sowie in der Stärke der Wechselwirkungen zwischen diesen unterscheiden. Die klassischen Aggregatzustände fest, flüssig und gasförmig lassen sich daher sensorisch anhand ihrer unterschiedlichen makroskopischen mechanischen und rheologischen Eigenschaften identifizieren. Daneben werden in der Physik auch weitere, in der Biosphäre der Erde nicht oder kaum natürlich vorkommende Erscheinungsformen der Materie als Aggregatzustand bezeichnet. So gilt Plasma, aus dem beispielsweise die Sonne besteht, als vierter Aggregatzustand der Materie. Bestimmte Stoffe, wie etwa F",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aggregatzustand",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aggregatzustand"
-    },
-    {
-      "collected_at": "2026-11-24T03:09:56+00:00",
-      "excerpt": "Aggression (lateinisch aggressiō vom Deponens aggredī sich zubewegen auf [etw./jdn.]; heranschreiten; sich nähern; angreifen) ist eine feindselig angreifende Verhaltensweise eines Organismus. Sie ist ein biologisch in Tieren (und so auch Menschen) verankertes Verhaltensmuster zur Verteidigung oder Gewinnung von Ressourcen und zur Bewältigung potenziell gefährlicher Situationen. Diese ultimaten Ursachen werden beim Menschen durch proximate Ursachen in der Persönlichkeit oder der Umwelt ausgelöst, aktiviert oder gehemmt und durch verschiedene Emotionen motiviert. Der amerikanische Physiologe Walter Cannon prägte 1915 den Begriff Fight-or-flight; der Mediziner Hans Selye schuf 1936 als Modell der menschlichen Reaktion auf chronische Belastungen das „Allgemeine Anpassungssyndrom“ (Näheres siehe Stressreaktion). Zur Auslösung von Aggression be",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aggression",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aggression"
-    },
     {
       "collected_at": "2026-11-24T03:09:56+00:00",
       "excerpt": "Altgriechisch (altgriechische Eigenbezeichnung: ἡ ἑλληνική [γλῶσσα] hē hellēnikḗ [glṓssa] (Anm.) „die griechische Sprache“; neugriechisch αρχαία ελληνική [γλώσσα] archéa ellinikí [glóssa]) ist die antike Sprachstufe der griechischen Sprache, einer indogermanischen Sprache im östlichen Mittelmeerraum, die einen eigenen Zweig dieser Sprachfamilie darstellt, möglicherweise über eine balkanindogermanische Zwischenstufe. Unter dem Begriff Altgriechisch werden Sprachformen und Dialekte zusammengefasst, die zwischen der Einführung der griechischen Schrift (etwa 800 v. Chr.) und dem Beginn der hellenistischen Ära (etwa 300 v. Chr.) und zumindest in der Literatur noch sehr viel länger, nämlich bis zum Ende der Antike (um 600 n. Chr.), verwendet wurden. Als Norm für das klassische Altgriechisch gilt der literarische attische Dialekt des 5. und 4. J",
@@ -1591,6 +1561,36 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Adaptive Radiation"
+    },
+    {
+      "collected_at": "2026-12-04T03:48:16+00:00",
+      "excerpt": "1,1,1-Trichlor-2-methyl-2-propanol (auch Chlorbutanol oder Chlorobutanol genannt) ist eine chemische Verbindung aus der Gruppe der Alkohole.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1%2C1%2C1-Trichlor-2-methyl-2-propanol",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1,1,1-Trichlor-2-methyl-2-propanol"
+    },
+    {
+      "collected_at": "2026-12-04T03:48:16+00:00",
+      "excerpt": "1-Butanol, auch n-Butanol (C4H10O) ist eine organische chemische Verbindung aus der Gruppe der Alkanole. Der primäre Alkohol leitet sich vom unverzweigten aliphatischen Kohlenwasserstoff Butan ab. Es handelt sich bei 1-Butanol um eine farblose Flüssigkeit mit einem Geruch, der Ethanol ähnelt.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1-Butanol",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1-Butanol"
+    },
+    {
+      "collected_at": "2026-12-04T03:48:16+00:00",
+      "excerpt": "Acta Crystallographica (Acta Cryst.) bezeichnet eine Familie von wissenschaftlichen Peer-Review-Fachzeitschriften über Kristallographie. Sie werden von der International Union of Crystallography (IUCr) veröffentlicht. Erstmals wurde 1948 eine Zeitschrift mit dem Titel Acta Crystallographica herausgegeben. Gegenwärtig bestehen folgende Acta-Crystallographica-Zeitschriften: Acta Crystallographica Section A: Foundations of Crystallography Acta Crystallographica Section B: Structural Science Acta Crystallographica Section C: Crystal Structure Communications Acta Crystallographica Section D: Biological Crystallography Acta Crystallographica Section E: Structure Reports Online Acta Crystallographica Section F: Structural Biology and Crystallization Communications Acta Crystallographica E wird – im Gegensatz zu den anderen Zeitschriften – seit M",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Acta_Crystallographica",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Acta Crystallographica"
     }
   ],
   "failed_titles": [
@@ -1606,22 +1606,10 @@
     "Adrestos",
     "2004",
     "(2060) Chiron",
-    "Abenteuer Forschung"
+    "Abenteuer Forschung",
+    "Actinium(III)-bromid"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Adsorption",
-        "Adsorptionskältemaschine",
-        "Adrasteia (Mythologie)",
-        "Aegir (Mond)"
-      ],
-      "time": "2026-11-26T15:21:23+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2000,6 +1988,20 @@
         "Adaptive Radiation"
       ],
       "time": "2026-12-03T22:06:14+00:00"
+    },
+    {
+      "added": 3,
+      "attempted": 5,
+      "error_samples": [
+        "Actinium(III)-bromid: kein geeigneter Artikel"
+      ],
+      "errors": 1,
+      "new_titles": [
+        "1,1,1-Trichlor-2-methyl-2-propanol",
+        "1-Butanol",
+        "Acta Crystallographica"
+      ],
+      "time": "2026-12-04T03:48:16+00:00"
     }
   ],
   "schema": 1
