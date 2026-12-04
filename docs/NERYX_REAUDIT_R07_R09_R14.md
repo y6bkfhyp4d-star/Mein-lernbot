@@ -54,3 +54,28 @@ ChatGPT hat über Cedric die unabhängige Sichtung für [`2a01a67`](https://gith
 | R-12 | `17:46:02.7879255Z ok 2 - R-12 real Docker YAML distinguishes parser position and literal match` | Bestätigter Psych-Syntaxbefund und heuristischer Texttreffer bleiben auch bei gleicher Zeile getrennt. Ergänzender Vertragstest: fehlende/uneindeutige Position bleibt Dateiebene. Nicht die Abnahme einer semantischen Workflowprüfung oder des neuen Offline-Prototyps. |
 
 Weitere bestätigte Originalmarker am selben Commit: [AST006](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47390388916/job/145241852463) `17:45:28.3877354Z`, [Offline-Snapshot](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47390388936/job/145241852568) `17:45:59.3050084Z` (27 geprüft, drei Doku-Dateien übersprungen, null Fehler, `complete=false`, `PARTIAL_UNSUPPORTED`), [WebKit](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47390388889/job/145241852271) `17:46:09.5175938Z REAL_BROWSER_OFFLINE_OK` (42 gecachte Assets, Service-Worker-kontrollierter Offlinetest). Der frühere [Abbruch bei `f08c7be`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47209831083/job/144623941294) bleibt historisch ohne damaligen Browsertest; die neue Evidenz ist ein normaler Lauf an einem anderen Kandidatencommit, kein manueller Rerun.
+
+### R-09: unabhängige Sichtung des anonymen Inventarpiloten
+
+Über Cedric übermittelte unabhängige Quellcode- und Belegsichtung am [`9b410ad`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/9b410ad3733faa5dfc3d9b186bf6335af1ab9241), **keine eigene dynamische Wiederholung**.
+
+| Was der [Originaljob](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47202025497/job/144595970259) direkt meldet | Was zusätzlich nur aus dem verpflichtenden Codepfad folgt |
+| --- | --- |
+| `21:01:25.3464743Z NERYX_PUBLIC_INVENTORY_MATCHED`: 30 Git-Übergänge am gebundenen Head und an der Basis. | Vor der Container-Inventarausgabe steht die erfolgreiche Git-Abstammungsprüfung `merge-base --is-ancestor`. Host vergleicht Pfad, Status und Blob-ID, nicht bloß die Anzahl. Es gibt keinen gesonderten positiven Abstammungs-Logmarker. |
+| `21:01:08.6263007Z ok 2 - mismatched blob fails before any scan`: Negativkontrolle. | Der Scanner bindet die tatsächlichen Bytes vor Übergabe an einen Parser an ihren Git-Blob-Hash. Kein positiver Logmarker für jeden einzelnen Hash. |
+| `21:01:25.3493765Z`: 30 Dateien, 27 geprüft, drei übersprungen, null Fehler, `complete=false`. | Kein vollständiger Scan, kein geschützter authentifizierter Live-Pfad, keine allgemeine Freigabe beliebiger Historien. |
+
+### R-15: Kandidatenmatrix für die nächste unabhängige Gegenprüfung
+
+[Quellmatrix](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/f08c7be0b58939ffece29b23143e170ca5bdc996/eval/tests/codebrain.test.mjs#L802-L908) und [Originaljob zu `f08c7be`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47209831128/job/144623941322), Elternmarker `21:44:49.2406575Z ok 1 - real CLI with pinned Docker parsers fails closed outside clean success`. Echter Node-CLI-Prozess, reale gepinnte Docker-Parser und tatsächliche Sichtkontrolle über Docker; nur REST ist simuliert. Enger Kandidatenvertrag damit abgeschlossen, unabhängige Sichtung ausstehend.
+
+| Kontrollfall und tatsächlicher UTC-Marker | Nachgewiesene Erwartung |
+| --- | --- |
+| clean `21:44:49.2393741Z` | Exit 0; fünf tatsächliche Parser, 5/5 geprüft. |
+| syntax `21:44:49.2395023Z` | Exit 1; bestätigter Python-Syntaxbefund bei 1/1 geprüft. |
+| transport `21:44:49.2401850Z` | Simulierter REST-503; keine Parserstarts, keine vollständige Abdeckung. |
+| oversized `21:44:49.2403043Z` | 70.001 Bytes; Ressourcengrenze, kein Parserstart und kein Syntaxbefund. |
+| worker `21:44:49.2404165Z` | Kontrolliert eingespeiste ungültige Worker-Eingabe im echten Container; technischer Code, kein AST000 und keine rohe Diagnose. Kein natürlich aufgetretener Produktausfall. |
+| stage `21:44:49.2405281Z` | Fehlende Stage: kein REST-/Docker-Aufruf der CLI. Getrennte reale Sichtkontrolle durch den Test ist davon zu unterscheiden. |
+
+Die Matrix beobachtet run/rm/ps, die Abwesenheit passender Namen im sichtbaren Docker-Zustand und dass das Fixture-Token weder im Bericht noch in Docker-Argumenten/Umgebung auftaucht. R-03-Proben für benannte Seiteneffekte sind eine **andere** Prüfung. Kleinste offene Garantie: authentifizierter geschützter Dispatch mit tatsächlichem REST und den echten Freigabegrenzen, ohne zusätzliche Autorisierung hier nicht ausführbar. Ein weiteres stdout-Beispiel würde diese Lücke nicht schließen. Der Quellenabgleich verwendet die Original-IDs und vorhandenen Zusammenfassungen; kein vollständiger Zugriff auf den Wortlaut aller Originalforderungen bestätigt.

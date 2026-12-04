@@ -164,3 +164,7 @@ Vor der Auswertung zehn YAML-Fälle samt Erwartung eingefroren. Lokale Psych-Kno
 ### 2026-12-04 · Präziser Budget- und Integrationsstopppunkt
 
 Die sechs größten unterstützten Blobs beanspruchen 285.394 der 499.845 Bytes. Zulässige Teilprüfungen bleiben sichtbar partiell; ein Aggregator müsste denselben vollständigen Bestand und dieselbe kumulative Grenze durchsetzen. Der [Entscheidungsrahmen](./neryx-audit-probes/README.md#quellenbudget-am-2a01a67) stellt keine Freigabe zur Policy- oder Workflowänderung dar. Geschützte bzw. überlappende Dateien bleiben unangetastet. YAML-Diagnostik erst nach Nachweis einer kleinen sicheren Produktionsänderung inklusive Ausgabevalidierung und Kostenprognose integrieren, nicht durch Verschieben produktiver Dateien künstlich Platz schaffen. Zwei parallele Lesestränge (Inventar und Nachweiskatalog) neben lokalem Psych-Holdout und Dokumentation; kein behaupteter Zeitgewinn.
+
+### 2026-12-04 · Vorabprüfung operationalisiert (offline)
+
+Für einen gepinnten Merge vor neuen Kandidatenänderungen den lesenden [Quellenbudget-Helfer](./neryx-audit-probes/README.md#reproduzierbare-budget-vorabprüfung) verwenden. Zusätzlich für geplante Dateien Netto-Bytes und Pfadzahl berechnen. Die verbindliche Gegenprobe besteht nur dann, wenn zweifach einzeln zulässige Anteile von zusammen 500.001 Bytes abgewiesen werden. Kein produktiver Aggregator. Psych-Ein-Aufruf-Probe und R-15-Nachweiskatalog sind getrennte Arbeitspakete; kein Budget für Kandidatenänderung freigegeben. Keine Aussagen über Zeitgewinn aus überlappender Arbeit.

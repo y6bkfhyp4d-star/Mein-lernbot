@@ -1,0 +1,46 @@
+[
+  [
+    "ordinary-read-only",
+    "on: [push, workflow_dispatch]\npermissions: {contents: read}\njobs: {}\n",
+    "examined",
+    null,
+    []
+  ],
+  [
+    "two-explicit-job-notices",
+    "on: workflow_dispatch\njobs:\n  first:\n    permissions:\n      actions: write\n  second:\n    permissions:\n      pull-requests: write\n",
+    "examined",
+    null,
+    [
+      [
+        "write",
+        5
+      ],
+      [
+        "write",
+        8
+      ]
+    ]
+  ],
+  [
+    "no-trigger-shape",
+    "name: An ordinary mapping\njobs: {}\n",
+    "unassessed",
+    "event-shape",
+    []
+  ],
+  [
+    "empty-document",
+    "",
+    "unassessed",
+    "document-count",
+    []
+  ],
+  [
+    "CRLF-syntax-rejection",
+    "on: [push\r\njobs: {}\r\n",
+    "syntax-rejected",
+    null,
+    []
+  ]
+]

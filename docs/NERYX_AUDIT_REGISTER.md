@@ -676,3 +676,10 @@ Der [ursprüngliche Testcommit](https://github.com/y6bkfhyp4d-star/Mein-lernbot/
 - **Quellenbudget:** 499.845 Byte über commitgebundene Datei-/Blob-Größen bestätigt (kein Patchumfang). Nur 155 Byte Reserve. Einzel-, Gesamt- und sonstige Ressourcenlimits getrennt. [Entscheidung und vollständiges Inventar](./neryx-audit-probes/README.md#quellenbudget-am-2a01a67). Kein Anheben, Aufsplitten des Gesamtverbrauchs oder Umbau überlappender Workflows.
 - **YAML:** [Getrennter lokaler Psych-Holdout](./neryx-audit-probes/README.md#zweite-unabhängige-fixture-matrix) mit 16 vorab benannten Fällen, drei Traversierungs-/Meldungsgrenzen, acht fehlerhaften Datenumschlägen und vier fehlerhaften Frames. Kein Auswertungszustand wird als allgemeine Sicherheit interpretiert; keine Parser- oder Workflowänderung.
 - **Nächste unabhängige Prüfungen:** R-09 im öffentlichen Pilotumfang, danach R-15 im Kandidaten-CLI-Umfang. Ein separater genehmigter manueller Lauf wäre eine andere Evidenz. R-17 bleibt zurückgestellt.
+
+### 2026-12-04: R-09-Sichtung, echte Git-Budgetprobe und Psych-Ein-Aufruf-Vorschau
+
+- **R-09:** [Kernpaket](./NERYX_REAUDIT_R07_R09_R14.md), unabhängige Sichtung des anonymen Piloten bei `9b410ad`, kein eigener Lauf. Abstammung und Prüf-Hash pro Blob aus verpflichtendem Quellcode nachvollzogen, nicht als getrennte positive Marker ausgegeben.
+- **Budget:** Der lesende [Git-Helfer](./neryx-audit-probes/source_budget.py) bestätigte am exakten synthetischen Merge 30 Pfade, 27 unterstützte Dateien und 499.845 Byte. Kontrollfälle bestätigen Mengenidentität und Ablehnung von 500.001 Byte trotz zweier einzeln zulässiger Teile. Keine Workflow- oder Policy-Integration.
+- **YAML:** [Ein Aufruf, zwei Verträge](./neryx-audit-probes/README.md#psych-ein-aufruf-vorschau), echter lokaler Psych und unveränderter Ausgangsadapter. Strukturklassifikation kann syntaktischen Erfolg nicht ersetzen; aktuelle Budget- und Docker-Grenzen dokumentiert.
+- **R-15:** Sechs bewiesene CLI-/Docker-Kontrollen und Simulationsgrenzen im Kernpaket. Keine redundanten Läufe. R-17 bleibt zurückgestellt.

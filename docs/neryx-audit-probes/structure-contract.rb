@@ -44,7 +44,12 @@ def inspect_nodes(tree, max_nodes, max_depth)
 end
 
 def classify(source, max_nodes: 4096, max_depth: 64)
-  tree = Psych.parse_stream(source)
+  classify_tree(Psych.parse_stream(source), source, max_nodes: max_nodes, max_depth: max_depth)
+rescue Psych::SyntaxError
+  {state: 'syntax-rejected', reason: nil, notices: []}
+end
+
+def classify_tree(tree, source, max_nodes: 4096, max_depth: 64)
   return unassessed('document-count') unless tree.children.one?
   reason = inspect_nodes(tree, max_nodes, max_depth)
   return unassessed(reason) if reason
@@ -84,8 +89,6 @@ def classify(source, max_nodes: 4096, max_depth: 64)
     end
   end
   {state: 'examined', reason: nil, notices: notices}
-rescue Psych::SyntaxError
-  {state: 'syntax-rejected', reason: nil, notices: []}
 end
 
 # Offline envelope check. This demonstrates invariants, not a production sandbox/host adapter.
