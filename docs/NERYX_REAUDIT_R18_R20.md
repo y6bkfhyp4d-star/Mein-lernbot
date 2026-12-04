@@ -11,3 +11,13 @@
 Reproduktion: `node --test eval/tests/codebrain-sandbox.test.mjs`; `node --test --test-name-pattern='R-18' eval/tests/codebrain.test.mjs`; im vorhandenen Kandidatenworkflow mit gepinnten Images und Stage `CODEBRAIN_DOCKER_CLI_PROBE=1 node --test --test-name-pattern='real CLI with pinned Docker' eval/tests/codebrain.test.mjs`.
 
 **Nicht belegt:** Authentifizierter geschützter Live-Dispatch (Fixture-REST), Verhalten jedes externen Runtimefehlers, vollständige Egress-/Ressourcenfreigabe. Unbekannte Fehler bleiben ein fester generischer Code. Der [anonyme Job](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47203426271/job/144600986344) dieses Prüfstands war wegen belegter API-Quote ohne aktuellen Live-Nachweis. Der zuvor bestätigte Inventarlauf bleibt am eigenen Commit. [Vorheriges Neubewertungspaket mit CLI- und Inventarbelegen](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/abf950fe070a8c8f7c27077784cbb2dc25265421/docs/NERYX_REAUDIT_R07_R09_R14.md).
+
+## Über Cedric übermittelte unabhängige Quellcode- und Nachweisprüfung
+
+| ID und Geltungsbereich | Commit und Originalmarker | Grenze |
+| --- | --- | --- |
+| R-18: Teilsichtung mit einer von zwei geprüften Dateien | [`f08c7be`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/f08c7be0b58939ffece29b23143e170ca5bdc996), [Job](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47209831128/job/144623941827) `21:44:46.5413643Z ok 96 - R-18 partial coverage limits the statement to checked files` | Fehlende bestätigte Syntaxfehler gelten nur für geprüfte Dateien; kein vollständiger Scan und keine Codefreigabe. |
+| R-20: echter AST-Worker-Fehler bis zum CLI-Bericht | `d271539`, [Job](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47203426271/job/144600985554) `21:08:59.7971872Z ok 5 - worker` | Technische Klassifikation; kein AST000 und keine rohe Diagnose. Dieser Lauf belegt nicht jeden Parser- und Fehlerpfad. |
+| R-20: simulierter Timeout plus Cleanup-Fehler | `208e3fc`, [Job](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47204509229/job/144604866180) `21:14:50.5057159Z ok 87 - manual CLI process reaches the scan and fails closed on rejected input` | Beide festen Codes, unvollständiges Ergebnis. Simulierte Aufrufe belegen keine reale Containerentfernung. |
+
+Der Reviewer hat **keinen eigenen dynamischen Test** ausgeführt. Die drei benannten Originalmarker wurden beim Eintragen gegengeprüft.

@@ -1,0 +1,77 @@
+[
+  [
+    "comment",
+    "# contents: write\nname: Example\non: push\njobs: {}\n",
+    []
+  ],
+  [
+    "quoted scalar",
+    "name: 'contents: write'\non: push\njobs: {}\n",
+    []
+  ],
+  [
+    "multiline scalar",
+    "name: Example\non: push\njobs:\n  test:\n    steps:\n      - name: |\n          contents: write\n          pull_request_target:\n",
+    []
+  ],
+  [
+    "root mapping",
+    "name: Example\non: push\npermissions:\n  contents: write\njobs: {}\n",
+    [
+      [
+        "write",
+        4
+      ]
+    ]
+  ],
+  [
+    "job mapping with quoted key",
+    "on: push\njobs:\n  test:\n    permissions:\n      'actions': 'write'\n",
+    [
+      [
+        "write",
+        5
+      ]
+    ]
+  ],
+  [
+    "sequence event",
+    "on: [push, pull_request_target]\njobs: {}\n",
+    [
+      [
+        "event",
+        1
+      ]
+    ]
+  ],
+  [
+    "mapping event",
+    "on:\n  pull_request_target:\n    types: [opened]\njobs: {}\n",
+    [
+      [
+        "event",
+        2
+      ]
+    ]
+  ],
+  [
+    "non-workflow config",
+    "metadata:\n  contents: write\n",
+    []
+  ],
+  [
+    "missing position for unsupported line conventions",
+    "on:\r\n  pull_request_target:\r\njobs: {}\r\n",
+    [
+      [
+        "event",
+        2
+      ]
+    ]
+  ],
+  [
+    "invalid syntax",
+    "on: [push\njobs: {}\n",
+    null
+  ]
+]

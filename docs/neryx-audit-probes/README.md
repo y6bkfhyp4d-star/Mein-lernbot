@@ -1,0 +1,12 @@
+# NERYX · Offline-Probe für YAML-Strukturhinweise
+
+Abgegrenzt auf zwei Hinweisfamilien in GitHub-Workflowdateien: Trigger und ausgewählte Schreibberechtigungen. Der Scanner- und Parserstand für den Vergleich ist `f08c7be0b58939ffece29b23143e170ca5bdc996`. Die dritte Regel für Ausdrücke ist nicht Teil dieser Probe.
+
+Mit einem vertrauenswürdigen Checkout dieses Kandidaten: `node docs/neryx-audit-probes/compare.mjs /pfad/zum/kandidaten-checkout`. Der Befehl liegt auf dem Doku-Branch; er startet echte lokale Ruby-/Psych-Prozesse, aber keinen Docker-Container, keinen Workflow und keine GitHub-Abfrage. Lokal: Node 24.22.3, Ruby 3.3.8, Psych 5.1.2. Optional setzt `RUBY_EXE` den Pfad zur Ruby-Runtime. Die REST-Antworten sind Fixtures; Parser und Kandidatenscanner sind echt.
+
+Die zehn handbeschrifteten Eingaben wurden vor der Auswertung eingefroren; SHA-256 der Datei `quality-cases.json`: `28d292a58134447c7718774a279e45f900f0cfb25d43c63444b9cdc623820652`. Die Daten sind gezielte Gegenproben, **kein** repräsentativer Holdout für eine Statistik. Beide Seiten nutzen dieselben Eingaben:
+
+- 4/10 Übereinstimmungen des Kandidatenscanners mit den Sollwerten. Erwartungsgemäß meldet das bestehende Textsignal auch Kommentare, einfache Zeichenketten, mehrzeilige Werte und Fremdkonfiguration. Die Stichprobe enthält zwei echte Strukturhinweise, die der Texttest nicht findet: eine Sequenz von Triggern und gequotete Berechtigungsfelder.
+- 10/10 Übereinstimmungen der strukturellen Probe. Sie nutzt ausschließlich `Psych.parse_stream`, typisierte Knoten, ausgewählte Pfade und deren Startzeilen. Keine Deserialisierung von YAML-Objekten, keine Alias-Auflösung und keine Ausführung untersuchter Inhalte. Eine Syntaxablehnung bleibt vom Strukturhinweis getrennt. CRLF wurde in einer Positivprobe bestätigt.
+
+Keine Freigabe zur Integration: strukturell nicht ausgewertete Eingabe ist **kein** negatives Sicherheitsergebnis. Alias-/Merge-Semantik, ungewöhnliche Zeilenkonventionen, unsichere Mehrdeutigkeit und unbekannte Layouts brauchen einen eindeutigen begrenzten Bericht. Vor Übernahme zusätzlich Antwortgröße und Positionsgrenzen prüfen, den unveränderten Syntaxvertrag sichern und den echten gepinnten Docker-Adapter und zurückgehaltene weitere unabhängige Fälle testen. Keine zusätzliche Produktionsabhängigkeit vorgesehen; die zwei separaten Ruby-Aufrufe pro Fixture dienen nur dem Vergleich. Das ist keine Performance-Messung einer künftigen Integration.
