@@ -1,0 +1,634 @@
+name: NERYX CodeBrain offline gate and optional public API (no secrets)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/scripts/neryx-codebrain.mjs'
+      - '.github/scripts/neryx-sandbox.mjs'
+      - '.github/scripts/neryx-python-syntax.py'
+      - '.github/scripts/neryx-yaml-syntax.rb'
+      - '.github/workflows/neryx-codebrain.yml'
+      - 'eval/genesis/code-analyzer.mjs'
+      - 'eval/genesis-ast/**'
+      - 'eval/tests/codebrain-workflow-security.test.mjs'
+      - 'eval/tests/codebrain-live-public.test.mjs'
+      - 'eval/tests/codebrain.test.mjs'
+      - 'eval/tests/codebrain-rate-limit-diagnostics.mjs'
+      - 'eval/tests/codebrain-rate-limit-diagnostics.test.mjs'
+      - 'eval/tests/codebrain-rate-limit-retry.mjs'
+      - 'eval/tests/codebrain-rate-limit-retry.test.mjs'
+      - 'eval/tests/codebrain-git-snapshot.mjs'
+      - 'eval/tests/codebrain-git-snapshot.test.mjs'
+      - '.github/workflows/neryx-codebrain-public-smoke.yml'
+permissions: {}
+concurrency:
+  group: codebrain-public-smoke-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  codebrain-public-smoke:
+    name: Optional public API diagnostic (quota may be inconclusive)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout PR merge for unprivileged smoke test
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - name: Use pinned Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Verify scanner safeguards offline first
+        run: node --test eval/tests/codebrain.test.mjs eval/tests/codebrain-rate-limit-diagnostics.test.mjs eval/tests/codebrain-rate-limit-retry.test.mjs eval/tests/codebrain-workflow-security.test.mjs
+      - name: Prepare pinned Git image for PR 97 inventory
+        env:
+          CODEBRAIN_PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          [[ "$CODEBRAIN_PR_NUMBER" == 97 ]] || exit 0
+          timeout --kill-after=3s 60s docker pull --platform linux/amd64 buildpack-deps@sha256:7f1df9258f51f0379175ec1c069f66b5b93b4b86c8a2e796a084cfc689262160
+      - name: Install pinned Acorn parser for public diagnosis
+        working-directory: eval/genesis-ast
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Prepare pinned public sandbox images and minimal parser stage
+        run: |
+          set -euo pipefail
+          docker pull --platform linux/amd64 python@sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20
+          docker pull --platform linux/amd64 ruby@sha256:a9ec8f8f22bdcfff3747e9080fedce2b86f487bdec856ca56464ec63603e49c9
+          docker pull --platform linux/amd64 node@sha256:12f54cafa58d0e96554ae05871e29663ff7241836377dc9a7916449b8adb062c
+          stage="$(mktemp -d "$RUNNER_TEMP/neryx-public.XXXXXX")"
+          chmod 755 "$stage"
+          cp .github/scripts/{neryx-python-syntax.py,neryx-yaml-syntax.rb} "$stage/"
+          cp eval/genesis-ast/{analyzer.mjs,codebrain-worker.mjs} "$stage/"
+          mkdir "$stage/node_modules"
+          cp -R eval/genesis-ast/node_modules/acorn "$stage/node_modules/"
+          chmod -R a+rX "$stage"
+          printf 'CODEBRAIN_SANDBOX_STAGE=%s\n' "$stage" >> "$GITHUB_ENV"
+      - name: Optional live API probe (quota => explicit INCONCLUSIVE, not verified)
+        env:
+          CODEBRAIN_LIVE_PUBLIC: '1'
+          CODEBRAIN_PR_NUMBER: ${{ github.event.pull_request.number }}
+          CODEBRAIN_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CODEBRAIN_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node --test eval/tests/codebrain-live-public.test.mjs
+  codebrain-snapshot-smoke:
+    name: Offline snapshot coverage gate (no GitHub API)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout PR synthetic merge with both parents
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Use pinned Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Verify Ruby YAML parser helper syntax without executing it
+        run: ruby -c .github/scripts/neryx-yaml-syntax.rb
+      - name: Verify offline snapshot adapter contract
+        run: node --test eval/tests/codebrain-git-snapshot.test.mjs
+      - name: Install pinned Acorn parser without lifecycle scripts
+        working-directory: eval/genesis-ast
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Prepare pinned offline sandbox images and minimal parser stage
+        run: |
+          set -euo pipefail
+          docker pull --platform linux/amd64 python@sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20
+          docker pull --platform linux/amd64 ruby@sha256:a9ec8f8f22bdcfff3747e9080fedce2b86f487bdec856ca56464ec63603e49c9
+          docker pull --platform linux/amd64 node@sha256:12f54cafa58d0e96554ae05871e29663ff7241836377dc9a7916449b8adb062c
+          stage="$(mktemp -d "$RUNNER_TEMP/neryx-snapshot.XXXXXX")"
+          chmod 755 "$stage"
+          cp .github/scripts/{neryx-python-syntax.py,neryx-yaml-syntax.rb} "$stage/"
+          cp eval/genesis-ast/{analyzer.mjs,codebrain-worker.mjs} "$stage/"
+          mkdir "$stage/node_modules"
+          cp -R eval/genesis-ast/node_modules/acorn "$stage/node_modules/"
+          chmod -R a+rX "$stage"
+          printf 'CODEBRAIN_SANDBOX_STAGE=%s\n' "$stage" >> "$GITHUB_ENV"
+      - name: Inspect local PR merge snapshot without any GitHub API
+        env:
+          CODEBRAIN_PR_NUMBER: ${{ github.event.pull_request.number }}
+          CODEBRAIN_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CODEBRAIN_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CODEBRAIN_PR_MERGE_SHA: ${{ github.sha }}
+        run: node eval/tests/codebrain-git-snapshot.mjs
+
+      - name: Verify UTF-8 boundary and YAML diagnostics with real Docker parsers
+        env:
+          CODEBRAIN_DOCKER_ENCODING_PROBE: '1'
+        run: node --test --test-name-pattern='R-07 real Docker parsers|R-12 real Docker YAML|R-11 real Docker parser' eval/tests/codebrain.test.mjs
+      - name: Exercise the actual CLI with Docker and fixture-only REST
+        env:
+          CODEBRAIN_DOCKER_CLI_PROBE: '1'
+        run: node --test --test-name-pattern='real CLI with pinned Docker' eval/tests/codebrain.test.mjs
+      - name: Verify actual Ruby empty and comment-only input
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {createSandboxParsers} from './.github/scripts/neryx-sandbox.mjs';
+          const p=createSandboxParsers({stage:process.env.CODEBRAIN_SANDBOX_STAGE});
+          assert.deepEqual(p.rubySyntax(''),{parsed:true,line:null});
+          assert.deepEqual(p.rubySyntax(' \n# ordinary\n'),{parsed:true,line:null});
+          assert.deepEqual(p.rubySyntax('def'),{parsed:false,line:1});
+          const left=execFileSync('/usr/bin/docker',['ps','-aq','--filter','name=^/neryx-parser-'],{timeout:10000,maxBuffer:4096});
+          assert.equal(left.toString('utf8').trim(),'');
+          console.log('NERYX_RUBY_EMPTY_AND_COMMENT_ONLY_OK');
+          JS
+      - name: Probe unsigned OCI archive import on the candidate runner
+        env:
+          CODEBRAIN_PR_NUMBER: ${{ github.event.pull_request.number }}
+          CODEBRAIN_PR_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          [[ "$CODEBRAIN_PR_NUMBER" == 97 && "$GITHUB_RUN_ATTEMPT" == 1 ]] || exit 0
+          [[ "$CODEBRAIN_PR_BEFORE" == ff01d685e23d08ef3498849bebfcc9c6a815d8e3 ]] || exit 0
+          root="$(mktemp -d "$RUNNER_TEMP/neryx-oci.XXXXXX")"
+          expected=sha256:b6789a3141721d03a6cda32e7de1a0291678ccd9b8842fadb813186ced6e8a05
+          image_ids() { timeout 8s docker image ls --all --quiet --no-trunc; }
+          ids="$(image_ids)" || { rm -rf "$root"; exit 1; }
+          if grep -Fxq "$expected" <<<"$ids"; then rm -rf "$root"; exit 1; fi
+          cleanup() {
+            local status=$?
+            trap - EXIT
+            if ids="$(image_ids)"; then
+              if grep -Fxq "$expected" <<<"$ids"; then timeout 8s docker image rm "$expected" >/dev/null || status=1; fi
+            else status=1; fi
+            if ids="$(image_ids)"; then
+              if grep -Fxq "$expected" <<<"$ids"; then status=1; fi
+            else status=1; fi
+            rm -rf "$root"
+            exit "$status"
+          }
+          trap cleanup EXIT
+          python3 - "$root/image.tar" <<'PY'
+          import io, tarfile, hashlib, json, pathlib, sys
+          def pack(entries):
+              b=io.BytesIO()
+              with tarfile.open(fileobj=b,mode='w',format=tarfile.USTAR_FORMAT) as tar:
+                  for name,data in sorted(entries.items()):
+                      info=tarfile.TarInfo(name); info.mode=0o400; info.size=len(data)
+                      tar.addfile(info,io.BytesIO(data))
+              return b.getvalue()
+          def wire(x): return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+          def digest(x): return 'sha256:'+hashlib.sha256(x).hexdigest()
+          def desc(t,x): return dict(mediaType=t,size=len(x),digest=digest(x))
+          layer=pack({'fixture-marker.txt':b'Non-executable NERYX storage fixture\n'})
+          config=wire(dict(architecture='amd64',os='linux',config={},rootfs=dict(type='layers',diff_ids=[digest(layer)])))
+          kind='application/vnd.oci.image.manifest.v1+json'
+          manifest=wire(dict(schemaVersion=2,mediaType=kind,config=desc('application/vnd.oci.image.config.v1+json',config),
+                       layers=[desc('application/vnd.oci.image.layer.v1.tar',layer)]))
+          index=wire(dict(schemaVersion=2,mediaType='application/vnd.oci.image.index.v1+json',
+                         manifests=[dict(desc(kind,manifest),platform=dict(os='linux',architecture='amd64'))]))
+          archive=pack({'oci-layout':wire(dict(imageLayoutVersion='1.0.0')),'index.json':index,
+                        **{'blobs/sha256/'+digest(x).split(':')[1]:x for x in [layer,config,manifest]}})
+          assert len(archive)==20480
+          assert digest(archive)=='sha256:b8ea4d2c42f1fc3ddcb1ebbb01d7e320ac017df7164e0cc10e30ac6870298e39'
+          assert digest(manifest)=='sha256:f3faae2da27ea0891b7774b4dbfa087d133036ab92a60b25f39f5b1855dbab76'
+          assert digest(config)=='sha256:b6789a3141721d03a6cda32e7de1a0291678ccd9b8842fadb813186ced6e8a05'
+          pathlib.Path(sys.argv[1]).write_bytes(archive)
+          PY
+          chmod 400 "$root/image.tar"
+          if ! timeout --kill-after=2s 10s docker image load --input "$root/image.tar" >"$root/import.log" 2>&1; then
+            echo '::warning::NERYX OCI IMPORT INCONCLUSIVE - runner importer rejected the bounded fixture'
+            head -c 1024 "$root/import.log"
+            exit 0
+          fi
+          test "$(timeout 8s docker image inspect --format '{{.Id}} {{.Os}} {{.Architecture}}' "$expected")" = "$expected linux amd64"
+          timeout 8s docker image rm "$expected" >/dev/null
+          ids="$(image_ids)"
+          if grep -Fxq "$expected" <<<"$ids"; then exit 1; fi
+          echo "NERYX_OCI_FIXTURE_IMPORTED_CONFIG_ID=$expected"
+
+      - name: Test Docker save and load with an inert local archive
+        env:
+          CODEBRAIN_PR_NUMBER: ${{ github.event.pull_request.number }}
+          CODEBRAIN_PR_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          [[ "$CODEBRAIN_PR_NUMBER" == 97 && "$GITHUB_RUN_ATTEMPT" == 1 ]] || exit 0
+          [[ "$CODEBRAIN_PR_BEFORE" == a16ddfbe5b417de9c776c05430ca75afb465f21b || "$CODEBRAIN_PR_BEFORE" == 005d5528fdb96b36ca345c44e4480c5eee978791 ]] || exit 0
+          python3 - <<'PY'
+          import gzip, hashlib, io, json, os, pathlib, resource, subprocess, tarfile, tempfile
+          cap = 1024 * 1024
+          def require(condition, label):
+              if not condition:
+                  raise RuntimeError(label)
+          def docker(*args, **kwargs):
+              return subprocess.run(['/usr/bin/docker', *args], check=True, timeout=30,
+                                    stdout=subprocess.PIPE, **kwargs).stdout
+          def image_ids():
+              return set(docker('image', 'ls', '-aq', '--no-trunc').decode().split())
+          def inspect(image):
+              return json.loads(docker('image', 'inspect', image))[0]
+          def sha(raw):
+              return 'sha256:' + hashlib.sha256(raw).hexdigest()
+          tag = 'neryx-inert-archive:' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']
+          original = image_ids()
+          image = None
+          evidence = None
+          with tempfile.TemporaryDirectory(prefix='neryx-docker-archive-') as tmp:
+              root = pathlib.Path(tmp)
+              context = root / 'context'
+              context.mkdir()
+              (context / 'Dockerfile').write_text('FROM scratch\nCOPY fixture.txt /fixture.txt\n')
+              (context / 'fixture.txt').write_text('Non-executable NERYX fixture ' + tag + '\n')
+              archive = root / 'image.tar'
+              try:
+                  docker('build', '--network=none', '--pull=false', '--platform=linux/amd64','-t', tag, str(context))
+                  before = inspect(tag)
+                  image = before['Id']
+                  require(image not in original, 'fixture ID must be new')
+                  require(before['Os']=='linux' and before['Architecture']=='amd64', 'fixture platform')
+                  def limit_archive():
+                      resource.setrlimit(resource.RLIMIT_FSIZE,(cap,cap))
+                  docker('image','save','-o',str(archive),tag,preexec_fn=limit_archive)
+                  with archive.open('rb') as f:
+                      raw = f.read(cap + 1)
+                  require(0 < len(raw) <= cap, 'archive size')
+                  with tarfile.open(fileobj=io.BytesIO(raw),mode='r:') as tar:
+                      def member(name):
+                          found=[entry for entry in tar.getmembers() if entry.name==name]
+                          require(len(found)==1 and found[0].isfile(), 'archive member')
+                          return tar.extractfile(found[0]).read(cap+1)
+                      manifest = json.loads(member('manifest.json'))
+                      require(len(manifest)==1 and manifest[0]['RepoTags']==[tag], 'single fixture manifest')
+                      config = member(manifest[0]['Config'])
+                      diff_ids = json.loads(config)['rootfs']['diff_ids']
+                      require(sha(config)==image and diff_ids==before['RootFS']['Layers'], 'config digest and recorded layers')
+                      require(len(diff_ids)==len(manifest[0]['Layers'])==1,'one fixture layer')
+                      layer = member(manifest[0]['Layers'][0])
+                      if layer.startswith(b'\x1f\x8b'):
+                          with gzip.GzipFile(fileobj=io.BytesIO(layer)) as gz:
+                              layer = gz.read(cap+1)
+                      require(len(layer)<=cap and sha(layer)==diff_ids[0], 'layer DiffID')
+                  docker('image','rm',tag)
+                  require(image not in image_ids(), 'source fixture still present')
+                  # Load the same immutable bytes that were hashed and inspected.
+                  docker('image','load',input=raw)
+                  after = inspect(tag)
+                  require((after['Id'],after['Os'],after['Architecture'],after['RootFS']['Layers'])==
+                          (image,'linux','amd64',diff_ids),'loaded identity')
+                  evidence = (len(raw),sha(raw),image,diff_ids[0])
+              finally:
+                  if image and image not in original and image in image_ids():
+                      docker('image','rm',image)
+                  require(image_ids()==original,'fixture cleanup')
+          require(evidence is not None, 'incomplete roundtrip')
+          print('NERYX_DOCKER_ARCHIVE_ROUNDTRIP bytes=%s archive=%s config=%s layer=%s' % evidence)
+          PY
+
+      - name: Verify the shared work deadline preserves real Docker cleanup
+        env:
+          CODEBRAIN_DOCKER_DEADLINE_PROBE: '1'
+        run: node --test --test-name-pattern='R-13 real Docker timeout' eval/tests/codebrain-live-public.test.mjs
+      - name: Prove Git storage boundary with real Docker (candidate only)
+        env:
+          CODEBRAIN_DOCKER_STORAGE_PROBE: '1'
+        run: node --test --test-name-pattern='R-13 real Docker Git storage boundary' eval/tests/codebrain-git-snapshot.test.mjs
+      - name: Verify bounded Git acquisition in real Docker (candidate only)
+        env:
+          CODEBRAIN_DOCKER_GIT_PROBE: '1'
+          CODEBRAIN_PR_NUMBER: ${{ github.event.pull_request.number }}
+          CODEBRAIN_PR_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          # One image pull for this calibration, not every PR update.
+          [[ "$CODEBRAIN_PR_NUMBER" == 97 && "$GITHUB_RUN_ATTEMPT" == 1 ]] || exit 0
+          [[ "$CODEBRAIN_PR_BEFORE" == 46493f2a2fb5c562532f9ee4fa62104de35e8a70 ]] || exit 0
+          docker pull --platform linux/amd64 buildpack-deps@sha256:7f1df9258f51f0379175ec1c069f66b5b93b4b86c8a2e796a084cfc689262160
+          node --test --test-name-pattern='R-13 real bounded Docker Git acquisition' eval/tests/codebrain-git-snapshot.test.mjs
+
+  parser-image-helpers:
+    name: Python and YAML parser images (${{ matrix.slot }})
+    if: github.event.pull_request.number == 97
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [a, b]
+    outputs:
+      a: ${{ matrix.slot == 'a' && steps.build.outputs.record || '' }}
+      b: ${{ matrix.slot == 'b' && steps.build.outputs.record || '' }}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - name: Build and verify both helper images without a host mount
+        id: build
+        run: |
+          set -euo pipefail
+          umask 022
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          root="$(mktemp -d "$RUNNER_TEMP/neryx-helper-images.XXXXXX")"
+          prefix="neryx-helper-candidate:$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          probe="neryx-helper-probe-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          trap 'docker rm -f "$probe" >/dev/null 2>&1 || true; docker image rm "$prefix-python" "$prefix-yaml" >/dev/null 2>&1 || true; rm -rf -- "$root"' EXIT
+          docker buildx version
+          docker version --format '{{.Server.Version}}'
+          epoch=1735689600
+          for kind in python yaml; do
+            case "$kind" in
+              python) base='python@sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20'; mem=64m ;;
+              yaml) base='ruby@sha256:a9ec8f8f22bdcfff3747e9080fedce2b86f487bdec856ca56464ec63603e49c9'; mem=64m ;;
+            esac
+            work="$root/$kind"
+            mkdir -p "$work/parser"
+            helper="neryx-$kind-syntax"
+            if [[ "$kind" == python ]]; then helper="$helper.py"; else helper="$helper.rb"; fi
+            git --no-replace-objects cat-file blob "$GITHUB_SHA:.github/scripts/$helper" > "$work/parser/$helper"
+            printf 'FROM %s\nCOPY --chown=0:0 parser/ /parser/\nLABEL org.opencontainers.image.revision="%s"\n' "$base" "$GITHUB_SHA" > "$work/Dockerfile"
+            find "$work" -exec touch -h -d "@$epoch" {} +
+            inputs="$(cd "$work"; sha256sum Dockerfile "parser/$helper" | sha256sum | cut -d' ' -f1)"
+            docker pull --platform linux/amd64 "$base"
+            docker buildx build --builder default --platform linux/amd64 --no-cache --pull=false --network=none \
+              --build-arg "SOURCE_DATE_EPOCH=$epoch" --provenance=false --sbom=false --tag "$prefix-$kind" "$work"
+            image="$(docker image inspect --format '{{.Id}}' "$prefix-$kind")"
+            [[ "$image" =~ ^sha256:[a-f0-9]{64}$ ]]
+            if [[ "$kind" == python && '${{ matrix.slot }}' == a && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
+               python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1])).get("before") not in sys.argv[2:])'                  "$GITHUB_EVENT_PATH" cf08f087b5ab13462f29a0f6e06d2a3090f90cbc ced8b3953555a6b8794a985d7b453a23794910f3 cfb58e8330787a4c9df3fafbc36d7c0dcc818777; then
+              python3 - "$prefix-$kind" "$image" "$work" <<'PY'
+          import hashlib, io, json, pathlib, re, resource, subprocess, sys, tarfile
+          tag, expected, work = sys.argv[1:]
+          cap = 256 * 1024 * 1024
+          def require(ok,label):
+              if not ok:
+                  raise RuntimeError(label)
+          def docker(*args, **kw):
+              return subprocess.run(['/usr/bin/docker',*args],check=True,timeout=60,stdout=subprocess.PIPE,**kw).stdout
+          def image_state():
+              return set(docker('image','ls','-a','--no-trunc','--format','{{.ID}} {{.Repository}}:{{.Tag}}').decode().splitlines())
+          def inspect():
+              return json.loads(docker('image','inspect',tag))[0]
+          def sha(raw):
+              return 'sha256:'+hashlib.sha256(raw).hexdigest()
+          def blob(digest):
+              require(re.fullmatch(r'sha256:[0-9a-f]{64}',digest),'blob digest')
+              return 'blobs/sha256/'+digest[7:]
+          def unique(entries):
+              value={}
+              for key,item in entries:
+                  require(key not in value,'ambiguous JSON member')
+                  value[key]=item
+              return value
+          def limit():
+              resource.setrlimit(resource.RLIMIT_FSIZE,(cap,cap))
+          def legacy_history(extra,layer_count):
+              require(len(extra) in (0,layer_count),'unexpected archive entry count')
+              history={}
+              for name,data,record in extra:
+                  require(blob(sha(data))==name and isinstance(record,dict),'legacy record bytes')
+                  ident,parent=record.get('id',''),record.get('parent','')
+                  require(record.get('os')=='linux' and record.get('architecture','amd64')=='amd64','legacy platform')
+                  require(re.fullmatch(r'[0-9a-f]{64}',ident) and (parent=='' or re.fullmatch(r'[0-9a-f]{64}',parent)) and ident not in history,'legacy record identity')
+                  history[ident]=parent
+              next_parent=''
+              while history:
+                  children=[ident for ident,parent in history.items() if parent==next_parent]
+                  require(len(children)==1,'ambiguous legacy layer history')
+                  next_parent=children[0]
+                  del history[next_parent]
+          def record(ident,parent='',os='linux'):
+              value={'id':ident*64,'parent':parent*64,'os':os}
+              body=json.dumps(value).encode()
+              return blob(sha(body)),body,value
+          first,last=record('a'),record('b','a')
+          legacy_history([],2)
+          legacy_history([first,last],2)
+          for label,records in (
+              ('incomplete',[first]),
+              ('additional',[first,last,record('c','b')]),
+              ('ambiguous',[first,record('b')]),
+              ('contradictory',[first,record('b','a','windows')]),
+              ('digest mismatch',[first,(last[0],b'different',last[2])]),
+          ):
+              try:
+                  legacy_history(records,2)
+              except RuntimeError as err:
+                  print('NERYX_LEGACY_REJECTED', label, str(err))
+              else:
+                  raise RuntimeError('invalid fixture accepted: '+label)
+          archive=pathlib.Path(work)/'verified-image.tar'
+          baseline=image_state()
+          owned={expected+' '+tag}
+          require(baseline & owned==owned and {x for x in baseline if x.startswith(expected+' ')}==owned,'image not exclusively fixture-owned')
+          previous=inspect()
+          layers=previous['RootFS']['Layers']
+          require(previous['Id']==expected and previous['Os']=='linux' and previous['Architecture']=='amd64','source image')
+          require(isinstance(layers,list) and 1<=len(layers)<=16,'source layers')
+          docker('image','save','-o',str(archive),tag,preexec_fn=limit)
+          with archive.open('rb') as f:
+              raw=f.read(cap+1)
+          require(0<len(raw)<=cap,'archive byte budget')
+          with tarfile.open(fileobj=io.BytesIO(raw),mode='r:') as tar:
+              entries={}
+              directories=set()
+              for item in tar:
+                  require(len(entries)+len(directories)<64,'archive entry budget')
+                  if item.isdir():
+                      require(item.name in ('.','blobs','blobs/sha256') and item.name not in directories,'archive directory')
+                      directories.add(item.name)
+                  else:
+                      require(item.isfile() and not item.issparse() and item.name not in entries and item.size<=cap,'unique regular archive entry')
+                      entries[item.name]=item
+              tail=memoryview(raw)[tar.offset:]
+              require(len(tail)>=1024 and not any(tail),'archive termination')
+              def metadata(name):
+                  require(name in entries and entries[name].size<=256*1024,'metadata budget')
+                  wire=tar.extractfile(entries[name]).read()
+                  return wire,json.loads(wire,object_pairs_hook=unique)
+              def desc(record):
+                  name=blob(record['digest'])
+                  require(name in entries and type(record['size']) is int and record['size']==entries[name].size and not any(k in record for k in ('urls','data','artifactType')),'bounded local descriptor')
+                  return name
+              _,docker_manifest=metadata('manifest.json')
+              require(len(docker_manifest)==1 and docker_manifest[0]['RepoTags']==[tag],'one Docker image and tag')
+              row=docker_manifest[0]
+              require(row['Config']==blob(expected) and ('Parent' not in row or not row['Parent']),'Docker config identity')
+              config_raw,config=metadata(row['Config'])
+              require(sha(config_raw)==expected and config['rootfs']=={'type':'layers','diff_ids':layers},'config digest and layer identity')
+              _,layout=metadata('oci-layout')
+              _,index=metadata('index.json')
+              require(layout=={'imageLayoutVersion':'1.0.0'} and index['schemaVersion']==2 and len(index['manifests'])==1,'one OCI image view')
+              descrow=index['manifests'][0]
+              manifest_name=desc(descrow)
+              manifest_raw,manifest=metadata(manifest_name)
+              require(sha(manifest_raw)==descrow['digest'] and manifest['schemaVersion']==2 and 'subject' not in manifest,'OCI manifest bytes')
+              require(desc(manifest['config'])==row['Config'] and len(manifest['layers'])==len(layers),'OCI config and layers')
+              require([desc(x) for x in manifest['layers']]==row['Layers'],'OCI and Docker ordered views differ')
+              used={'manifest.json','oci-layout','index.json',row['Config'],manifest_name,*row['Layers']}
+              if 'repositories' in entries:
+                  _,repos=metadata('repositories')
+                  name,version=tag.split(':',1)
+                  require(repos=={name:{version:layers[-1][7:]}},'legacy tag map')
+                  used.add('repositories')
+              # Moby 28 also emits one compatibility JSON record per layer.
+              # It must be a hash-addressed, bounded, linear v1 history and
+              # is never an alternate source of config or layer identity.
+              legacy_history([(name,*metadata(name)) for name in set(entries)-used],len(layers))
+              # Moby classic emits plain tar layers here. Stop on another
+              # profile instead of silently expanding unknown encodings.
+              expanded=0
+              for record,diff in zip(manifest['layers'],layers):
+                  require(record['mediaType']=='application/vnd.oci.image.layer.v1.tar' and record['digest']==diff,'plain layer descriptor differs')
+                  entry=entries[desc(record)]
+                  expanded+=entry.size
+                  require(expanded<=cap,'cumulative layer budget')
+                  with tar.extractfile(entry) as layer:
+                      require('sha256:'+hashlib.file_digest(layer,'sha256').hexdigest()==diff,'layer bytes')
+          docker('image','rm',tag)
+          absent=baseline-owned
+          require(image_state()==absent,'image removal before load')
+          digest=sha(raw)
+          class FixtureReceiptLost(RuntimeError):
+              pass
+          def remove_owned_state():
+              if owned & image_state():
+                  docker('image','rm',tag)
+              if expected+' <none>:<none>' in image_state():
+                  docker('image','rm',expected)
+              require(image_state()==absent,'partial load cleanup not proven')
+          def load_once(*,simulate_receipt_loss=False):
+              try:
+                  docker('image','load',input=raw)
+                  if simulate_receipt_loss:
+                      require(owned <= image_state(),'fixture did not introduce the expected image')
+                      raise FixtureReceiptLost()
+                  actual=inspect()
+                  require(image_state()==baseline and (actual['Id'],actual['Os'],actual['Architecture'],actual['RootFS']['Layers'])==
+                          (expected,'linux','amd64',layers),'loaded parser identity')
+              except BaseException:
+                  remove_owned_state()
+                  raise
+          try:
+              load_once(simulate_receipt_loss=True)
+          except FixtureReceiptLost:
+              # Deliberately injected after a finished benign load. Actual
+              # unknown outcomes do not enter this known test-control branch.
+              require(image_state()==absent,'receipt-loss cleanup')
+              print('NERYX_PARSER_ARCHIVE_CONTROLLED_RECEIPT_LOSS_CLEANUP_OK')
+          else:
+              raise RuntimeError('receipt-loss control did not fail')
+          load_once()
+          print('NERYX_PARSER_ARCHIVE_RELOADED bytes=%s archive=%s manifest=%s config=%s layers=%s' %
+                (len(raw),digest,descrow['digest'],expected,len(layers)))
+          PY
+              rm -f -- "$work/verified-image.tar"
+            fi
+            flags=(--name "$probe" --pull never --platform linux/amd64 --network none --read-only
+              --cap-drop ALL --security-opt no-new-privileges:true --user 65534:65534
+              --memory "$mem" --memory-swap "$mem" --cpus 0.5 --pids-limit 16
+              --tmpfs /tmp:rw,noexec,nosuid,nodev,size=1m)
+            attempt() {
+              timeout --kill-after=5s 15s docker run -i --rm "${flags[@]}" --entrypoint "$1" "$image" "${@:2}"
+            }
+            if [[ "$kind" == python ]]; then
+              version="$(attempt /usr/local/bin/python3 -I -S -c 'import platform; print(platform.python_version())')"
+              printf '%s\n' 'from pathlib import Path' 'Path("/tmp/neryx-observation").write_text("ordinary")' |
+                attempt /bin/sh -ec '
+                  absent() { test ! -e /tmp/neryx-observation; }
+                  absent
+                  touch /tmp/neryx-observation
+                  if absent; then exit 1; fi
+                  rm /tmp/neryx-observation
+                  absent
+                  /usr/local/bin/python3 -I -S /parser/neryx-python-syntax.py
+                  absent
+                ' > "$root/ok.json"
+              printf '%s\n' 'def ordinary(:' | attempt /usr/local/bin/python3 -I -S "/parser/$helper" > "$root/bad.json"
+              profile=python-ast
+            else
+              version="$(attempt /usr/local/bin/ruby -W0 -rpsych -e 'print Psych::VERSION')"
+              attempt /usr/local/bin/ruby -W0 -e 'puts RUBY_VERSION'
+              guard="$(cat <<'RUBY'
+          require "psych"
+          stop = Class.new(StandardError)
+          guard = Module.new
+          [:load, :safe_load, :unsafe_load, :load_file, :safe_load_file, :unsafe_load_file].each do |method|
+            guard.define_method(method) { |*| raise stop }
+          end
+          Psych.singleton_class.prepend(guard)
+          nodes = Module.new
+          nodes.define_method(:to_ruby) { |*| raise stop }
+          Psych::Nodes::Node.prepend(nodes)
+          if ARGV.shift == "control"
+            begin
+              Psych.safe_load("--- ordinary")
+              abort "control not detected"
+            rescue stop
+              puts "YAML_GUARD_CONTROL_OK"
+            end
+          else
+            load "/parser/neryx-yaml-syntax.rb"
+          end
+          RUBY
+              )"
+              test "$(attempt /usr/local/bin/ruby -W0 -e "$guard" control </dev/null)" = YAML_GUARD_CONTROL_OK
+              printf '%s\n' '--- !neryx-observation' 'value: ordinary' |
+                attempt /usr/local/bin/ruby -W0 -e "$guard" parse > "$root/ok.json"
+              printf '%s\n' 'ordinary: [' | attempt /usr/local/bin/ruby -W0 "/parser/$helper" > "$root/bad.json"
+              profile=yaml-psych
+            fi
+            [[ "$version" =~ ^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$ ]]
+            python3 - "$root/ok.json" "$root/bad.json" <<'PY'
+          import json, sys
+          with open(sys.argv[1]) as f: good=json.load(f)
+          with open(sys.argv[2]) as f: bad=json.load(f)
+          if good != {"parsed": True, "line": None} or set(bad) != {"parsed","line"} or bad["parsed"] is not False or type(bad["line"]) is not int or bad["line"] < 1:
+              raise SystemExit("helper parse contract mismatch")
+          PY
+            printf '%s %s %s %s %s\n' "$profile" "$version" "$base" "$inputs" "$image" > "$root/$kind.record"
+            echo "NERYX_HELPER_IMAGE_CHECK_OK $profile runtime=$version image=$image"
+          done
+          test -z "$(docker ps -a --filter "name=^/$probe$" --format '{{.Names}}')"
+          for kind in python yaml; do
+            read -r _ _ _ _ owned_id < "$root/$kind.record"
+            docker image rm "$prefix-$kind" >/dev/null
+            ids="$(docker image ls -aq --no-trunc)"
+            if grep -Fxq "$owned_id" <<<"$ids"; then exit 1; fi
+          done
+          echo NERYX_HELPER_IMAGES_CLEANUP_CONFIRMED
+          record="$(printf '%s %s ' "$GITHUB_SHA" "$(sha256sum /proc/sys/kernel/random/boot_id | cut -d' ' -f1)"; tr '\n' ' ' < "$root/python.record"; cat "$root/yaml.record")"
+          printf 'record=%s\n' "$record" >> "$GITHUB_OUTPUT"
+
+  parser-image-helpers-compare:
+    name: Compare Python and YAML parser images from separate runners
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: [parser-image-helpers]
+    if: ${{ !cancelled() && needs.parser-image-helpers.result != 'skipped' }}
+    steps:
+      - name: Reject stale, missing, or mismatched helper evidence
+        env:
+          A: ${{ needs.parser-image-helpers.outputs.a }}
+          B: ${{ needs.parser-image-helpers.outputs.b }}
+          BUILD_STATUS: ${{ needs.parser-image-helpers.result }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re
+          def fields(record, source):
+              parts=record.split()
+              if len(record)>1024 or len(parts)!=12 or parts[0]!=source or not re.fullmatch(r"[a-f0-9]{40}",source) or not re.fullmatch(r"[a-f0-9]{64}",parts[1]):
+                  return None
+              pins=("python@sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20","ruby@sha256:a9ec8f8f22bdcfff3747e9080fedce2b86f487bdec856ca56464ec63603e49c9")
+              for offset, profile, pin in zip((2,7), ("python-ast","yaml-psych"), pins):
+                  name,version,base,inputs,image=parts[offset:offset+5]
+                  if name!=profile or base!=pin or not re.fullmatch(r"\d{1,3}\.\d{1,3}\.\d{1,3}",version) or not re.fullmatch(r"[a-f0-9]{64}",inputs) or not re.fullmatch(r"sha256:[a-f0-9]{64}",image):
+                      return None
+              return parts
+          def agree(a,b,source):
+              x,y=fields(a,source),fields(b,source)
+              return bool(x and y and x[1]!=y[1] and x[2:]==y[2:])
+          a,b,source=os.environ["A"],os.environ["B"],os.environ["GITHUB_SHA"]
+          if os.environ["BUILD_STATUS"]!="success" or not agree(a,b,source):
+              raise SystemExit("helper image evidence incomplete or mismatched")
+          parts=b.split()
+          parts[-1]=parts[-1][:-1]+("1" if parts[-1][-1]=="0" else "0")
+          stale=("1" if source[0]=="0" else "0")+source[1:]
+          if agree(a,"",source) or agree(a," ".join(parts),source) or agree(a,b,stale) or agree(a,a,source):
+              raise SystemExit("helper evidence negative control failed")
+          print("NERYX_HELPER_IMAGE_RUNNER_AGREEMENT",source,*a.split()[2:])
+          PY
