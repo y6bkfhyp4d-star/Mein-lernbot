@@ -33,11 +33,22 @@ test('records other hazards with AST nodes',()=>{
   const r=analyzeAST('x.js','new Function("return 1");\ndocument.write("hello");\nlocalStorage.clear();\nnode.innerHTML = "ok";');
   for(const rule of ['AST002','AST003','AST004','AST005'])assert.equal(has(r,rule).length,1);
 });
-test('duplicates only within same block, not across separate blocks',()=>{
-  const distinct=analyzeAST('x.js','{ function foo(){} }\n{ function foo(){} }');
-  assert.equal(has(distinct,'AST006').length,0);
-  const duplicates=analyzeAST('x.js','function foo(){}\nfunction foo(){}');
-  assert.ok(has(duplicates,'AST006').length===1 || has(duplicates,'AST000').length===1);
+test('AST006 distinguishes lexical scopes and Unicode declarations',async t=>{
+  const cases=[
+    ['separate blocks','{ function foo(){} }\n{ function foo(){} }',[]],
+    ['same scope, ASCII','function foo(){}\nfunction foo(){}',[2]],
+    ['same scope, Unicode','function zählen(){}\nfunction zählen(){}',[2]],
+    ['separate functions','function a(){function ä(){}}\nfunction b(){function ä(){}}',[]],
+    ['distinct Unicode spellings','function café(){}\nfunction cafe\\u0301(){}',[]],
+    ['ECMAScript line separator','function zählen(){}\u2028function zählen(){}',[2]]
+  ];
+  for(const [name,source,lines] of cases){
+    await t.test(name,()=>{
+      const ast=analyzeAST('sample.cjs',source);
+      assert.equal(ast.parsed,true);
+      assert.deepEqual(has(ast,'AST006').map(f=>f.line),lines);
+    });
+  }
 });
 test('syntax error uses parser line and column',()=>{
   const r=analyzeAST('x.mjs','const x=1;\nfunction (');
@@ -1661,20 +1672,4 @@ test('explicit CommonJS accepts top-level return; ES module does not',()=>{
  assert.equal(analyzeAST('x.cjs','return;').parsed,true);
  assert.equal(analyzeAST('x.js','return;').parsed,true);
  assert.equal(analyzeAST('x.mjs','return;').parsed,false);
-});
-
-test('AST006 distinguishes Unicode declarations by lexical scope and reports their real line',async t=>{
-  const cases=[
-    ['same scope, Unicode name','function zählen(){}\nfunction zählen(){}',[2]],
-    ['different function scopes','function left(){ function grüßen(){} }\nfunction right(){ function grüßen(){} }',[]],
-    ['distinct Unicode spellings remain distinct','function café(){}\nfunction cafe\\u0301(){}',[]],
-    ['same scope after ECMAScript line separator','function zählen(){}\u2028function zählen(){}',[2]]
-  ];
-  for(const [name,source,lines] of cases){
-    await t.test(name,()=>{
-      const ast=analyzeAST('sample.cjs',source);
-      assert.equal(ast.parsed,true);
-      assert.deepEqual(has(ast,'AST006').map(f=>f.line),lines);
-    });
-  }
 });
