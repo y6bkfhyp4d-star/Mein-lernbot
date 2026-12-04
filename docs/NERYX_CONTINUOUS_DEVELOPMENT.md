@@ -144,3 +144,7 @@ Dieses Dokument ist der wiederaufnehmbare Entwicklungsstand. Das [Auditregister]
 ### 2026-12-03: Leeres Inventar und gemeinsame Ergebnisvalidierung
 
 Zwei eng begrenzte Kandidatenverträge geschlossen: leeres synthetisches Snapshot-Inventar ohne Freigabe und konsistente Sandbox-/Scanner-Ergebnisse. R-11 vertieft vorhandene Grenzprobe ohne neue Grenzwerte. Sieben gezielte Regressionen waren vor dem Fix rot; keine wiederholte Vollprüfung ohne Änderung. Repo-Abgleich, getrennte Gate- und Ressourcenprüfung und Integrationsarbeit überlappten. Ein Kandidatenpush in vorhandene Jobs; kein Zeitgewinn gegenüber serieller Ausführung behauptet. R-07-Sichtung und dynamische Wiederholung getrennt dokumentiert. R-17 bewusst nicht erneut geöffnet.
+
+### 2026-12-04: Geplanter Nachcheck zum vorherigen Kandidaten
+
+Nur das ausstehende CI-Ergebnis bei `f08c7be` geklärt: [WebKit](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47209831083/job/144623941294) brach bei der Vorbereitung ab, kein Browsertestnachweis. Kein Kandidaten-Commit und kein Retry. #103 unverändert; #104 ist ein separater Autorisierungs-Lab-PR, keine Freigabe und keine Überschneidung mit diesem Nachcheck. Nächster sinnvoller Implementierungsschritt erst nach frischem Abgleich; R-17 bleibt zurückgestellt.
