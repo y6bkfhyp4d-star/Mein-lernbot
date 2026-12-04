@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 44,
+  "cursor": 49,
   "entities": [
     {
       "checked_at": "2026-12-02T16:37:11+00:00",
@@ -505,7 +505,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q381517"
     },
     {
-      "checked_at": "2026-11-30T09:51:01+00:00",
+      "checked_at": "2026-12-04T21:15:25+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -514,7 +514,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q104541"
     },
     {
-      "checked_at": "2026-11-30T09:51:01+00:00",
+      "checked_at": "2026-12-04T21:15:25+00:00",
       "classes": [
         "zelluläre Komponente",
         "group or class of transmembrane transport proteins",
@@ -527,7 +527,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q22327117"
     },
     {
-      "checked_at": "2026-11-30T09:51:01+00:00",
+      "checked_at": "2026-12-04T21:15:25+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -536,7 +536,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q321407"
     },
     {
-      "checked_at": "2026-11-30T09:51:01+00:00",
+      "checked_at": "2026-12-04T21:15:25+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -545,7 +545,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q321832"
     },
     {
-      "checked_at": "2026-11-30T15:33:08+00:00",
+      "checked_at": "2026-12-04T21:15:25+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -1002,13 +1002,6 @@
   ],
   "runs": [
     {
-      "at": "2026-11-27T09:37:58+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
-    {
       "at": "2026-11-27T15:23:05+00:00",
       "checked": 5,
       "error_count": 3,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-04T15:30:19+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-04T21:15:25+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
