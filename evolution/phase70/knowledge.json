@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Amazonas",
-    "Amazonas-Regenwald",
-    "-nomie",
-    "Abfall",
-    "1749",
-    "1817",
-    "Abbildung (Mathematik)",
-    "Aussage (Logik)",
     "A priori",
     "Abbild",
     "Cisco Systems",
@@ -89,49 +81,17 @@
     "1967",
     "Alcatel-Lucent",
     "Aderhaut",
-    "Akkommodation (Auge)"
+    "Akkommodation (Auge)",
+    "Abfluss",
+    "Abflussspende",
+    "Acre (Bundesstaat)",
+    "Agrargesellschaft",
+    "Aeronomie",
+    "Agrarwissenschaften",
+    "Abfall (Begriffsklärung)",
+    "Abfall (Recht)"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-24T15:22:28+00:00",
-      "excerpt": "ASUSTeK Computer Inc., kurz ASUS ['eɪsuːs] (chinesisch 華碩電腦 / 华硕电脑, Pinyin Huáshùo Diànnǎo), ist ein 1989 gegründeter großer taiwanesischer Hersteller von Computer-Hardware mit Sitz in Taipeh. Der Hersteller ist allgemein unter dem Markennamen Asus bekannt. Das Unternehmen bietet unter anderem Desktops, Laptops, Netbooks, Mobiltelefone, Netzwerkgeräte, Monitore, WLAN-Router, Projektoren, Hauptplatinen, Grafikkarten, optische Speichermedien, Multimedia-Produkte, Peripheriegeräte, Wearables, Server, Workstations und Tablet-PCs, auch als Erstausrüster, an. Im Januar 2008 wurde das Unternehmen in die drei rechtlich selbständigen Geschäftsbereiche Asus, Pegatron und Unihan aufgeteilt. Die Aktien des Unternehmens werden unter dem Börsenkürzel 2357 an der Taiwan Stock Exchange und unter ASKD an der London Stock Exchange gehandelt. Im Jahr 2025 e",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Asus",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Asus"
-    },
-    {
-      "collected_at": "2026-11-24T15:22:28+00:00",
-      "excerpt": "Das 15-Puzzle, auch Fünfzehnerspiel, 14-15-Puzzle, Schiebepuzzle, Schieberätsel, Schiebefix, Schiebefax oder Ohne-Fleiß-kein-Preis-Spiel genannt, ist ein Geduldsspiel. Es wurde zwischen 1870 und 1880 in den Vereinigten Staaten vom Postangestellten Noyes Palmer Chapman erfunden. Das Spiel besteht aus 15 Kacheln, von 1 bis 15 durchnummeriert, die auf den 16 Feldern eines Vier-mal-vier-Quadrats angebracht sind. Ein Feld (das „Loch“) bleibt also frei. Eine (vertikal oder horizontal) benachbarte Kachel kann jeweils in das freie Feld hineingeschoben werden. Die Aufgabe besteht nun darin, durch Verschieben der Kacheln die Zahlen von 1 bis 15 aufsteigend anzuordnen. Je nach Ausgangsstellung gibt es verschiedene Varianten des Spiels, insbesondere das 14-15-Puzzle, bei dem in der Ausgangsstellung lediglich die Zahlen 14 und 15 vertauscht sind, wodu",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/15-Puzzle",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "15-Puzzle"
-    },
-    {
-      "collected_at": "2026-11-24T15:22:28+00:00",
-      "excerpt": "Der Algorithmus von Floyd und Warshall (auch Floyd-Warshall-Algorithmus oder Tripel-Algorithmus), benannt nach Robert Floyd und Stephen Warshall, ist ein Algorithmus der Graphentheorie. In Floyds Version findet er die kürzesten Pfade zwischen allen Paaren von Knoten eines Graphen und berechnet deren Länge (APSP, all-pairs shortest path). In Warshalls Version findet er die transitive Hülle eines Graphen. Beide Versionen wurden 1962 vorgestellt und gehen auf einen Algorithmus zurück, den Stephen Kleene 1956 im Zusammenhang mit regulären Ausdrücken veröffentlicht hat.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Algorithmus_von_Floyd_und_Warshall",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Algorithmus von Floyd und Warshall"
-    },
-    {
-      "collected_at": "2026-11-24T21:11:51+00:00",
-      "excerpt": "Die Aktie (englisch share) ist ein Wertpapier, das den Anteil an einer Aktiengesellschaft oder einer Kommanditgesellschaft auf Aktien verbrieft. Eine Aktie ist im Sinne des Wertpapierhandelsgesetzes und des Kreditwesengesetzes ein Finanzinstrument.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aktie",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aktie"
-    },
     {
       "collected_at": "2026-11-24T21:11:51+00:00",
       "excerpt": "Die Wertpapierbörse (auch Effektenbörse; englisch stock exchange) ist eine Börse, an der als Handelsobjekte Wertpapiere gehandelt werden.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Auge"
+    },
+    {
+      "collected_at": "2026-12-04T21:09:25+00:00",
+      "excerpt": "Der Amazonas (auch portugiesisch Rio Amazonas, spanisch Río Amazonas, in Brasilien oberhalb der Einmündung des Rio Negro bei Manaus Rio Solimões, früher Rio Orellana) ist ein Strom im nördlichen Südamerika. Etwa 300 km südlich des Äquators durchquert er das im Westen von den Anden umrahmte, von tropischem Regenwald geprägte und als Kippelement des Erdklimasystems erachtete Amazonasbecken von Peru ostwärts, berührt die äußerste Südgrenze Kolumbiens und fließt weiter durch die brasilianischen Bundesstaaten Amazonas und Pará bis zum Atlantik. Der Amazonas ist mit einer mittleren Wasserführung von 206.000 m³/s der mit Abstand wasserreichste Fluss der Erde und führt an der Mündung mehr Wasser als die sieben nächstkleineren Flüsse zusammen und ca. 70-mal so viel wie der Rhein. Seinen Namen führt der Strom erst ab dem Zusammentreffen seiner beid",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Amazonas",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Amazonas"
+    },
+    {
+      "collected_at": "2026-12-04T21:09:25+00:00",
+      "excerpt": "Der Amazonas-Regenwald bedeckt nahezu das gesamte Amazonasbecken in Südamerika, welches sechs Millionen Quadratkilometer in neun Ländern umfasst. Der weitaus größte Teil des Waldes (etwa 60 Prozent) befindet sich in Brasilien. Weitere 13 Prozent liegen in Peru, 10 Prozent in Kolumbien sowie kleinere Teile in Venezuela, Ecuador, Bolivien, Guyana, Suriname und Französisch-Guyana. Bundesstaaten und Verwaltungseinheiten von vier Ländern tragen den Namen Amazonas. Der Amazonas-Regenwald umfasst mehr als die Hälfte des weltweit verbliebenen tropischen Regenwaldes und weist in der Summe die größte Biodiversität aller tropischen Wälder auf (bezogen auf die Gefäßpflanzen als Indikator). Amazonien beherbergt damit eines der sechs großen Biome Brasiliens, das rund 49 Prozent des brasilianischen Territoriums einnimmt. Es erstreckt sich über drei der",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Amazonas-Regenwald",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Amazonas-Regenwald"
+    },
+    {
+      "collected_at": "2026-12-04T21:09:25+00:00",
+      "excerpt": "Der Wortbestandteil -nomie geht zurück auf altgriechisch νόμος nómos, deutsch ‚Gesetz, Verordnung, Regel, Sitte, Brauch‘ und bedeutet oft die Erforschung der Regelhaftigkeit bzw. der (Natur-)Gesetzmäßigkeiten einer Sache. Wie bei Wörtern mit dem Bestandteil -logie ist oft die Wissenschaft von etwas gemeint, jedoch häufiger auch nichtwissenschaftliche oder anwendungsbezogene Bereiche. Die Verwendung dieser Form ist meist historisch bedingt und vereinzelt nicht logisch korrekt. Bereiche, deren Bezeichnungen sich nur darin unterscheiden, dass die eine auf -nomie und die andere auf -logie endet, haben oft keine Schnittmengen (zum Beispiel Gastrologie und Gastronomie, Ökologie und Ökonomie). In Einzelfällen grenzen die beiden Varianten auch wissenschaftliche von nicht-wissenschaftlichen oder veralteten Traditionen ab, wie bsw. bei Physiologie",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/-nomie",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "-nomie"
+    },
+    {
+      "collected_at": "2026-12-04T21:09:25+00:00",
+      "excerpt": "Unter Abfall bzw. Müll (schweizerisch/schwäbisch auch Kehricht, österreichisch auch Mist), genannt auch Unrat, versteht man sämtliche vom Menschen entsorgten Dinge. Es handelt sich hierbei um Gegenstände, Materialien, Verpackungen und Substanzen, die für die entsorgende Person keinen Verwendungszweck mehr erfüllen und somit wertlos sind. Um das Recycling zu ermöglichen, bieten viele Länder im privaten sowie im industriellen Bereich eine Reihe getrennter Sammelmöglichkeiten an. So werden neben Restmüll z. B. Bioabfall und Altpapier gesammelt und oft gibt es Möglichkeiten der Altkleidersammlung, des Glasrecyclings und der Verwertung von Kunststoffabfällen (z. B. Leichtverpackungen). Weitere, gesonderte Abfallfraktionen sind z. B.: Altglas, Altmetall, Altholz, Altöl, Bauschutt, Schrott, Elektronikschrott etc. Die Entsorgung gefährlicher Abfä",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abfall",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abfall"
     }
   ],
   "failed_titles": [
@@ -1610,19 +1610,6 @@
     "Actinium(III)-bromid"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Mars (Planet)",
-        "Photosynthese",
-        "Okapi",
-        "Elektrizität"
-      ],
-      "time": "2026-11-27T09:29:11+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2002,6 +1989,19 @@
         "Auge"
       ],
       "time": "2026-12-04T15:25:31+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Amazonas",
+        "Amazonas-Regenwald",
+        "-nomie",
+        "Abfall"
+      ],
+      "time": "2026-12-04T21:09:25+00:00"
     }
   ],
   "schema": 1
