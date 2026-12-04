@@ -43,3 +43,14 @@ Die über Cedric erhaltene ChatGPT-Sichtung stuft R-14 als bestanden **im getest
 
 - **R-05:** [Originaljob](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47209831128/job/144623941322), `21:44:25.2685900Z`: gültig leer, fehlgeschlagener Git-Aufruf und ungültiger Diff bleiben getrennt; kein Fall öffnet das Gate. Kein Schluss auf den geschützten manuellen Pfad oder alle GEM-F04-Unterfälle.
 - **R-10:** [Snapshot](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47209831128/job/144623941322), `21:44:25.2688254Z`, und [Scanner-Matrix](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47209831128/job/144623941827), `21:44:46.5426209Z`: zeilenloser YAML-Dateibefund bleibt gültig; inkonsistente/unvollständige Parserantwort zählt nicht als geprüft. Scanner-Negativfälle nutzen eingespeiste Adapterantworten und sind kein realer Parserausfall.
+
+### R-11 und R-12: unabhängige Quellcode- und Belegsichtigung
+
+ChatGPT hat über Cedric die unabhängige Sichtung für [`2a01a67`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/2a01a6728a1ca0c74693b1e7dc6bc9a96cad95dc) übermittelt. **Kein eigener dynamischer Lauf des Reviewers.**
+
+| Befund | Ausführungsnachweis im [echten Docker-Job](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47390388936/job/145241852568) | Umfang und Grenze |
+| --- | --- | --- |
+| R-11 | `17:46:02.7892239Z ok 3 - R-11 real Docker parser boundary checks all five adapters` | 70.000 UTF-8-Bytes mit 48 Ebenen, 70.001 Bytes ohne zusätzliche Docker-Operation laut exakter Aufrufliste, fünf Adapter. Keine Messung des RAM-Spitzenwerts und keine Behauptung maximaler Rekursion. |
+| R-12 | `17:46:02.7879255Z ok 2 - R-12 real Docker YAML distinguishes parser position and literal match` | Bestätigter Psych-Syntaxbefund und heuristischer Texttreffer bleiben auch bei gleicher Zeile getrennt. Ergänzender Vertragstest: fehlende/uneindeutige Position bleibt Dateiebene. Nicht die Abnahme einer semantischen Workflowprüfung oder des neuen Offline-Prototyps. |
+
+Weitere bestätigte Originalmarker am selben Commit: [AST006](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47390388916/job/145241852463) `17:45:28.3877354Z`, [Offline-Snapshot](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47390388936/job/145241852568) `17:45:59.3050084Z` (27 geprüft, drei Doku-Dateien übersprungen, null Fehler, `complete=false`, `PARTIAL_UNSUPPORTED`), [WebKit](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47390388889/job/145241852271) `17:46:09.5175938Z REAL_BROWSER_OFFLINE_OK` (42 gecachte Assets, Service-Worker-kontrollierter Offlinetest). Der frühere [Abbruch bei `f08c7be`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47209831083/job/144623941294) bleibt historisch ohne damaligen Browsertest; die neue Evidenz ist ein normaler Lauf an einem anderen Kandidatencommit, kein manueller Rerun.

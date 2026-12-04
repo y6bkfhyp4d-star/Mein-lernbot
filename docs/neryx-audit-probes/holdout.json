@@ -1,0 +1,133 @@
+[
+  [
+    "alias",
+    "on: push\npermissions: &base {contents: write}\njobs: {check: {permissions: *base}}\n",
+    "unassessed",
+    "alias",
+    []
+  ],
+  [
+    "merge-key",
+    "on: push\njobs: {check: {permissions: {<<: {contents: write}}}}\n",
+    "unassessed",
+    "merge-key",
+    []
+  ],
+  [
+    "duplicate-top",
+    "on: push\n'on': workflow_dispatch\njobs: {}\n",
+    "unassessed",
+    "duplicate-key",
+    []
+  ],
+  [
+    "duplicate-permission",
+    "on: push\njobs: {}\npermissions: {contents: read, 'contents': write}\n",
+    "unassessed",
+    "duplicate-key",
+    []
+  ],
+  [
+    "complex-key",
+    "on: push\njobs: {}\n? [a, b]\n: ordinary\n",
+    "unassessed",
+    "complex-key",
+    []
+  ],
+  [
+    "explicit-tag",
+    "name: !audit Plain\non: push\njobs: {}\n",
+    "unassessed",
+    "explicit-tag",
+    []
+  ],
+  [
+    "multiple-documents",
+    "on: push\njobs: {}\n---\non: workflow_dispatch\njobs: {}\n",
+    "unassessed",
+    "document-count",
+    []
+  ],
+  [
+    "non-workflow-layout",
+    "- conventional\n- contents: write\n",
+    "unassessed",
+    "root-shape",
+    []
+  ],
+  [
+    "unsupported-permission-shorthand",
+    "on: push\npermissions: write-all\njobs: {}\n",
+    "unassessed",
+    "permissions-shape",
+    []
+  ],
+  [
+    "mixed-event-sequence",
+    "on: [push, {pull_request_target: null}]\njobs: {}\n",
+    "unassessed",
+    "event-shape",
+    []
+  ],
+  [
+    "flow-layout",
+    "{'on': {pull_request_target: null}, jobs: {check: {permissions: {'actions': 'write'}}}}\n",
+    "examined",
+    null,
+    [
+      [
+        "event",
+        1
+      ],
+      [
+        "write",
+        1
+      ]
+    ]
+  ],
+  [
+    "comments-and-folded",
+    "on: push\njobs: {}\nname: >\n  contents: write\n  pull_request_target:\n# contents: write\n",
+    "examined",
+    null,
+    []
+  ],
+  [
+    "CR-only-line-position",
+    "on:\r  pull_request_target:\rjobs: {}\r",
+    "examined",
+    null,
+    [
+      [
+        "event",
+        2
+      ]
+    ]
+  ],
+  [
+    "LS-line-position-withheld",
+    "on: push\njobs: {}\npermissions:\n  contents: write\nname: 'ordinary text'\n",
+    "examined",
+    null,
+    [
+      [
+        "write",
+        null
+      ]
+    ]
+  ],
+  [
+    "parser-syntax",
+    "on: [push\njobs: {}\n",
+    "syntax-rejected",
+    null,
+    []
+  ],
+  [
+    "uncertain-structure-with-visible-marker",
+    "on: [push, pull_request_target]\njobs: {check: {permissions: read-all}}\n",
+    "unassessed",
+    "permissions-shape",
+    []
+  ]
+]
