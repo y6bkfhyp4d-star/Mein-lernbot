@@ -158,3 +158,5 @@ Nur das ausstehende CI-Ergebnis bei `f08c7be` geklärt: [WebKit](https://github.
 ### 2026-12-04 · Präzision vor Regeländerung
 
 Vor der Auswertung zehn YAML-Fälle samt Erwartung eingefroren. Lokale Psych-Knotenprobe und Kandidatenscanner anhand derselben harmlosen Daten verglichen. JavaScript-Gegenproben nutzen den vorhandenen Acorn-Weg und prüfen statt eines toleranten Entweder-oders explizit geparste CommonJS-Dateien und die AST006-Zeilen. Zwei getrennte Quellcodeabgleiche liefen neben YAML-/Audit-Koordination; keine gemeinsam geschriebenen Kandidatendateien, kein behaupteter Zeitgewinn. Die [Prioritäten für die nächste Auditphase](./NERYX_AUDIT_CONSOLIDATED_36.md#nächste-auditphase-noch-fehlende-garantien-und-ihre-abhängigkeiten) führen Stopppunkte, damit belegte Teile nicht erneut bearbeitet werden.
+
+**Vorpush-Kontrolle:** Der AST-Testnachlauf zeigte nur 603 Byte Reserve vor der Änderung. Vor Kandidatenpush die Summe der tatsächlich unterstützten regulären PR-Dateien aus dem exakten Tree gegen das unveränderte 500.000-Byte-Budget prüfen. Das ergänzt, ersetzt aber nicht das Snapshot-Gate.
