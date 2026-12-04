@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Afferenz",
-    "Agamemnon Despopoulos",
-    "Andreas Butz (Informatiker)",
-    "Auge",
-    "Abgeschlossenes System (Thermodynamik)",
-    "Absolute Temperatur",
-    "1. Jahrtausend v. Chr.",
-    "30 v. Chr.",
     "Amazonas",
     "Amazonas-Regenwald",
     "-nomie",
@@ -89,49 +81,17 @@
     "1. Februar",
     "10. Februar",
     "(63) Ausonia",
-    "(64) Angelina"
+    "(64) Angelina",
+    "Anatomie",
+    "Auditive Wahrnehmung",
+    "12. August",
+    "1924",
+    "1967",
+    "Alcatel-Lucent",
+    "Aderhaut",
+    "Akkommodation (Auge)"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-24T09:28:52+00:00",
-      "excerpt": "Ein Audioverstärker oder Tonverstärker ist ein breitbandiger und möglichst verzerrungsarmer Verstärker für Wechselspannungen im hörbaren Niederfrequenz-Bereich von 20 Hz bis 20.000 Hz oder höher. Audioverstärker enthalten eine elektronische Schaltung, die kleine Audiosignale wie die eines Schallplattenspielers, Tuners, MP3- oder CD-Spielers verstärkt, um diese mit größerer Leistung mit meistens stufenlos einstellbarer Lautstärke über einen oder mehrere Lautsprecher wiedergeben zu können. Audioverstärker sind eine der Haupt- bzw. Standardkomponenten jedes elektronischen Systems zur akustischen Wiedergabe von Tonsignalen wie Musik oder Sprache. Sie finden sich unter anderem in Stereoanlagen, Heimkino- bzw. Raumklanganlagen, Fernsehgeräten, Smart Speakern, Autoradios und Smartphones sowie in professionellen PA-Anlagen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Audioverst%C3%A4rker",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Audioverstärker"
-    },
-    {
-      "collected_at": "2026-11-24T09:28:52+00:00",
-      "excerpt": "Eine Absorptionsbande ist ein Wellenlängenintervall, in dem die elektromagnetische Strahlung, z. B. Sonnenstrahlung, durch chemische Substanzen (z. B. atmosphärische Gase wie Kohlenstoffdioxid, Kohlenstoffmonoxid, Ozon, Methan …), auf dem Weg zum Empfänger selektiv absorbiert („aufgesaugt“, „geschluckt“) wird. Bestimmte Intervalle des gesamten, von der Strahlungsquelle ausgesendeten Wellenlängenbereichs sind nun nicht mehr vorhanden. Das ursprünglich kontinuierliche Spektrum der Strahlungsquelle kommt beim Empfänger mit dunklen Lücken, den Absorptionsbanden, an. Das erhaltene Abbild des Spektrums wird Bandenspektrum, genauer: Absorptionsspektrum, genannt. Eine Absorptionsbande besteht aus einer größeren Anzahl von einzelnen (singulären) dicht nebeneinanderliegenden Absorptionslinien. Sie entstehen infolge der Kopplung von elektrischer Sch",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Absorptionsbande",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Absorptionsbande"
-    },
-    {
-      "collected_at": "2026-11-24T09:28:52+00:00",
-      "excerpt": "Als Spektrallinien oder Resonanzlinien bezeichnet man voneinander scharf getrennte Linien eines Spektrums emittierter (Emissionslinien) oder absorbierter (Absorptionslinien) elektromagnetischer Wellen, im engeren Sinne innerhalb des Wellenlängenbereichs des sichtbaren Lichts (Lichtspektrum). Spektrallinien werden durch Wellenlänge, Linienintensität und Linienbreite charakterisiert. Die Ursache der Spektrallinien sind die durch Licht angeregten elektronischen Übergänge in Atomen oder Molekülen. Die Namensgebung Spektrallinie geht historisch darauf zurück, dass in üblichen Spektrometern ein Eingangsspalt vorhanden ist, dessen Form sich auf dem Schirm oder im Auge des Betrachters abbildet. Der Name wurde später auch auf die Peaks (d. h. Maxima) in einem als Intensitätskurve aufgezeichneten Spektrum übertragen. Spektrallinien treten bei der i",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Spektrallinie",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Spektrallinie"
-    },
-    {
-      "collected_at": "2026-11-24T15:22:28+00:00",
-      "excerpt": "AMD Radeon, früher ATI Radeon, ist ein Markenname von AMD, mit dem Grafikkarten und Grafikchips vermarktet werden. Im Segment der professionellen Grafikkarten wird seit 2016 die Bezeichnung AMD Radeon Pro benutzt. Die Grafikkarten stehen in Konkurrenz zu Nvidias GeForce- und Intels Arc-Reihe.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/AMD_Radeon",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "AMD Radeon"
-    },
     {
       "collected_at": "2026-11-24T15:22:28+00:00",
       "excerpt": "ASUSTeK Computer Inc., kurz ASUS ['eɪsuːs] (chinesisch 華碩電腦 / 华硕电脑, Pinyin Huáshùo Diànnǎo), ist ein 1989 gegründeter großer taiwanesischer Hersteller von Computer-Hardware mit Sitz in Taipeh. Der Hersteller ist allgemein unter dem Markennamen Asus bekannt. Das Unternehmen bietet unter anderem Desktops, Laptops, Netbooks, Mobiltelefone, Netzwerkgeräte, Monitore, WLAN-Router, Projektoren, Hauptplatinen, Grafikkarten, optische Speichermedien, Multimedia-Produkte, Peripheriegeräte, Wearables, Server, Workstations und Tablet-PCs, auch als Erstausrüster, an. Im Januar 2008 wurde das Unternehmen in die drei rechtlich selbständigen Geschäftsbereiche Asus, Pegatron und Unihan aufgeteilt. Die Aktien des Unternehmens werden unter dem Börsenkürzel 2357 an der Taiwan Stock Exchange und unter ASKD an der London Stock Exchange gehandelt. Im Jahr 2025 e",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "1861"
+    },
+    {
+      "collected_at": "2026-12-04T15:25:31+00:00",
+      "excerpt": "Afferent (von lateinisch affere „hintragen, zuführen“) werden neurophysiologisch jene Fortsätze von Nervenzellen genannt, über die einem bestimmten Bereich Signale zufließen. Diese allgemeine Kennzeichnung nach der Richtung der Signalleitung kann für verschiedene Strukturen auf unterschiedlichen Ebenen verwendet werden: Auf zellulärer Ebene bezogen auf den Nervenzellkörper werden die Dendriten als afferent bezeichnet. Auf regionaler Ebene bezogen auf eine bestimmte Hirnregion heißen die jeweils zuführenden Bahnen auch Afferenzen im Unterschied zu den ausgehenden Efferenzen. Auf systemischer Ebene bezogen auf das Zentrale Nervensystem (ZNS) werden die eintretenden Nervenfasern, über welche Signale eingehen, insgesamt als afferente Nervenfasern oder „Afferenzen“ bezeichnet und in somatische und viszerale unterschieden. Diesen stehen Efferen",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Afferent",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Afferent"
+    },
+    {
+      "collected_at": "2026-12-04T15:25:31+00:00",
+      "excerpt": "Agamemnon Despopoulos (* 12. August 1924 in New York City, New York; seit 1979 verschollen) war ein amerikanischer Physiologe.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Agamemnon_Despopoulos",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Agamemnon Despopoulos"
+    },
+    {
+      "collected_at": "2026-12-04T15:25:31+00:00",
+      "excerpt": "Andreas Butz (* 1967) ist ein deutscher Informatiker und Inhaber des Lehrstuhls für Mensch-Maschine-Interaktion an der Ludwig-Maximilians-Universität München.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Andreas_Butz_%28Informatiker%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Andreas Butz (Informatiker)"
+    },
+    {
+      "collected_at": "2026-12-04T15:25:31+00:00",
+      "excerpt": "Das Auge (altgriechisch ὀφθαλμός ophthalmós oder ὤψ ōps, lateinisch Oculus) ist ein Sinnesorgan zur Wahrnehmung von Lichtreizen. Es ist Teil des visuellen Systems und ermöglicht das Sehen. Die Aufnahme der Reize geschieht mit Hilfe von Fotorezeptoren, lichtempfindlichen Nervenzellen, deren Erregungszustand durch die unterschiedlichen Wellenlängen elektromagnetischer Strahlung aus dem sichtbaren Spektrum verändert wird. Bei Wirbeltieren werden die Nervenimpulse bereits in der Netzhaut beginnend bearbeitet und gelangen über die Sehnervenbahnen zum Sehzentrum des Gehirns, wo sie schließlich zu einer visuellen Wahrnehmung verarbeitet werden. Die Augen von Tieren unterscheiden sich in Aufbau und Funktionalität teilweise erheblich. Ihre Leistungsfähigkeit ist eng an die Anforderungen für den jeweiligen Organismus angepasst. Auch die Anzahl der",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Auge",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Auge"
     }
   ],
   "failed_titles": [
@@ -1610,19 +1610,6 @@
     "Actinium(III)-bromid"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Sonnensystem",
-        "Albert Gossauer",
-        "Albrecht Kossel",
-        "Amorphes Material"
-      ],
-      "time": "2026-11-27T03:18:18+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2002,6 +1989,19 @@
         "1861"
       ],
       "time": "2026-12-04T09:33:58+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Afferent",
+        "Agamemnon Despopoulos",
+        "Andreas Butz (Informatiker)",
+        "Auge"
+      ],
+      "time": "2026-12-04T15:25:31+00:00"
     }
   ],
   "schema": 1
