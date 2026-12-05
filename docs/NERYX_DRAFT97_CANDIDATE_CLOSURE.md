@@ -1,6 +1,6 @@
 # NERYX · Abschluss der Kandidatenphase von Draft #97
 
-**Empfehlung:** Diese Audit-Reparaturphase am unten festgelegten Kandidaten als dokumentierten Draft-Stand abschließen. Keine technische oder organisatorische Merge-Freigabe. Kein Workflow-, Betriebs- oder Berechtigungswechsel. Über den Phasenabschluss entscheidet die Projektleitung.
+**Abgeschlossen am 5. Dezember 2026:** Cedric hat die Audit-Reparaturphase ausschließlich als dokumentierten Draft-Stand am Kandidaten `2a01a6728a1ca0c74693b1e7dc6bc9a96cad95dc` freigegeben. Keine Merge-Freigabe und kein Workflow-, Betriebs- oder Berechtigungswechsel.
 
 ## Stand und Nachweise
 
@@ -57,4 +57,4 @@ Alternativ einen konkreten noch fehlenden Draft-Nachweis mit Geltungsbereich und
 
 Gemeinsame Pflichtnachweise im Fall einer später genehmigten Integration: beide Basis-/Head-Identitäten und vollständige Inventar-/Blob-Zuordnung, die gemeinsamen workflowfähigen Schnittstellen und Lockfile-Aufruf, alle Python-Autorisierungs-/Frische-/Identitäts-Kontrollen, AST/Docker-Nichtausführung/-Ressourcen/-Cleanup, Browser-/Offline-Smoke sowie Negativkontrollen für fehlende oder falsche Autorisierung. Es zählen tatsächliche Ausführungsmarker am exakt überprüften kombinierten Tree. Die Freigabe des geschützten Pfads bleibt ein gesonderter Nutzerentscheid.
 
-**Status:** Dokumentarische Entscheidung ausdrücklich ausstehend. Die Review-Mitteilung ist kein Beschluss. Keine Änderung von Draft, main, Schutz-, Workflow- oder Budgetgrenzen. Nächste Schritte außerhalb dieser Phase benötigen eigene Entscheidungen: [Offline-Draft](./NERYX_GENESIS_X_OFFLINE_DRAFT.md) und [isolierte Test-Origin](./NERYX_IPHONE_MEMORY_TEST.md). Keine gegenseitige Freigabewirkung.
+**Status:** Dokumentarisch abgeschlossen. PR #97 und sein Draft-Status, PR #103, main, Schutzregeln, der manuelle Prüfpfad und die Budgetgrenzen bleiben unverändert. Die 13 begrenzten Sichtungen, zwei Gegenprüfungen und alle offenen Anforderungen gelten unverändert. Offline-Funktion und deutsche Wissenssuche sind separat zur Implementierung freigegeben; keine gemeinsame Integration, Bereitstellung oder iPhone-Testumgebung freigegeben.
