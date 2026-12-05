@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "A priori",
-    "Abbild",
-    "Cisco Systems",
-    "EXtensible Open Router Platform",
-    "ADM-Design",
-    "Arbeitsgemeinschaft Online Forschung",
-    "AEU-Vertrag",
-    "Albanien",
     "Amt für Veröffentlichungen der Europäischen Union",
     "Angonese-Urteil",
     "2,4,7,9-Tetramethyl-5-decin-4,7-diol",
@@ -89,49 +81,17 @@
     "Aeronomie",
     "Agrarwissenschaften",
     "Abfall (Begriffsklärung)",
-    "Abfall (Recht)"
+    "Abfall (Recht)",
+    "A posteriori",
+    "A priori (Begriffsklärung)",
+    "1. Korintherbrief",
+    "Abbildrelation",
+    "ARM Holdings Limited",
+    "AT&T",
+    "Allied Telesis",
+    "Appliance"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-24T21:11:51+00:00",
-      "excerpt": "Die Wertpapierbörse (auch Effektenbörse; englisch stock exchange) ist eine Börse, an der als Handelsobjekte Wertpapiere gehandelt werden.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Wertpapierb%C3%B6rse",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Wertpapierbörse"
-    },
-    {
-      "collected_at": "2026-11-24T21:11:51+00:00",
-      "excerpt": "Die Albedo (lateinisch albedo ‚Weiße‘; von lateinisch albus ‚weiß‘) ist ein Maß für das Rückstrahlvermögen (Reflexionsstrahlung) von diffus reflektierenden, also sichtbar nicht leuchtenden Oberflächen. Sie wird als dimensionslose Zahl angegeben und entspricht dem Verhältnis von rückgestrahlter zu einfallender Strahlungsenergie (ein Albedo von 0,9 entspricht 90 % Rückstrahlung). Die Albedo hängt bei einer gegebenen Oberfläche von der Wellenlänge des einstrahlenden Lichtes ab und kann für Wellenlängenbereiche – z. B. das Sonnenspektrum oder das sichtbare Licht – angegeben werden. Vor allem in der Meteorologie ist sie von Bedeutung, da sie Aussagen darüber ermöglicht, wie stark sich eine Oberfläche erwärmt – und damit auch die Luft in Kontakt mit der Oberfläche. In der Klimatologie ist die so genannte Eis-Albedo-Rückkopplung ein wesentlicher",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Albedo",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Albedo"
-    },
-    {
-      "collected_at": "2026-11-24T21:11:51+00:00",
-      "excerpt": "Apsis oder Apside (Plural Apsiden) bezeichnet in der Astronomie einen der zwei Hauptscheitel der elliptischen Umlaufbahn eines Himmelskörpers um einen anderen als Zentralkörper. Die Apoapsis ist derjenige Scheitel mit der größten Entfernung zum Zentralkörper und die Periapsis der mit der geringsten; beide gemeinsam werden Apsiden genannt, ihre Verbindungsgerade heißt Apsidenlinie. Bei einer Umlaufbahn – beispielsweise von Planeten – um die Sonne bezeichnet Perihel (von altgriechisch περί perí ‚herum‘ und ἥλιος hḗlios ‚Sonne‘) den sonnennächsten und Aphel (IPA: [ˈap.heːl]) den sonnenfernsten Bahnpunkt. Bei einer Umlaufbahn – beispielsweise des Mondes – um die Erde bezeichnet Perigäum den erdnächsten und Apogäum den erdfernsten Bahnpunkt.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Apsis_%28Astronomie%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Apsis (Astronomie)"
-    },
-    {
-      "collected_at": "2026-11-25T03:17:56+00:00",
-      "excerpt": "Die Acetoxygruppe, abgekürzt AcO oder OAc, ist eine funktionelle Gruppe, die sich von der Essigsäure ableitet (siehe Abbildung). Sie unterscheidet sich von der Acetylgruppe CH3-C(=O)- (Ac) durch ein zusätzliches Sauerstoffatom. Die Oxidation von Ethanol liefert über das Zwischenprodukt Acetaldehyd Essigsäure, in der an den Acetoxyrest ein Wasserstoffatom gebunden ist. Bei der Acetylierung von Alkoholen oder Phenolen mit Acetylchlorid in Gegenwart einer Base bilden sich Ester der Essigsäure, die einen Acetoxyrest enthalten, an den ein Alkyl- oder Aryl-Rest gebunden ist. Der Name Acetoxy ist eine Verkürzung der Bezeichnung Acetyl-Oxy.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Acetoxygruppe",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Acetoxygruppe"
-    },
     {
       "collected_at": "2026-11-25T03:17:56+00:00",
       "excerpt": "Acetyl-Coenzym A (kurz Acetyl-CoA) ist ein „aktivierter“ Essigsäurerest (CH3CO-). Dieser ist an die SH-Gruppe des Cysteamin-Anteils von Coenzym A gebunden. Sie leitet sich durch Veresterung der SH-Gruppe von Coenzym A mit Essigsäure ab.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Abfall"
+    },
+    {
+      "collected_at": "2026-12-05T03:21:10+00:00",
+      "excerpt": "Der Terminus a priori (mittellateinisch a ‚von … her‘ und prius ‚das vordere, frühere, erste [von zweien]‘) wurde in der scholastischen Philosophie als Übersetzung der aristotelischen Unterscheidung zwischen „proteron“ und „hysteron“ verwendet (Bedingung und Bedingtes). Der Ausdruck tritt von dort im 16. Jahrhundert als Syntagma in die deutsche Fachsprache ein. In der neueren Philosophie bezeichnet der Ausdruck eine erkenntnistheoretische Eigenschaft an Urteilen: Urteile a priori können ohne Basis der Erfahrung (Empirie) gefällt werden, sie sind Bedingungen der Erfahrung oder aus diesen abgeleitet. Im Gegensatz dazu stehen Urteile a posteriori. Im Allgemeinen gelten alle analytischen Urteile als a priori. Ihre urteilstheoretische Bedeutung haben die Begriffe a priori und a posteriori seit Mitte des 17. Jahrhunderts, spätestens aber seit I",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/A_priori",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "A priori"
+    },
+    {
+      "collected_at": "2026-12-05T03:21:10+00:00",
+      "excerpt": "Abbild bezeichnet ein Bild und seine Beziehung zu einem darauf abgebildeten, wiedererkennbaren Gegenstand. Ein Abbild kann einen natürlichen Ursprung haben (z. B. Schatten, Spiegelbild) oder künstlich geschaffen sein (z. B. Gemälde, symbolisches Zeichen). Mit dem philosophischen Begriff der Abbildrelation soll das Verhältnis zwischen Gegenstand und Abbild beschrieben werden. Philosophen haben im Rahmen der Erkenntnistheorie immer wieder gefragt, in welchem Verhältnis Urbild und Abbild zueinander stehen, und aus unterschiedlichen Perspektiven Abbildtheorien darüber entwickelt, inwiefern menschliche Erkenntnis ein Abbild der Wirklichkeit ist. Abbildungen sind daher mit der Konstitution von Subjekten und Objekten verbunden. Abbildern können religiöse oder magische Bedeutungen zugewiesen werden. Seit der Antike haben monotheistische Religione",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abbild",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abbild"
+    },
+    {
+      "collected_at": "2026-12-05T03:21:10+00:00",
+      "excerpt": "Cisco Systems, Inc. ist ein US-amerikanisches Unternehmen aus der Telekommunikationsbranche. Bekannt ist es vor allem für seine Router und Switches, die von einem wesentlichen Teil der Internet-Backbones genutzt werden.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Cisco_Systems",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Cisco Systems"
+    },
+    {
+      "collected_at": "2026-12-05T03:21:10+00:00",
+      "excerpt": "eXtensible Open Router Platform (XORP) ist eine Routing-Software, die am International Computer Science Institute (ICSI) an der University of California, Berkeley entwickelt wird. Diese Software ist unter eine BSD-ähnliche Lizenz gebunden. XORP wurde im Jahr 2000 von Mark Handley gegründet; die erste Version wurde im Juli 2004 veröffentlicht. Mit Hilfe dieser Software soll eine stabile, ausreichend viele Routing-Protokolle bedienende, flexibel veränderbare Routing-Software entstehen, die es ermöglicht neue, experimentelle Routing-Protokolle und Mechanismen kostengünstig zu testen und wissenschaftlich zu analysieren, bevor diese in Router-Appliances integriert werden. Basis der Software kann günstige, so genannte Commodity-Hardware sein, die zumeist aus Intel-kompatiblen PCs besteht. Die Router-Appliances der bekannten Hersteller, wie Alli",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/EXtensible_Open_Router_Platform",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "EXtensible Open Router Platform"
     }
   ],
   "failed_titles": [
@@ -1610,19 +1610,6 @@
     "Actinium(III)-bromid"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Schall",
-        "Gravitation",
-        "Erdatmosphäre",
-        "Zelle (Biologie)"
-      ],
-      "time": "2026-11-27T15:17:11+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2002,6 +1989,19 @@
         "Abfall"
       ],
       "time": "2026-12-04T21:09:25+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "A priori",
+        "Abbild",
+        "Cisco Systems",
+        "EXtensible Open Router Platform"
+      ],
+      "time": "2026-12-05T03:21:10+00:00"
     }
   ],
   "schema": 1
