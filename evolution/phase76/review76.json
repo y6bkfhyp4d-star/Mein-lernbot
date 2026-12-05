@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 59,
+  "cursor": 64,
   "entities": [
     {
       "checked_at": "2026-12-02T16:37:11+00:00",
@@ -660,7 +660,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q216818"
     },
     {
-      "checked_at": "2026-12-01T04:29:14+00:00",
+      "checked_at": "2026-12-05T15:07:09+00:00",
       "classes": [
         "Lebensphase des Menschen",
         "Entwicklungsstadium eines Tieres"
@@ -672,7 +672,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q378915"
     },
     {
-      "checked_at": "2026-12-01T04:29:14+00:00",
+      "checked_at": "2026-12-05T15:07:09+00:00",
       "classes": [
         "Gruppe von Stereoisomeren"
       ],
@@ -683,7 +683,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q161495"
     },
     {
-      "checked_at": "2026-12-01T04:29:14+00:00",
+      "checked_at": "2026-12-05T15:07:09+00:00",
       "classes": [
         "definierte chemische Substanz"
       ],
@@ -694,7 +694,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q4596802"
     },
     {
-      "checked_at": "2026-12-01T04:29:14+00:00",
+      "checked_at": "2026-12-05T15:07:09+00:00",
       "classes": [
         "type of chemical reaction"
       ],
@@ -705,7 +705,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q146615"
     },
     {
-      "checked_at": "2026-12-01T10:57:50+00:00",
+      "checked_at": "2026-12-05T15:07:09+00:00",
       "classes": [
         "Phobie"
       ],
@@ -1002,13 +1002,6 @@
   ],
   "runs": [
     {
-      "at": "2026-11-28T03:18:01+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
-    {
       "at": "2026-11-28T09:15:29+00:00",
       "checked": 5,
       "error_count": 3,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-05T09:18:58+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-05T15:07:09+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
