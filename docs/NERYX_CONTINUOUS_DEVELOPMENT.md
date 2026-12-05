@@ -194,3 +194,7 @@ Für einen gepinnten Merge vor neuen Kandidatenänderungen den lesenden [Quellen
 ### 2026-12-05 · Draft-Abschluss vorbereitet, Anschlussarbeiten abgegrenzt
 
 Das [kompakte Abschlusspaket](./NERYX_DRAFT97_CANDIDATE_CLOSURE.md) enthält den eingefrorenen Nachweisumfang, Rechenbasis für die #103-Überschneidung, eine Ja/Nein-Entscheidung zum Phasenabschluss und Abnahmekriterien für später freigegebene Integrationen. Kleine Restprüfungen werden nur lesend erledigt und benötigen keine neue CI. Das Ziel der nächsten Phase ist messbarer Nutzen auf separater, nachweisbar geeigneter Basis. Der automatische Entwicklungsrhythmus, Draft-Status und Berechtigungen bleiben unverändert.
+
+### 2026-12-05 · Draft-Abschluss und eigenständige Produktphase
+
+[Beschlussvorlage](./NERYX_DRAFT97_CANDIDATE_CLOSURE.md) aktualisiert, keine Freigabe. R-21, R-02/-03 sind eng begrenzte Lesesichtungen. Der [Fahrplan für NERYX als Ganzes](./NERYX_SYSTEM_NEXT_PHASE.md) priorisiert den ersten echten Offline-GENESIS-Aufruf und die unabhängige Messbasis für Wissenssuche und Antwortkontrolle. Dies ist ein getrenntes Produkt-Arbeitspaket, keine Erweiterung des nahezu ausgeschöpften #97. Keine Änderungen am Entwicklungsrhythmus.

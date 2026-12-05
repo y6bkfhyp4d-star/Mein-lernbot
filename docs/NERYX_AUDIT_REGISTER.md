@@ -693,3 +693,7 @@ Der [Abschlussfahrplan](./NERYX_CONTINUOUS_DEVELOPMENT.md#abschluss-der-kandidat
 ### 2026-12-05: Neunte unabhängige Sichtung und Draft-Abschlusspaket
 
 R-16 am `2a01a67` durch vom Projektleiter übermittelte Quellcode-/Originalprotokollsichtung bestätigt, mit Marker in [Kernpaket](./NERYX_REAUDIT_R07_R09_R14.md). Kein eigener dynamischer Lauf. R-05/R-10 bleiben separate Gegenprüfungen. [Abschlusspaket](./NERYX_DRAFT97_CANDIDATE_CLOSURE.md) bindet Checks, Scope, offene Freigaben, Workflow-Integration und nächste Entwicklungsphase an die exakten Kandidaten. Direkte Vereinigung mit #103 ergäbe rechnerisch 47 geänderte Pfade und bereits ohne den gemeinsamen Workflow 506.535 unterstützte Bytes. Kein kombiniertes Tree- oder CI-Experiment, keine Lösung durch Teilprüfungen abgeleitet. Nur Dokumentation.
+
+### R-13 und Abschlussplanung des Gesamtsystems
+
+R-13 ist als zehnte unabhängige Quellcode-/Belegsichtigung am Kandidaten `2a01a67` eingetragen, ausschließlich für kontrollierten Timeout und sichtbare Bereinigung, ohne eigene dynamische Wiederholung oder allgemeine Daemon-/Netz-/CPU-Garantie. [Originalmarker und nächste R-21-Prüfung](./NERYX_REAUDIT_R07_R09_R14.md). [Beschlussvorlage](./NERYX_DRAFT97_CANDIDATE_CLOSURE.md): dokumentarischer Abschluss empfohlen, nicht erteilt. #97/#103 und Schutzgrenzen unverändert. [Gesamtsystem-Fahrplan](./NERYX_SYSTEM_NEXT_PHASE.md) ist lesend vom gepinnten Hauptstand getrennt.

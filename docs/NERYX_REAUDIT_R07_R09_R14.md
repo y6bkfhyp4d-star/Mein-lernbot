@@ -87,3 +87,27 @@ Die über Cedric übermittelte ChatGPT-Sichtung bestätigt die obigen sechs Mark
 ### R-16: unabhängige Pfadfilter- und Regressionssichtung
 
 Über Cedric übermittelt, am Kandidaten [`2a01a67`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/2a01a6728a1ca0c74693b1e7dc6bc9a96cad95dc). [Dateifilter](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/2a01a6728a1ca0c74693b1e7dc6bc9a96cad95dc/.github/workflows/neryx-codebrain-public-smoke.yml) deckt Scanner, Sandbox, Parser-Helfer und Abhängigkeiten ab; `eval/genesis-ast/**` umfasst Analyzer, Worker, Paketdatei und Lockfile. Im [Originaljob](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47390388889/job/145241852339) lief `2026-12-04T17:45:43.9250892Z ok 229 - public smoke filter includes the files that supply its parser and workflow checks`. **Keine eigene dynamische Wiederholung** und kein Ereignisnachweis für jede hypothetische Einzeländerung; keine Aussage über den geschützten Dispatcher.
+
+### R-13: unabhängige Sichtung der Arbeitsfrist und sichtbaren Bereinigung
+
+Über Cedric übermittelte Quellcode-/Belegsichtigung am [`2a01a67`](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/2a01a6728a1ca0c74693b1e7dc6bc9a96cad95dc), **kein eigener dynamischer Lauf**. [Originaljob](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47390388936/job/145241852568), 4. Dezember 2026 UTC:
+
+| Marker | Aussage |
+| --- | --- |
+| `17:46:07.2587258Z NERYX_R13_WORK_DEADLINE_CLEANUP_CONFIRMED` | Arbeitsfrist abgelaufen und unabhängige Cleanup-Reserve genutzt; kein nachträglicher Arbeitserfolg. |
+| `17:46:07.2722493Z ok 1 - R-13 real Docker timeout retains the independent cleanup path` | Der echte Docker-Zeitgrenzentest lief. |
+| `17:46:08.3093612Z NERYX_R13_TIMED_OUT_CONTAINER_REMOVED_AND_ABSENT` | Entfernung und sichtbare Abwesenheit des bekannten Containers nach der Nachkontrolle, nicht bloß ein abgelaufener Client-Aufruf. |
+| `17:46:08.3100464Z ok 3 - timed-out client is followed by daemon cleanup of a running parent and child` | Kontrollierter Teilfall: Client beendet, Container noch real beobachtet, danach separat bereinigt. |
+
+Keine Garantie für allgemeinen Daemon-Ruhezustand, nach der Sichtkontrolle verspätet angelegte Ressourcen, kumulative CPU, vollständiges Egress-Limit oder alle Workflows. Diese Grenzen bleiben offen.
+
+### R-21: nächste unabhängige Sichtung · explizite CLI-Adapterwahl
+
+- [Host-Defaults und direkter Einstieg](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/2a01a6728a1ca0c74693b1e7dc6bc9a96cad95dc/.github/scripts/neryx-codebrain.mjs#L40-L69), [CLI-Wiring](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/2a01a6728a1ca0c74693b1e7dc6bc9a96cad95dc/.github/scripts/neryx-codebrain.mjs#L238-L252) und [Docker-Adapter](https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/2a01a6728a1ca0c74693b1e7dc6bc9a96cad95dc/.github/scripts/neryx-sandbox.mjs#L237-L284) getrennt lesen: Host-Kindprozesse sind keine Containerisolation; die CLI bindet explizit Docker-Adapter und fällt bei ungültiger Stage nicht auf Host-Defaults zurück.
+- [Originaljob](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47390388936/job/145241852568) um `17:46:04.6431831Z ok 6 - stage` plus Elternmarker `17:46:04.6434233Z`: CLI Exit 1 und leere tatsächliche CLI-Aufrufliste (REST/Docker); getrennte Docker-Sichtkontrolle des Tests ist kein CLI-Aufruf. Quellcodepfad und Testbeleg gemeinsam bewerten.
+- [Isolierter Vergleich](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47390388916/job/145241852463) `17:45:50.5401882Z NERYX_PARSER_PARITY_OK cases=17` bestätigt nur 17 ausgewählte Fälle; **keine allgemeine Host-/Docker-Gleichwertigkeit**, keine Plattform- oder geschützte Dispatch-Freigabe. Gegenprobe: kein Bedingungszweig darf das CLI-`inspect` ohne die erforderlichen Adapter aufrufen, wenn Stage-Aufbau scheitert.
+
+### R-02 und R-03: ohne neue Ausführung prüfbare Teilanforderungen
+
+- **R-02**: [Genesis-/Docker-Job](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47390388916/job/145241852463) `17:45:54.4503651Z NERYX_SYNTHETIC_RESOURCE_TESTS_OK`, `17:46:00.8561866Z NERYX_LAUNCHER_FAILURE_CLEANUP_OK`, danach tatsächliche Launcher-Integration. Gegenprüfbar: Ressourcenprofil, beobachtete Mechanismusgrenzen, Abwesenheit nach kontrolliertem Launcher-Fehler. Abweichende Diagnoseformate aus Launcher-Mocks sind separat; keine Erschöpfungs- oder Cleanup-Garantie für jeden Parser/jede Daemon-Lage.
+- **R-03**: [gleicher Job](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47390388916/job/145241852463) `17:45:29.8979853Z ok 158` und `17:45:29.9027097Z ok 168` (Beobachter und seine positive Kontrolle), `17:45:57.7219448Z NERYX_RUBY_TMPFS_NONEXECUTION_OK`. Gegenprüfbar: ausbleibender benannter lokaler Seiteneffekt und nachweislich ansprechender Beobachter in diesen Fällen. Kein allgemeiner Nichtexekutionsbeweis, keine Aussage über andere/unsichtbare Effekte. Keine Wiederholung erforderlich.
