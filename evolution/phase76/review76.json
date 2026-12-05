@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 49,
+  "cursor": 54,
   "entities": [
     {
       "checked_at": "2026-12-02T16:37:11+00:00",
@@ -554,7 +554,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q336191"
     },
     {
-      "checked_at": "2026-11-30T15:33:08+00:00",
+      "checked_at": "2026-12-05T03:30:20+00:00",
       "classes": [
         "Suffix"
       ],
@@ -565,7 +565,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q158627"
     },
     {
-      "checked_at": "2026-11-30T15:33:08+00:00",
+      "checked_at": "2026-12-05T03:30:20+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -574,7 +574,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q320388"
     },
     {
-      "checked_at": "2026-11-30T15:33:08+00:00",
+      "checked_at": "2026-12-05T03:30:20+00:00",
       "classes": [
         "chemischer Stoff"
       ],
@@ -585,7 +585,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q319936"
     },
     {
-      "checked_at": "2026-11-30T15:33:08+00:00",
+      "checked_at": "2026-12-05T03:30:20+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -594,7 +594,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q897136"
     },
     {
-      "checked_at": "2026-11-30T21:14:14+00:00",
+      "checked_at": "2026-12-05T03:30:20+00:00",
       "classes": [
         "Plutoid",
         "Asteroid",
@@ -1002,13 +1002,6 @@
   ],
   "runs": [
     {
-      "at": "2026-11-27T15:23:05+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
-    {
       "at": "2026-11-27T21:21:31+00:00",
       "checked": 5,
       "error_count": 3,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-04T21:15:25+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-05T03:30:20+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
