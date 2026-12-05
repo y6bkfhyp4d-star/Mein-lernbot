@@ -24,7 +24,7 @@ Stand: [Test-Ergänzung `2a01a67`](https://github.com/y6bkfhyp4d-star/Mein-lernb
 | R-18 | K (Bericht) + unabhängige Quellcode-/Belegsichtigung | [d271539](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/d2715395d1ecba83125dcd679034c146b597b55e), [Diagnosepaket] | Gezielt 1/2 am f08c7be, kein eigener dynamischer Lauf. Andere Texte nicht automatisch abgedeckt. |
 | R-19 | B | [Register], [R17] | Effektive Ref-/Checkout-Isolation und geschützter Dispatch. |
 | R-20 | K + unabhängige Quellcode-/Belegsichtigung | [d271539](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/d2715395d1ecba83125dcd679034c146b597b55e), [Diagnosepaket], [R11] | Echter Worker bei d271539 und simulierter Kombinationsfehler bei 208e3fc; keine eigene dynamische Wiederholung oder physische Bereinigung aus Simulation. |
-| R-21 | K (CLI-Adapterwahl), N (Host-Profil) | [CLI], [Kernpaket] | CLI bindet explizite Docker-Adapter und fällt bei fehlerhafter Stage nicht auf Host-Parser zurück. Host-Subprozess ist keine Docker-Isolation; nächster unabhängiger Prüfauftrag. |
+| R-21 | K (CLI-Adapterwahl) + unabhängige Quellcode-/Belegsichtigung, N (Host-Profil) | [CLI], [Kernpaket] | CLI bindet explizite Docker-Adapter und fällt bei fehlerhafter Stage nicht auf Host-Parser zurück. Host-Subprozess ist keine Docker-Isolation. Keine eigene dynamische Wiederholung oder allgemeine Gleichwertigkeit. |
 | R-22 | H | [Register] | Überanpassung nicht bestätigt; verblindete unabhängige Stichprobe nötig. |
 | R-23 | H/N | [46493f2](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/46493f2), [Inventar] | Allgemeine Skalierungs- und Diff-Semantik nicht bewiesen. |
 | R-24 | I/N | [Archiv], [R11], [Register] | Gepinnte Parserprofile und getrennte Build-Vergleiche sind kein Herkunftsnachweis. V8-Old-Space ist kein Gesamt-RAM. Weitere Profile und Wartungsgrenzen bleiben offen. |
@@ -41,7 +41,7 @@ Stand: [Test-Ergänzung `2a01a67`](https://github.com/y6bkfhyp4d-star/Mein-lernb
 | GEM-F10 | N | R-02/R-15: [Kernpaket], [Diagnosepaket] | Fehlende ursprüngliche Testbelege extern neu abgleichen. |
 | GEM-F11 | N | R-01/R-13/R-15/R-25: [CLI], [Frist], [Register] | Authentifizierter Lauf, genaue Ressourcen- und Lieferkettenprüfung bleiben getrennt. |
 
-**Unabhängig anhand von Quellcode und Originalprotokollen gesichtet:** R-07, R-09, R-11, R-12, R-13, R-14, R-15, R-16, R-18 und R-20 im je angegebenen Umfang, ohne eigene dynamische Wiederholungen. R-05/R-10 bleiben gezielte Gegenprüfungen statt vollständiger Reaudits. Nächste geeignete Sichtung: R-21 (explizite CLI-Adapterwahl, keine Host-/Docker-Gleichwertigkeit). R-17 bleibt zurückgestellt.
+**Unabhängig anhand von Quellcode und Originalprotokollen gesichtet:** R-07, R-09, R-11, R-12, R-13, R-14, R-15, R-16, R-18, R-20 und R-21 im je angegebenen Umfang, ohne eigene dynamische Wiederholungen. R-05/R-10 bleiben gezielte Gegenprüfungen statt vollständiger Reaudits. Nächste geeignete Sichtungen: R-02/R-03, ausschließlich bereits einzeln belegte Launcher- und Beobachterverträge. R-17 bleibt zurückgestellt.
 
 [Register]: https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/409e8857432a6e39d01abd65bca812747f7dd838/docs/NERYX_AUDIT_REGISTER.md
 [Kernpaket]: ./NERYX_REAUDIT_R07_R09_R14.md
@@ -131,7 +131,7 @@ Der [ursprüngliche Testcommit](https://github.com/y6bkfhyp4d-star/Mein-lernbot/
 Der [Abschlussfahrplan](./NERYX_CONTINUOUS_DEVELOPMENT.md#abschluss-der-kandidatenphase-von-pr-97) trennt betriebliche Blockaden, begrenzte Kandidatennachweise, fehlende Originalunterlagen und optionale Nacharbeit. R-15 ist im getesteten Kandidatenumfang inzwischen gesichtet; der geschützte authentifizierte Pfad bleibt unbewiesen. Die lokale Budgethilfe misst Quellenumfang und hat kein Gate- oder Scanurteil.
 
 
-[Draft-Abschlusspaket](./NERYX_DRAFT97_CANDIDATE_CLOSURE.md): zehn eng abgegrenzte unabhängige Sichtungen, zwei separate Gegenprüfungen, eingefrorener Umfang, #103-Abhängigkeit, Budgetgrenze und nächste Phase. Kein Merge oder Freigabe.
+[Draft-Abschlusspaket](./NERYX_DRAFT97_CANDIDATE_CLOSURE.md): elf eng abgegrenzte unabhängige Sichtungen, zwei separate Gegenprüfungen, eingefrorener Umfang, #103-Abhängigkeit, Budgetgrenze und nächste Phase. Kein Merge oder Freigabe.
 
 
 [Gesamtsystem-Fahrplan nach der Auditphase](./NERYX_SYSTEM_NEXT_PHASE.md): lesende Bestandsaufnahme separat auf Basis von `main`; kein neuer Kandidatenumfang.

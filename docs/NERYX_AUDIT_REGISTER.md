@@ -697,3 +697,7 @@ R-16 am `2a01a67` durch vom Projektleiter übermittelte Quellcode-/Originalproto
 ### R-13 und Abschlussplanung des Gesamtsystems
 
 R-13 ist als zehnte unabhängige Quellcode-/Belegsichtigung am Kandidaten `2a01a67` eingetragen, ausschließlich für kontrollierten Timeout und sichtbare Bereinigung, ohne eigene dynamische Wiederholung oder allgemeine Daemon-/Netz-/CPU-Garantie. [Originalmarker und nächste R-21-Prüfung](./NERYX_REAUDIT_R07_R09_R14.md). [Beschlussvorlage](./NERYX_DRAFT97_CANDIDATE_CLOSURE.md): dokumentarischer Abschluss empfohlen, nicht erteilt. #97/#103 und Schutzgrenzen unverändert. [Gesamtsystem-Fahrplan](./NERYX_SYSTEM_NEXT_PHASE.md) ist lesend vom gepinnten Hauptstand getrennt.
+
+### 2026-12-05: elfte unabhängige Sichtung und vorbereitete Produktphase
+
+R-21 am `2a01a67` durch übermittelte unabhängige Quellen-/Belegsichtigung bestätigt, nur explizite Docker-Adapter und kontrollierter Abbruch ohne Host-Fallback. [Originalmarker und Grenzen](./NERYX_REAUDIT_R07_R09_R14.md). R-02 und R-03 sind mit den vorhandenen begrenzten Nachweisen zur Sichtung bereit. [Draft-Beschlussvorlage](./NERYX_DRAFT97_CANDIDATE_CLOSURE.md) bleibt nicht erteilt. Das [Produktprogramm](./NERYX_SYSTEM_NEXT_PHASE.md) dokumentiert einen getrennten Offline-Draft, reale lokale synthetische Baselines und geplante iPhone-Prüfungen. Kein neuer Kandidaten-, App- oder Workflow-Code.

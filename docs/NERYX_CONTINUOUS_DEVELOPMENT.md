@@ -198,3 +198,7 @@ Das [kompakte Abschlusspaket](./NERYX_DRAFT97_CANDIDATE_CLOSURE.md) enthält den
 ### 2026-12-05 · Draft-Abschluss und eigenständige Produktphase
 
 [Beschlussvorlage](./NERYX_DRAFT97_CANDIDATE_CLOSURE.md) aktualisiert, keine Freigabe. R-21, R-02/-03 sind eng begrenzte Lesesichtungen. Der [Fahrplan für NERYX als Ganzes](./NERYX_SYSTEM_NEXT_PHASE.md) priorisiert den ersten echten Offline-GENESIS-Aufruf und die unabhängige Messbasis für Wissenssuche und Antwortkontrolle. Dies ist ein getrenntes Produkt-Arbeitspaket, keine Erweiterung des nahezu ausgeschöpften #97. Keine Änderungen am Entwicklungsrhythmus.
+
+### 2026-12-05 · Produktplanung ohne Eingriff in stabile Kandidaten
+
+R-21 eng abgegrenzt gesichtet. Zur Abnahme von R-02/R-03 die bereits vorhandenen Originalmarker wiederverwenden. [Produkt-Fahrplan](./NERYX_SYSTEM_NEXT_PHASE.md) führt getrennte Ergebnisse für Offline-Entwurf, Wissensbaseline und Datentest (letzterer noch nicht auf Gerät durchgeführt). Für die erste Produktänderung wäre die eigene Draft-Freigabe an der gepinnten Basis und die Erfüllung der vorab definierten Kaltstart-/Unterbrechungsproben maßgeblich; keine Veröffentlichung oder automatische Erweiterung des Entwicklungsrhythmus.
