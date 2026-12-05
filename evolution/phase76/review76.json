@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 64,
+  "cursor": 69,
   "entities": [
     {
       "checked_at": "2026-12-02T16:37:11+00:00",
@@ -716,7 +716,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q1152594"
     },
     {
-      "checked_at": "2026-12-01T10:57:50+00:00",
+      "checked_at": "2026-12-05T21:13:06+00:00",
       "classes": [
         "law of thermodynamics"
       ],
@@ -727,7 +727,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q177045"
     },
     {
-      "checked_at": "2026-12-01T10:57:50+00:00",
+      "checked_at": "2026-12-05T21:13:06+00:00",
       "classes": [
         "Größenart",
         "Basisgröße im ISQ"
@@ -739,7 +739,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q264647"
     },
     {
-      "checked_at": "2026-12-01T10:57:50+00:00",
+      "checked_at": "2026-12-05T21:13:06+00:00",
       "classes": [
         "Spule",
         "elektronisches Bauelement"
@@ -751,7 +751,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q322355"
     },
     {
-      "checked_at": "2026-12-01T10:57:50+00:00",
+      "checked_at": "2026-12-05T21:13:06+00:00",
       "classes": [
         "Technik"
       ],
@@ -762,7 +762,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q332007"
     },
     {
-      "checked_at": "2026-12-01T16:25:38+00:00",
+      "checked_at": "2026-12-05T21:13:06+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -1002,13 +1002,6 @@
   ],
   "runs": [
     {
-      "at": "2026-11-28T09:15:29+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
-    {
       "at": "2026-11-28T15:11:48+00:00",
       "checked": 5,
       "error_count": 3,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-05T15:07:09+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-05T21:13:06+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
