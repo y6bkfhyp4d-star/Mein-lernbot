@@ -5,7 +5,7 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from source_budget import Entry, budget, partition_budget, snapshot
+from source_budget import Entry, budget, partition_budget, snapshot, valid_path
 
 
 def git(root, *args, data=None):
@@ -47,6 +47,21 @@ class SourceBudgetTests(unittest.TestCase):
     def test_per_file_and_path_caps_are_independent(self):
         self.assertEqual(budget([row(1, 70_001)])["reasons"], ["file-limit"])
         self.assertEqual(budget([row(i, 1) for i in range(1, 32)])["reasons"], ["path-limit"])
+
+    def test_path_length_matches_scanner_utf16(self):
+        for prefix in ("a" * 237, "🟦" * 118 + "a"):
+            self.assertTrue(valid_path(prefix + ".js"))
+            self.assertFalse(valid_path(prefix + "a.js"))
+        for path in ("dir/../x.js", "dir//x.js", "dir\\x.js", "dir/\x1fx.js"):
+            self.assertFalse(valid_path(path))
+
+    def test_budget_is_not_a_coverage_or_success_verdict(self):
+        self.assertTrue(budget([])["budget_ok"])
+        self.assertEqual(budget([])["eligible"], 0)
+        data = budget([replace(row(1, 25), path="fixture.JS")])
+        self.assertTrue(data["budget_ok"])
+        self.assertEqual(data["eligible"], 0)
+        self.assertNotIn("complete", data)
 
     def test_git_pins_and_counts_full_blob_bytes_per_path(self):
         with tempfile.TemporaryDirectory() as root:

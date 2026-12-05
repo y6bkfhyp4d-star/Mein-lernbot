@@ -77,6 +77,14 @@ def git(repo, *args, data=None):
     return r.stdout
 
 
+def valid_path(name):
+    # JavaScript String.length counts UTF-16 code units, not Python code points.
+    return (bool(name) and len(name.encode("utf-16-le")) // 2 <= 240
+            and not any(x in ("", ".", "..") for x in name.split("/"))
+            and not any(ord(c) < 32 or ord(c) == 127 for c in name)
+            and "\\" not in name)
+
+
 def snapshot(repo, base, head, merge):
     if any(not OID.fullmatch(x) or x == ZERO for x in (base, head, merge)):
         raise ValueError("use full nonzero SHA-1 commit IDs")
@@ -88,7 +96,7 @@ def snapshot(repo, base, head, merge):
     if parents != [base, head] or len(trees) != 1 or not OID.fullmatch(trees[0]):
         raise ValueError("merge identity does not match pinned base/head")
     raw = git(repo, "diff-tree", "--no-commit-id", "-r", "--raw", "--no-abbrev",
-              "--no-renames", "-z", base, merge)
+              "--no-renames", "--no-relative", "--ignore-submodules=none", "-z", base, merge)
     fields = raw.split(b"\0")
     if fields.pop() != b"" or len(fields) % 2:
         raise ValueError("invalid Git inventory frame")
@@ -103,8 +111,7 @@ def snapshot(repo, base, head, merge):
         if (old != ZERO, blob != ZERO) != expected or (old_mode != "000000", mode != "000000") != expected:
             raise ValueError("inconsistent Git inventory metadata")
         name = path.decode("utf-8")
-        if not name or any(x in ("", ".", "..") for x in name.split("/")) or any(
-                ord(c) < 32 or ord(c) == 127 for c in name) or "\\" in name:
+        if not valid_path(name):
             raise ValueError("unsupported inventory path")
         pending.append((name, status, old, blob, old_mode, mode))
     if len(pending) > MAX_PATHS:
