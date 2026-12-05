@@ -202,3 +202,7 @@ Das [kompakte Abschlusspaket](./NERYX_DRAFT97_CANDIDATE_CLOSURE.md) enthält den
 ### 2026-12-05 · Produktplanung ohne Eingriff in stabile Kandidaten
 
 R-21 eng abgegrenzt gesichtet. Zur Abnahme von R-02/R-03 die bereits vorhandenen Originalmarker wiederverwenden. [Produkt-Fahrplan](./NERYX_SYSTEM_NEXT_PHASE.md) führt getrennte Ergebnisse für Offline-Entwurf, Wissensbaseline und Datentest (letzterer noch nicht auf Gerät durchgeführt). Für die erste Produktänderung wäre die eigene Draft-Freigabe an der gepinnten Basis und die Erfüllung der vorab definierten Kaltstart-/Unterbrechungsproben maßgeblich; keine Veröffentlichung oder automatische Erweiterung des Entwicklungsrhythmus.
+
+### 2026-12-05 · Produktarbeit vorbereiten, nicht starten
+
+Audit-Bericht scope-genau fertig, schriftlicher Draft-Entscheid bleibt ausstehend. Drei getrennte Produktvoraussetzungen: [generationsgebundener Offline-Draft](./NERYX_GENESIS_X_OFFLINE_DRAFT.md), [Ursachenmessung und Korpusvertrag](./NERYX_KNOWLEDGE_BASELINE.md), [isolierte iPhone-Testumgebung](./NERYX_IPHONE_MEMORY_TEST.md). Keine Produktimplementierung, keine Bereitstellung, keine Änderung von Zeitplan oder Stabilitäts-/Schutzgrenzen.

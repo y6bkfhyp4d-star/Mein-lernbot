@@ -5,8 +5,8 @@ Stand: [Test-Ergänzung `2a01a67`](https://github.com/y6bkfhyp4d-star/Mein-lernb
 | ID | Stand | Commit/Beleg | Noch erforderlich oder bewusst außerhalb |
 | --- | --- | --- | --- |
 | R-01 | K | [e251515](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/e251515cfea9aa6b2242c6cc3775a8e9bd087741), [CLI] | Geschützter authentifizierter Dispatch unabhängig prüfen. |
-| R-02 | K (Start-/Fehlervertrag), N (Breite) | [ee82a2e](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/ee82a2e54150c1336131f48c078844dc8b0049b8), [CLI], [R11] | Echte Docker-Profile, kontrollierte Fehler und Cleanup; keine vollständige Abnahme aller historischen Kontrollen. |
-| R-03 | K (benannte Kontrollproben), N (Breite) | [5c01a54](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/5c01a544a4bf078ed7925de69e3e1c6c22e29bea), [Register] | Acorn-Prozess mit aktiver Detektorkontrolle; Python/Ruby/Node-Proben im jeweiligen Profil. Keine universelle Nichtausführungsgarantie. |
+| R-02 | K (Start-/Fehlervertrag) + unabhängige Quellcode-/Belegsichtigung, N (Breite) | [ee82a2e](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/ee82a2e54150c1336131f48c078844dc8b0049b8), [CLI], [R11] | Stage-Fehler belegt Abbruch und sichtbare Abwesenheit, nicht zwingend Entfernung; kein eigener dynamischer Lauf. |
+| R-03 | K (benannte Kontrollproben) + unabhängige Quellcode-/Belegsichtigung, N (Breite) | [5c01a54](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/5c01a544a4bf078ed7925de69e3e1c6c22e29bea), [Register] | Acorn-Prozess mit aktiver Detektorkontrolle; Python/Ruby/Node-Proben im jeweiligen Profil. Keine eigene dynamische Wiederholung oder universelle Nichtausführungsgarantie. |
 | R-04 | B | [Regeln 27848423](https://github.com/y6bkfhyp4d-star/Mein-lernbot/rules/27848423), [R17] | Geschützte Quelle und tatsächlich wirksame Berechtigungen außerhalb der Kandidaten-CI. |
 | R-05 | K (Kandidaten-Gate-Fälle), gezielt gegengeprüft | [f08c7be](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/f08c7be0b58939ffece29b23143e170ca5bdc996), [Neue Matrix], [Kernpaket] | Belegtes leeres Inventar, Doku/Löschung, fehlendes AST: kein voller Erfolg; geschützter Live-Pfad nicht übernommen. |
 | R-06 | N | [65b0b6e](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/65b0b6e66799dece9a1b1d15dbc157441c64aff5) | Lokale Blindproben bestätigen Falschhinweis bei getrennten JS-Scopes und Auslassung bei Unicode-Namen. Sechsermatrix (vier ergänzende Fälle) belegt vorhandene Scope-/Unicode-Unterstützung mit Acorn. Fallback bleibt unvollständig; keine Präzisionsquote. |
@@ -41,7 +41,7 @@ Stand: [Test-Ergänzung `2a01a67`](https://github.com/y6bkfhyp4d-star/Mein-lernb
 | GEM-F10 | N | R-02/R-15: [Kernpaket], [Diagnosepaket] | Fehlende ursprüngliche Testbelege extern neu abgleichen. |
 | GEM-F11 | N | R-01/R-13/R-15/R-25: [CLI], [Frist], [Register] | Authentifizierter Lauf, genaue Ressourcen- und Lieferkettenprüfung bleiben getrennt. |
 
-**Unabhängig anhand von Quellcode und Originalprotokollen gesichtet:** R-07, R-09, R-11, R-12, R-13, R-14, R-15, R-16, R-18, R-20 und R-21 im je angegebenen Umfang, ohne eigene dynamische Wiederholungen. R-05/R-10 bleiben gezielte Gegenprüfungen statt vollständiger Reaudits. Nächste geeignete Sichtungen: R-02/R-03, ausschließlich bereits einzeln belegte Launcher- und Beobachterverträge. R-17 bleibt zurückgestellt.
+**Unabhängig anhand von Quellcode und Originalprotokollen gesichtet:** R-02, R-03, R-07, R-09, R-11, R-12, R-13, R-14, R-15, R-16, R-18, R-20 und R-21 im je angegebenen Umfang, ohne eigene dynamische Wiederholungen. R-05/R-10 bleiben gezielte Gegenprüfungen statt vollständiger Reaudits. Keine redundanten weiteren Sichtungen geplant. Formale Entscheidung zum dokumentarischen Draft-Abschluss steht aus. R-17 bleibt zurückgestellt.
 
 [Register]: https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/409e8857432a6e39d01abd65bca812747f7dd838/docs/NERYX_AUDIT_REGISTER.md
 [Kernpaket]: ./NERYX_REAUDIT_R07_R09_R14.md
@@ -131,7 +131,7 @@ Der [ursprüngliche Testcommit](https://github.com/y6bkfhyp4d-star/Mein-lernbot/
 Der [Abschlussfahrplan](./NERYX_CONTINUOUS_DEVELOPMENT.md#abschluss-der-kandidatenphase-von-pr-97) trennt betriebliche Blockaden, begrenzte Kandidatennachweise, fehlende Originalunterlagen und optionale Nacharbeit. R-15 ist im getesteten Kandidatenumfang inzwischen gesichtet; der geschützte authentifizierte Pfad bleibt unbewiesen. Die lokale Budgethilfe misst Quellenumfang und hat kein Gate- oder Scanurteil.
 
 
-[Draft-Abschlusspaket](./NERYX_DRAFT97_CANDIDATE_CLOSURE.md): elf eng abgegrenzte unabhängige Sichtungen, zwei separate Gegenprüfungen, eingefrorener Umfang, #103-Abhängigkeit, Budgetgrenze und nächste Phase. Kein Merge oder Freigabe.
+[Draft-Abschlusspaket](./NERYX_DRAFT97_CANDIDATE_CLOSURE.md): dreizehn eng abgegrenzte unabhängige Sichtungen, zwei separate Gegenprüfungen, eingefrorener Umfang, #103-Abhängigkeit, Budgetgrenze und nächste Phase. Kein Merge oder Freigabe.
 
 
 [Gesamtsystem-Fahrplan nach der Auditphase](./NERYX_SYSTEM_NEXT_PHASE.md): lesende Bestandsaufnahme separat auf Basis von `main`; kein neuer Kandidatenumfang.

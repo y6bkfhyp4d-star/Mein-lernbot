@@ -701,3 +701,7 @@ R-13 ist als zehnte unabhängige Quellcode-/Belegsichtigung am Kandidaten `2a01a
 ### 2026-12-05: elfte unabhängige Sichtung und vorbereitete Produktphase
 
 R-21 am `2a01a67` durch übermittelte unabhängige Quellen-/Belegsichtigung bestätigt, nur explizite Docker-Adapter und kontrollierter Abbruch ohne Host-Fallback. [Originalmarker und Grenzen](./NERYX_REAUDIT_R07_R09_R14.md). R-02 und R-03 sind mit den vorhandenen begrenzten Nachweisen zur Sichtung bereit. [Draft-Beschlussvorlage](./NERYX_DRAFT97_CANDIDATE_CLOSURE.md) bleibt nicht erteilt. Das [Produktprogramm](./NERYX_SYSTEM_NEXT_PHASE.md) dokumentiert einen getrennten Offline-Draft, reale lokale synthetische Baselines und geplante iPhone-Prüfungen. Kein neuer Kandidaten-, App- oder Workflow-Code.
+
+### 2026-12-05: R-02/R-03 und Entscheidungspakete der Produktphase
+
+Dreizehn begrenzte unabhängige Quellcode-/Belegsichtigungen sind in der [36er-Übersicht](./NERYX_AUDIT_CONSOLIDATED_36.md) erfasst. [Kernpaket](./NERYX_REAUDIT_R07_R09_R14.md): R-02-Stage-Abbruch vor möglicher Anlage und Kontrollabwesenheit, keine nachgewiesene Entfernung; R-03 benannte Beobachtungskanäle. Keine dynamische Wiederholung. [Formaler Draft-Entscheid](./NERYX_DRAFT97_CANDIDATE_CLOSURE.md) nicht erteilt. Daten-/Hosting- und Offline-Freigaben bleiben getrennt. Nur Doku.

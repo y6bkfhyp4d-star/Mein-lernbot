@@ -44,3 +44,5 @@ Einen eigenständigen iPhone-Durchlauf nur mit synthetischen Testdaten definiere
 1. [GENESIS-X-Offline-Draft](./NERYX_GENESIS_X_OFFLINE_DRAFT.md): exakte transitive Liste, Cache-Lebenszyklus und vollständige Kaltstart-/Fehlupdate-Matrix. Planung, keine Product-Branch-Aktivierung.
 2. [Wissensbaseline und Korpusvertrag](./NERYX_KNOWLEDGE_BASELINE.md): lokale Ist-Messung am gepinnten Hauptstand mit getrennten Nennern; versiegelter neuer Bestand weiterhin nicht aktiv.
 3. [iPhone-Prüfanleitung](./NERYX_IPHONE_MEMORY_TEST.md): nur nach Bereitstellung einer getrennten, autorisierten Testadresse, keine echten Daten. Noch kein Gerätetest durchgeführt.
+
+**Planungsstand:** Der Offline-Entwurf enthält nun konkreten Dateischnitt und Generationenwechsel. Die sieben bekannten Baseline-Fehler wurden einzeln auf Suche bzw. Formprüfung zurückgeführt, ohne Regeln zu ändern. Der iPhone-Test hat einen möglichen separaten HTTPS-Hostname und dokumentierte Lücken im Vollbackup, aber noch keine bereitgestellte Adresse. Die drei Entscheidungen sind voneinander unabhängig und nicht mit einem formalen #97-Abschluss gekoppelt.
