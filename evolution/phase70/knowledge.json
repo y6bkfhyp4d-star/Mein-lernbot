@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Abgasskandal",
-    "Ansaugtakt",
-    "2K (Bildauflösung)",
-    "4K (Bildauflösung)",
-    "1080i",
-    "Advanced Television Systems Committee",
-    "1. Mai",
-    "10. Mai",
     "1910er",
     "1920er",
     "Andreas Kötzing",
@@ -89,49 +81,17 @@
     "1. Juni",
     "10. Juni",
     "ADEXA",
-    "Alkaloid"
+    "Alkaloid",
+    "20 Minuten",
+    "32C3",
+    "1940er",
+    "1990er",
+    "Adobe Premiere",
+    "Apple",
+    "35-mm-Film",
+    "576i"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-25T15:25:11+00:00",
-      "excerpt": "(2001) Einstein ist ein Asteroid des Hauptgürtels, der am 5. März 1973 vom Schweizer Astronomen Paul Wild am Observatorium Zimmerwald (IAU-Code 026) in der Schweizer Gemeinde Wald im Kanton Bern entdeckt wurde. Er wurde am 15. Oktober 1977 nach dem theoretischen Physiker und Begründer der Relativitätstheorie Albert Einstein benannt.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/%282001%29_Einstein",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "(2001) Einstein"
-    },
-    {
-      "collected_at": "2026-11-25T15:25:11+00:00",
-      "excerpt": "Der 14. März ist der 73. Tag des gregorianischen Kalenders (der 74. in Schaltjahren), somit bleiben 292 Tage bis zum Jahresende.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/14._M%C3%A4rz",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "14. März"
-    },
-    {
-      "collected_at": "2026-11-25T15:25:11+00:00",
-      "excerpt": "(1566) Icarus ist ein erdnaher Asteroid (Planetoid), aus der Gruppe der Apollo-Asteroiden. Dies sind Himmelskörper, deren Bahnen die Erdbahn kreuzen können. Dieser etwa einen Kilometer große Asteroid wurde am 27. Juni 1949 von Walter Baade entdeckt und besitzt eine relativ helle Oberfläche mit einer Albedo von 0,4. Icarus bewegt sich zwischen 0,2 AE (Perihel) und 2 AE (Aphel) auf einer stark elliptischen Bahn um die Sonne. Damit kommt er der Sonne näher als der Merkur. Aus diesem Grund wurde er nach Ikarus, einer tragischen Gestalt der griechischen Sage benannt. Dieser kam mit Hilfe von selbstgebauten Flügeln der Sonne zu nahe und stürzte ab.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/%281566%29_Icarus",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "(1566) Icarus"
-    },
-    {
-      "collected_at": "2026-11-25T15:25:11+00:00",
-      "excerpt": "Abraham „Bram“ Pais (* 19. Mai 1918 in Amsterdam; † 28. Juli 2000 in Kopenhagen) war ein niederländischer Physiker und Quantenfeldtheoretiker. Als Kenner der Physik des 20. Jahrhunderts und ihrer Entwicklung genoss er internationalen Ruf; als Kollege, früherer Mitarbeiter und Freund Albert Einsteins gehörte er zu den führenden Einstein-Biographen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abraham_Pais",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abraham Pais"
-    },
     {
       "collected_at": "2026-11-25T21:14:58+00:00",
       "excerpt": "Als alveolengängige Fraktion (respirable fraction) wird unter anderem in den Normen EN 481, ISO 7708, EN ISO 10882-1 und EN 14042 der Massenanteil der Schwebstoffe bzw. luftgetragenen Partikel bezeichnet, der bis in die nichtciliierten Luftwege vordringt. Sie ist eine Größe zur Beurteilung möglicher Gesundheitsgefahren am Arbeitsplatz und hängt unter anderem von der jeweiligen betrachteten Person und deren Atmungsweise ab. Per Konvention wird in der Norm EN 481 festgelegt, dass die alveolengängige Fraktion durch Berechnung über die einatembare Fraktion ermittelt wird: „Der Prozentsatz […] der einatembaren Konvention, der mit einem aerodynamischen Durchmesser D in Mikrometer zu sammeln ist, ergibt sich aus einer kumulierten Lognormalverteilung mit einem Medianwert von 4,25 µm und einer geometrischen Standardabweichung von 1,5.“ Für die Zie",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Apotheker"
+    },
+    {
+      "collected_at": "2026-12-05T21:05:43+00:00",
+      "excerpt": "Als Diesel- oder Abgasskandal (auch Dieselgate) wird seit 2015 die Kombination aus einer Reihe von überwiegend illegalen Manipulationen verschiedener Autohersteller (Audi, VW, Daimler und teilweise auch BMW) und Konzerne wie Bosch zur Umgehung gesetzlich vorgegebener Grenzwerte für Autoabgase und – im Gegenzug – der politischen Einflussnahme zu deren Absicherung bezeichnet. Bereits 2006 äußerten die 4 großen Autohersteller bei Bosch den Wunsch „nach einer Funktion, die in bestimmten Betriebsbereichen geringere Umsätze der Harnstoffdosierung erreicht“ und Bosch wies sie darauf hin, dass dies vorsätzlichem Betrug gleichkäme. Am 18. September 2015 wurde öffentlich bekanntgemacht, dass die Volkswagen AG eine illegale Abschalteinrichtung in der Motorsteuerung ihrer Diesel-Fahrzeuge verwendete; die US-amerikanischen Abgasnormen wurden nur in ei",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abgasskandal",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abgasskandal"
+    },
+    {
+      "collected_at": "2026-12-05T21:05:43+00:00",
+      "excerpt": "Ein Verbrennungsmotor, in der Patentliteratur auch als Brennkraftmaschine bezeichnet, ist eine Wärmekraftmaschine nach dem Prinzip der Verbrennungskraftmaschine, die chemische Energie durch Treibstoff-Verbrennung in mechanische Arbeit umwandelt. Dazu wird in einem Brennraum ein zündfähiges Gemisch aus Kraftstoff und Luft (Sauerstoff) verbrannt. Kennzeichen aller Verbrennungsmotoren ist die „innere Verbrennung“, also die Erzeugung der Verbrennungswärme im Motor, weshalb in der englischen Sprache das Akronym ICE (englisch Internal Combustion Engine, kurz: IC) für Verbrennungsmotoren in Fahrzeugen verwendet wird. Die Wärmeausdehnung des so entstehenden Verbrennungsgases wird genutzt, um mechanische Elemente wie Kolben (beim Wankelmotor Rotationskolben, sog. Läufer) in Bewegung zu versetzen. Die häufigsten Arten von Verbrennungsmotoren sind O",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Verbrennungsmotor",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Verbrennungsmotor"
+    },
+    {
+      "collected_at": "2026-12-05T21:05:43+00:00",
+      "excerpt": "2K ist ein Bildformat mit einer horizontalen Auflösung von bis zu 2048 Pixel. Es werden die für die Produktion von Kinofilmen genutzten Auflösungen der Ausbelichtung der Bilder auf Filmmaterial bezeichnet und die Auflösung von digitalen Kinokameras angegeben. Die genaue Anzahl von Pixeln in vertikaler und horizontaler Richtung hängt dabei von Seitenverhältnis, verwendeter Filmgröße, verwendeter Bildgröße und verwendetem Filmrekorder ab. Ein Standard für eine 2K-Videoprojektion mit dem Format 2048 × 1080 Pixel definierte die Digital Cinema Initiatives erstmals im Jahr 2005.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/2K_%28Bildaufl%C3%B6sung%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "2K (Bildauflösung)"
+    },
+    {
+      "collected_at": "2026-12-05T21:05:43+00:00",
+      "excerpt": "Zu den 4K-Auflösungen, meistens nur 4K genannt, zählen mehrere Bildauflösungen mit jeweils einer Breite in der Größenordnung von 4000 Pixel. Am weitesten verbreitet sind 3840 × 2160 Pixel, da sie im digitalen Fernsehen als Auflösung des Videoformats Ultra HD (UHD) eine wichtige Rolle spielen, gefolgt von 4096 × 2160 Pixel des Formates DCI 4K, das in der rein digitalen Produktion von Kinofilmen oft zum Einsatz kommt.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/4K_%28Bildaufl%C3%B6sung%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "4K (Bildauflösung)"
     }
   ],
   "failed_titles": [
@@ -1612,19 +1612,6 @@
     "4-Methyl-1H-benzotriazol"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Chemische Reaktion",
-        "Licht",
-        "Temperatur",
-        "Magnetismus"
-      ],
-      "time": "2026-11-28T09:08:50+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2004,6 +1991,19 @@
         "Apotheker"
       ],
       "time": "2026-12-05T15:00:11+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Abgasskandal",
+        "Verbrennungsmotor",
+        "2K (Bildauflösung)",
+        "4K (Bildauflösung)"
+      ],
+      "time": "2026-12-05T21:05:43+00:00"
     }
   ],
   "schema": 1
