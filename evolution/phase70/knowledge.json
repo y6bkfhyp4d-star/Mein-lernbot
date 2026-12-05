@@ -1,9 +1,5 @@
 {
   "discovered_queue": [
-    "Amt für Veröffentlichungen der Europäischen Union",
-    "Angonese-Urteil",
-    "2,4,7,9-Tetramethyl-5-decin-4,7-diol",
-    "4-Methyl-1H-benzotriazol",
     "Abflusskennzahl",
     "Absetzbecken",
     "26. Juni",
@@ -89,29 +85,13 @@
     "ARM Holdings Limited",
     "AT&T",
     "Allied Telesis",
-    "Appliance"
+    "Appliance",
+    "Amt für Gebäude, Anlagen und Logistik - Brüssel",
+    "Amt für Gebäude, Anlagen und Logistik - Luxemburg",
+    "Acetylen",
+    "Aggregatzustand"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-25T03:17:56+00:00",
-      "excerpt": "Acetyl-Coenzym A (kurz Acetyl-CoA) ist ein „aktivierter“ Essigsäurerest (CH3CO-). Dieser ist an die SH-Gruppe des Cysteamin-Anteils von Coenzym A gebunden. Sie leitet sich durch Veresterung der SH-Gruppe von Coenzym A mit Essigsäure ab.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Acetyl-Coenzym_A",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Acetyl-Coenzym A"
-    },
-    {
-      "collected_at": "2026-11-25T03:17:56+00:00",
-      "excerpt": "Acyl-CoA-Synthetasen, auch Acyl-CoA-Ligasen genannt, sind Enzyme, die Fettsäuren „aktivieren“, durch Thioveresterung an Coenzym A. Dies ist der erste Schritt des Fettsäurestoffwechsels, so dass Fettsäuren an katabolischen und anabolischen Stoffwechselwegen teilnehmen können. Dazu gehören z. B. die Synthese von Triacylglycerin, Phospholipiden, Plasmalogenen, Sphingolipiden, der Abbau von Fettsäuren zur Energiegewinnung, die Umwandlung in Alkohole oder Aldehyde, die Verlängerung von Fettsäuren, das Einfügen und Entfernen von Doppelbindungen oder die kovalente Bindung an Proteine. Die Mitglieder dieser Familie aktivieren hauptsächlich Fettsäuren, aber es gibt auch Mitglieder, die stattdessen andere Substrate aktivieren, wie AACS, das die Ketocarbonsäure Acetessigsäure aktiviert, oder ACSF3, das die Dicarbonsäuren Malonsäure und Methylmalonsä",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Acyl-CoA-Synthetase",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Acyl-CoA-Synthetase"
-    },
     {
       "collected_at": "2026-11-25T09:34:16+00:00",
       "excerpt": "(139) Juewa ist ein Asteroid des mittleren Hauptgürtels, der am 10. Oktober 1874 vom US-amerikanischen Astronomen James Craig Watson in Peking entdeckt wurde. Dieser Asteroid wurde bei den Vorbereitungen zur Beobachtung des Venustransits vom 9. Dezember 1874 gefunden. Der Entdecker, der dazu nach China gereist war, erklärte (Observation of the Transit of Venus. Teil II, 1881, S. 108.): „In der Nacht des 10. Oktober stieß ich bei der Beobachtung des Sternbilds Fische mit dem 5-Zoll-Äquatorialobjektiv auf einen Stern der 11. Größenordnung in einer Himmelsregion, mit der ich sehr vertraut war und in der ich bis dahin keinen solchen Stern gesehen hatte. Nachfolgende Beobachtungen in derselben Nacht mit einem eigens zu diesem Zweck improvisierten Mikrometer zeigten, dass der Stern langsam rückläufig war und dass er ein neues Mitglied der Plane",
@@ -1591,6 +1571,26 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "EXtensible Open Router Platform"
+    },
+    {
+      "collected_at": "2026-12-05T09:12:51+00:00",
+      "excerpt": "Das Amt für Veröffentlichungen der Europäischen Union (EUR-OP, französisch Office des publications de l'Union européenne, englisch Publications Office of the European Union) ist das Verlagshaus der Institutionen und sonstigen Einrichtungen der Europäischen Union (EU). Das Amt veröffentlicht offizielle Dokumente sowie Material für die Öffentlichkeitsarbeit der EU, gedruckt und online. Dazu betreibt es mehrere Websites. Das seit 1969 bestehende Amt hat den Rang einer Generaldirektion der Europäischen Kommission und ist in Luxemburg angesiedelt. Als eigenständige Einrichtung besteht es seit 1969, hatte aber seit 1952 einen Vorläufer im Veröffentlichungsdienst der Europäischen Gemeinschaft für Kohle und Stahl. Zwischenzeitlich hieß es Amt für amtliche Veröffentlichungen der Europäischen Gemeinschaften. Das Amt veröffentlicht täglich das Amtsb",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Amt_f%C3%BCr_Ver%C3%B6ffentlichungen_der_Europ%C3%A4ischen_Union",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Amt für Veröffentlichungen der Europäischen Union"
+    },
+    {
+      "collected_at": "2026-12-05T09:12:51+00:00",
+      "excerpt": "2,4,7,9-Tetramethyl-5-decin-4,7-diol (kurz: TMDD) ist ein Tensid und – wenn nicht anders angegeben – eine Mischung von drei stereoisomeren chemischen Verbindungen aus der Gruppe der Diole mit einer zusätzlichen C≡C-Dreifachbindung. Es wird als Schaumhemmer und als Netzmittel verwendet.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/2%2C4%2C7%2C9-Tetramethyl-5-decin-4%2C7-diol",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "2,4,7,9-Tetramethyl-5-decin-4,7-diol"
     }
   ],
   "failed_titles": [
@@ -1607,22 +1607,11 @@
     "2004",
     "(2060) Chiron",
     "Abenteuer Forschung",
-    "Actinium(III)-bromid"
+    "Actinium(III)-bromid",
+    "Angonese-Urteil",
+    "4-Methyl-1H-benzotriazol"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Wasser",
-        "Wasserstoff",
-        "Sauerstoff",
-        "Planet"
-      ],
-      "time": "2026-11-27T21:13:24+00:00"
-    },
     {
       "added": 5,
       "attempted": 5,
@@ -2002,6 +1991,20 @@
         "EXtensible Open Router Platform"
       ],
       "time": "2026-12-05T03:21:10+00:00"
+    },
+    {
+      "added": 2,
+      "attempted": 5,
+      "error_samples": [
+        "Angonese-Urteil: kein geeigneter Artikel",
+        "4-Methyl-1H-benzotriazol: kein geeigneter Artikel"
+      ],
+      "errors": 2,
+      "new_titles": [
+        "Amt für Veröffentlichungen der Europäischen Union",
+        "2,4,7,9-Tetramethyl-5-decin-4,7-diol"
+      ],
+      "time": "2026-12-05T09:12:51+00:00"
     }
   ],
   "schema": 1
