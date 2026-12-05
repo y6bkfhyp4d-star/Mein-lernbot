@@ -46,3 +46,10 @@ Einen eigenständigen iPhone-Durchlauf nur mit synthetischen Testdaten definiere
 3. [iPhone-Prüfanleitung](./NERYX_IPHONE_MEMORY_TEST.md): nur nach Bereitstellung einer getrennten, autorisierten Testadresse, keine echten Daten. Noch kein Gerätetest durchgeführt.
 
 **Planungsstand:** Der Offline-Entwurf enthält nun konkreten Dateischnitt und Generationenwechsel. Die sieben bekannten Baseline-Fehler wurden einzeln auf Suche bzw. Formprüfung zurückgeführt, ohne Regeln zu ändern. Der iPhone-Test hat einen möglichen separaten HTTPS-Hostname und dokumentierte Lücken im Vollbackup, aber noch keine bereitgestellte Adresse. Die drei Entscheidungen sind voneinander unabhängig und nicht mit einem formalen #97-Abschluss gekoppelt.
+
+### Freigabestand: Planung abgeschlossen, Ausführung ausstehend
+
+- #97: dokumentarischen Abschluss nur mit ausdrücklicher Entscheidung, keine neuen redundanten Auditprüfungen. 13 begrenzte Sichtungen, R-05/R-10 getrennt. Keine Veränderung der offenen Sicherheitsanforderungen.
+- GENESIS X: [verbindliche Zwei-Tab-Abnahme](./NERYX_GENESIS_X_OFFLINE_DRAFT.md) mit tatsächlichen Datei-Identitäten, getrenntem Update-Abbruch und anschließend vollständigem Wiederholungsversuch. Keine Implementierung genehmigt.
+- Wissen: [enger Implementierungsauftrag und unabhängige Abnahmen](./NERYX_KNOWLEDGE_BASELINE.md) für Wortvarianten, Mehrthemen und „in Schritten“. Unbekannte Prüfaufgaben bleiben getrennt. Keine Regeltuning-Schleife jetzt.
+- iPhone: [getrennte Test-Origin und Sicherungsfahrplan](./NERYX_IPHONE_MEMORY_TEST.md). Lesender Zugriff auf vorhandenes Projekt bestätigt; neue Projektberechtigung, konkreter Tarif und PWA-Anmeldung noch nicht belegt. Kein Deployment.
