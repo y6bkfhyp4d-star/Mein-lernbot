@@ -190,3 +190,7 @@ Für einen gepinnten Merge vor neuen Kandidatenänderungen den lesenden [Quellen
 ### Nächste unabhängige Sichtung: R-16
 
 [Historischer Integrationsjob](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/46953673864/job/143721788430), `19:35:53.2467614Z ok 195 - public smoke filter includes the files that supply its parser and workflow checks`; [gleicher Test am Kandidaten](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47390388889/job/145241852339), `17:45:43.9250892Z ok 229`. Der Kontrollfall prüft die Änderungspfade und ihre Abdeckung; echter Snapshot lief am Commit zusätzlich. Widerlegung: einer der benötigten Parser-/Abhängigkeitspfade fehlt im Dateifilter, oder gezielter Test lief nicht. Ein erfolgreicher Test beweist nicht eigenständig, dass GitHub für jede einzelne hypothetische Änderung einen Job ausgelöst hätte. Keine Aussage über geschützte Freigabe.
+
+### 2026-12-05 · Draft-Abschluss vorbereitet, Anschlussarbeiten abgegrenzt
+
+Das [kompakte Abschlusspaket](./NERYX_DRAFT97_CANDIDATE_CLOSURE.md) enthält den eingefrorenen Nachweisumfang, Rechenbasis für die #103-Überschneidung, eine Ja/Nein-Entscheidung zum Phasenabschluss und Abnahmekriterien für später freigegebene Integrationen. Kleine Restprüfungen werden nur lesend erledigt und benötigen keine neue CI. Das Ziel der nächsten Phase ist messbarer Nutzen auf separater, nachweisbar geeigneter Basis. Der automatische Entwicklungsrhythmus, Draft-Status und Berechtigungen bleiben unverändert.

@@ -19,7 +19,7 @@ Stand: [Test-Ergänzung `2a01a67`](https://github.com/y6bkfhyp4d-star/Mein-lernb
 | R-13 | K (Arbeitsfrist), N (Aggregate) | [Frist], [Register] | Daemon-Ruhezustand, kumulative CPU und Egress nicht nachgewiesen. |
 | R-14 | K + unabhängige Quellcode-/Belegsichtigung | [a16ddfb](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/a16ddfbe5b417de9c776c05430ca75afb465f21b), [Neue Matrix], [Kernpaket] | Leer, Kommentare, negative Syntax und Cleanup am f08c7be gesichtet; kein eigener dynamischer Lauf. |
 | R-15 | K (CLI–Docker) + unabhängige Quellcode-/Belegsichtigung, N (geschützter Pfad) | [cfb58e8](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/cfb58e8330787a4c9df3fafbc36d7c0dcc818777), [CLI], [exakte Sechsermatrix](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47209831128/job/144623941322) | Echter CLI-Prozess, reale Parser, Fehler und sichtbares Cleanup; REST simuliert. Sechs Fälle bei f08c7be unabhängig anhand von Quellcode und Originalprotokollen gesichtet, kein eigener dynamischer Lauf. Keine Aussage über stillen Seiteneffekt oder geschützten Dispatch. |
-| R-16 | K | [5c0ab39](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/5c0ab3976300aadf0267552eda59f8560a2637bb), [Register], [Originalmarker](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47390388889/job/145241852339) | Triggervertrag prüfbereit, keine Aussage über geschützte CI. |
+| R-16 | K + unabhängige Quellcode-/Belegsichtigung | [5c0ab39](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/5c0ab3976300aadf0267552eda59f8560a2637bb), [Register], [Originalmarker](https://github.com/y6bkfhyp4d-star/Mein-lernbot/actions/runs/47390388889/job/145241852339) | Pfadfilter und Regression am 2a01a67 gesichtet; keine eigene dynamische Wiederholung, keine Einzelereignis- oder geschützte CI-Abnahme. |
 | R-17 | B | [271d98e](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/271d98e5a837b9bb0e59606d5736f43b2476b83c), [Archiv], [R17] | Geschützter Signer, aktuelle Autorität, belastbarer Import-/Startkontext. |
 | R-18 | K (Bericht) + unabhängige Quellcode-/Belegsichtigung | [d271539](https://github.com/y6bkfhyp4d-star/Mein-lernbot/commit/d2715395d1ecba83125dcd679034c146b597b55e), [Diagnosepaket] | Gezielt 1/2 am f08c7be, kein eigener dynamischer Lauf. Andere Texte nicht automatisch abgedeckt. |
 | R-19 | B | [Register], [R17] | Effektive Ref-/Checkout-Isolation und geschützter Dispatch. |
@@ -41,7 +41,7 @@ Stand: [Test-Ergänzung `2a01a67`](https://github.com/y6bkfhyp4d-star/Mein-lernb
 | GEM-F10 | N | R-02/R-15: [Kernpaket], [Diagnosepaket] | Fehlende ursprüngliche Testbelege extern neu abgleichen. |
 | GEM-F11 | N | R-01/R-13/R-15/R-25: [CLI], [Frist], [Register] | Authentifizierter Lauf, genaue Ressourcen- und Lieferkettenprüfung bleiben getrennt. |
 
-**Unabhängig anhand von Quellcode und Originalprotokollen gesichtet:** R-07, R-09, R-11, R-12, R-14, R-15, R-18 und R-20 im je angegebenen Umfang, ohne eigene dynamische Wiederholungen. R-05/R-10 bleiben gezielte Gegenprüfungen statt vollständiger Reaudits. Nächste geeignete Sichtung: R-16, eng begrenzter Smoke-Trigger-Vertrag, insbesondere der Unterschied zwischen Regression über Pfadlisten und tatsächlich ausgelöstem Job. R-17 bleibt zurückgestellt.
+**Unabhängig anhand von Quellcode und Originalprotokollen gesichtet:** R-07, R-09, R-11, R-12, R-14, R-15, R-16, R-18 und R-20 im je angegebenen Umfang, ohne eigene dynamische Wiederholungen. R-05/R-10 bleiben gezielte Gegenprüfungen statt vollständiger Reaudits. Nächste geeignete Sichtung: R-13 (kontrollierte Arbeitsfrist und unabhängige Bereinigung); keine breite Daemon-, CPU- oder Egress-Abnahme. R-17 bleibt zurückgestellt.
 
 [Register]: https://github.com/y6bkfhyp4d-star/Mein-lernbot/blob/409e8857432a6e39d01abd65bca812747f7dd838/docs/NERYX_AUDIT_REGISTER.md
 [Kernpaket]: ./NERYX_REAUDIT_R07_R09_R14.md
@@ -129,3 +129,6 @@ Der [ursprüngliche Testcommit](https://github.com/y6bkfhyp4d-star/Mein-lernbot/
 ### Phasenabschluss ist keine Merge-Freigabe
 
 Der [Abschlussfahrplan](./NERYX_CONTINUOUS_DEVELOPMENT.md#abschluss-der-kandidatenphase-von-pr-97) trennt betriebliche Blockaden, begrenzte Kandidatennachweise, fehlende Originalunterlagen und optionale Nacharbeit. R-15 ist im getesteten Kandidatenumfang inzwischen gesichtet; der geschützte authentifizierte Pfad bleibt unbewiesen. Die lokale Budgethilfe misst Quellenumfang und hat kein Gate- oder Scanurteil.
+
+
+[Draft-Abschlusspaket](./NERYX_DRAFT97_CANDIDATE_CLOSURE.md): neun eng abgegrenzte unabhängige Sichtungen, zwei separate Gegenprüfungen, eingefrorener Umfang, #103-Abhängigkeit, Budgetgrenze und nächste Phase. Kein Merge oder Freigabe.
