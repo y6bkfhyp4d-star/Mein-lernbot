@@ -1,9 +1,5 @@
 {
   "discovered_queue": [
-    "1000",
-    "Abu Ishaq as-Sabi",
-    "1157",
-    "8. Mai",
     "Adblue",
     "Aktivierungsenergie",
     "BioRxiv",
@@ -89,29 +85,13 @@
     "2-Butin",
     "Alkene",
     "1,2-Polybutadien",
-    "1,4-Polybutadien"
+    "1,4-Polybutadien",
+    "1. Jahrtausend",
+    "10. Jahrhundert",
+    "1. FC Magdeburg",
+    "1. Mai"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-26T15:21:23+00:00",
-      "excerpt": "Vorlage:Infobox Mond/Wartung/!A_Fallen Aegir (auch Saturn XXXVI) ist einer der kleineren äußeren Monde des Planeten Saturn.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aegir_%28Mond%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aegir (Mond)"
-    },
-    {
-      "collected_at": "2026-11-26T21:10:32+00:00",
-      "excerpt": "(5145) Pholus ist ein Asteroid aus der Gruppe der Zentauren, der am 9. Januar 1992 von David Rabinowitz entdeckt wurde. Benannt wurde der Himmelskörper nach Pholos, einem Zentauren aus der griechischen Mythologie. Pholus läuft auf einer stark exzentrischen Bahn in rund 91 Jahren um die Sonne. Der Perihel-Abstand liegt mit 8,71 AE innerhalb der Bahn des Planeten Saturn, im Aphel von 32,14 AE außerhalb der Neptunbahn. Die Bahnexzentrizität beträgt 0,574, wobei die Bahn mit 24,697° stark gegen die Ekliptik geneigt ist. Pholus war wahrscheinlich ursprünglich ein Objekt des Kuipergürtels. Der Durchmesser von Pholus wurde zu 185 km (± 16 km) bestimmt. Er weist eine dunkle Oberfläche mit einer Albedo von 0,04 auf. Untersuchungen seines Spektrums zeigen, dass die Oberfläche eine tiefrote Färbung aufweist, die auf das Vorhandensein von Kohlenwasse",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/%285145%29_Pholus",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "(5145) Pholus"
-    },
     {
       "collected_at": "2026-11-26T21:10:32+00:00",
       "excerpt": "α-Centauri war eine Sendereihe des Bildungskanals BR-Alpha (jetzt ARD alpha) des Bayerischen Rundfunks, in der der Astrophysiker Harald Lesch in jeweils etwa 15-minütigen Folgen Fragen aus der Physik – insbesondere der Astronomie und Astrophysik – und bisweilen der Philosophie in populärwissenschaftlicher Form beantwortete.",
@@ -1591,6 +1571,26 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "1,3-Butadien"
+    },
+    {
+      "collected_at": "2026-12-06T21:07:11+00:00",
+      "excerpt": "Das Jahr 1000 ist das letzte Jahr des 10. Jahrhunderts und damit auch des 1. Jahrtausends nach Christus. Gemäß den Vinland-Sagas beginnt um dieses Jahr die Skandinavische Besiedlung Nordamerikas durch Leif Erikson. In Europa entsteht das Königreich Ungarn.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1000",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1000"
+    },
+    {
+      "collected_at": "2026-12-06T21:07:11+00:00",
+      "excerpt": "Der 8. Mai ist der 128. Tag des gregorianischen Kalenders (der 129. in Schaltjahren), somit bleiben 237 Tage bis zum Jahresende. In vielen europäischen Ländern ist der 8. Mai ein nationaler Feier- bzw. Gedenktag (Tag der Befreiung). An diesem Tag endete 1945 der Zweite Weltkrieg in Europa.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/8._Mai",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "8. Mai"
     }
   ],
   "failed_titles": [
@@ -1610,21 +1610,11 @@
     "Actinium(III)-bromid",
     "Angonese-Urteil",
     "4-Methyl-1H-benzotriazol",
-    "Andreas Kötzing"
+    "Andreas Kötzing",
+    "Abu Ishaq as-Sabi",
+    "1157"
   ],
   "runs": [
-    {
-      "added": 3,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Derivation (Linguistik)",
-        "Eigenname",
-        "Abgasreinigung"
-      ],
-      "time": "2026-11-29T09:08:41+00:00"
-    },
     {
       "added": 1,
       "attempted": 5,
@@ -2005,6 +1995,20 @@
         "1,3-Butadien"
       ],
       "time": "2026-12-06T15:03:49+00:00"
+    },
+    {
+      "added": 2,
+      "attempted": 5,
+      "error_samples": [
+        "Abu Ishaq as-Sabi: kein geeigneter Artikel",
+        "1157: kein geeigneter Artikel"
+      ],
+      "errors": 2,
+      "new_titles": [
+        "1000",
+        "8. Mai"
+      ],
+      "time": "2026-12-06T21:07:11+00:00"
     }
   ],
   "schema": 1
