@@ -1,11 +1,5 @@
 {
   "discovered_queue": [
-    "1910er",
-    "1920er",
-    "Andreas Kötzing",
-    "Anna Seghers",
-    "Abhörgerät",
-    "Abhörschutz",
     "12. Juli",
     "13. Juli",
     "14. Juli",
@@ -89,39 +83,15 @@
     "Adobe Premiere",
     "Apple",
     "35-mm-Film",
-    "576i"
+    "576i",
+    "1870er",
+    "1880er",
+    "1. Buch Mose",
+    "1890er",
+    "19. November",
+    "1900"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-25T21:14:58+00:00",
-      "excerpt": "Als alveolengängige Fraktion (respirable fraction) wird unter anderem in den Normen EN 481, ISO 7708, EN ISO 10882-1 und EN 14042 der Massenanteil der Schwebstoffe bzw. luftgetragenen Partikel bezeichnet, der bis in die nichtciliierten Luftwege vordringt. Sie ist eine Größe zur Beurteilung möglicher Gesundheitsgefahren am Arbeitsplatz und hängt unter anderem von der jeweiligen betrachteten Person und deren Atmungsweise ab. Per Konvention wird in der Norm EN 481 festgelegt, dass die alveolengängige Fraktion durch Berechnung über die einatembare Fraktion ermittelt wird: „Der Prozentsatz […] der einatembaren Konvention, der mit einem aerodynamischen Durchmesser D in Mikrometer zu sammeln ist, ergibt sich aus einer kumulierten Lognormalverteilung mit einem Medianwert von 4,25 µm und einer geometrischen Standardabweichung von 1,5.“ Für die Zie",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Alveoleng%C3%A4ngige_Fraktion",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Alveolengängige Fraktion"
-    },
-    {
-      "collected_at": "2026-11-25T21:14:58+00:00",
-      "excerpt": "Die brownsche Bewegung ist die vom Botaniker Robert Brown im Jahr 1827 unter dem Mikroskop entdeckte unregelmäßige und ruckartige Wärmebewegung kleiner Teilchen in Flüssigkeiten und Gasen. Der ebenfalls gebräuchliche Name brownsche Molekularbewegung rührt daher, dass das Wort Molekül damals noch generell zur Bezeichnung eines kleinen Körpers gebraucht wurde. Moleküle im heutigen Sinn sind noch um ein Vielfaches kleiner als die im Mikroskop sichtbaren Teilchen und bleiben hier vollständig unsichtbar. Es sind aber die Moleküle der umgebenden Materie, die die brownsche Bewegung hervorbringen, indem sie ständig und aus allen Richtungen in großer Zahl gegen die mikroskopisch kleinen Teilchen stoßen und dabei rein zufällig mal die eine Richtung, mal die andere Richtung stärker zum Tragen kommt. Diese Erklärung wurde 1905 von Albert Einstein und",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Brownsche_Bewegung",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Brownsche Bewegung"
-    },
-    {
-      "collected_at": "2026-11-25T21:14:58+00:00",
-      "excerpt": "Adenosintriphosphat, kurz ATP, ist ein Nukleotid, nämlich das Triphosphat des Nucleosids Adenosin. Adenosintriphosphat ist der universelle und unmittelbar verfügbare Energieträger in Zellen und wichtiger Regulator energieliefernder Prozesse. Das Molekül besteht aus einem Adeninrest, dem Zucker Ribose und drei Phosphaten (α bis γ) in Ester- (α) bzw. Anhydridbindung (β und γ).",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Adenosintriphosphat",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Adenosintriphosphat"
-    },
     {
       "collected_at": "2026-11-25T21:14:58+00:00",
       "excerpt": "Dynein bezeichnet eine Gruppe von Motorproteinen in eukaryotischen Zellen. In Kooperation mit anderen Motorproteinen wie Myosin sind sie wesentlich am intrazellulären Transport von biologischen Lasten wie z. B. Biomakromolekülen, Vesikeln und Zellorganellen beteiligt. Dynein kommt zusammen mit Kinesin an Mikrotubuli-Filamenten (Bestandteil des Cytoskeletts) als Transporter von Zellorganellen und Vesikeln vor. Zudem werden die Flagellen und motile Cilien erst durch Dynein als Bestandteil beweglich und ausrichtbar. Mutationen in den Genen DNAL1, DNAI1, DNAH5 und DNAH11 können seltene Erbkrankheiten wie das Kartagener-Syndrom und Primäre Ciliäre Dyskinesie (PCD) verursachen.",
@@ -1591,6 +1561,36 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "4K (Bildauflösung)"
+    },
+    {
+      "collected_at": "2026-12-06T03:10:35+00:00",
+      "excerpt": "Die 1910er-Jahre, waren ein Jahrzehnt des Wandels und der Umbrüche, sie erstreckten sich von 1910 bis 1919 und waren geprägt von tiefgreifenden politischen, sozialen und kulturellen Veränderungen. Diese Jahre waren insbesondere von den globalen politischen Spannungen und des Ersten Weltkrieges (1914–1918) gekennzeichnet, der die Weltordnung nachhaltig beeinflusste. Der Konflikt führte global zu massiven Verlusten an Menschenleben und veränderte die internationalen Beziehungen grundlegend. Gleichzeitig erlebten viele Länder soziale Bewegungen, die sich für die Rechte von Frauen, Arbeiterinnen und Arbeitern sowie ethnischen Minderheiten einsetzten. Technologische Innovationen, wie der Aufstieg der Automobilindustrie und Fortschritte in der Kommunikation, trugen zur Modernisierung der Gesellschaft bei. In der Kunst und Kultur waren die 1910e",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1910er",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1910er"
+    },
+    {
+      "collected_at": "2026-12-06T03:10:35+00:00",
+      "excerpt": "Die 1920er-Jahre (kurz Zwanzigerjahre oder 20er-Jahre) begannen mit dem 1. Januar 1920 und endeten mit dem 31. Dezember 1929. Das Jahrzehnt wird auch, vor allem für die Jahre ab 1924, als „Goldene Zwanziger“ bezeichnet. Das Jahrzehnt war von einer gesellschaftlichen wie politischen Zeitenwende nach dem Ersten Weltkrieg geprägt. Friedensverträge wie der Versailler Vertrag schufen neue Staaten und Grenzen auf Kosten der ehemaligen Mittelmächte. Zudem entstanden im ehemaligen, fast ausschließlich monarchistisch geprägten Europa, mehrere neue Republiken wie zum Beispiel der osmanische Nachfolgestaat Türkei. Die neue deutsche Republik war in ihren frühen Jahren von Hungersnot, Arbeitslosigkeit, Kriegsversehrten und Attentaten auf führende Politiker wie Matthias Erzberger und Walther Rathenau gezeichnet. Die unstabile politische Lage führte zu",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1920er",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1920er"
+    },
+    {
+      "collected_at": "2026-12-06T03:10:35+00:00",
+      "excerpt": "Anna Seghers (* 19. November 1900 in Mainz; † 1. Juni 1983 in Ost-Berlin; gebürtig Netti Reiling, verheiratet Netty Radványi) war eine deutsche Schriftstellerin und von 1952 bis 1978 Präsidentin des Schriftstellerverbandes der DDR.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Anna_Seghers",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Anna Seghers"
     }
   ],
   "failed_titles": [
@@ -1609,22 +1609,10 @@
     "Abenteuer Forschung",
     "Actinium(III)-bromid",
     "Angonese-Urteil",
-    "4-Methyl-1H-benzotriazol"
+    "4-Methyl-1H-benzotriazol",
+    "Andreas Kötzing"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Regenwald",
-        "Geologie",
-        "Vulkan",
-        "Computer"
-      ],
-      "time": "2026-11-28T15:03:51+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2004,6 +1992,20 @@
         "4K (Bildauflösung)"
       ],
       "time": "2026-12-05T21:05:43+00:00"
+    },
+    {
+      "added": 3,
+      "attempted": 5,
+      "error_samples": [
+        "Andreas Kötzing: kein geeigneter Artikel"
+      ],
+      "errors": 1,
+      "new_titles": [
+        "1910er",
+        "1920er",
+        "Anna Seghers"
+      ],
+      "time": "2026-12-06T03:10:35+00:00"
     }
   ],
   "schema": 1
