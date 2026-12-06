@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 69,
+  "cursor": 74,
   "entities": [
     {
       "checked_at": "2026-12-02T16:37:11+00:00",
@@ -771,7 +771,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q865545"
     },
     {
-      "checked_at": "2026-12-01T16:25:38+00:00",
+      "checked_at": "2026-12-06T03:18:41+00:00",
       "classes": [
         "Mensch"
       ],
@@ -782,7 +782,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q200895"
     },
     {
-      "checked_at": "2026-12-01T16:25:38+00:00",
+      "checked_at": "2026-12-06T03:18:41+00:00",
       "classes": [
         "Kalenderjahr",
         "common year starting and ending on Tuesday"
@@ -794,7 +794,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q18610"
     },
     {
-      "checked_at": "2026-12-01T16:25:38+00:00",
+      "checked_at": "2026-12-06T03:18:41+00:00",
       "classes": [
         "Gewerbebetrieb",
         "Unternehmen",
@@ -808,7 +808,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q93894"
     },
     {
-      "checked_at": "2026-12-01T16:25:38+00:00",
+      "checked_at": "2026-12-06T03:18:41+00:00",
       "classes": [
         "Pfadsuch-Algorithmus",
         "graphentheoretischer Algorithmus",
@@ -822,7 +822,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q277680"
     },
     {
-      "checked_at": "2026-12-01T22:11:10+00:00",
+      "checked_at": "2026-12-06T03:18:41+00:00",
       "classes": [
         "musikalisches Werk / Komposition"
       ],
@@ -1001,13 +1001,6 @@
     }
   ],
   "runs": [
-    {
-      "at": "2026-11-28T15:11:48+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
     {
       "at": "2026-11-28T21:12:56+00:00",
       "checked": 5,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-05T21:13:06+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-06T03:18:41+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
