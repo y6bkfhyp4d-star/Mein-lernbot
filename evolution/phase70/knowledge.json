@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Acetylgruppe",
-    "Acetylierung",
-    "1,2-Butadien",
-    "1,3-Butadien",
-    "12. Jahrhundert",
-    "13. Jahrhundert",
-    "1. Jahrhundert",
-    "1. Jahrhundert v. Chr.",
     "1000",
     "Abu Ishaq as-Sabi",
     "1157",
@@ -89,49 +81,17 @@
     "2. Juli",
     "20. Juli",
     "1. Klavierkonzert (Prokofjew)",
-    "21. Juli"
+    "21. Juli",
+    "Acetoxygruppe",
+    "Acetyl-Coenzym A",
+    "Acetylchlorid",
+    "Acetylcholin",
+    "2-Butin",
+    "Alkene",
+    "1,2-Polybutadien",
+    "1,4-Polybutadien"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-26T03:15:50+00:00",
-      "excerpt": "Mit dem Begriff Adjektivierung bezeichnet man die Bildung eines Adjektivs aus einer anderen Wortklasse durch Derivation (Ableitung).",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Adjektivierung",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Adjektivierung"
-    },
-    {
-      "collected_at": "2026-11-26T15:21:23+00:00",
-      "excerpt": "Als Adsorption (von lateinisch adsorptio, von adsorbere ‚(an)saugen‘) bezeichnet man die Anreicherung einer Substanz, die in einer fluiden Phase im flüssigen oder gasförmigen Aggregatzustand gelöst ist, an der Grenzfläche zu einer zweiten kondensierten Phase im flüssigen oder festen Aggregatzustand. Die sich an der Grenzfläche anreichernde Substanz wird als Adsorptiv bezeichnet, solange sich diese in der fluiden Phase befindet. Im adsorbierten Zustand wird die sich an der Grenzfläche anreichernde Substanz Adsorpt genannt. Die die Grenzfläche bereitstellende kondensierte Phase wird als Adsorbens bezeichnet. Der Komplex aus Adsorpt und Adsorbens wird Adsorbat genannt. Adsorption ist zu unterscheiden von Absorption, bei der die Stoffe in das Innere eines Festkörpers oder einer Flüssigkeit eindringen. Der Oberbegriff für Adsorption und Absorp",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Adsorption",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Adsorption"
-    },
-    {
-      "collected_at": "2026-11-26T15:21:23+00:00",
-      "excerpt": "Eine Adsorptionskältemaschine bzw. adsorptionsgetriebene Kältemaschine (engl. adsorption driven chiller, ADC) dient der Kälteerzeugung und beruht auf der reversiblen Adsorption eines Kältemittels in einen Sorptionstoff. Mit der Ad- bzw. Desorption des Kältemittels (z. B. Wasser, Ammoniak, Methanol oder Ethanol) geht gleichzeitig eine Aggregatsänderung einher. Das Kältemittel nimmt Energie aus der Umgebung auf, desorbiert und verdampft. Aufgrund der für die Desorption benötigten Energie und der Verdunstungskälte kühlt die Umgebung dabei ab. Das nun gasförmige Kältemittel wird von dem porösen Sorptionsmittel wieder adsorbiert und kondensiert in dessen Poren. Aufgrund der bei der Adsorption frei werdenden Energie und der Kondensationsenthalpie wird Wärme während dessen abgegeben. Als Sorptionsmittel eignen sich alle Materialien mit der passe",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Adsorptionsk%C3%A4ltemaschine",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Adsorptionskältemaschine"
-    },
-    {
-      "collected_at": "2026-11-26T15:21:23+00:00",
-      "excerpt": "Adrasteia (altgriechisch Ἀδράστεια Adrásteia, deutsch ‚die Unausweichliche‘) ist in der Griechischen Mythologie eine jungfräuliche Bergnymphe und eine der Beschützerinnen des jungen Zeus.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Adrasteia_%28Mythologie%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Adrasteia (Mythologie)"
-    },
     {
       "collected_at": "2026-11-26T15:21:23+00:00",
       "excerpt": "Vorlage:Infobox Mond/Wartung/!A_Fallen Aegir (auch Saturn XXXVI) ist einer der kleineren äußeren Monde des Planeten Saturn.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "15. Juli"
+    },
+    {
+      "collected_at": "2026-12-06T15:03:49+00:00",
+      "excerpt": "Der Begriff Acetylgruppe (abgekürzt: Ac) bezeichnet die chemische Struktur –C(O)CH3, die sich aus der Carbonyl- und Methylgruppe zusammensetzt. Sie ist die von der Essigsäure (AcOH) abgeleitete Acylgruppe. Die Bezeichnung ist abgeleitet vom lateinischen acetum = „Essig“ sowie von altgriechisch ὕλη hýlē, deutsch ‚Holz, Stoff, Materie‘. Die Gruppe, die auch das zweite Sauerstoffatom der Essigsäure umfasst, wird Acetoxygruppe genannt. Die Acetylgruppe kommt in sehr vielen natürlichen (biologischen) und synthetischen Molekülen, z. B. Acetylsalicylsäure (Aspirin), vor. Als Acetyl-Coenzym A sind Acetylgruppen Bestandteil bzw. Ausgangs- oder Endprodukte zahlreicher Reaktionen des Stoffwechsels. Die chemische beziehungsweise biochemische Anlagerung einer Acetylgruppe bezeichnet man in der organischen Chemie als Acetylierung, wobei ein oder mehrer",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Acetylgruppe",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Acetylgruppe"
+    },
+    {
+      "collected_at": "2026-12-06T15:03:49+00:00",
+      "excerpt": "Als Acetylierung wird in der organischen Chemie der Austausch von einem Wasserstoffatom durch eine Acetylgruppe bezeichnet. Der Austausch kann an den funktionellen Gruppen –OH, –SH und –NH2, aber auch direkt an einer –C–H-Bindung erfolgen, wobei entsprechende Verbindungen wie etwa Acetate oder Ketone entstehen. Beispielsweise entsteht durch die Acetylierung von Morphin Diacetylmorphin (Heroin).",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Acetylierung",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Acetylierung"
+    },
+    {
+      "collected_at": "2026-12-06T15:03:49+00:00",
+      "excerpt": "1,2-Butadien [-butaˈdi̯eːn] ist eine organische, zweifach ungesättigte chemische Verbindung aus der Gruppe der Alkene. Es ist ein Isomer von 1,3-Butadien.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1%2C2-Butadien",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1,2-Butadien"
+    },
+    {
+      "collected_at": "2026-12-06T15:03:49+00:00",
+      "excerpt": "1,3-Butadien [-butaˈdi̯eːn] (Vinylethylen) ist ein farbloses Gas mit mildem, aromatischem Geruch. Es ist ein ungesättigter Kohlenwasserstoff von großer industrieller Bedeutung. Daneben existiert noch das schwieriger herzustellende und industriell weit weniger bedeutende 1,2-Butadien. 2-Methyl-1,3-butadien oder Isopren, die Grundeinheit der Terpene, ist ein Derivat des Butadiens.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1%2C3-Butadien",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1,3-Butadien"
     }
   ],
   "failed_titles": [
@@ -1613,20 +1613,6 @@
     "Andreas Kötzing"
   ],
   "runs": [
-    {
-      "added": 3,
-      "attempted": 5,
-      "error_samples": [
-        "Abgabe (Begriffsklärung): kein geeigneter Artikel"
-      ],
-      "errors": 1,
-      "new_titles": [
-        "Vertrag über die Arbeitsweise der Europäischen Union",
-        "Abwasserbehandlung",
-        "Abwassergebühr"
-      ],
-      "time": "2026-11-29T03:08:05+00:00"
-    },
     {
       "added": 3,
       "attempted": 5,
@@ -2006,6 +1992,19 @@
         "15. Juli"
       ],
       "time": "2026-12-06T09:13:13+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Acetylgruppe",
+        "Acetylierung",
+        "1,2-Butadien",
+        "1,3-Butadien"
+      ],
+      "time": "2026-12-06T15:03:49+00:00"
     }
   ],
   "schema": 1
