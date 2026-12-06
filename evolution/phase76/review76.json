@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 84,
+  "cursor": 0,
   "entities": [
     {
       "checked_at": "2026-12-02T16:37:11+00:00",
@@ -947,7 +947,7 @@
       "wikidata_url": ""
     },
     {
-      "checked_at": "2026-12-02T10:51:42+00:00",
+      "checked_at": "2026-12-06T21:14:37+00:00",
       "classes": [
         "physikalisches Gesetz"
       ],
@@ -958,7 +958,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q333094"
     },
     {
-      "checked_at": "2026-12-02T10:51:42+00:00",
+      "checked_at": "2026-12-06T21:14:37+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -967,7 +967,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q182453"
     },
     {
-      "checked_at": "2026-12-02T10:51:42+00:00",
+      "checked_at": "2026-12-06T21:14:37+00:00",
       "classes": [],
       "error": "JSONDecodeError",
       "source_changed": false,
@@ -977,7 +977,7 @@
       "wikidata_url": ""
     },
     {
-      "checked_at": "2026-12-02T10:51:42+00:00",
+      "checked_at": "2026-12-06T21:14:37+00:00",
       "classes": [
         "wissenschaftliche Theorie",
         "physikalisches Gesetz"
@@ -989,7 +989,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q11452"
     },
     {
-      "checked_at": "2026-12-02T16:37:11+00:00",
+      "checked_at": "2026-12-06T21:14:37+00:00",
       "classes": [
         "Asteroid"
       ],
@@ -1001,13 +1001,6 @@
     }
   ],
   "runs": [
-    {
-      "at": "2026-11-29T09:15:33+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
     {
       "at": "2026-11-29T15:11:09+00:00",
       "checked": 5,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-06T15:12:07+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-06T21:14:37+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
