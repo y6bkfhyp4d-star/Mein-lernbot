@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Adblue",
-    "Aktivierungsenergie",
-    "BioRxiv",
-    "Biologie",
-    "Aeonium",
-    "Afrikanische Große Seen",
-    "Alkohole",
-    "CAS-Nummer",
     "Aceton-Butanol-Ethanol-Gärung",
     "Aldehyd",
     "Acta Crystallographica Section A",
@@ -89,49 +81,17 @@
     "1. Jahrtausend",
     "10. Jahrhundert",
     "1. FC Magdeburg",
-    "1. Mai"
+    "1. Mai",
+    "ADAC",
+    "AUS 32",
+    "Aktivierungsvolumen",
+    "Arrhenius-Gleichung",
+    "Arxiv.org",
+    "Biowissenschaft",
+    "Adam und Eva",
+    "Alan Lloyd Hodgkin"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-26T21:10:32+00:00",
-      "excerpt": "α-Centauri war eine Sendereihe des Bildungskanals BR-Alpha (jetzt ARD alpha) des Bayerischen Rundfunks, in der der Astrophysiker Harald Lesch in jeweils etwa 15-minütigen Folgen Fragen aus der Physik – insbesondere der Astronomie und Astrophysik – und bisweilen der Philosophie in populärwissenschaftlicher Form beantwortete.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Alpha-Centauri",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Alpha-Centauri"
-    },
-    {
-      "collected_at": "2026-11-26T21:10:32+00:00",
-      "excerpt": "1000dokumente.de umfasst die beiden Online-Editionen 100(0) Schlüsseldokumente zur deutschen Geschichte im 20. Jahrhundert und 100(0) Schlüsseldokumente zur russischen und sowjetischen Geschichte, die von der Bayerischen Staatsbibliothek angeboten und vom Lehrstuhl für Osteuropäische Geschichte der Friedrich-Alexander-Universität Erlangen-Nürnberg redaktionell betreut werden. Die Dokumenteneditionen stellen überwiegend Textdokumente, aber auch Bilder, Audio- und Videodokumente zur deutschen Geschichte des 20. Jahrhunderts bzw. russischen und sowjetischen Geschichte vor und wenden sich sowohl an die wissenschaftliche wie allgemein geschichtsinteressierte Öffentlichkeit in Deutschland und Russland. Die einzelnen Dokumente werden im Volltext sowie zusätzlich als Faksimile-Abbildung präsentiert. Es wird ihnen jeweils eine von russischen oder",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1000dokumente.de",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1000dokumente.de"
-    },
-    {
-      "collected_at": "2026-11-26T21:10:32+00:00",
-      "excerpt": "100 Wörter des Jahrhunderts war der Titel eines Medienverbundes von 3sat, DeutschlandRadio Berlin, der Süddeutschen Zeitung und dem Suhrkamp Verlag. Innerhalb dessen wurde 1999 eine Sammlung von 100 Wörtern, die als für das 20. Jahrhundert besonders bezeichnend angesehen wurden, im öffentlich-rechtlichen Fernsehen sowie Hörfunk, in einer überregionalen Zeitung und in einem Buch vorgestellt.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/100_W%C3%B6rter_des_Jahrhunderts",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "100 Wörter des Jahrhunderts"
-    },
-    {
-      "collected_at": "2026-11-27T03:18:18+00:00",
-      "excerpt": "Das Sonnensystem ist das Planetensystem, in dem sich die Erde befindet. Es besteht aus der Sonne, acht sie umkreisenden Planeten (von innen nach außen: Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus und Neptun), deren natürlichen Satelliten, den Zwergplaneten, anderen Kleinkörpern (Kometen, Asteroiden und Meteoroiden) und aus unzähligen Gas- und Staubteilchen, die durch die Anziehungskraft der Sonne an diese gebunden sind. Die Internationale Astronomische Union definiert den Pluto seit 2006 als Zwergplaneten und nicht mehr als den äußersten Planeten des Sonnensystems.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Sonnensystem",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Sonnensystem"
-    },
     {
       "collected_at": "2026-11-27T03:18:18+00:00",
       "excerpt": "Albert Gossauer (* 11. Februar 1936 in Zürich; † 1. Juli 2020 in Rheinfelden AG) war ein Schweizer Chemiker und emeritierter ordentlicher Professor für Organische Chemie an der Universität Freiburg i. Ue. (Schweiz).",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "8. Mai"
+    },
+    {
+      "collected_at": "2026-12-07T03:19:44+00:00",
+      "excerpt": "AdBlue ist eine Marke für Produkte und Dienstleistungen in Bezug auf Abgasnachbehandlung bei Dieselmotoren mittels selektiver katalytischer Reduktion (SCR). Diese Abgasnachbehandlung ermöglicht eine Reduktion der ausgestoßenen Stickoxide (NOx) um bis zu 97 Prozent. Die hierfür u. a. notwendige wässrige Harnstofflösung ist in ISO 22241 als AUS 32 genormt. Die Marke gehört dem deutschen Verband der Automobilindustrie (VDA) und kann von Unternehmen zur Herstellung entsprechender Produkte lizenziert werden. Zur technischen Wirkungsweise der Abgasnachbehandlung siehe SCR für den Einsatz in Fahrzeugen und Schiffen",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/AdBlue",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "AdBlue"
+    },
+    {
+      "collected_at": "2026-12-07T03:19:44+00:00",
+      "excerpt": "Die Aktivierungsenergie, geprägt 1889 von Svante Arrhenius, ist eine energetische Barriere, die bei einer chemischen Reaktion von den Reaktionspartnern überwunden werden muss. Allgemein gilt: Je niedriger die Aktivierungsenergie, desto schneller verläuft die Reaktion. Eine hohe Aktivierungsenergie hemmt die Reaktionen, die aus energetischen Gründen zu erwarten wären, und verhindert und/oder verzögert die Einstellung eines chemischen Gleichgewichts. Siehe auch: Keimbildung, Unterkühlung. So kann z. B. eine Mischung aus Methan und dem Sauerstoff der Luft bei Standardbedingungen sehr lange unverändert existieren (d. h., die Reaktion läuft nicht ab), obwohl die exergone Reaktion zu Kohlendioxid und Wasser aus thermodynamischer Sicht „spontan“ ablaufen sollte. Die Aktivierungsenergie nach Arrhenius ist eine empirische Größe, die sich durch die",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Aktivierungsenergie",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Aktivierungsenergie"
+    },
+    {
+      "collected_at": "2026-12-07T03:19:44+00:00",
+      "excerpt": "BioRxiv (Englisch gesprochen: Bio-Archive) ist ein Preprint-Server für die Biowissenschaften. BioRxiv hat Ende 2013 seinen Betrieb aufgenommen. Die Webseite wird am Cold Spring Harbor Laboratory (CSHL) im US-Staat New York betrieben. Nach einem Bericht von Science-Insider, dem News-Dienst der Zeitschrift Science, sei dem Projekt ein vielversprechender Start gelungen. Der Preprint-Server soll ein analoges Projekt zum Preprint-Server arxiv.org werden, der als Preprint-Server vor allem für Physik und Mathematik seit seiner Gründung eine führende Rolle in den Publikationen in seinen Bereichen erhalten hat. Im ersten Jahr erhielt BioRxiv 824 Manuskripte, wobei der Eingang der Manuskripte leicht ansteigt. Die Hauptbetreuer des Servers sind die Molekularbiologen John Inglis und Richard Sever des CSHL. John Inglis ist der Leiter der CSHL Press, d",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/BioRxiv",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "BioRxiv"
+    },
+    {
+      "collected_at": "2026-12-07T03:19:44+00:00",
+      "excerpt": "Biologie (von altgriechisch βίος bíos „Leben“ und λόγος lógos hier: „Lehre“, siehe auch -logie) oder historisch auch Lebenskunde ist die Wissenschaft von der belebten Materie, den Lebewesen. Sie ist ein Teilgebiet der Naturwissenschaften und befasst sich sowohl mit den allgemeinen Gesetzmäßigkeiten des Lebendigen als auch mit den Besonderheiten der einzelnen Lebewesen: zum Beispiel mit ihrer Entwicklung, ihrem Bauplan und den physikalischen und biochemischen Vorgängen in ihrem Inneren. Im Fach Biologie wird in zahlreichen Teilgebieten geforscht. Zu den ganz allgemein auf das Verständnis des Lebendigen ausgerichteten Teilgebieten gehören insbesondere Biophysik, Genetik, Molekularbiologie, Ökologie, Physiologie, Theoretische Biologie und Zellbiologie. Mit großen Gruppen der Lebewesen befassen sich die Botanik (Pflanzen), die Zoologie (Tiere",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Biologie",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Biologie"
     }
   ],
   "failed_titles": [
@@ -1615,20 +1615,6 @@
     "1157"
   ],
   "runs": [
-    {
-      "added": 1,
-      "attempted": 5,
-      "error_samples": [
-        "Adrasteia (Mysien): kein geeigneter Artikel",
-        "Adrestos: kein geeigneter Artikel",
-        "2004: kein geeigneter Artikel"
-      ],
-      "errors": 3,
-      "new_titles": [
-        "12. Dezember"
-      ],
-      "time": "2026-11-29T15:03:22+00:00"
-    },
     {
       "added": 2,
       "attempted": 5,
@@ -2009,6 +1995,19 @@
         "8. Mai"
       ],
       "time": "2026-12-06T21:07:11+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "AdBlue",
+        "Aktivierungsenergie",
+        "BioRxiv",
+        "Biologie"
+      ],
+      "time": "2026-12-07T03:19:44+00:00"
     }
   ],
   "schema": 1
