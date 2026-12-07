@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Acasta-Gneis",
-    "Anatexis",
-    "1. Februar",
-    "10. Februar",
-    "(63) Ausonia",
-    "(64) Angelina",
-    "Anatomie",
-    "Auditive Wahrnehmung",
     "12. August",
     "1924",
     "1967",
@@ -89,49 +81,17 @@
     "20. Jahrhundert",
     "Algen",
     "(E)-(Z)-Isomerie",
-    "(E,Z)-Nona-2,6-dienal"
+    "(E,Z)-Nona-2,6-dienal",
+    "Acasta River",
+    "Amphibolit-Fazies",
+    "Alpen",
+    "Amphibolit",
+    "12. Februar",
+    "13. Februar",
+    "14. Februar",
+    "16. Februar"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-27T09:29:11+00:00",
-      "excerpt": "Der Mars (IPA: [ maʁs] ) ist, von der Sonne aus gezählt, der vierte Planet im Sonnensystem und der äußere Nachbar der Erde. Er zählt zu den erdähnlichen (terrestrischen) Planeten. Mit einem Durchmesser von knapp 6800 Kilometern ist er etwa halb so groß wie die Erde und sein Volumen beträgt gut ein Siebtel des Erdvolumens, womit der Mars nach dem Merkur der zweitkleinste Planet des Sonnensystems ist. Er weist eine vielfältige Geologie sowie die höchsten Vulkane des Sonnensystems auf. Mit einer durchschnittlichen Entfernung von 228 Millionen Kilometern ist er rund 1,5-mal so weit von der Sonne entfernt wie die Erde. Mit einer Dichte von 3,9 g/cm³ weist der Mars den geringsten Wert der erdähnlichen Planeten auf. Die Masse des Mars beträgt somit nur etwa ein Zehntel der Erdmasse (bei gleicher Dichte wie die der Erde betrüge sie etwa ein Siebe",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Mars_%28Planet%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Mars (Planet)"
-    },
-    {
-      "collected_at": "2026-11-27T09:29:11+00:00",
-      "excerpt": "Die Photosynthese (altgriechisch φῶς phō̂s, deutsch ‚Licht‘ und σύνθεσις sýnthesis, deutsch ‚Zusammensetzung‘, auch Fotosynthese geschrieben) ist ein physiologischer Prozess zur Erzeugung energiereicher Biomoleküle aus energieärmeren Stoffen mit Hilfe von Lichtenergie. Sie wird von Pflanzen, Algen und manchen Bakterien betrieben. Bei diesem biochemischen Vorgang wird Lichtenergie mit Hilfe von lichtabsorbierenden Farbstoffen wie Chlorophyll in chemische Energie umgewandelt. Diese wird dann genutzt, um aus energiearmen anorganischen Stoffen (vor allem Kohlenstoffdioxid (CO2) und Wasser (H2O)) energiereiche organische Verbindungen (vor allem Kohlenhydrate) aufzubauen. Der genutzte Anteil der eingestrahlten Energie, nämlich der zum Aufbau der Assimilate verwendete Anteil, wird photosynthetische Effizienz genannt. Soweit die energiereichen or",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Photosynthese",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Photosynthese"
-    },
-    {
-      "collected_at": "2026-11-27T09:29:11+00:00",
-      "excerpt": "Das Okapi (Okapia johnstoni), auch Waldgiraffe oder Kurzhalsgiraffe genannt, ist ein Paarhufer aus der Familie der Giraffenartigen. Näher mit den Giraffen (Giraffa) als mit anderen Paarhufern verwandt, ähnelt es in seinen Körperproportionen eher typischen Huftieren als den Giraffen. Gekennzeichnet ist es durch seine kontrastreiche Färbung aus rotbraun, schwarz und weiß sowie den vergleichsweise langen Hals. Das Okapi bewohnt den Regenwald in der Demokratischen Republik Kongo und wird von der IUCN als stark gefährdet (endangered) eingestuft. Als sehr scheuer Bewohner des Regenwaldes ist es bisher nur wenig erforscht. Es wurde als Großsäugetier erst im Jahre 1901 beschrieben.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Okapi",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Okapi"
-    },
-    {
-      "collected_at": "2026-11-27T09:29:11+00:00",
-      "excerpt": "Elektrizität (von altgriechisch ἤλεκτρον ēlektron, deutsch ‚Bernstein‘) ist der physikalische Oberbegriff für alle Phänomene, die ihre Ursache in ruhender oder bewegter elektrischer Ladung haben. Dies umfasst viele aus dem Alltag bekannte Phänomene wie Blitze oder die Kraftwirkung des Magnetismus. Der Begriff der Elektrizität ist in der Naturwissenschaft nicht streng abgegrenzt, es werden aber bestimmte Eigenschaften zum Kernbereich der Elektrizität gezählt: Die elektrische Ladung. Sie ist eine Eigenschaft bestimmter atomarer Teilchen wie der negativ geladenen Elektronen und der positiv geladenen Protonen, die als Ladungsträger bezeichnet werden, und wird in der Einheit Coulomb gemessen. Die Bezeichnung positiv bzw. negativ ist willkürlich gewählt. Wesentliche Eigenschaft ist, dass sich gleichnamige elektrische Ladungen abstoßen, während",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Elektrizit%C3%A4t",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Elektrizität"
-    },
     {
       "collected_at": "2026-11-27T15:17:11+00:00",
       "excerpt": "Schall (von althochdeutsch scal) bezeichnet allgemein mechanische Schwingungen in einem elastischen Medium (Gas, Flüssigkeit, Festkörper). Diese Schwingungen rufen Druck- und Dichteschwankungen hervor, die sich in dem Medium ausbreiten und so die Schallwellen bilden. Umgangssprachlich bezeichnet Schall vor allem das Geräusch, den Klang, den Ton, den Knall (Schallarten), wie er von Menschen und Tieren mit dem Gehör, also dem Ohr-Gehirn-System auditiv wahrgenommen werden kann. Man unterscheidet dabei den Nutzschall, wie Musik oder die Stimme beim Gespräch, und den Störschall, wie Baustellen- oder Verkehrslärm. „Schall“ ist ein Kollektivum und wird nur im Singular benutzt.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Aldehyde"
+    },
+    {
+      "collected_at": "2026-12-07T15:28:38+00:00",
+      "excerpt": "Der Acasta-Gneis oder Acasta-Gneis-Komplex (nach dem nahe gelegenen Acasta River) ist eine Gesteinseinheit des Archaikums im Nordwesten Kanadas. Die überwiegend aus Gneis bestehende Einheit enthält Bereiche, deren Ausgangsgesteine auf ein Alter von bis zu 4030 Ma datiert wurden und somit zu den ältesten bisher bekannten Gesteinen der Erde gehören.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Acasta-Gneis",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Acasta-Gneis"
+    },
+    {
+      "collected_at": "2026-12-07T15:28:38+00:00",
+      "excerpt": "Als Anatexis (griechisch ἀνάτηξις „Schmelzen“), auch Migmatisierung, bezeichnet man das partielle Aufschmelzen von Gesteinen der Erdkruste infolge von Temperaturerhöhung, Druckentlastung und/oder Fluidzufuhr (z. B. von H2O, CO2). Anatexis findet in der tieferen Erdkruste statt, zumeist im Laufe von Gebirgsbildungsprozessen, z. B. im Himalaya und den Alpen, aber auch im Thüringer Wald. Die resultierenden Gesteine werden als Migmatite bezeichnet bzw. als migmatisierte Gneise, Schiefer etc. Das Anfangsstadium der Aufschmelzung wird als Metatexis bezeichnet. Die Mobilisation findet hierbei nur an den Korngrenzen statt und betrifft nur einen Teil des Mineralbestands (partielle Schmelze). Im höheren Stadium, der Diatexis, werden zunehmend auch die dunklen (mafischen) Mineralbestandteile aufgeschmolzen, bis es schließlich zur Bildung von Magma u",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Anatexis",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Anatexis"
+    },
+    {
+      "collected_at": "2026-12-07T15:28:38+00:00",
+      "excerpt": "Der 1. Februar (auch 1. Feber) ist der 32. Tag des gregorianischen Kalenders, somit bleiben 333 Tage (in Schaltjahren 334 Tage) bis zum Jahresende.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1._Februar",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1. Februar"
+    },
+    {
+      "collected_at": "2026-12-07T15:28:38+00:00",
+      "excerpt": "Der 10. Februar ist der 41. Tag des gregorianischen Kalenders, somit bleiben 324 Tage (in Schaltjahren 325 Tage) bis zum Jahresende.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/10._Februar",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "10. Februar"
     }
   ],
   "failed_titles": [
@@ -1616,19 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Andreas Wirsching",
-        "Bayerische Staatsbibliothek",
-        "3sat",
-        "68er-Bewegung"
-      ],
-      "time": "2026-11-30T03:24:44+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2009,6 +1996,19 @@
         "Aldehyde"
       ],
       "time": "2026-12-07T09:44:25+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Acasta-Gneis",
+        "Anatexis",
+        "1. Februar",
+        "10. Februar"
+      ],
+      "time": "2026-12-07T15:28:38+00:00"
     }
   ],
   "schema": 1
