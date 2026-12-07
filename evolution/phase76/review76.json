@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 15,
+  "cursor": 20,
   "entities": [
     {
       "checked_at": "2026-12-07T03:27:08+00:00",
@@ -170,7 +170,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q318"
     },
     {
-      "checked_at": "2026-12-03T10:58:55+00:00",
+      "checked_at": "2026-12-07T21:27:11+00:00",
       "classes": [
         "Typ des Prozesses",
         "Fachgebiet",
@@ -184,7 +184,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q1063"
     },
     {
-      "checked_at": "2026-12-03T10:58:55+00:00",
+      "checked_at": "2026-12-07T21:27:11+00:00",
       "classes": [
         "Strukturklasse von chemischen Verbindungen"
       ],
@@ -195,7 +195,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q7430"
     },
     {
-      "checked_at": "2026-12-03T10:58:55+00:00",
+      "checked_at": "2026-12-07T21:27:11+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -204,7 +204,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q36534"
     },
     {
-      "checked_at": "2026-12-03T10:58:55+00:00",
+      "checked_at": "2026-12-07T21:27:11+00:00",
       "classes": [
         "production environment factor"
       ],
@@ -215,7 +215,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q9128"
     },
     {
-      "checked_at": "2026-12-03T16:41:25+00:00",
+      "checked_at": "2026-12-07T21:27:11+00:00",
       "classes": [
         "Zustandsgröße"
       ],
@@ -1002,13 +1002,6 @@
   ],
   "runs": [
     {
-      "at": "2026-11-30T09:51:01+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
-    {
       "at": "2026-11-30T15:33:08+00:00",
       "checked": 5,
       "error_count": 3,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-07T15:35:00+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-07T21:27:11+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
