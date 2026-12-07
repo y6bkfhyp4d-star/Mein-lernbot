@@ -1,11 +1,5 @@
 {
   "discovered_queue": [
-    "Aceton-Butanol-Ethanol-Gärung",
-    "Aldehyd",
-    "Acta Crystallographica Section A",
-    "England",
-    "Albert Einstein",
-    "Alfred Kosing",
     "Acasta-Gneis",
     "Anatexis",
     "1. Februar",
@@ -89,39 +83,15 @@
     "Arxiv.org",
     "Biowissenschaft",
     "Adam und Eva",
-    "Alan Lloyd Hodgkin"
+    "Alan Lloyd Hodgkin",
+    "(1) Ceres",
+    "(10199) Chariklo",
+    "20. Jahrhundert",
+    "Algen",
+    "(E)-(Z)-Isomerie",
+    "(E,Z)-Nona-2,6-dienal"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-27T03:18:18+00:00",
-      "excerpt": "Albert Gossauer (* 11. Februar 1936 in Zürich; † 1. Juli 2020 in Rheinfelden AG) war ein Schweizer Chemiker und emeritierter ordentlicher Professor für Organische Chemie an der Universität Freiburg i. Ue. (Schweiz).",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Albert_Gossauer",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Albert Gossauer"
-    },
-    {
-      "collected_at": "2026-11-27T03:18:18+00:00",
-      "excerpt": "Albrecht Kossel (* 16. September 1853 in Rostock; † 5. Juli 1927 in Heidelberg) war ein deutscher Mediziner, Physiologe und Biochemiker. Er wurde 1910 mit dem Nobelpreis für Physiologie oder Medizin ausgezeichnet.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Albrecht_Kossel",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Albrecht Kossel"
-    },
-    {
-      "collected_at": "2026-11-27T03:18:18+00:00",
-      "excerpt": "Als amorphes Material (altgriechisch μορφή morphé „Gestalt, Form“ mit vorgesetztem Alpha privativum a-, Sinn also etwa „ohne Gestalt“) bezeichnet man in Physik und Chemie einen Stoff, bei dem die Bausteine (Elemente oder Moleküle) keine sich periodisch wiederholenden Strukturen (Fernordnung) aufweisen. Dadurch unterscheiden sich amorphe Materialien von Materialien mit einer Kristallstruktur. Insbesondere sind Stoffe im Glaszustand amorphe Materialien, aber auch Materialien, die aus Bausteinen mit vielen uneinheitlichen Eigenschaften bestehen. Aufgrund der fehlenden Fernordnung sind amorphe Materialien ebenso wie Flüssigkeiten makroskopisch isotrop, besitzen also keine bevorzugten Raumrichtungen. Amorphe Festkörper sind thermodynamisch metastabil. Je nach Stoff kann es beim Erhitzen oder Abkühlen zur spontanen Kristallisation und damit zur",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Amorphes_Material",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Amorphes Material"
-    },
     {
       "collected_at": "2026-11-27T09:29:11+00:00",
       "excerpt": "Der Mars (IPA: [ maʁs] ) ist, von der Sonne aus gezählt, der vierte Planet im Sonnensystem und der äußere Nachbar der Erde. Er zählt zu den erdähnlichen (terrestrischen) Planeten. Mit einem Durchmesser von knapp 6800 Kilometern ist er etwa halb so groß wie die Erde und sein Volumen beträgt gut ein Siebtel des Erdvolumens, womit der Mars nach dem Merkur der zweitkleinste Planet des Sonnensystems ist. Er weist eine vielfältige Geologie sowie die höchsten Vulkane des Sonnensystems auf. Mit einer durchschnittlichen Entfernung von 228 Millionen Kilometern ist er rund 1,5-mal so weit von der Sonne entfernt wie die Erde. Mit einer Dichte von 3,9 g/cm³ weist der Mars den geringsten Wert der erdähnlichen Planeten auf. Die Masse des Mars beträgt somit nur etwa ein Zehntel der Erdmasse (bei gleicher Dichte wie die der Erde betrüge sie etwa ein Siebe",
@@ -1591,6 +1561,36 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Biologie"
+    },
+    {
+      "collected_at": "2026-12-07T09:44:25+00:00",
+      "excerpt": "Das Sonnensystem ist das Planetensystem, in dem sich die Erde befindet. Es besteht aus der Sonne, acht sie umkreisenden Planeten (von innen nach außen: Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus und Neptun), deren natürlichen Satelliten, den Zwergplaneten, anderen Kleinkörpern (Kometen, Asteroiden und Meteoroiden) und aus unzähligen Gas- und Staubteilchen, die durch die Anziehungskraft der Sonne an diese gebunden sind. Die Internationale Astronomische Union definiert den Pluto seit 2006 als Zwergplaneten und nicht mehr als den äußersten Planeten des Sonnensystems.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Sonnensystem",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Sonnensystem"
+    },
+    {
+      "collected_at": "2026-12-07T09:44:25+00:00",
+      "excerpt": "Die Aceton-Butanol-Ethanol-Gärung oder Aceton-Butanol-Ethanol-Fermentation (Kurz: ABE-Gärung oder ABE-Fermentation) ist eine Form der anaeroben Gärung, bei der aus Kohlenhydraten als Hauptprodukte n-Butanol (≈60%), Aceton (≈30%) und Ethanol (≈10%) entstehen. Die Umwandlung geschieht in der Regel durch Clostridien, besonders Clostridium acetobutylicum. In vielen Punkten ähnelt sie der alkoholischen Gärung. Das Verfahren wird vor allem für die Produktion von Biobutanol, einem vielversprechenden Biokraftstoff, genutzt. Die Optimierung des Prozesses ist Gegenstand aktueller Forschung.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Aceton-Butanol-Ethanol-G%C3%A4rung",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Aceton-Butanol-Ethanol-Gärung"
+    },
+    {
+      "collected_at": "2026-12-07T09:44:25+00:00",
+      "excerpt": "Aldehyde (aus neulateinisch alcoholus dehydrogenatus, „dehydrierter Alkohol“ oder „Alkohol, dem Wasserstoff entzogen wurde“) sind chemische Verbindungen mit der funktionellen Gruppe –CHO, die Aldehydgruppe oder auch Formylgruppe genannt wird. Die Carbonylgruppe der Aldehyde trägt im Unterschied zu den Ketonen einen Wasserstoff- und einen Kohlenstoffsubstituenten. Eine Ausnahme bildet der einfachste Aldehyd Methanal (Formaldehyd), der zwei Wasserstoffsubstituenten trägt. Aldehyde mit einem Alkylrest (also Alkan-Derivate) werden als Alkanale bezeichnet; deren homologe Reihe leitet sich nomenklatorisch entsprechend von der homologen Reihe der Alkane ab. Weiter existieren Mehrfachaldehyde – wie beispielsweise das Glyoxal, der einfachste Dialdehyd.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Aldehyde",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Aldehyde"
     }
   ],
   "failed_titles": [
@@ -1612,23 +1612,10 @@
     "4-Methyl-1H-benzotriazol",
     "Andreas Kötzing",
     "Abu Ishaq as-Sabi",
-    "1157"
+    "1157",
+    "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 2,
-      "attempted": 5,
-      "error_samples": [
-        "(2060) Chiron: kein geeigneter Artikel",
-        "Abenteuer Forschung: kein geeigneter Artikel"
-      ],
-      "errors": 2,
-      "new_titles": [
-        "Bahnelement",
-        "ARD alpha"
-      ],
-      "time": "2026-11-29T21:06:14+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2008,6 +1995,20 @@
         "Biologie"
       ],
       "time": "2026-12-07T03:19:44+00:00"
+    },
+    {
+      "added": 3,
+      "attempted": 5,
+      "error_samples": [
+        "Acta Crystallographica Section A: kein geeigneter Artikel"
+      ],
+      "errors": 1,
+      "new_titles": [
+        "Sonnensystem",
+        "Aceton-Butanol-Ethanol-Gärung",
+        "Aldehyde"
+      ],
+      "time": "2026-12-07T09:44:25+00:00"
     }
   ],
   "schema": 1
