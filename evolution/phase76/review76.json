@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 35,
+  "cursor": 40,
   "entities": [
     {
       "checked_at": "2026-12-07T03:27:08+00:00",
@@ -405,7 +405,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q3602265"
     },
     {
-      "checked_at": "2026-12-04T09:40:38+00:00",
+      "checked_at": "2026-12-08T21:16:54+00:00",
       "classes": [
         "Zeitpunkt innerhalb eines wiederkehrenden Zeitrahmens"
       ],
@@ -416,7 +416,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q2964"
     },
     {
-      "checked_at": "2026-12-04T09:40:38+00:00",
+      "checked_at": "2026-12-08T21:16:54+00:00",
       "classes": [
         "historischer Staat",
         "historische Periode"
@@ -428,7 +428,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q389688"
     },
     {
-      "checked_at": "2026-12-04T09:40:38+00:00",
+      "checked_at": "2026-12-08T21:16:54+00:00",
       "classes": [
         "Mensch"
       ],
@@ -439,7 +439,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q28189"
     },
     {
-      "checked_at": "2026-12-04T09:40:38+00:00",
+      "checked_at": "2026-12-08T21:16:54+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -448,7 +448,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q187510"
     },
     {
-      "checked_at": "2026-12-04T15:30:19+00:00",
+      "checked_at": "2026-12-08T21:16:54+00:00",
       "classes": [
         "Einzelwissenschaft"
       ],
@@ -1002,13 +1002,6 @@
   ],
   "runs": [
     {
-      "at": "2026-12-01T10:57:50+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
-    {
       "at": "2026-12-01T16:25:38+00:00",
       "checked": 5,
       "error_count": 3,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-08T15:28:37+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-08T21:16:54+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
