@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "1870er",
-    "1880er",
-    "1. Buch Mose",
-    "1890er",
-    "19. November",
-    "1900",
-    "16. Juli",
-    "17. Juli",
     "18. Juli",
     "19. Juli",
     "2. Juli",
@@ -89,49 +81,17 @@
     "2. Hauptsatz der Thermodynamik",
     "Absolute Temperatur",
     "Ablenkspule",
-    "Abschirmung (Elektrotechnik)"
+    "Abschirmung (Elektrotechnik)",
+    "Amazonien",
+    "Andreas Franz Wilhelm Schimper",
+    "Alchemie",
+    "Alfred Wegener",
+    "Absorptionsspektrum",
+    "Agatha von Catania",
+    "1946",
+    "ASRock"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-28T21:04:28+00:00",
-      "excerpt": "Ein Algorithmus (benannt nach dem Mathematiker und Universalgelehrten al-Chwarizmi, von arabisch: الخوارزمی al-Ḫwārizmī, deutsch ‚der Choresmier‘) ist eine eindeutige Handlungsvorschrift zur Lösung eines Problems oder einer Klasse von Problemen. Algorithmen bestehen aus endlich vielen, wohldefinierten Einzelschritten. Damit können sie zur Ausführung in ein Computerprogramm implementiert, aber auch in menschlicher Sprache formuliert werden. Bei der Problemlösung wird eine bestimmte Eingabe in eine bestimmte Ausgabe überführt.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Algorithmus",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Algorithmus"
-    },
-    {
-      "collected_at": "2026-11-28T21:04:28+00:00",
-      "excerpt": "Das Internet (von englisch interconnected networks ‚zusammengeschaltete Netzwerke‘, kurz net ‚Netz‘), umgangssprachlich auch Netz, ist ein weltweiter Verbund von Rechnernetzwerken, den autonomen Systemen. Über das Internet kann sich jeder Rechner mit jedem anderen Rechner verbinden. Der Datenaustausch zwischen den über das Internet verbundenen Rechnern erfolgt über Internetdienste wie bspw. World Wide Web, E-Mail und Instant Messaging, welche sich wiederum normierter Internetprotokolle wie bspw. IP, DNS und HTTPS bedienen. Der Vorläufer des Internets war das 1969 in den USA gegründete Arpanet, das der Informationsübertragung zwischen den vielen bis dahin noch voneinander getrennten Rechnernetzwerken bspw. einzelner Universitäten diente. In den 1980er Jahren wurden im Arpanet die wichtigsten der heute noch verwendeten Protokolle eingeführt",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Internet",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Internet"
-    },
-    {
-      "collected_at": "2026-11-28T21:04:28+00:00",
-      "excerpt": "Künstliche Intelligenz (kurz KI, englisch artificial intelligence, kurz AI) ist ein Forschungs- und Anwendungsgebiet der Informatik. Es handelt sich dabei um verschiedene Klassen von Problemlösungsverfahren, die anhand von Eingaben aus ihrer Umgebung Handlungen ausführen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/K%C3%BCnstliche_Intelligenz",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Künstliche Intelligenz"
-    },
-    {
-      "collected_at": "2026-11-28T21:04:28+00:00",
-      "excerpt": "Maschinelles Lernen (ML) entwickelt, untersucht und verwendet statistische Algorithmen, auch Lernalgorithmen genannt. Solche Algorithmen können lernen, komplizierte Probleme zu lösen, obwohl der Lösungsweg nicht einfach durch Regeln beschrieben werden kann. Dazu benötigen die Algorithmen viele Beispieldaten. Ein bekanntes Anwendungsbeispiel ist die Bilderkennung. In der mathematischen Statistik bezeichnet man dieses Fachgebiet auch als statistisches Lernen. Ein Lernalgorithmus bildet vorgegebene Beispieldaten auf ein mathematisches Modell ab. Dabei passt der Lernalgorithmus das Modell so an, dass es von den Beispieldaten auf neue Fälle verallgemeinern kann. Dieser Vorgang wird Training genannt. Nach dem Training ist der gefundene Lösungsweg im Modell gespeichert. Er wird nicht explizit programmiert. Das trainierte Modell kann für neue Dat",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Maschinelles_Lernen",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Maschinelles Lernen"
-    },
     {
       "collected_at": "2026-11-29T03:08:05+00:00",
       "excerpt": "Der Vertrag über die Arbeitsweise der Europäischen Union (AEUV oder AEU-Vertrag) ist neben dem Vertrag über die Europäische Union (EUV oder EU-Vertrag) einer der Gründungsverträge der Europäischen Union (EU). Zusammen bilden sie die primärrechtliche Grundlage des politischen Systems der EU; nach Art. 1 AEU-Vertrag sind beide Verträge rechtlich gleichrangig und werden gemeinsam als „die Verträge“ bezeichnet. Bisweilen werden diese Verträge deshalb auch als „europäisches Verfassungsrecht“ bezeichnet, formal sind sie jedoch völkerrechtliche Verträge zwischen den EU-Mitgliedstaaten. Der AEU-Vertrag geht auf den 1957 in Rom abgeschlossenen Vertrag zur Gründung der Europäischen Wirtschaftsgemeinschaft (EWG-Vertrag) zurück, der zusammen mit dem EURATOM-Vertrag als Römische Verträge bekannt ist. Der EWG-Vertrag wurde aber seitdem mehrmals geänder",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Magnetismus"
+    },
+    {
+      "collected_at": "2026-12-09T03:39:09+00:00",
+      "excerpt": "Als Regenwald bezeichnet man Wälder, die durch ganzjährig fallende, große Niederschlagsmengen gekennzeichnet sind. Wegen der völlig unterschiedlichen Klimabedingungen unterscheidet man nach den Klimazonen verschiedene Regenwaldtypen: Tropischer Regenwald (der in wenigen Regionen in subtropischen Regenwald übergeht) – mit meist mehr als 1800 mm Jahresniederschlag (siehe auch Tropische Regenwaldklimate) Gemäßigter Regenwald – mit meist über 1000 mm Jahresniederschlag, auch als Schnee (siehe auch Gemäßigte Regenwaldklimate). Im weiteren Sinne werden mitunter auch die saisonalen Feuchtwälder der Tropen und Subtropen als Regenwälder behandelt.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Regenwald",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Regenwald"
+    },
+    {
+      "collected_at": "2026-12-09T03:39:09+00:00",
+      "excerpt": "Die Geologie (von altgriechisch γῆ gē „Erde“ und -logie) ist die Wissenschaft von Aufbau, Zusammensetzung und Struktur der Erdkruste, der Eigenschaften ihrer Gesteine und ihrer Entwicklungsgeschichte sowie der Prozesse, welche die Erdkruste formten und bis heute formen. Der Begriff wird auch für den geologischen Aufbau verwendet, etwa Die Geologie der Alpen. Die Bezeichnung Geologie im heutigen Sinn findet sich erstmals 1778 bei Jean-André Deluc (1727–1817). Als feststehenden Begriff führte sie 1779 Horace-Bénédict de Saussure (1740–1799) ein. Vor allem in Deutschland war anfangs alternativ die Bezeichnung Geognosie gebräuchlich.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Geologie",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Geologie"
+    },
+    {
+      "collected_at": "2026-12-09T03:39:09+00:00",
+      "excerpt": "Ein Vulkan ist eine geologische Struktur, die entsteht, wenn Magma (Gesteinsschmelze) bis an die Oberfläche eines Planeten (z. B. der Erde) aufsteigt. Alle Begleiterscheinungen, die mit dem Aufstieg und Austritt der glutflüssigen Gesteinsschmelze verbunden sind, bezeichnet man als Vulkanismus. Bei einem Vulkanausbruch werden nicht nur glutflüssige, sondern auch feste und gasförmige Stoffe freigesetzt. Im Fall der Erde schmelzen Gesteine ab 100 km Tiefe bei Temperaturen zwischen 1000 und 1300 °C. Das flüssige Magma sammelt sich in großen Magmaherden in 2 bis 50 km Tiefe. Wenn der Druck zu groß wird, steigt das Magma über Spalten und Klüfte der Lithosphäre auf. Magma, das an die Erdoberfläche gelangt, wird als Lava bezeichnet. Die meisten Vulkane haben annähernd die Form eines Kegels, dessen Hangneigung von der Viskosität der Lava abhängt.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Vulkan",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Vulkan"
+    },
+    {
+      "collected_at": "2026-12-09T03:39:09+00:00",
+      "excerpt": "Ein Computer (englisch; deutsche Aussprache [kɔmˈpjuːtɐ]) oder Rechner ist ein Gerät, das mittels programmierbarer Rechenvorschriften Daten verarbeitet. Dementsprechend werden vereinzelt auch die abstrahierenden beziehungsweise veralteten, synonym gebrauchten Begriffe Rechenanlage, Datenverarbeitungsanlage oder elektronische Datenverarbeitungsanlage sowie Elektronengehirn und Elektronenrechenmaschine verwendet. Charles Babbage und Ada Lovelace (geborene Byron) gelten durch die von Babbage 1837 entworfene Rechenmaschine Analytical Engine als Vordenker des modernen universell programmierbaren Computers. Konrad Zuse (Z3, 1941 und Z4, 1945) in Berlin, John Presper Eckert und John William Mauchly (ENIAC, 1946) bauten die ersten funktionstüchtigen Geräte dieser Art. Bei der Klassifizierung eines Geräts als universell programmierbarer Computer s",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Computer",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Computer"
     }
   ],
   "failed_titles": [
@@ -1616,19 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "18-Elektronen-Regel",
-        "Adaptation (Auge)",
-        "Additive Farbmischung",
-        "Zweiter Hauptsatz der Thermodynamik"
-      ],
-      "time": "2026-12-01T16:22:01+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2010,6 +1997,19 @@
         "Magnetismus"
       ],
       "time": "2026-12-08T21:10:04+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Regenwald",
+        "Geologie",
+        "Vulkan",
+        "Computer"
+      ],
+      "time": "2026-12-09T03:39:09+00:00"
     }
   ],
   "schema": 1
