@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Acetylchlorid",
-    "Acetylcholin",
-    "2-Butin",
-    "Alkene",
-    "1,2-Polybutadien",
-    "1,4-Polybutadien",
-    "1. Jahrtausend",
-    "10. Jahrhundert",
     "1. FC Magdeburg",
     "1. Mai",
     "ADAC",
@@ -89,49 +81,17 @@
     "A*-Algorithmus",
     "A.I. (Lied)",
     "AlphaFold",
-    "AlphaGo"
+    "AlphaGo",
+    "Aggregatzustand",
+    "Alkohole",
+    "Acetyl-CoA",
+    "Acetylcholinesterase",
+    "3-Hexin",
+    "4-Octin",
+    "1,2-Dibromethan",
+    "1-Penten"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-29T09:08:41+00:00",
-      "excerpt": "Ein Eigenname (lateinisch nomen proprium) benennt einzelne Dinge oder Wesen. Die wissenschaftliche Disziplin, die sich mit Eigennamen beschäftigt, wird Onomastik bzw. Namenkunde genannt. Eigennamen bilden eine eigene Klasse von Wörtern. Zusammen mit den Gattungsnamen (nomina appellativa), den Sammelnamen (nomina collectiva) und den Stoffnamen (nomina materialia) bilden sie die Konkreta. Konkreta als Substantive haben eine Benennungsfunktion und üben im Großen und Ganzen dieselben Funktionen im Satz aus. Die Eigennamen weisen aber auf allen linguistischen Ebenen Besonderheiten auf. Die Abgrenzbarkeit und die Abgrenzung der Eigennamen von den Gattungsnamen ist im Einzelnen fraglich und strittig (siehe unten zu Bedeutung). Der sprachwissenschaftliche Begriff ist unschärfer als der logische Begriff des Eigennamens. In der Logik sind Eigenname",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Eigenname",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Eigenname"
-    },
-    {
-      "collected_at": "2026-11-29T09:08:41+00:00",
-      "excerpt": "Als Abgasreinigung wird das Entfernen von Luftverunreinigungen aus Abgasen bezeichnet. Zum Entfernen von festen Bestandteilen im Abgas werden die Verfahren der Entstaubung angewandt. Für gasförmige und flüssige bzw. tropfenförmige Stoffe können je nach den chemischen und physikalischen Eigenschaften der Stoffe im Wesentlichen die nachfolgend beschriebenen Verfahren eingesetzt werden.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abgasreinigung",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abgasreinigung"
-    },
-    {
-      "collected_at": "2026-11-29T15:03:22+00:00",
-      "excerpt": "Der 12. Dezember ist der 346. Tag des gregorianischen Kalenders (der 347. in Schaltjahren), somit bleiben 19 Tage bis zum Jahresende.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/12._Dezember",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "12. Dezember"
-    },
-    {
-      "collected_at": "2026-11-29T21:06:14+00:00",
-      "excerpt": "Als Bahnelemente werden die Parameter bezeichnet, die die Bahn und die Bewegung eines astronomischen Objekts beschreiben, das den Keplerschen Gesetzen im Schwerefeld eines Himmelskörpers gehorcht (Zweikörperproblem). Sind keine Bahnstörungen zu berücksichtigen, so genügen zur vollständigen Beschreibung sechs Bahnelemente. Zwei Bahnelemente beschreiben die Gestalt der Bahn, drei Elemente beschreiben die Lage der Bahn im Raum und ein Element ist der Zeitpunkt, an dem der Himmelskörper einen bestimmten Punkt auf der Bahn passiert. Die häufigste mit Elementen beschriebene Bahn ist die Ellipse. Satellitenbahnelemente enthalten außer den 6 Elementen einer ungestörten Bewegung auf einer Keplerellipse üblicherweise weitere Parameter, mit denen Bahnstörungen berücksichtigt werden.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Bahnelement",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Bahnelement"
-    },
     {
       "collected_at": "2026-11-29T21:06:14+00:00",
       "excerpt": "ARD alpha ist ein deutscher Bildungskanal im Fernsehen, der am 7. Januar 1998 unter Federführung des Bayerischen Rundfunks als BR-alpha auf Sendung ging. Am 29. Juni 2014 wurde er in ARD-alpha umbenannt. Der Bindestrich im Namen entfällt seit Oktober 2021. Der Sender wird zum 31. Dezember 2026 eingestellt. Die Inhalte werden zum 1. Januar 2027 auf die fusionierenden neuen Sender info von ARD und ZDF, neo von ARD und ZDF und phoenix von ARD und ZDF verteilt.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Maschinelles Lernen"
+    },
+    {
+      "collected_at": "2026-12-10T16:57:06+00:00",
+      "excerpt": "Acetylchlorid oder Essigsäurechlorid ist eine Chemikalie, genauer das funktionelle Chlorderivat der Essigsäure, in dem die Hydroxygruppe der Säure durch Chlor substituiert ist.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Acetylchlorid",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Acetylchlorid"
+    },
+    {
+      "collected_at": "2026-12-10T16:57:06+00:00",
+      "excerpt": "Acetylcholin (ACh) ist einer der wichtigsten Neurotransmitter in vielen Organismen, so auch im Menschen. Die quartäre Ammoniumverbindung Acetylcholin ist ein Ester der Essigsäure und des einwertigen Aminoalkohols Cholin.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Acetylcholin",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Acetylcholin"
+    },
+    {
+      "collected_at": "2026-12-10T16:57:06+00:00",
+      "excerpt": "2-Butin (nach IUPAC-Nomenklatur: But-2-in, selten auch als Dimethylacetylen bezeichnet) ist eine organisch-chemische Verbindung aus der Stoffgruppe der ungesättigten, aliphatischen Kohlenwasserstoffe, genauer der Alkine. Es gehört mit 5-Decin (Dibutylethin), 4-Octin (Dipropylethin) und 3-Hexin (Diethylethin) zu den symmetrischen Alkinen.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/2-Butin",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "2-Butin"
+    },
+    {
+      "collected_at": "2026-12-10T16:57:06+00:00",
+      "excerpt": "Alkene (früher auch Olefine) sind chemische Verbindungen aus der Gruppe der aliphatischen Kohlenwasserstoffe, die an beliebiger Position eine Kohlenstoff-Kohlenstoff-Doppelbindung im Molekül besitzen. Alkene sind ungesättigte Verbindungen im Gegensatz zu den Alkanen, bei denen alle Valenzen des Kohlenstoffatoms abgedeckt (gesättigt) sind. Alkene kommen im geringen Maßstab im Erdöl vor, in der Natur werden sie als Pheromone und Phytohormone verwendet. Sie sind die wichtigsten Basisprodukte der industriellen organischen Chemie. Die Alkene bilden eine homologe Reihe mit der allgemeinen Summenformel CnH2n beginnend mit dem Ethen. Der veraltete Name Olefine ergibt sich aus dem alten Namen Olefin von Ethen, da es mit Halogenen ölige, wasserunlösliche Flüssigkeiten bildet, die aus Halogenalkanen bestehen. Alicyclische Verbindungen mit einer Dopp",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Alkene",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Alkene"
     }
   ],
   "failed_titles": [
@@ -1616,19 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Ableitung (Logik)",
-        "Abstraktion",
-        "6Bone",
-        "ARD/ZDF-Onlinestudie"
-      ],
-      "time": "2026-12-02T04:34:43+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2010,6 +1997,19 @@
         "Maschinelles Lernen"
       ],
       "time": "2026-12-09T23:30:14+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Acetylchlorid",
+        "Acetylcholin",
+        "2-Butin",
+        "Alkene"
+      ],
+      "time": "2026-12-10T16:57:06+00:00"
     }
   ],
   "schema": 1
