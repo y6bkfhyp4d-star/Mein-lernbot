@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Adam und Eva",
-    "Alan Lloyd Hodgkin",
-    "(1) Ceres",
-    "(10199) Chariklo",
-    "20. Jahrhundert",
-    "Algen",
-    "(E)-(Z)-Isomerie",
-    "(E,Z)-Nona-2,6-dienal",
     "Acasta River",
     "Amphibolit-Fazies",
     "Alpen",
@@ -89,49 +81,17 @@
     "ADAC-Zentrale",
     "ADAC (Begriffsklärung)",
     "Ammoniakwasser",
-    "Ausgasen"
+    "Ausgasen",
+    "1. April",
+    "1. Brief des Paulus an Timotheus",
+    "1914",
+    "1998",
+    "(103) Hera",
+    "(3) Juno",
+    "(2060) Chiron",
+    "Albedo"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-30T03:24:44+00:00",
-      "excerpt": "Als 68er-Bewegung werden soziale Bewegungen der Neuen Linken und Gegenkulturen zusammengefasst, die in den 1960er Jahren aktiv waren und in einigen Staaten im Jahr 1968 besonders hervortraten. Sie begann in den USA mit der Bürgerrechtsbewegung der Afroamerikaner und setzte sich im Protest gegen den Vietnamkrieg fort. Ähnliche Proteste flammten in vielen Staaten der Welt auf, darunter die Westdeutsche Studentenbewegung der 1960er Jahre, der Mai 1968 in Frankreich, Demonstrationen in Großbritannien, Italien, Japan, den Niederlanden und Mexiko. Der Prager Frühling in der Tschechoslowakei und die März-Unruhen 1968 in Polen hatten eigene Ursachen, zielten aber ebenfalls auf mehr Bürgerrechte und einen demokratischen Sozialismus ab. Als ökonomische Entstehungsfaktoren gelten eine sich abschwächende Hochkonjunktur und erste gravierende Wirtschaf",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/68er-Bewegung",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "68er-Bewegung"
-    },
-    {
-      "collected_at": "2026-11-30T09:44:39+00:00",
-      "excerpt": "Der 1. Juli ist der 182. Tag des gregorianischen Kalenders (der 183. in Schaltjahren), somit bleiben 183 Tage bis zum Jahresende. Damit gehört der 1. Juli auf die Tage bezogen zur ersten Jahreshälfte, obwohl er von den Monaten her der zweiten Jahreshälfte zugerechnet wird.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1._Juli",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1. Juli"
-    },
-    {
-      "collected_at": "2026-11-30T09:44:39+00:00",
-      "excerpt": "Der 11. Februar ist der 42. Tag des gregorianischen Kalenders, somit bleiben 323 Tage (in Schaltjahren 324 Tage) bis zum Jahresende.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/11._Februar",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "11. Februar"
-    },
-    {
-      "collected_at": "2026-11-30T09:44:39+00:00",
-      "excerpt": "Der 16. September ist der 259. Tag des gregorianischen Kalenders (der 260. in Schaltjahren), somit bleiben 106 Tage bis zum Jahresende.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/16._September",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "16. September"
-    },
     {
       "collected_at": "2026-11-30T09:44:39+00:00",
       "excerpt": "Im Jahr 1853 beginnt der Krimkrieg zwischen dem expandierenden Russischen Kaiserreich und dem Osmanischen Reich. In der Seeschlacht bei Sinope vernichtet die russische Schwarzmeerflotte die Osmanische Flotte schon im Hafen.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "AUS 32"
+    },
+    {
+      "collected_at": "2026-12-12T07:06:37+00:00",
+      "excerpt": "Adam und Eva waren nach der biblischen Erzählung im 1. Buch Mose (Kapitel 2 bis 5) das erste Menschenpaar und somit die Stammeltern aller Menschen. Demnach formte Gott den Adam aus Erde und hauchte ihm den Lebensatem ein. Anschließend gab Adam zwar den Tieren Namen, fand aber kein partnerschaftliches Gegenüber. Daraufhin ließ Gott Adam in einen tiefen Schlaf fallen, entnahm ihm eine Rippe (wörtlich: „Seite“) und schuf aus dieser sein Gegenüber Eva. Während in der Erzählung bis zu diesem Punkt immer von „dem Menschen“ (Adam) gesprochen wird, erkennt Adam nun in der Begegnung mit dem neuen Wesen sich als Mann und ihm gegenüber Eva als Frau. Adam wird auch im Koran erwähnt, der heiligen Schrift des Islams.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Adam_und_Eva",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Adam und Eva"
+    },
+    {
+      "collected_at": "2026-12-12T07:06:37+00:00",
+      "excerpt": "Sir Alan Lloyd Hodgkin (* 5. Februar 1914 in Banbury, Oxfordshire, England; † 20. Dezember 1998 in Cambridge, England) war ein britischer Physiologe, Neurophysiologe und Biophysiker, der 1963 gemeinsam mit Sir John Carew Eccles und Andrew Fielding Huxley für die „Entdeckungen über den Ionen-Mechanismus, der sich bei der Erregung und Hemmung in den peripheren und zentralen Bereichen der Nervenzellenmembran abspielt“ mit dem Nobelpreis für Physiologie oder Medizin geehrt wurde.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Alan_Lloyd_Hodgkin",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Alan Lloyd Hodgkin"
+    },
+    {
+      "collected_at": "2026-12-12T07:06:37+00:00",
+      "excerpt": "Ceres (IPA: [ˈtseːrεs] ) oder – in der Nomenklatur für Asteroiden – (1) Ceres ist mit einem mittleren Äquatordurchmesser von 964 km das größte Objekt im Asteroidengürtel und der kleinste von der Internationalen Astronomischen Union als Zwergplanet klassifizierte Himmelskörper. Ceres ist nach der römischen Göttin des Ackerbaus benannt; ihr astronomisches Symbol ist daher eine stilisierte Sichel: ⚳. Sie wurde am 1. Januar 1801 von Giuseppe Piazzi an der Sternwarte Palermo als erster Kleinplanet entdeckt. Im ersten halben Jahrhundert nach ihrer Entdeckung wurde sie als Planet, später als Asteroid eingestuft; seit 2006 zählt sie zur Gruppe der Zwergplaneten. Ceres ist der erste Zwergplanet, der durch eine Raumsonde untersucht wurde. Die mittlerweile inaktive Dawn umkreist den Zwergplaneten seit März 2015 als ein künstlicher Satellit.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/%281%29_Ceres",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "(1) Ceres"
+    },
+    {
+      "collected_at": "2026-12-12T07:06:37+00:00",
+      "excerpt": "Die in den 1990er entdeckte (10199) Chariklo ist der größte Asteroid aus der Gruppe der Zentauren. Der Äquivalentdurchmesser beträgt etwa 248 km.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/%2810199%29_Chariklo",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "(10199) Chariklo"
     }
   ],
   "failed_titles": [
@@ -1616,19 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Altenburg (Kaltern)",
-        "Anna Karenina",
-        "Abgasnachbehandlung",
-        "Abgasrückführung"
-      ],
-      "time": "2026-12-02T16:32:49+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2010,6 +1997,19 @@
         "AUS 32"
       ],
       "time": "2026-12-11T10:21:40+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Adam und Eva",
+        "Alan Lloyd Hodgkin",
+        "(1) Ceres",
+        "(10199) Chariklo"
+      ],
+      "time": "2026-12-12T07:06:37+00:00"
     }
   ],
   "schema": 1
