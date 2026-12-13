@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Acasta River",
-    "Amphibolit-Fazies",
-    "Alpen",
-    "Amphibolit",
-    "12. Februar",
-    "13. Februar",
-    "14. Februar",
-    "16. Februar",
     "(136108) Haumea",
     "(136199) Eris",
     "3-Hydroxypropionatzyklus",
@@ -89,49 +81,17 @@
     "(103) Hera",
     "(3) Juno",
     "(2060) Chiron",
-    "Albedo"
+    "Albedo",
+    "Abfluss",
+    "Abflussspende",
+    "Aktinolith",
+    "Albit",
+    "Aarmassiv",
+    "Abklatsch (Drucktechnik)",
+    "Adirondack Mountains",
+    "Adirondacks"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-30T09:44:39+00:00",
-      "excerpt": "Im Jahr 1853 beginnt der Krimkrieg zwischen dem expandierenden Russischen Kaiserreich und dem Osmanischen Reich. In der Seeschlacht bei Sinope vernichtet die russische Schwarzmeerflotte die Osmanische Flotte schon im Hafen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1853",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1853"
-    },
-    {
-      "collected_at": "2026-11-30T15:27:07+00:00",
-      "excerpt": "Als Acetate (oder Ethanoate; auch Azetate) werden die Salze und Ester der Essigsäure bezeichnet. Die Salze haben die allgemeine Struktur CH3COO−M+, abgekürzt auch: AcO−M+ (M+ ist ein einwertiges Kation). Die Ester haben die allgemeine Struktur CH3COOR (manchmal abgekürzt AcOR), wobei R ein aliphatischer, aromatischer oder ein heterocyclischer Rest sein kann. Acetate weisen eine Acetoxygruppe auf. Gegenüber der ähnlichen Acetylgruppe verfügt diese über ein zusätzliches Sauerstoffatom.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Acetate",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Acetate"
-    },
-    {
-      "collected_at": "2026-11-30T15:27:07+00:00",
-      "excerpt": "Aerobie (von altgriechisch ἀήρ aer „Luft“) bezeichnet Leben, für das elementarer Sauerstoff (O2) benötigt wird, also das Gegenteil von Anaerobie.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aerobie",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aerobie"
-    },
-    {
-      "collected_at": "2026-11-30T15:27:07+00:00",
-      "excerpt": "Aktionsraum bezeichnet in den Fachgebieten Zoologie und Sozial- und Verhaltensgeographie die Größe des genutzten Lebensraumes eines Tieres. William Henry Burt beschrieb 1943 den Aktionsraum („home range“) als das Gebiet, welches besucht wird im Zusammenhang mit den regelmäßigen Aktivitäten eines Tieres. Zu diesen Aktivitäten zählte er die Futtersuche, die Begattung und Aufzucht von Jungen. Dagegen sollten zeitweilige Aufenthalte zur Erforschung der Umgebung nach Burt nicht zum Konzept des Aktionsraums zählen. Der Aktionsraum eines Tieres ist meist wesentlich größer als das Revier, also die gegen Artgenossen verteidigte Fläche.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aktionsraum",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aktionsraum"
-    },
     {
       "collected_at": "2026-11-30T15:27:07+00:00",
       "excerpt": "Die Alte Welt ist eine historische Bezeichnung für die Kontinente der Erde, die den Europäern vor der Entdeckung Amerikas 1492 bekannt waren: Europa, Afrika und Asien. Teilweise wird auch nur Europa darunter verstanden.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "(10199) Chariklo"
+    },
+    {
+      "collected_at": "2026-12-13T00:13:28+00:00",
+      "excerpt": "Der Acasta River ist ein Fluss in den Nordwest-Territorien Kanadas. Der Acasta River ist ein Zufluss des Wopmay River im Einzugsgebiet des Camsell River. Er fließt vom Acasta Lake in südlicher Richtung, umfließt den Exmouth Lake östlich und südlich. Im Unterlauf fließt er nach Westen und mündet schließlich in den Little Crapeau Lake. Der Acasta River hat eine Länge von etwa 100 km. Er entwässert ein Areal von 2280 km². Der mittlere Abfluss beträgt 12 m³/s. Die hier vorkommenden Acasta-Gneise wurden nach dem Fluss benannt. Dessen Name erinnert an die Acasta, einen Zerstörer der Royal Navy, der 1940 von den deutschen Schlachtschiffen Scharnhorst und Gneisenau versenkt wurde.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Acasta_River",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Acasta River"
+    },
+    {
+      "collected_at": "2026-12-13T00:13:28+00:00",
+      "excerpt": "Die Metamorphe Fazies ist die Einteilung von metamorphen Gesteinen nach den Mineralen, die sich bei den während der Metamorphose herrschenden Druck-Temperatur-Bedingungen bilden können. Gesteine mit bestimmten Mineralen können über diese Bedingungen speziellen tektonischen Umgebungen zugeordnet werden.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Metamorphe_Fazies",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Metamorphe Fazies"
+    },
+    {
+      "collected_at": "2026-12-13T00:13:28+00:00",
+      "excerpt": "Die Alpen sind das höchste Hochgebirge in Europa. Sie erstrecken sich in einem 1200 Kilometer langen und zwischen 150 und 250 Kilometer breiten Bogen vom Ligurischen Meer zum Pannonischen Becken. Die gesamte Alpenregion hat eine Fläche von etwa 200.000 Quadratkilometern. Sie dehnt sich etwa 750 Kilometer von West nach Ost und rund 400 Kilometer von Süd nach Nord aus und wird vom Rhonetal, dem Schweizer Mittelland, dem Oberlauf der Donau, der Kleinen Ungarischen Tiefebene, der Po-Ebene und dem Golf von Genua umgrenzt. Der Alpenbogen schließt im Südwesten am Golf von Genua an den Apennin an, umfasst die Po-Ebene, verzweigt sich zum französischen und Schweizer Jura und endet im Osten fächerförmig vor dem westpannonischen Berg- und Hügelland. Im Nordosten an der Donau bei Wien sind die Alpen durch das Wiener Becken von den geologisch verwandt",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Alpen",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Alpen"
+    },
+    {
+      "collected_at": "2026-12-13T00:13:28+00:00",
+      "excerpt": "Amphibolit ist definiert als Gestein, das durch die metamorphe Umwandlung von Basalt, dessen Tiefenäquivalent Gabbro oder anderen Meta-Basiten unter Druck- und Temperaturbedingungen der Amphibolit-Fazies entstanden ist (T ≈ 550–700 °C, P ≈ 200–1200 MPa).",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Amphibolit",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Amphibolit"
     }
   ],
   "failed_titles": [
@@ -1616,19 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Full HD",
-        "720p",
-        "19. Mai",
-        "1959"
-      ],
-      "time": "2026-12-02T22:12:14+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2010,6 +1997,19 @@
         "(10199) Chariklo"
       ],
       "time": "2026-12-12T07:06:37+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Acasta River",
+        "Metamorphe Fazies",
+        "Alpen",
+        "Amphibolit"
+      ],
+      "time": "2026-12-13T00:13:28+00:00"
     }
   ],
   "schema": 1
