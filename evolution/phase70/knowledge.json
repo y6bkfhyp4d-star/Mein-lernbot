@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Akustik",
-    "Althochdeutsch",
-    "Abschirmung (Gravitation)",
-    "Al-Bīrūnī",
-    "Aerologie",
-    "Aerosol",
-    "ATP-Synthase",
-    "Abiotisch",
     "Abklingbecken",
     "Acre-foot",
     "-gen",
@@ -89,49 +81,17 @@
     "3-Hydroxypropionat/4-Hydroxybutyratzyklus",
     "Acetyl-CoA-Carboxylase",
     "Bempedoinsäure",
-    "Cancer Cell"
+    "Cancer Cell",
+    "Abstandsgesetz",
+    "Adiabatische Zustandsänderung",
+    "11. Jahrhundert",
+    "Ablaut",
+    "Allgemeine Relativitätstheorie",
+    "Antigravitation",
+    "(9936) Al-Biruni",
+    "1048"
   ],
   "entries": [
-    {
-      "collected_at": "2026-11-30T21:05:41+00:00",
-      "excerpt": "Die Atmosphäre [atmoˈsfɛːrə] (von altgriechisch ἀτμός atmós, deutsch ‚Dampf‘, ‚Dunst‘, ‚Hauch‘ und σφαῖρα sphaira, deutsch ‚Kugel‘) ist die gas­förmige Hülle um größere Himmelskörper – insbesondere um Sterne und Planeten. Sie besteht meistens aus einem Gemisch von Gasen, die vom Schwerefeld des Himmelskörpers festgehalten werden können. Die Atmosphäre ist an der Oberfläche am dichtesten und geht in großen Höhen fließend in den interplanetaren Raum über. Sie bestimmt im Falle ihrer Existenz wesentlich das Erscheinungsbild eines Himmelskörpers. Die heißen Atmosphären von Sternen reichen tief in den Raum hinein. Bei Gasplaneten sind sie wesentlich kühler und von tieferen Schichten des Himmelskörpers nicht scharf getrennt. Bei großen Gesteinsplaneten und beim Saturnmond Titan ist die Atmosphäre eine (nach der Erde benannte) Erdsphäre und lieg",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Atmosph%C3%A4re_%28Astronomie%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Atmosphäre (Astronomie)"
-    },
-    {
-      "collected_at": "2026-12-01T04:23:45+00:00",
-      "excerpt": "-genese (von altgriechisch γένεσις genesis „Geburt, Entstehung“) ist als zweiter Wortteil eines Kompositums Bestandteil zahlreicher Fachwörter. Bei Adjektiven wird stattdessen -gen ergänzt (von -γενής -genes; Bedeutung je nach Kontext „entstanden, erzeugt, verursacht“ oder „erzeugend, bewirkend, verursachend“ und substantiviert „Erzeuger, Bildner, Verursacher“).",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/-genese",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "-genese"
-    },
-    {
-      "collected_at": "2026-12-01T04:23:45+00:00",
-      "excerpt": "Die Acidität (von lateinisch acidus „sauer“) oder Azidität bezeichnet in der Chemie: im Fall von Brønsted-Säuren das Maß für die Fähigkeit einer chemischen Verbindung, Protonen abzugeben, also ihr Säureverhalten, ausgedrückt durch die Säurekonstante bzw. den pKs-Wert im Fall von Lewis-Säuren das Maß für die Fähigkeit einer chemischen Verbindung, Lewis-Basen zu binden; siehe Lewis-Säure-Base-Konzept den Säuregehalt (Protonenkonzentration) einer Lösung; siehe pH-Wert Die entgegengesetzten Phänomene werden als Basizität bezeichnet.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Acidit%C3%A4t",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Acidität"
-    },
-    {
-      "collected_at": "2026-12-01T04:23:45+00:00",
-      "excerpt": "Aceton oder Azeton [at͡səˈtoːn] ist der Trivialname für die organisch-chemische Verbindung Propanon bzw. Dimethylketon. Es ist mit seinem Strukturmerkmal der Carbonylgruppe (>C=O), die zwei Methylgruppen trägt, das einfachste Keton. Aceton ist eine farblose, brennbare, niedrigviskose Flüssigkeit und findet Verwendung als polares aprotisches Lösungsmittel und als Ausgangsstoff für die Herstellung anderer Chemikalien.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aceton",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aceton"
-    },
     {
       "collected_at": "2026-12-01T04:23:45+00:00",
       "excerpt": "Actinium ist ein radioaktives chemisches Element mit dem Elementsymbol Ac und der Ordnungszahl 89. Im Periodensystem der Elemente steht es in der 3. IUPAC-Gruppe, der Scandiumgruppe. Das Element ist ein Metall und gehört zur 7. Periode, d-Block. Es ist der Namensgeber der Gruppe der Actinoide, der ihm folgenden 14 Elemente.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "ATP-Citrat-Lyase"
+    },
+    {
+      "collected_at": "2026-12-14T08:59:38+00:00",
+      "excerpt": "Die Akustik (von griechisch ἀκούειν akúein ‚hören‘ bzw. ἀκουστικός akustikós, ‚das Gehör betreffend‘) ist die Lehre vom Schall und seiner Ausbreitung. Im Wissenschaftsgebiet sind eine Vielzahl damit zusammenhängender Gesichtspunkte enthalten, so die Entstehung und Erzeugung, die Ausbreitung, die Beeinflussung und die Analyse von Schall, seine Wahrnehmung durch das Gehör und die Wirkung auf Menschen und Tiere. Akustik ist ein interdisziplinäres Fachgebiet, das auf Erkenntnissen aus zahlreichen Fachgebieten aufbaut, unter anderem der Physik, der Psychologie, der Nachrichtentechnik und der Materialwissenschaft. Akustik wird auch (unscharf) in drei Teilgebiete unterteilt: Die physikalische Akustik (oft auch nur als „Akustik“ bezeichnet) umfasst insbesondere Teilgebiete der klassischen Mechanik, die physiologische Akustik behandelt Schallaufna",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Akustik",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Akustik"
+    },
+    {
+      "collected_at": "2026-12-14T08:59:38+00:00",
+      "excerpt": "Als althochdeutsche Sprache oder Althochdeutsch (abgekürzt Ahd.) bezeichnet man die älteste schriftlich überlieferte Sprachstufe des Deutschen, die zwischen 650 und 1050 gesprochen wurde und ab Mitte des 8. Jahrhunderts erstmals in Handschriften fassbar wird. Ihr unmittelbarer Vorläufer war das Voralthochdeutsche, das sich vom Althochdeutschen vor allem durch die noch nicht durchgeführte Zweite Lautverschiebung unterscheidet und im 5. bis 7. Jahrhundert gesprochen wurde. Das Voralthochdeutsche wiederum ist die südliche Teilgruppe des Westgermanischen, zu dem auch die Vorläufer des Altsächsischen, Altfriesischen, Altniederländischen und Altenglischen gehören.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Althochdeutsche_Sprache",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Althochdeutsche Sprache"
+    },
+    {
+      "collected_at": "2026-12-14T08:59:38+00:00",
+      "excerpt": "Die Abschirmung der Gravitation (auch Absorption der Gravitation) ist ein hypothetischer Prozess, bei dem ein Objekt gegen den Einfluss des Gravitationsfeldes – zumindest teilweise – abgeschirmt wird, was zu einer Verringerung des Gewichts des Objektes führen soll. Kein von der Fachwelt anerkanntes und mehrfach reproduziertes Experiment konnte bislang erfolgreich positive Abschirmungsresultate erbringen. Nach derzeitigem Kenntnisstand widerspricht jegliche Abschirmung der Gravitation dem Äquivalenzprinzip der allgemeinen Relativitätstheorie von Albert Einstein, welches bislang bei allen Experimenten bestätigt wurde.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abschirmung_%28Gravitation%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abschirmung (Gravitation)"
+    },
+    {
+      "collected_at": "2026-12-14T08:59:38+00:00",
+      "excerpt": "Abu Raihan Muhammad ibn Ahmad al-Biruni (ابوریحان بیرونی Abū-Reyhān Bīrūnī; أبو الريحان محمد بن أحمد البيروني Abū Raiḥān Muḥammad b. Aḥmad al-Bīrūnī; * 4. September 973 in Kath, Choresmien, Choresmien (Usbekistan heute); † 9. Dezember 1048 in Ghazna (Afghanistan heute)), kurz Biruni oder al-Biruni, war ein choresmischer Universalgelehrter iranischer Herkunft aus der Blütezeit des Islam. Er war in Physik, Mathematik, Astronomie und den Naturwissenschaften bewandert und tat sich darüber hinaus als Historiker, Chronologe und Sprachwissenschaftler hervor. Er wird als erster Anthropologe und als eine der Gründerfiguren der vergleichenden Religionswissenschaft, der Geodäsie und der Indologie bezeichnet. Al-Bīrūnī verbrachte das erste Vierteljahrhundert seines Lebens in seiner Heimat Choresmien und hielt sich nach dem Sturz der Afrighiden im Jah",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Al-B%C4%ABr%C5%ABn%C4%AB",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Al-Bīrūnī"
     }
   ],
   "failed_titles": [
@@ -1616,19 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "17. Jahrhundert",
-        "18. Jahrhundert",
-        "Acetylsalicylsäure",
-        "Aliphatische Kohlenwasserstoffe"
-      ],
-      "time": "2026-12-03T10:55:50+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2010,6 +1997,19 @@
         "ATP-Citrat-Lyase"
       ],
       "time": "2026-12-13T16:08:21+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Akustik",
+        "Althochdeutsche Sprache",
+        "Abschirmung (Gravitation)",
+        "Al-Bīrūnī"
+      ],
+      "time": "2026-12-14T08:59:38+00:00"
     }
   ],
   "schema": 1
