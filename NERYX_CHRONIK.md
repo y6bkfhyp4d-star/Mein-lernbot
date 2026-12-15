@@ -87,6 +87,10 @@
 - **Erster gezielter Integrationsschritt:** vorhandenes GitHub-Modul capability-test.js wieder eingebunden. Bericht: 3.600/3.600 erzeugte Aufgaben in 100 Läufen, drei enge algorithmische Domänen; keine AGI-Aussage. Update vorbereitet, nicht allein durch lokale Tests als live anerkannt.
 - **Update-Infrastruktur:** separates privates GitHub-Repository für die geschützte Hauptapp angelegt, vorhandenen Worker-Code mit Fähigkeitstest und passende Build-Konfiguration hinterlegt. Bestehende öffentliche GitHub-App blieb vom privaten App-Code getrennt. Git-Verbindung eingerichtet, erster automatischer Build durch Commit ausgelöst und im Cloudflare-Dashboard sichtbar. Zum Stand dieser Chronik wurde der erfolgreiche Abschluss des Builds und der Gerätetest des Fähigkeitstests noch nicht bestätigt.
 
+### 15. Dezember – erster automatischer Deploy bestätigt
+- Gerätedashboard: Cloudflare zeigt den durch den GitHub-Commit ausgelösten Deploy als aktive Version mit 100 % Traffic. Die vorherige Version bleibt im Verlauf sichtbar. Damit ist der erste GitHub-zu-Cloudflare-Deploy nachgewiesen; die angezeigte Fehlerrate von 0 % bei 0 Requests/s beweist keine Fehlerfreiheit.
+- Der zuvor vorbereitete Fähigkeitstest muss noch im laufenden iPhone-Chat geprüft werden. Passwortschutz und Datenbestand nach dem Deploy sind noch nicht erneut abgenommen. Keine neue Integration vor diesem Abschluss.
+
 ## Aktuelle Arbeitsregel und offene Punkte
 - Zuerst bereits existierende Fähigkeiten zuverlässig integrieren; keine neue Baustelle eröffnen, bevor eine Verbesserung geprüft, freigegeben, ausgeliefert und praktisch nutzbar ist.
 - Der Fähigkeitstest ist der laufende Integrationsschritt. Die vier weiteren fehlenden Schnittstellen bleiben bis zu dessen Abnahme offen; anschließend einzeln bearbeiten. Unsichere oder kostenpflichtige Funktionen nicht automatisch aktivieren.
