@@ -95,6 +95,12 @@
 - Der Betreiber hat nach dem automatischen Deployment den Befehl Fähigkeitstest ausgeführt und den Originalbericht übermittelt: 36/36, Zahlenregeln 12/12, Rasterwege 12/12, kombinierte Rechenschritte 12/12. Testkennung 2052353212. Damit ist die praktische Nutzbarkeit dieses Moduls bestätigt; kein unabhängiger allgemeiner Intelligenztest.
 - Rechnerisch sind nach der Integration 15/19 Schnittstellen zu erwarten; der neue Systemstatus wurde noch nicht vorgelegt. Passwortschutz und bestehender Datenbestand nach dem Update sind noch separat zu bestätigen. Weitere Module bleiben bis dahin unverändert.
 
+### 15. Dezember – Stapeltest als nächster Integrationsschritt
+- Der Betreiber bestätigte, dass die Anmeldung nach dem Fähigkeitstest-Update weiterhin funktioniert. Der echte Notizbestand wurde nicht ausdrücklich erneut abgenommen.
+- Auf Betreiberwunsch wurde Auto-Lernen zunächst nur untersucht und nicht verändert. Stattdessen wurde das vorhandene Stapeltest-Modul integriert. Der ursprüngliche rekursive Chat-Aufruf konnte in der aktuellen App zur Verwerfung der Sammelantwort führen (Codeanalyse). Die private Einbindung nutzt daher eine vorab vollständig geprüfte Liste lesender Diagnose- und Problemlösebefehle, keinen rekursiven Chat-Aufruf. Lern-/Schreibbefehle und Modellaktivierung bleiben im Stapel bewusst gesperrt.
+- Lokal 13/13 Verhaltensprüfungen mit echter Chat-Sendefunktion in simulierter DOM-/Speicherumgebung, darunter vollständige Sammelantwort, Ablehnung unzulässiger Stapel, Grundrechnung und Erhalt einer synthetischen Notiz. 85/85 anonyme Dateianfragen abgewiesen, 85/85 authentifizierte Dateikörper bytegenau in lokaler Worker-Simulation. 82 bestehende Dateien unverändert, App-Router und HTML angepasst, Originalmodul ergänzt. Kein echter Browsertest oder Nachweis des persönlichen Datenbestands.
+- Bytegleich zum lokal geprüften Worker im privaten Update-Repository committed. Cloudflare-Auslieferung und Gerätetest des Stapeltests stehen noch aus. Keine Änderung an Auto-Lernen, persönlichem Lerntest oder Sprachmodell-Brücke.
+
 ## Aktuelle Arbeitsregel und offene Punkte
 - Zuerst bereits existierende Fähigkeiten zuverlässig integrieren; keine neue Baustelle eröffnen, bevor eine Verbesserung geprüft, freigegeben, ausgeliefert und praktisch nutzbar ist.
 - Der Fähigkeitstest ist der laufende Integrationsschritt. Die vier weiteren fehlenden Schnittstellen bleiben bis zu dessen Abnahme offen; anschließend einzeln bearbeiten. Unsichere oder kostenpflichtige Funktionen nicht automatisch aktivieren.
