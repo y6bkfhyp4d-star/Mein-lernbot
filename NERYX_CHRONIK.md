@@ -101,6 +101,10 @@
 - Lokal 13/13 Verhaltensprüfungen mit echter Chat-Sendefunktion in simulierter DOM-/Speicherumgebung, darunter vollständige Sammelantwort, Ablehnung unzulässiger Stapel, Grundrechnung und Erhalt einer synthetischen Notiz. 85/85 anonyme Dateianfragen abgewiesen, 85/85 authentifizierte Dateikörper bytegenau in lokaler Worker-Simulation. 82 bestehende Dateien unverändert, App-Router und HTML angepasst, Originalmodul ergänzt. Kein echter Browsertest oder Nachweis des persönlichen Datenbestands.
 - Bytegleich zum lokal geprüften Worker im privaten Update-Repository committed. Cloudflare-Auslieferung und Gerätetest des Stapeltests stehen noch aus. Keine Änderung an Auto-Lernen, persönlichem Lerntest oder Sprachmodell-Brücke.
 
+### 15. Dezember – Stapeltest auf dem iPhone bestätigt
+- Der Betreiber übermittelte den vollständigen Sammelbericht mit vier Befehlen. Systemstatus meldet 16/19 eingebundene Schnittstellen; Fähigkeitstest erneut 36/36 (Testkennung 2052871292), geometrische Folge korrekt mit 32 fortgesetzt, Rasterweg korrekt mit vier Schritten. Die Sammelantwort blieb vollständig. Damit sind der Stapeltest und die erneute praktische Nutzung des Fähigkeitstests bestätigt; dies ist keine vollständige Abnahme aller 16 Schnittstellen.
+- Drei Schnittstellen fehlen laut Gerätetest weiterhin: Auto-Lernen, persönlicher Lerntest und Sprachmodell-Brücke. Passwortschutz und persönlicher Datenbestand nach dem jüngsten Deploy wurden noch nicht gesondert bestätigt.
+
 ## Aktuelle Arbeitsregel und offene Punkte
 - Zuerst bereits existierende Fähigkeiten zuverlässig integrieren; keine neue Baustelle eröffnen, bevor eine Verbesserung geprüft, freigegeben, ausgeliefert und praktisch nutzbar ist.
 - Der Fähigkeitstest ist der laufende Integrationsschritt. Die vier weiteren fehlenden Schnittstellen bleiben bis zu dessen Abnahme offen; anschließend einzeln bearbeiten. Unsichere oder kostenpflichtige Funktionen nicht automatisch aktivieren.
