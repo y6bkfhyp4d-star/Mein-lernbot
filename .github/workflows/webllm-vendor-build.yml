@@ -1,0 +1,38 @@
+name: Build public WebLLM vendor library
+on:
+  push:
+    branches: ['build/webllm-vendor-0288']
+    paths: ['.github/workflows/webllm-vendor-build.yml']
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Resolve public dependencies and bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/webllm-vendor"
+          cd "$RUNNER_TEMP/webllm-vendor"
+          printf '%s\n' '{"name":"webllm-vendor-build","version":"1.0.0","private":true,"type":"module","dependencies":{"@mlc-ai/web-llm":"0.2.88","esbuild":"0.25.0"}}' > package.json
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+          npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+          mkdir output
+          cp package.json package-lock.json output/
+          printf '%s\n' 'export { CreateMLCEngine, prebuiltAppConfig } from "@mlc-ai/web-llm";' > entry.mjs
+          node node_modules/esbuild/bin/esbuild entry.mjs --bundle --platform=browser --target=es2022 --format=esm --minify --legal-comments=inline --outfile=output/webllm.mjs --metafile=output/build-meta.json
+          node --check output/webllm.mjs
+          node --input-type=module -e 'import {prebuiltAppConfig,CreateMLCEngine} from "./output/webllm.mjs";const record=prebuiltAppConfig.model_list.find(x=>x.model_id==="Qwen2.5-0.5B-Instruct-q4f16_1-MLC");if(!record||typeof CreateMLCEngine!=="function")throw Error("Model export missing");console.log(JSON.stringify(record,null,2));' > output/model-record.json
+          npm ls --all --json > output/dependency-tree.json
+          find node_modules/@mlc-ai -iname '*license*' -type f -print | sort > output/license-files.txt
+          tar -czf output/mlc-licenses.tar.gz -T output/license-files.txt
+          (cd output && sha256sum webllm.mjs package-lock.json model-record.json > SHA256SUMS && cat SHA256SUMS && wc -c webllm.mjs && cat model-record.json)
+      - name: Upload public dependency build only
+        uses: actions/upload-artifact@v4
+        with:
+          name: webllm-0.2.88-vendor
+          path: ${{ runner.temp }}/webllm-vendor/output/
+          retention-days: 1
+          if-no-files-found: error
