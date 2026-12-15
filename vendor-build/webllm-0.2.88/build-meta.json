@@ -1,0 +1,39 @@
+{
+  "inputs": {
+    "node_modules/@mlc-ai/web-llm/lib/index.js": {
+      "bytes": 6815618,
+      "imports": [],
+      "format": "esm"
+    },
+    "entry.mjs": {
+      "bytes": 70,
+      "imports": [
+        {
+          "path": "node_modules/@mlc-ai/web-llm/lib/index.js",
+          "kind": "import-statement",
+          "original": "@mlc-ai/web-llm"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "output/webllm.mjs": {
+      "imports": [],
+      "exports": [
+        "CreateMLCEngine",
+        "prebuiltAppConfig"
+      ],
+      "entryPoint": "entry.mjs",
+      "inputs": {
+        "node_modules/@mlc-ai/web-llm/lib/index.js": {
+          "bytesInOutput": 6130576
+        },
+        "entry.mjs": {
+          "bytesInOutput": 0
+        }
+      },
+      "bytes": 6130631
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Public third-party dependency only. WebLLM 0.2.88, Apache-2.0. Built with esbuild 0.25.0. No application source, secrets, or model weights. Concatenate parts in manifest order; verify SHA-256. Source: https://github.com/mlc-ai/web-llm/tree/v0.2.88

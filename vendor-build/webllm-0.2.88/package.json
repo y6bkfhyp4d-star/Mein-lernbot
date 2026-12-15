@@ -1,0 +1,1 @@
+{"name":"webllm-vendor-build","version":"1.0.0","private":true,"type":"module","dependencies":{"@mlc-ai/web-llm":"0.2.88","esbuild":"0.25.0"}}

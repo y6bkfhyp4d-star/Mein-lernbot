@@ -1,0 +1,105 @@
+{
+  "version": "1.0.0",
+  "name": "webllm-vendor-build",
+  "dependencies": {
+    "@mlc-ai/web-llm": {
+      "version": "0.2.88",
+      "resolved": "https://registry.npmjs.org/@mlc-ai/web-llm/-/web-llm-0.2.88.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@mlc-ai/web-runtime": {
+          "version": "0.28.0-dev2",
+          "resolved": "https://registry.npmjs.org/@mlc-ai/web-runtime/-/web-runtime-0.28.0-dev2.tgz",
+          "overridden": false,
+          "dependencies": {
+            "tslib": {
+              "version": "2.9.1",
+              "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+              "overridden": false
+            }
+          }
+        },
+        "@mlc-ai/web-tokenizers": {
+          "version": "0.1.6",
+          "resolved": "https://registry.npmjs.org/@mlc-ai/web-tokenizers/-/web-tokenizers-0.1.6.tgz",
+          "overridden": false
+        },
+        "@mlc-ai/web-xgrammar": {
+          "version": "0.1.27",
+          "resolved": "https://registry.npmjs.org/@mlc-ai/web-xgrammar/-/web-xgrammar-0.1.27.tgz",
+          "overridden": false
+        },
+        "@types/chrome": {
+          "version": "0.0.266",
+          "resolved": "https://registry.npmjs.org/@types/chrome/-/chrome-0.0.266.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@types/filesystem": {
+              "version": "0.0.36",
+              "resolved": "https://registry.npmjs.org/@types/filesystem/-/filesystem-0.0.36.tgz",
+              "overridden": false,
+              "dependencies": {
+                "@types/filewriter": {
+                  "version": "0.0.33",
+                  "resolved": "https://registry.npmjs.org/@types/filewriter/-/filewriter-0.0.33.tgz",
+                  "overridden": false
+                }
+              }
+            },
+            "@types/har-format": {
+              "version": "1.2.16",
+              "resolved": "https://registry.npmjs.org/@types/har-format/-/har-format-1.2.16.tgz",
+              "overridden": false
+            }
+          }
+        },
+        "@webgpu/types": {
+          "version": "0.1.74",
+          "resolved": "https://registry.npmjs.org/@webgpu/types/-/types-0.1.74.tgz",
+          "overridden": false
+        },
+        "loglevel": {
+          "version": "1.9.2",
+          "resolved": "https://registry.npmjs.org/loglevel/-/loglevel-1.9.2.tgz",
+          "overridden": false
+        }
+      }
+    },
+    "esbuild": {
+      "version": "0.25.0",
+      "resolved": "https://registry.npmjs.org/esbuild/-/esbuild-0.25.0.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@esbuild/aix-ppc64": {},
+        "@esbuild/android-arm": {},
+        "@esbuild/android-arm64": {},
+        "@esbuild/android-x64": {},
+        "@esbuild/darwin-arm64": {},
+        "@esbuild/darwin-x64": {},
+        "@esbuild/freebsd-arm64": {},
+        "@esbuild/freebsd-x64": {},
+        "@esbuild/linux-arm": {},
+        "@esbuild/linux-arm64": {},
+        "@esbuild/linux-ia32": {},
+        "@esbuild/linux-loong64": {},
+        "@esbuild/linux-mips64el": {},
+        "@esbuild/linux-ppc64": {},
+        "@esbuild/linux-riscv64": {},
+        "@esbuild/linux-s390x": {},
+        "@esbuild/linux-x64": {
+          "version": "0.25.0",
+          "resolved": "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.25.0.tgz",
+          "overridden": false
+        },
+        "@esbuild/netbsd-arm64": {},
+        "@esbuild/netbsd-x64": {},
+        "@esbuild/openbsd-arm64": {},
+        "@esbuild/openbsd-x64": {},
+        "@esbuild/sunos-x64": {},
+        "@esbuild/win32-arm64": {},
+        "@esbuild/win32-ia32": {},
+        "@esbuild/win32-x64": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "model": "https://huggingface.co/mlc-ai/Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
+  "model_id": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
+  "model_lib": "https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/web-llm-models/v0_2_87/base/Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm",
+  "low_resource_required": true,
+  "vram_required_MB": 944.62,
+  "overrides": {
+    "context_window_size": 4096
+  }
+}
