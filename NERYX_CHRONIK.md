@@ -91,6 +91,10 @@
 - Gerätedashboard: Cloudflare zeigt den durch den GitHub-Commit ausgelösten Deploy als aktive Version mit 100 % Traffic. Die vorherige Version bleibt im Verlauf sichtbar. Damit ist der erste GitHub-zu-Cloudflare-Deploy nachgewiesen; die angezeigte Fehlerrate von 0 % bei 0 Requests/s beweist keine Fehlerfreiheit.
 - Der zuvor vorbereitete Fähigkeitstest muss noch im laufenden iPhone-Chat geprüft werden. Passwortschutz und Datenbestand nach dem Deploy sind noch nicht erneut abgenommen. Keine neue Integration vor diesem Abschluss.
 
+### 15. Dezember – Fähigkeitstest auf dem iPhone bestätigt
+- Der Betreiber hat nach dem automatischen Deployment den Befehl Fähigkeitstest ausgeführt und den Originalbericht übermittelt: 36/36, Zahlenregeln 12/12, Rasterwege 12/12, kombinierte Rechenschritte 12/12. Testkennung 2052353212. Damit ist die praktische Nutzbarkeit dieses Moduls bestätigt; kein unabhängiger allgemeiner Intelligenztest.
+- Rechnerisch sind nach der Integration 15/19 Schnittstellen zu erwarten; der neue Systemstatus wurde noch nicht vorgelegt. Passwortschutz und bestehender Datenbestand nach dem Update sind noch separat zu bestätigen. Weitere Module bleiben bis dahin unverändert.
+
 ## Aktuelle Arbeitsregel und offene Punkte
 - Zuerst bereits existierende Fähigkeiten zuverlässig integrieren; keine neue Baustelle eröffnen, bevor eine Verbesserung geprüft, freigegeben, ausgeliefert und praktisch nutzbar ist.
 - Der Fähigkeitstest ist der laufende Integrationsschritt. Die vier weiteren fehlenden Schnittstellen bleiben bis zu dessen Abnahme offen; anschließend einzeln bearbeiten. Unsichere oder kostenpflichtige Funktionen nicht automatisch aktivieren.
