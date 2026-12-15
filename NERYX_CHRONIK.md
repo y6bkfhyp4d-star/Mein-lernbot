@@ -105,6 +105,9 @@
 - Der Betreiber übermittelte den vollständigen Sammelbericht mit vier Befehlen. Systemstatus meldet 16/19 eingebundene Schnittstellen; Fähigkeitstest erneut 36/36 (Testkennung 2052871292), geometrische Folge korrekt mit 32 fortgesetzt, Rasterweg korrekt mit vier Schritten. Die Sammelantwort blieb vollständig. Damit sind der Stapeltest und die erneute praktische Nutzung des Fähigkeitstests bestätigt; dies ist keine vollständige Abnahme aller 16 Schnittstellen.
 - Drei Schnittstellen fehlen laut Gerätetest weiterhin: Auto-Lernen, persönlicher Lerntest und Sprachmodell-Brücke. Passwortschutz und persönlicher Datenbestand nach dem jüngsten Deploy wurden noch nicht gesondert bestätigt.
 
+### 15. Dezember – Datenerhalt nach Stapeltest-Update bestätigt
+- Der Betreiber bestätigte den Erhalt seiner Daten nach dem jüngsten Update. Der Stapeltest ist praktisch nutzbar (vier Aufträge, 16/19 Schnittstellen laut Systemstatus). Eine erneute gesonderte Prüfung des Passwortschutzes nach diesem Deploy wurde noch nicht berichtet. Nächster Integrationsschritt: Auto-Lernen; weitere fehlende Module bleiben zunächst zurückgestellt.
+
 ## Aktuelle Arbeitsregel und offene Punkte
 - Zuerst bereits existierende Fähigkeiten zuverlässig integrieren; keine neue Baustelle eröffnen, bevor eine Verbesserung geprüft, freigegeben, ausgeliefert und praktisch nutzbar ist.
 - Der Fähigkeitstest ist der laufende Integrationsschritt. Die vier weiteren fehlenden Schnittstellen bleiben bis zu dessen Abnahme offen; anschließend einzeln bearbeiten. Unsichere oder kostenpflichtige Funktionen nicht automatisch aktivieren.
