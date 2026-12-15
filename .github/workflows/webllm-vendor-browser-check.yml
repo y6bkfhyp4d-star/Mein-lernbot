@@ -81,7 +81,7 @@ jobs:
             const result=await page.evaluate(()=>new Promise((resolve,reject)=>{const w=new Worker('/modules/model-runtime.mjs',{type:'module',credentials:'same-origin'});const timer=setTimeout(()=>reject(Error('timeout')),15000);w.onmessage=e=>{clearTimeout(timer);w.terminate();resolve(e.data)};w.onerror=e=>{clearTimeout(timer);w.terminate();reject(Error(e.message))};w.postMessage({op:'probe'})}));
             console.log('MODULE RESULT',JSON.stringify(result));assert.deepEqual(result,{factory:'function',model:true,localStorage:'undefined'});
             assert.equal(hits.some(x=>x.auth&&x.path==='/modules/vendor/webllm.mjs'),true);
-            const blocked=await page.evaluate(()=>{try{new Worker('/modules/other.mjs',{type:'module'});return false}catch(e){return e.name==='SecurityError'}});
+            const blocked=await page.evaluate(()=>new Promise(resolve=>{try{const w=new Worker('/modules/other.mjs',{type:'module'});const timer=setTimeout(()=>{w.terminate();resolve(false)},3000);w.onmessage=()=>{clearTimeout(timer);w.terminate();resolve(false)};w.onerror=e=>{e.preventDefault();clearTimeout(timer);w.terminate();resolve(true)}}catch(e){resolve(e.name==='SecurityError')}}));
             assert.equal(blocked,true);assert.equal(hits.some(x=>x.path==='/modules/other.mjs'),false);assert.deepEqual(external,[]);
             console.log(JSON.stringify({anonymousRoutesBlocked:3,actualWebLLMModuleImport:true,registryModelPresent:true,workerLocalStorageAbsent:true,noEagerDownload:true,unexpectedWorkerBlocked:true,externalRequests:external.length,realInference:false}));
           }finally{console.log('AUTHENTICATION HITS',JSON.stringify(hits));if(browser)await browser.close();server.close()}
