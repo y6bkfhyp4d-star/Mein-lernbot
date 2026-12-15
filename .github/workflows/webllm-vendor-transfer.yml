@@ -1,0 +1,61 @@
+name: Preserve verified public WebLLM bundle
+on:
+  push:
+    branches: ['build/webllm-vendor-0288']
+    paths: ['.github/workflows/webllm-vendor-transfer.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: build/webllm-vendor-0288
+      - uses: actions/download-artifact@v4
+        with:
+          name: webllm-0.2.88-vendor
+          run-id: 49583792271
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/verified-webllm
+      - name: Verify and preserve only public library files
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/verified-webllm"
+          echo 'ffc07194abbf49228286f8583b7799a64089f14f65a668d516dee6d9480236b9  webllm.mjs' | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p vendor-build/webllm-0.2.88
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil, tarfile
+          source=pathlib.Path(os.environ["RUNNER_TEMP"])/"verified-webllm"
+          target=pathlib.Path("vendor-build/webllm-0.2.88")
+          data=(source/"webllm.mjs").read_bytes()
+          digest=hashlib.sha256(data).hexdigest()
+          assert digest=="ffc07194abbf49228286f8583b7799a64089f14f65a668d516dee6d9480236b9"
+          # UTF-8 boundaries preserved; chunks small enough for contents API.
+          txt=data.decode("utf-8")
+          chunks=[]
+          for i in range(0,len(txt),350000):
+              name=f"part-{len(chunks):02d}.txt"
+              raw=txt[i:i+350000].encode("utf-8")
+              (target/name).write_bytes(raw)
+              chunks.append({"name":name,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()})
+          (target/"manifest.json").write_text(json.dumps({"bytes":len(data),"sha256":digest,"chunks":chunks},indent=2)+"\n")
+          for name in ["package.json","package-lock.json","model-record.json","build-meta.json","SHA256SUMS","dependency-tree.json"]:
+              shutil.copyfile(source/name,target/name)
+          with tarfile.open(source/"mlc-licenses.tar.gz","r:gz") as t:
+              for member in t.getmembers():
+                  if member.isfile() and member.name=="node_modules/@mlc-ai/web-llm/LICENSE":
+                      (target/"LICENSE").write_bytes(t.extractfile(member).read())
+          assert (target/"LICENSE").exists()
+          (target/"README.md").write_text("Public third-party dependency only. WebLLM 0.2.88, Apache-2.0. Built with esbuild 0.25.0. No application source, secrets, or model weights. Concatenate parts in manifest order; verify SHA-256. Source: https://github.com/mlc-ai/web-llm/tree/v0.2.88\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- vendor-build/webllm-0.2.88
+          git commit -m "Preserve verified public dependency bundle and provenance"
+          git push origin HEAD:refs/heads/build/webllm-vendor-0288
