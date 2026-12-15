@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Abklingbecken",
-    "Acre-foot",
-    "-gen",
-    "Abgeschlossenes System",
-    "Abfallprodukt",
-    "Absorption (Physik)",
-    "(136472) Makemake",
-    "(2) Pallas",
     "AGB-Stern",
     "Absolute Helligkeit",
     "Adalbert W. A. Pauldrach",
@@ -89,49 +81,17 @@
     "Allgemeine Relativitätstheorie",
     "Antigravitation",
     "(9936) Al-Biruni",
-    "1048"
+    "1048",
+    "Abklinganlage",
+    "Abklingzeit",
+    "Acre (Einheit)",
+    "Angloamerikanisches Maßsystem",
+    "Adjektiv",
+    "Aktualgenese",
+    "Adiabatisch",
+    "Arbeit (Physik)"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-01T04:23:45+00:00",
-      "excerpt": "Actinium ist ein radioaktives chemisches Element mit dem Elementsymbol Ac und der Ordnungszahl 89. Im Periodensystem der Elemente steht es in der 3. IUPAC-Gruppe, der Scandiumgruppe. Das Element ist ein Metall und gehört zur 7. Periode, d-Block. Es ist der Namensgeber der Gruppe der Actinoide, der ihm folgenden 14 Elemente.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Actinium",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Actinium"
-    },
-    {
-      "collected_at": "2026-12-01T10:53:22+00:00",
-      "excerpt": "Ein aktiver Galaxienkern, auch aktiver galaktischer Kern oder AGN (von englisch active galactic nucleus), ist die Zentralregion einer Galaxie, die ungewöhnlich große Mengen an Strahlung nichtstellaren Ursprungs aussendet. Eine solche aktive Kernregion ist astronomisch gesehen sehr klein: Sie besitzt ungefähr die Größe unseres Sonnensystems und erscheint daher auf Aufnahmen punktförmig – ähnlich wie Sterne. Aus heutiger Sicht ist die Akkretion von Materie durch ein supermassereiches Schwarzes Loch im Zentrum der betreffenden Galaxie für die Energiefreisetzung verantwortlich. Das AGN-Standardmodell vereinheitlicht eine Reihe astronomischer Objekte, die unabhängig voneinander entdeckt worden sind und daher unterschiedliche Bezeichnungen tragen, insbesondere Radiogalaxien, Seyfertgalaxien, Quasare, BL-Lacertae-Objekte, Blazare und LINER. Da a",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aktiver_Galaxienkern",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aktiver Galaxienkern"
-    },
-    {
-      "collected_at": "2026-12-01T10:53:22+00:00",
-      "excerpt": "Der Aktualismus (lat. actualis „wirklich“), auch Aktualitätsprinzip, Uniformitäts- oder Gleichförmigkeitsprinzip, englisch Uniformitarianism, ist die grundlegende wissenschaftliche Methode in der Geologie. Das Prinzip der Gleichförmigkeit der Prozesse besagt, dass die geologischen Vorgänge der Gegenwart sich nicht von denen der erdgeschichtlichen Vergangenheit unterscheiden. Diese Annahme bildet die theoretische Grundlage, um mithilfe vergleichender Ontologie von aktuellen geologischen Bildungsprozessen direkte Rückschlüsse auf solche in der Vergangenheit ziehen zu können. Finden sich beispielsweise in Sedimentgestein Strukturen, die denen in Sedimenten von heute gleichen (z. B. Rippelmarken), lässt sich daraus ableiten, dass sich die fossilen Strukturen im Gestein auf dieselbe Weise gebildet haben wie die rezenten im Sediment und es sich",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aktualismus_%28Geologie%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aktualismus (Geologie)"
-    },
-    {
-      "collected_at": "2026-12-01T10:53:22+00:00",
-      "excerpt": "Alfred North Whitehead OM (* 15. Februar 1861 in Ramsgate; † 30. Dezember 1947 in Cambridge, Massachusetts) war ein britischer Philosoph und Mathematiker. Bekannt wurde Alfred Whitehead durch das Standardwerk „Principia Mathematica“ über Logik, das er zusammen mit seinem langjährigen Schüler und Freund Bertrand Russell zwischen 1910 und 1913 in drei Bänden veröffentlichte. Es stellt den Versuch dar, im Sinne des logizistischen Programmes alle wahren mathematischen Aussagen und Beweise auf eine symbolische Logik zurückzuführen. Obwohl ein geplanter vierter Band nicht mehr veröffentlicht wurde und die Frage, ob der Versuch selbst erfolgreich war, weiterhin kontrovers diskutiert wird, wurde „Principia Mathematica“ zu einem der einflussreichsten Bücher in der Geschichte der Mathematik und Logik. In seiner Londoner Zeit von 1911 bis 1924 macht",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Alfred_North_Whitehead",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Alfred North Whitehead"
-    },
     {
       "collected_at": "2026-12-01T10:53:22+00:00",
       "excerpt": "4′,6-Diamidin-2-phenylindol, kurz DAPI, ist ein Fluoreszenzfarbstoff, der in der Fluoreszenzmikroskopie zur Markierung von DNA eingesetzt wird.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Al-Bīrūnī"
+    },
+    {
+      "collected_at": "2026-12-15T11:31:11+00:00",
+      "excerpt": "Abklingbecken (auch Nasslager, Brennelementbecken oder Brennelementelager) sind mit Wasser gefüllte Becken in Kernkraftwerken, in denen die im Kernreaktor verbrauchten (abgebrannten), anfänglich hochradioaktiven Brennelemente zum Abklingen, das heißt zur Verminderung der restlichen Strahlungsaktivität und Temperatur (Nachzerfallswärme) bis zur Transportfähigkeit, mehrere Jahre gelagert und gekühlt werden können. Abklingbecken liegen in der Regel in unmittelbarer Nähe des Reaktors, da die Brennelemente beim Transport vom Reaktorkern zum Abklingbecken dauernd gekühlt werden müssen. Auch aus Strahlenschutzgründen müssen die Brennelemente ständig von genügend Wasser umgeben sein. Die Mindestüberdeckung mit Wasser beträgt ca. zwei Meter.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abklingbecken",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abklingbecken"
+    },
+    {
+      "collected_at": "2026-12-15T11:31:11+00:00",
+      "excerpt": "Ein acre-foot (Plural: acre-feet) ist eine in den Vereinigten Staaten benutzte Volumenmaß-Einheit. Es wird vorzugsweise für großräumige Wasserspeicher, Aquädukte, Kanäle und Stauseen verwendet und dient auch zur Messung von Grundwasserentnahmen und Wasserverbrauch in der Landwirtschaft. Das acre-foot ist definiert durch das Volumen, das notwendig ist, um eine Fläche von einem acre mit einer Tiefe von einem foot (Fuß) mit Wasser zu überfluten. Ein acre ist exakt 43.560 ft² (Quadratfuß) groß. Somit umfasst ein acre-foot ein Volumen von exakt 43.560 ft³ (Kubikfuß). Die Besonderheit dabei ist, dass man gewöhnlich bei einem Volumenmaß einen Würfel mit drei gleichen Kantenlängen erwartet. Das wäre beim acre-foot ein Würfel mit der Kantenlänge von etwa ca. 35,2 Fuß. Im metrischen System ist das ein Würfel mit einer Kantenlänge von etwa 10,72 m;",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Acre-foot",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Acre-foot"
+    },
+    {
+      "collected_at": "2026-12-15T11:31:11+00:00",
+      "excerpt": "-genese (von altgriechisch γένεσις genesis „Geburt, Entstehung“) ist als zweiter Wortteil eines Kompositums Bestandteil zahlreicher Fachwörter. Bei Adjektiven wird stattdessen -gen ergänzt (von -γενής -genes; Bedeutung je nach Kontext „entstanden, erzeugt, verursacht“ oder „erzeugend, bewirkend, verursachend“ und substantiviert „Erzeuger, Bildner, Verursacher“).",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/-genese",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "-genese"
+    },
+    {
+      "collected_at": "2026-12-15T11:31:11+00:00",
+      "excerpt": "Als abgeschlossenes oder isoliertes System wird ein physikalisches System bezeichnet, welches mit seiner Umgebung nicht wechselwirkt, also mit seiner Umgebung keine Energie und/oder Materie austauscht.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abgeschlossenes_System",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abgeschlossenes System"
     }
   ],
   "failed_titles": [
@@ -1616,19 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "15. Jahrhundert",
-        "2. Jahrhundert",
-        "Abu Sahl al-Quhi",
-        "Ahmad Sandschar"
-      ],
-      "time": "2026-12-03T16:39:05+00:00"
-    },
     {
       "added": 3,
       "attempted": 5,
@@ -2010,6 +1997,19 @@
         "Al-Bīrūnī"
       ],
       "time": "2026-12-14T08:59:38+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Abklingbecken",
+        "Acre-foot",
+        "-genese",
+        "Abgeschlossenes System"
+      ],
+      "time": "2026-12-15T11:31:11+00:00"
     }
   ],
   "schema": 1
