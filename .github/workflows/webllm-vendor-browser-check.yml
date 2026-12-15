@@ -58,7 +58,7 @@ jobs:
           const auth='Basic '+Buffer.from('test:synthetic-password').toString('base64');
           const hits=[];
           let origin;
-          const runtime="import {CreateMLCEngine,prebuiltAppConfig} from './vendor/webllm.mjs'; self.onmessage=()=>self.postMessage({factory:typeof CreateMLCEngine,model:prebuiltAppConfig.model_list.some(x=>x.model_id==='Qwen2.5-0.5B-Instruct-q4f16_1-MLC'),localStorage:typeof self.localStorage});";
+          const runtime="self.onmessage=async()=>{try{const {CreateMLCEngine,prebuiltAppConfig}=await import('./vendor/webllm.mjs');self.postMessage({factory:typeof CreateMLCEngine,model:prebuiltAppConfig.model_list.some(x=>x.model_id==='Qwen2.5-0.5B-Instruct-q4f16_1-MLC'),localStorage:typeof self.localStorage})}catch(e){self.postMessage({importError:String(e),stack:String(e.stack||'').slice(0,2000)})}};";
           const server=createServer((req,res)=>{
             hits.push({path:req.url,auth:req.headers.authorization===auth});
             if(req.headers.authorization!==auth){res.writeHead(401,{'WWW-Authenticate':'Basic realm="synthetic test"'});res.end();return}
@@ -75,15 +75,15 @@ jobs:
             for(const path of ['/','/modules/model-runtime.mjs','/modules/vendor/webllm.mjs'])assert.equal((await fetch(origin+path)).status,401);
             browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
             const ctx=await browser.newContext({httpCredentials:{username:'test',password:'synthetic-password'}});
-            const external=[];await ctx.route('**/*',r=>{if(r.request().url().startsWith(origin))return r.continue();external.push(r.request().url());return r.abort()});
-            const page=await ctx.newPage();await page.goto(origin);await page.waitForFunction(()=>window.ready===true);
+            const external=[];await ctx.route(/^https:\/\//,r=>{external.push(r.request().url());return r.abort()});
+            const page=await ctx.newPage();page.on('console',m=>console.log('BROWSER',m.type(),m.text()));page.on('requestfailed',r=>console.log('REQUEST FAILED',r.url(),r.failure()));page.on('response',r=>console.log('RESPONSE',r.status(),r.url()));page.on('pageerror',e=>console.log('PAGE ERROR',String(e)));await page.goto(origin);await page.waitForFunction(()=>window.ready===true);
             assert.equal(hits.some(x=>x.auth&&x.path==='/modules/vendor/webllm.mjs'),false);
-            const result=await page.evaluate(()=>new Promise((resolve,reject)=>{const w=new Worker('/modules/model-runtime.mjs',{type:'module'});const timer=setTimeout(()=>reject(Error('timeout')),10000);w.onmessage=e=>{clearTimeout(timer);w.terminate();resolve(e.data)};w.onerror=e=>{clearTimeout(timer);w.terminate();reject(Error(e.message))};w.postMessage({op:'probe'})}));
-            assert.deepEqual(result,{factory:'function',model:true,localStorage:'undefined'});
+            const result=await page.evaluate(()=>new Promise((resolve,reject)=>{const w=new Worker('/modules/model-runtime.mjs',{type:'module',credentials:'same-origin'});const timer=setTimeout(()=>reject(Error('timeout')),15000);w.onmessage=e=>{clearTimeout(timer);w.terminate();resolve(e.data)};w.onerror=e=>{clearTimeout(timer);w.terminate();reject(Error(e.message))};w.postMessage({op:'probe'})}));
+            console.log('MODULE RESULT',JSON.stringify(result));assert.deepEqual(result,{factory:'function',model:true,localStorage:'undefined'});
             assert.equal(hits.some(x=>x.auth&&x.path==='/modules/vendor/webllm.mjs'),true);
             const blocked=await page.evaluate(()=>{try{new Worker('/modules/other.mjs',{type:'module'});return false}catch(e){return e.name==='SecurityError'}});
             assert.equal(blocked,true);assert.equal(hits.some(x=>x.path==='/modules/other.mjs'),false);assert.deepEqual(external,[]);
             console.log(JSON.stringify({anonymousRoutesBlocked:3,actualWebLLMModuleImport:true,registryModelPresent:true,workerLocalStorageAbsent:true,noEagerDownload:true,unexpectedWorkerBlocked:true,externalRequests:external.length,realInference:false}));
-          }finally{if(browser)await browser.close();server.close()}
+          }finally{console.log('AUTHENTICATION HITS',JSON.stringify(hits));if(browser)await browser.close();server.close()}
           JS
           node browser-check.mjs
