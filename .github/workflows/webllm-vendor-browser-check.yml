@@ -1,0 +1,89 @@
+name: Verify public WebLLM browser import and Worker packaging
+on:
+  push:
+    branches: ['build/webllm-vendor-0288']
+    paths: ['.github/workflows/webllm-vendor-browser-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify dependency bytes and install test tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/vendor-check/modules/vendor" "$RUNNER_TEMP/vendor-check/data"
+          cd "$RUNNER_TEMP/vendor-check"
+          cp "$GITHUB_WORKSPACE"/vendor-build/webllm-0.2.88/part-*.txt data/
+          cat data/part-*.txt > modules/vendor/webllm.mjs
+          echo 'ffc07194abbf49228286f8583b7799a64089f14f65a668d516dee6d9480236b9  modules/vendor/webllm.mjs' | sha256sum -c -
+          printf '%s\n' '{"name":"public-vendor-check","version":"1.0.0","private":true,"type":"module","dependencies":{"playwright-core":"1.56.1","wrangler":"4"}}' > package.json
+          npm install --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+          command -v google-chrome
+      - name: Dry-run a generic Cloudflare Worker with 18 data modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/vendor-check"
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("data")
+          files=sorted(p.glob("part-*.txt"))
+          assert len(files)==18
+          for f in files:f.rename(f.with_suffix(".bin"))
+          src="\n".join(f"import b{i} from './data/{f.with_suffix('.bin').name}';" for i,f in enumerate(files))
+          src+="\nconst parts=["+",".join(f"b{i}" for i in range(len(files)))+"];\n"
+          src+="export default {fetch(){let i=0;return new Response(new ReadableStream({pull(c){if(i===parts.length){c.close();return;}c.enqueue(new Uint8Array(parts[i++]));}}),{headers:{'content-type':'text/javascript'}});}};"
+          pathlib.Path("worker.js").write_text(src)
+          pathlib.Path("wrangler.jsonc").write_text(json.dumps({"name":"public-vendor-package-check","main":"worker.js","compatibility_date":"2026-12-14","rules":[{"type":"Data","globs":["data/*.bin"],"fallthrough":True}]}))
+          PY
+          npx --no-install wrangler deploy --dry-run --outdir dist
+          test "$(find dist -type f -name '*.bin' | wc -l)" -eq 18
+      - name: Test real library import in a browser with authenticated routes and restrictive CSP
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/vendor-check"
+          cat > browser-check.mjs <<'JS'
+          import { chromium } from 'playwright-core';
+          import { createServer } from 'node:http';
+          import { readFile } from 'node:fs/promises';
+          import assert from 'node:assert/strict';
+          const vendor=await readFile('modules/vendor/webllm.mjs');
+          const auth='Basic '+Buffer.from('test:synthetic-password').toString('base64');
+          const hits=[];
+          let origin;
+          const runtime="import {CreateMLCEngine,prebuiltAppConfig} from './vendor/webllm.mjs'; self.onmessage=()=>self.postMessage({factory:typeof CreateMLCEngine,model:prebuiltAppConfig.model_list.some(x=>x.model_id==='Qwen2.5-0.5B-Instruct-q4f16_1-MLC'),localStorage:typeof self.localStorage});";
+          const server=createServer((req,res)=>{
+            hits.push({path:req.url,auth:req.headers.authorization===auth});
+            if(req.headers.authorization!==auth){res.writeHead(401,{'WWW-Authenticate':'Basic realm="synthetic test"'});res.end();return}
+            const p=req.url;
+            const files={'/':'<!doctype html><meta charset="utf-8"><script src="/main.js"></script>','/main.js':'window.ready=true;','/modules/model-runtime.mjs':runtime,'/modules/vendor/webllm.mjs':vendor,'/modules/other.mjs':'self.postMessage("BAD");'};
+            if(!Object.hasOwn(files,p)){res.writeHead(404);res.end();return}
+            const main="default-src 'none'; script-src 'self'; connect-src 'self'; worker-src "+origin+"/modules/model-runtime.mjs; frame-ancestors 'none'";
+            const worker="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; worker-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
+            res.writeHead(200,{'Content-Type':p==='/'?'text/html; charset=utf-8':'text/javascript; charset=utf-8','Content-Security-Policy':p==='/modules/model-runtime.mjs'?worker:main,'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Cache-Control':'no-store'});res.end(files[p]);
+          });
+          await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));origin='http://127.0.0.1:'+server.address().port;
+          let browser;
+          try{
+            for(const path of ['/','/modules/model-runtime.mjs','/modules/vendor/webllm.mjs'])assert.equal((await fetch(origin+path)).status,401);
+            browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
+            const ctx=await browser.newContext({httpCredentials:{username:'test',password:'synthetic-password'}});
+            const external=[];await ctx.route('**/*',r=>{if(r.request().url().startsWith(origin))return r.continue();external.push(r.request().url());return r.abort()});
+            const page=await ctx.newPage();await page.goto(origin);await page.waitForFunction(()=>window.ready===true);
+            assert.equal(hits.some(x=>x.auth&&x.path==='/modules/vendor/webllm.mjs'),false);
+            const result=await page.evaluate(()=>new Promise((resolve,reject)=>{const w=new Worker('/modules/model-runtime.mjs',{type:'module'});const timer=setTimeout(()=>reject(Error('timeout')),10000);w.onmessage=e=>{clearTimeout(timer);w.terminate();resolve(e.data)};w.onerror=e=>{clearTimeout(timer);w.terminate();reject(Error(e.message))};w.postMessage({op:'probe'})}));
+            assert.deepEqual(result,{factory:'function',model:true,localStorage:'undefined'});
+            assert.equal(hits.some(x=>x.auth&&x.path==='/modules/vendor/webllm.mjs'),true);
+            const blocked=await page.evaluate(()=>{try{new Worker('/modules/other.mjs',{type:'module'});return false}catch(e){return e.name==='SecurityError'}});
+            assert.equal(blocked,true);assert.equal(hits.some(x=>x.path==='/modules/other.mjs'),false);assert.deepEqual(external,[]);
+            console.log(JSON.stringify({anonymousRoutesBlocked:3,actualWebLLMModuleImport:true,registryModelPresent:true,workerLocalStorageAbsent:true,noEagerDownload:true,unexpectedWorkerBlocked:true,externalRequests:external.length,realInference:false}));
+          }finally{if(browser)await browser.close();server.close()}
+          JS
+          node browser-check.mjs
