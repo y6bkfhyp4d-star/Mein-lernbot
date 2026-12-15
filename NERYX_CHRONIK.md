@@ -108,9 +108,15 @@
 ### 15. Dezember – Datenerhalt nach Stapeltest-Update bestätigt
 - Der Betreiber bestätigte den Erhalt seiner Daten nach dem jüngsten Update. Der Stapeltest ist praktisch nutzbar (vier Aufträge, 16/19 Schnittstellen laut Systemstatus). Eine erneute gesonderte Prüfung des Passwortschutzes nach diesem Deploy wurde noch nicht berichtet. Nächster Integrationsschritt: Auto-Lernen; weitere fehlende Module bleiben zunächst zurückgestellt.
 
+### 15. Dezember – Auto-Lernen integriert, Geräteabnahme offen
+- Das vorhandene Auto-Lernen 0.1 wurde mit seinem Lernlabor verbunden und über einen eigenen, begrenzten Privatapp-Chatpfad erreichbar gemacht. Es nutzt die letzte eingegebene Zahl als interne Gegenprobe und verändert nur lokale Gewichte bereits implementierter Strategien, keine Fakten oder Modellgewichte. Kein allgemeiner Lernnachweis. Die letzten 30 Folgen werden über Fingerabdrücke gegen erneutes Training geschützt; keine unbegrenzte Duplikaterkennung.
+- Schutz ergänzt: beschädigte oder unerwartet versionierte Auto-Lerndaten werden nicht überschrieben; Schreibfehler und gesperrter/veralteter Kern verhindern einen Lernschritt. Autolernstand ist zusätzlich als lesender Stapelbefehl verfügbar. Lernaufträge bleiben im Stapel gesperrt.
+- Erster isolierter Testlauf 25/26: Fähigkeitstest ohne geladenen Problemlöser fehlgeschlagen. Testaufbau um die tatsächliche, unveränderte Abhängigkeit ergänzt; zweiter Lauf 26/26, einschließlich Fähigkeitstest 36/36. Keine vollständige Browserprüfung; geprüft wurden echte Module, der extrahierte Chatpfad, Skriptsyntax, synthetischer Speicher und Paketidentitäten. Worker-Authentifizierung und Request-Handling byteidentisch, Konfiguration unverändert.
+- Geprüfter Worker mit 86 Dateien im privaten Update-Repository committed; Auslieferung und Gerätetest offen. Erwartet 17/19 Schnittstellen. Persönlicher Lerntest und Sprachmodell-Brücke bleiben unverändert.
+
 ## Aktuelle Arbeitsregel und offene Punkte
 - Zuerst bereits existierende Fähigkeiten zuverlässig integrieren; keine neue Baustelle eröffnen, bevor eine Verbesserung geprüft, freigegeben, ausgeliefert und praktisch nutzbar ist.
-- Der Fähigkeitstest ist der laufende Integrationsschritt. Die vier weiteren fehlenden Schnittstellen bleiben bis zu dessen Abnahme offen; anschließend einzeln bearbeiten. Unsichere oder kostenpflichtige Funktionen nicht automatisch aktivieren.
+- Aktuell ist Auto-Lernen der laufende Integrationsschritt. Fähigkeitstest und Stapeltest wurden auf dem iPhone bestätigt. Auto-Lernen muss nach der Auslieferung abgenommen werden; persönlicher Lerntest und Sprachmodell-Brücke bleiben anschließend einzeln zu bearbeiten. Unsichere oder kostenpflichtige Funktionen nicht automatisch aktivieren.
 - Gemeinsame KI statt bloßer Sammlung von Modulen: Zusammenspiel, Gedächtnisabruf, natürlicher Sprachzugang und klare Enthaltung überprüfen.
 - Daten, Passwortschutz, Rückfallmöglichkeit und bestehende App-Adresse erhalten. Kein öffentliches Release aus dem privaten Update-Kanal. Keine Zugangsdaten, privaten Notizen oder privaten Quellpakete in diese öffentliche Chronik übernehmen.
 - Unabhängige Browserabnahme, vollständige Safari-/Home-Bildschirm-Abnahme, tatsächliche Migration/Offline-/Updateprüfungen sowie die zwei offenen Private-Alpha-Fälle bleiben separat. Public 1.0, Qwen und neue Forschung sind derzeit nachrangig.
