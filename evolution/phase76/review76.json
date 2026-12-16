@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 80,
+  "cursor": 85,
   "entities": [
     {
       "checked_at": "2026-12-07T03:27:08+00:00",
@@ -904,7 +904,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q481808"
     },
     {
-      "checked_at": "2026-12-06T15:12:07+00:00",
+      "checked_at": "2026-12-16T07:04:38+00:00",
       "classes": [
         "definierte chemische Substanz"
       ],
@@ -915,7 +915,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q27075007"
     },
     {
-      "checked_at": "2026-12-06T15:12:07+00:00",
+      "checked_at": "2026-12-16T07:04:38+00:00",
       "classes": [
         "Zeitpunkt innerhalb eines wiederkehrenden Zeitrahmens"
       ],
@@ -926,7 +926,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q2913"
     },
     {
-      "checked_at": "2026-12-06T15:12:07+00:00",
+      "checked_at": "2026-12-16T07:04:38+00:00",
       "classes": [
         "Zeitpunkt innerhalb eines wiederkehrenden Zeitrahmens"
       ],
@@ -937,7 +937,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q2921"
     },
     {
-      "checked_at": "2026-12-06T15:12:07+00:00",
+      "checked_at": "2026-12-16T07:04:38+00:00",
       "classes": [],
       "error": "JSONDecodeError",
       "source_changed": false,
@@ -947,7 +947,7 @@
       "wikidata_url": ""
     },
     {
-      "checked_at": "2026-12-06T21:14:37+00:00",
+      "checked_at": "2026-12-16T07:04:38+00:00",
       "classes": [
         "physikalisches Gesetz"
       ],
@@ -1001,13 +1001,6 @@
     }
   ],
   "runs": [
-    {
-      "at": "2026-12-03T16:41:25+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
     {
       "at": "2026-12-03T22:10:51+00:00",
       "checked": 5,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-15T11:34:39+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-16T07:04:38+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
