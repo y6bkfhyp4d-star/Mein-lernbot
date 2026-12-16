@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "AGB-Stern",
-    "Absolute Helligkeit",
-    "Adalbert W. A. Pauldrach",
-    "Adler (Sternbild)",
-    "Adult",
-    "Alfred Russel Wallace",
-    "1,2-Propandiol",
-    "2,6-Diaminopurin",
     "1,2-Dichlorethen",
     "2-Butin-1,4-diol",
     "(2+2)-Cycloaddition",
@@ -89,49 +81,17 @@
     "Adjektiv",
     "Aktualgenese",
     "Adiabatisch",
-    "Arbeit (Physik)"
+    "Arbeit (Physik)",
+    "Absorption (Physik)",
+    "Affinität (Chemie)",
+    "(433) Eros",
+    "(90377) Sedna",
+    "20. Jahrhundert",
+    "A Greek-English Lexicon",
+    "ADULT.",
+    "Erwachsener"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-01T10:53:22+00:00",
-      "excerpt": "4′,6-Diamidin-2-phenylindol, kurz DAPI, ist ein Fluoreszenzfarbstoff, der in der Fluoreszenzmikroskopie zur Markierung von DNA eingesetzt wird.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/4%E2%80%B2%2C6-Diamidin-2-phenylindol",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "4′,6-Diamidin-2-phenylindol"
-    },
-    {
-      "collected_at": "2026-12-01T16:22:01+00:00",
-      "excerpt": "Die 18-Elektronen-Regel (18-Valenzelektronen-Regel) in der Chemie besagt, dass Komplexe mit 18 Gesamtvalenzelektronen besonders stabil sind. Die Regel lässt sich auf viele Komplexe der Übergangsmetalle anwenden. Sie ergibt sich aus der Molekülorbitaltheorie und gilt für Elemente ab der vierten Periode des Periodensystems. Die 18-Elektronen-Regel ist somit das Pendant zur bekannten „Oktettregel“ der Hauptgruppenelemente. Beide Regeln sind Varianten der Edelgasregel, gemäß der Atome in Verbindungen bevorzugt dieselbe Elektronenkonfiguration wie ein Edelgasatom aufweisen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/18-Elektronen-Regel",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "18-Elektronen-Regel"
-    },
-    {
-      "collected_at": "2026-12-01T16:22:01+00:00",
-      "excerpt": "Unter Adaptation (lat. adaptare „anpassen“) versteht man beim Auge dessen Anpassung an die im Gesichtsfeld vorherrschenden Leuchtdichten. Bei plötzlichen Helligkeitsunterschieden kann über den Pupillenlichtreflex vermittelt durch Verengung oder Erweiterung der Pupillen mit der Irismuskulatur die einfallende Lichtmenge rasch angepasst werden, jedoch ist hierdurch nur eine Veränderung innerhalb eines Spielraums von etwa 1:10 erreichbar. Die weitergehende Anpassung an unterschiedliche Umgebungshelligkeiten kommt durch eine Änderung der Lichtempfindlichkeit der Netzhaut (Retina) zustande und ist erst nach einer gewissen Verzögerung optimal. Erst diese retinale Adaptation macht es möglich, Lichtreize sehr verschiedener Stärke zu verarbeiten, um etwa schwach scheinende Sterne am mondlosen Nachthimmel oder aber Spuren im Schnee bei Sonnenlicht z",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Adaptation_%28Auge%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Adaptation (Auge)"
-    },
-    {
-      "collected_at": "2026-12-01T16:22:01+00:00",
-      "excerpt": "Die additive Farbmischung (auch additive Farbsynthese oder physiologische Farbmischung) ist ein Phänomen, das die Änderung des vom Auge empfundenen Farbeindrucks durch sukzessives Hinzufügen eines jeweils anderen Farbreizes beschreibt (additiv = hinzufügend). Grundsätzlich ist das Farbsehen mit Hilfe unterschiedlich farbempfindlicher Sensoren im Auge eine additive Mischung. Da die additive Farbmischung in Auge und Gehirn stattfindet, wird sie auch physiologische Farbmischung genannt. Die additive Mischung bei den Trichromaten, zu denen die Menschen gehören, wird durch die Dreifarbentheorie von Thomas Young und Hermann von Helmholtz beschrieben. Werden die drei Primärfarben Rot, Grün und Blau in geeigneter Helligkeit addiert, entsteht die Farbempfindung Weiß. Die Empfindung ist Schwarz, wenn die Summe Null ist (kein Licht). Die Summen aus",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Additive_Farbmischung",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Additive Farbmischung"
-    },
     {
       "collected_at": "2026-12-01T16:22:01+00:00",
       "excerpt": "Der Zweite Hauptsatz der Thermodynamik trifft auf der Basis von Beobachtungen die Aussage, dass Wärme zwischen zwei makroskopischen Systemen stets spontan – also ohne äußeren Antrieb – vom wärmeren zum kälteren System fließt, aber nicht umgekehrt. Er wurde von Rudolf Clausius 1850 formuliert und ist nicht axiomatisch bewiesen. Aus dem zweiten Hauptsatz der Thermodynamik lassen sich weitere äquivalente Aussagen über die Richtung von Prozessen und das Prinzip der Irreversibilität ableiten. In mikroskopischen Systemen gilt dies nur eingeschränkt. Aus dem Zweiten Hauptsatz lassen sich die Definition der thermodynamischen Temperatur und dabei zugleich die Zustandsgröße der Entropie herleiten. Ebenso folgt daraus die Unterscheidung von Exergie und Anergie und die Tatsache, dass der Wirkungsgrad einer Wärmekraftmaschine den Carnot-Wirkungsgrad n",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Abgeschlossenes System"
+    },
+    {
+      "collected_at": "2026-12-16T07:00:19+00:00",
+      "excerpt": "Ein AGB-Stern ist ein entwickelter Stern mit circa 0,6 bis 10 Sonnenmassen in einer späten Entwicklungsphase. Die innere Struktur der Sterne auf dem asymptotischen Riesenast (englisch asymptotic giant branch) ist gekennzeichnet durch das Heliumbrennen und Wasserstoffbrennen in Schalen um einen Kern aus Kohlenstoff und Sauerstoff, die beim Drei-Alpha-Prozess des Heliumbrennens entstanden sind. Der Stern erscheint als ein Roter Riese mit starkem Massenverlust durch Sternwind bei veränderlicher Helligkeit.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/AGB-Stern",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "AGB-Stern"
+    },
+    {
+      "collected_at": "2026-12-16T07:00:19+00:00",
+      "excerpt": "Die absolute Helligkeit ist eine Hilfsgröße in der Astronomie und Astrophysik, um die tatsächliche Helligkeit (somit bei selbstleuchtenden Objekten die Leuchtkraft) von Himmelsobjekten im sichtbaren Licht vergleichen zu können.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Absolute_Helligkeit",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Absolute Helligkeit"
+    },
+    {
+      "collected_at": "2026-12-16T07:00:19+00:00",
+      "excerpt": "Der Adler (lateinisch aquila, griechisch ἀετός aetós) ist ein markantes Sternbild des nördlichen Sommer- und Herbsthimmels. Er gehört zu den 48 Sternbildern der antiken griechischen Astronomie, die bereits von Claudius Ptolemäus beschrieben wurden.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Adler_%28Sternbild%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Adler (Sternbild)"
+    },
+    {
+      "collected_at": "2026-12-16T07:00:19+00:00",
+      "excerpt": "Das Adjektiv adult (vom lateinisch adultus für „erwachsen“) ist ein Synonym für erwachsen und bezeichnet insbesondere die Lebensphase nach Eintritt der Geschlechtsreife eines Organismus. Übergangsstadien werden auch als subadult oder präadult („halbwüchsig“) oder immatur („unreif“) bezeichnet. Verwendet wird der Begriff häufig bei der Beschreibung von wirbellosen Tieren, die sich über ein oder mehrere Larvenstadien entwickeln, sowie bei der Beschreibung von Vögeln. Ein Adultus (Mehrzahl: Adulti) ist dementsprechend ein Tier, das die juvenile (kindliche, jugendliche, heranwachsende) Phase abgeschlossen hat. In aller Regel handelt es sich dabei um das letzte Stadium der Individualentwicklung, da Tiere nur selten ein vergleichbar hohes Lebensalter erreichen, in dem ein Mensch als „Greis“ bezeichnet werden könnte. Bei Insekten wird das Tier,",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Adult",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Adult"
     }
   ],
   "failed_titles": [
@@ -1616,18 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 3,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Ammoniak",
-        "ArXiv",
-        "Adaptive Radiation"
-      ],
-      "time": "2026-12-03T22:06:14+00:00"
-    },
     {
       "added": 3,
       "attempted": 5,
@@ -2010,6 +1998,19 @@
         "Abgeschlossenes System"
       ],
       "time": "2026-12-15T11:31:11+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "AGB-Stern",
+        "Absolute Helligkeit",
+        "Adler (Sternbild)",
+        "Adult"
+      ],
+      "time": "2026-12-16T07:00:19+00:00"
     }
   ],
   "schema": 1
