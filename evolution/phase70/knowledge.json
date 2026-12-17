@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Ablenkspule",
-    "Abschirmung (Elektrotechnik)",
-    "Amazonien",
-    "Andreas Franz Wilhelm Schimper",
-    "Alchemie",
-    "Alfred Wegener",
-    "Absorptionsspektrum",
-    "Agatha von Catania",
     "1946",
     "ASRock",
     "Ada Lovelace",
@@ -89,49 +81,17 @@
     "Antarafacial",
     "Baldwin-Regeln",
     "Aggressivität",
-    "Altgriechische Sprache"
+    "Altgriechische Sprache",
+    "Ablenkmagnet",
+    "Ablenkplatte",
+    "Acrylnitril-Butadien-Styrol",
+    "Audioverstärker",
+    "Anden",
+    "Arte",
+    "12. Mai",
+    "1856"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-01T22:08:37+00:00",
-      "excerpt": "Abraham Gottlob Werner (* 25. September 1749 in Wehrau; † 30. Juni 1817 in Dresden) war ein deutscher Mineraloge und Geologe. Er ist einer der bedeutendsten Geowissenschaftler der Wissenschaftsgeschichte, der Begründer der Geognosie, des bis weit in das 19. Jahrhundert verwendeten Begriffs für die Lehre vom Bau der Erdkruste und der Gesteine. Werner war ein Hauptvertreter und der „Vollender“ des Neptunismus und stand im Zentrum eines damals die Geologie beherrschenden Streits zwischen Neptunisten und Plutonisten. Seine Wirkung war eine weltweite, seine Schüler, zu denen Novalis und Alexander von Humboldt gehörten, arbeiteten auch in Europa, Sibirien, Mexiko und Peru.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abraham_Gottlob_Werner",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abraham Gottlob Werner"
-    },
-    {
-      "collected_at": "2026-12-02T04:34:43+00:00",
-      "excerpt": "Eine Ableitung, Herleitung oder Deduktion ist in der Logik die Gewinnung von Aussagen aus anderen Aussagen. Dabei werden Schlussregeln auf Prämissen angewandt, um zu Konklusionen zu gelangen. Welche Schlussregeln dabei erlaubt sind, wird durch den verwendeten Kalkül bestimmt. Die Ableitung ist zusammen mit der semantischen Folgerung eine der zwei logischen Methoden, um auf die Konklusion zu kommen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Ableitung_%28Logik%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Ableitung (Logik)"
-    },
-    {
-      "collected_at": "2026-12-02T04:34:43+00:00",
-      "excerpt": "Das Wort Abstraktion (von lateinisch abstractus ‚abgezogen‘, Partizip Perfekt Passiv von abs-trahere ‚abziehen‘, ‚entfernen‘, ‚trennen‘) bezeichnet meist den induktiven Denkprozess des erforderlichen Weglassens von Einzelheiten und des Überführens auf etwas Allgemeineres oder Einfacheres. Daneben gibt es spezifische sowie unspezifische Verwendungen des Begriffes in bestimmten Einzelwissenschaften und einzelnen Theorien, Thesen sowie Behauptungen. Abstraktion ist ein grundlegendes Konzept, das in verschiedenen Disziplinen eine Rolle spielt. In der Linguistik beispielsweise bezieht sich Abstraktion auf den Prozess, bei dem bestimmte Eigenschaften oder Merkmale von Wörtern oder Sätzen allgemeiner gemacht werden, um sprachliche Regelmäßigkeiten zu erkennen. Dies ermöglicht eine effiziente Kommunikation und die Bildung von abstrakten Konzepten",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abstraktion",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abstraktion"
-    },
-    {
-      "collected_at": "2026-12-02T04:34:43+00:00",
-      "excerpt": "6Bone war ein IPv6-Testnetzwerk. Seit der Entwicklung von Version 6 des Internet-Protokolls ab dem Jahr 1995 testen viele Universitäten, Unternehmen und Privatpersonen IPv6 in ihrem Netzwerk. Da die meisten Router im Internet noch keine IPv6-Pakete weiterleiteten, blieb die Funktionalität auf das eigene Netzwerk beschränkt und es entstanden IPv6-Inseln im Internet. Um nun IPv6-Pakete dennoch von Netz A zu Netz B senden zu können, wurde ein Tunnel zwischen je einem Rechner beider Netzwerke erstellt. Jedes IPv6-Paket, das ins andere Netz geschickt werden soll, wurde durch den Tunnelmechanismus in ein IPv4-Paket verpackt und zum Ziel per IPv4 transportiert. Dort wurde es wieder ausgepackt und als IPv6-Paket weitergereicht. Durch das Vernetzen vieler solcher IPv6-Inseln entstand das 6Bone. Gemäß RFC 3701 ging der vom 6Bone genutzte Adresspräf",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/6Bone",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "6Bone"
-    },
     {
       "collected_at": "2026-12-02T04:34:43+00:00",
       "excerpt": "Seit 1997 bilden die Entwicklung der Internetnutzung in Deutschland sowie der Umgang der Nutzer mit den Angeboten die zentralen Fragestellungen der ARD/ZDF-Onlinestudien. Die Ergebnisse werden in der vom Intendanten des Hessischen Rundfunks herausgegebenen Fachzeitschrift Media Perspektiven veröffentlicht.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Achluophobie"
+    },
+    {
+      "collected_at": "2026-12-17T01:26:27+00:00",
+      "excerpt": "Ablenkspulen dienen der Richtungsablenkung bewegter geladener Teilchen mittels magnetischer Felder. Es sind spezielle Elektromagnete. Die Teilchen (Ionen, Elektronen, Positronen usw.) werden mit Ablenkspulen entsprechend der Lorentzkraft senkrecht zu den Magnetfeldlinien aus ihrer ansonsten geraden Bahn gelenkt. Ablenkspulen und daraus gefertigte Ablenksysteme dienen u. a.: in Bildröhren wie sie in historischen Fernsehgeräten und Monitoren verwendet wurden, um den Elektronenstrahl über den Bildschirm zu lenken in Teilchenbeschleunigern als Ablenkmagnet, um bestimmte Elementarteilchen zu trennen, auf bestimmte Versuchsstationen oder Bahnen zu lenken in Nebelkammern, um geladene von ungeladenen Teilchen unterscheiden zu können in Elektronenmikroskopen und Elektronenstrahlschweißanlagen zur Fokussierung und zur Strahlablenkung des Elektronen",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Ablenkspule",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Ablenkspule"
+    },
+    {
+      "collected_at": "2026-12-17T01:26:27+00:00",
+      "excerpt": "Die Abschirmung elektrotechnischer Geräte, Einrichtungen und Räume dient dazu, insbesondere bei höheren Frequenzen auftretende elektrische und/oder magnetische Felder von diesen fernzuhalten oder umgekehrt die Umgebung vor den von der Einrichtung ausgehenden Feldern zu schützen. Da Elektromagnetische Wellen sowohl eine magnetische als auch eine elektrische Komponente besitzen, müssen diese ebenfalls häufig abgeschirmt werden, um deren Abstrahlung oder Einstrahlung zu verhindern oder zu verringern. Abschirmungen dienen dazu, die Elektromagnetische Verträglichkeit zu verbessern und darüber hinaus die störungsfreie Signalgewinnung, -übertragung und -verarbeitung zu sichern. Insbesondere bei Leitungen schützen Abschirmungen auch gegen die unerwünschte gegenseitige Beeinflussung (Übersprechen) eigentlich unabhängiger Signalkanäle. Die Wirkung",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abschirmung_%28Elektrotechnik%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abschirmung (Elektrotechnik)"
+    },
+    {
+      "collected_at": "2026-12-17T01:26:27+00:00",
+      "excerpt": "Als Amazonasbecken (portugiesisch Bacia do rio Amazonas), Amazonastiefland oder Amazonien wird das Einzugsgebiet des Amazonas bezeichnet. Es bedeckt einen Großteil der nördlichen Hälfte des Kontinents Südamerika. Der Amazonas hat weltweit mit Abstand die größte Wasserschüttung (siehe „Abfluss“ in der Liste der längsten Flüsse der Erde). Diese größte Stromebene Südamerikas, eine äquatoriale Regenwald-Tiefebene, erhält die sie formenden Wasser zuvorderst aus den Anden. Die Hauptflussrichtung weist dort zunächst nach Norden und wechselt dann quer über den gesamten Kontinent nach Osten. Nördlich liegt die durch die Bergländer Guayanas getrennte Orinoco-Ebene, wobei jedoch über den Casiquiare eine Verbindung zwischen den Flusssystemen des Amazonas und des Orinoco besteht. Südlich liegt die Ebene des Río Paraguay und Paraná. Das Amazonasbecken",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Amazonasbecken",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Amazonasbecken"
+    },
+    {
+      "collected_at": "2026-12-17T01:26:27+00:00",
+      "excerpt": "Andreas Franz Wilhelm Schimper (* 12. Mai 1856 in Straßburg, Frankreich; † 9. September 1901 in Basel) war ein deutscher Botaniker und Universitätsprofessor. Sein offizielles botanisches Autorenkürzel lautet „A.Schimp.“",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Andreas_Franz_Wilhelm_Schimper",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Andreas Franz Wilhelm Schimper"
     }
   ],
   "failed_titles": [
@@ -1616,19 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Allgemeines und Einzelnes",
-        "Archaikum",
-        "15. Februar",
-        "1861"
-      ],
-      "time": "2026-12-04T09:33:58+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2010,6 +1997,19 @@
         "Achluophobie"
       ],
       "time": "2026-12-16T18:58:41+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Ablenkspule",
+        "Abschirmung (Elektrotechnik)",
+        "Amazonasbecken",
+        "Andreas Franz Wilhelm Schimper"
+      ],
+      "time": "2026-12-17T01:26:27+00:00"
     }
   ],
   "schema": 1
