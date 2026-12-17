@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 16,
+  "cursor": 21,
   "entities": [
     {
       "checked_at": "2026-12-16T19:00:58+00:00",
@@ -184,7 +184,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q1063"
     },
     {
-      "checked_at": "2026-12-07T21:27:11+00:00",
+      "checked_at": "2026-12-17T23:42:58+00:00",
       "classes": [
         "Strukturklasse von chemischen Verbindungen"
       ],
@@ -195,7 +195,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q7430"
     },
     {
-      "checked_at": "2026-12-07T21:27:11+00:00",
+      "checked_at": "2026-12-17T23:42:58+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -204,7 +204,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q36534"
     },
     {
-      "checked_at": "2026-12-07T21:27:11+00:00",
+      "checked_at": "2026-12-17T23:42:58+00:00",
       "classes": [
         "production environment factor"
       ],
@@ -215,9 +215,10 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q9128"
     },
     {
-      "checked_at": "2026-12-07T21:27:11+00:00",
+      "checked_at": "2026-12-17T23:42:58+00:00",
       "classes": [
-        "Zustandsgröße"
+        "Zustandsgröße",
+        "Größenart"
       ],
       "source_changed": false,
       "status": "ok",
@@ -226,7 +227,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q11466"
     },
     {
-      "checked_at": "2026-12-08T03:27:23+00:00",
+      "checked_at": "2026-12-17T23:42:58+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -1002,13 +1003,6 @@
   ],
   "runs": [
     {
-      "at": "2026-12-04T21:15:25+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
-    {
       "at": "2026-12-05T03:30:20+00:00",
       "checked": 5,
       "error_count": 3,
@@ -1206,6 +1200,13 @@
     },
     {
       "at": "2026-12-17T19:10:04+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-17T23:42:58+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
