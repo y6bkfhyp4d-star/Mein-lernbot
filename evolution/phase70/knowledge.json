@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "1,2-Dibromethan",
-    "1-Penten",
-    "1. FC Heidenheim",
-    "1. FC Kaiserslautern",
-    "10. Mai",
-    "11. Mai",
-    "ADAC-Zentrale",
-    "ADAC (Begriffsklärung)",
     "Ammoniakwasser",
     "Ausgasen",
     "1. April",
@@ -89,49 +81,17 @@
     "Absoluter Nullpunkt",
     "Amorph",
     "1,10-Decandiol",
-    "1,2-Butandiol"
+    "1,2-Butandiol",
+    "Antoine-Gleichung",
+    "Arzneistoff",
+    "2-Methyl-1-buten",
+    "2-Methyl-2-buten",
+    "1. FC Köln",
+    "1. FC Normannia Gmünd",
+    "1. Amateurliga",
+    "1. Amateurliga Südwest 1957/58"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-02T16:32:49+00:00",
-      "excerpt": "Die Abgasrückführung (AGR, veraltet ARF, engl. EGR Exhaust Gas Recirculation) bezeichnet die Rückführung von Abgasen in den Verbrennungskreislauf. Sie dient der Emissionsminderung von Stickoxiden (NOx), die bei der Verbrennung von Kraftstoff in Ottomotoren, Dieselmotoren, Gasturbinen, Heizkesseln usw. entstehen. Mit der Abgasrückführung werden Stickoxide bereits während der Verbrennung vermindert, denn alleine mit Maßnahmen der Abgasnachbehandlung (selektive katalytische Reduktion, NOx-Speicherkatalysator), die zu einer chemischen Reduktion der Stickoxide führen, sind die vorgeschriebenen Emissionsgrenzwerte nur mit hohem Aufwand einhaltbar. Das gilt insbesondere seit Einführung der Euro-6-Grenzwerte für PKW im September 2014. Bei Dieselmotoren ist die Abgasrückführung eine der wichtigsten Maßnahmen zur Senkung der Stickoxidemissionen. Be",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abgasr%C3%BCckf%C3%BChrung",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abgasrückführung"
-    },
-    {
-      "collected_at": "2026-12-02T22:12:14+00:00",
-      "excerpt": "Mit Full HD (Full High Definition, englisch für volle Hochauflösung) wird die Eigenschaft von HDTV-fähigen Geräten (PC, Fernsehgerät, Flachbildschirm, DVD-Spieler, Videokamera, Set-Top-Box, Spielkonsole, Smartphone) bezeichnet, die eine Videoauflösung von 1920 × 1080 Pixeln (2.073.600 Pixel = 2 MP, Seitenverhältnis 16:9) ausgeben oder aufzeichnen können. Oft wird als Synonym auch 1080p verwendet, obwohl hierbei die Bildbreite auch 2048 Pixel (2K), 2560 Pixel (Ultra Wide Full HD) oder 3840 Pixel (Double Full HD) betragen kann. Bei Bildschirmen bezeichnet „Full HD“ deren physische („native“) Auflösung, bei Geräten mit Videoausgang wie DVD-Playern die Auflösung des Videosignals.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Full_HD",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Full HD"
-    },
-    {
-      "collected_at": "2026-12-02T22:12:14+00:00",
-      "excerpt": "720p ist die geringste Auflösung der Fernsehnorm High Definition Television. „720“ steht für die vertikale Auflösung, „p“ für progressive Bildübertragung.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/720p",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "720p"
-    },
-    {
-      "collected_at": "2026-12-02T22:12:14+00:00",
-      "excerpt": "Der 19. Mai ist der 139. Tag des gregorianischen Kalenders (der 140. in Schaltjahren), somit bleiben 226 Tage bis zum Jahresende.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/19._Mai",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "19. Mai"
-    },
     {
       "collected_at": "2026-12-02T22:12:14+00:00",
       "excerpt": "1959 übernehmen auf Kuba nach der Flucht des Diktators Batista die Revolutionäre unter Fidel Castro die Macht. Die Supermächte USA und UdSSR bemühen sich in Gesprächen um eine Abschwächung des Konfrontationskurses im Kalten Krieg. US-Vizepräsident Richard Nixon reist in die Sowjetunion, während Kreml-Führer Nikita Chruschtschow als erster sowjetischer Partei- und Regierungschef in die USA fährt. In der Bundesrepublik Deutschland wird Heinrich Lübke Nachfolger von Bundespräsident Theodor Heuss, nachdem Adenauer seine Pläne, sich neben dem Amt des Bundeskanzlers auch zum Bundespräsidenten wählen zu lassen, aufgeben muss. Die SPD richtet sich mit ihrem Godesberger Programm in Richtung Marktwirtschaft und Akzeptanz der Bundeswehr neu aus.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Alkohole"
+    },
+    {
+      "collected_at": "2026-12-17T23:40:10+00:00",
+      "excerpt": "1,2-Dibromethan (IUPAC) ist eine farblose giftige Flüssigkeit, die ähnlich wie Chloroform riecht und hauptsächlich als Lösungsmittel, zur Containerbegasung und als Synthese-Zwischenprodukt Verwendung findet.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1%2C2-Dibromethan",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1,2-Dibromethan"
+    },
+    {
+      "collected_at": "2026-12-17T23:40:10+00:00",
+      "excerpt": "Pentene (auch Amylene genannt) sind Kohlenwasserstoffe mit der Summenformel C5H10, die über eine Kohlenstoff-Kohlenstoff-Doppelbindung (kurz C=C-Doppelbindung) verfügen. Sie gehören somit zur Gruppe der Alkene. Es gibt fünf konstitutionsisomere Pentene, von denen Pent-2-en als cis- oder trans-Isomer vorliegen kann. Als Isomerengemisch kommen Pentene in Crackgasen und im Erdgas vor. Ein weiteres Konstitutionsisomer ist das Cyclopentan, das allerdings kein Penten ist.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Pentene",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Pentene"
+    },
+    {
+      "collected_at": "2026-12-17T23:40:10+00:00",
+      "excerpt": "Der 1. Fußballclub Heidenheim 1846 e. V., kurz 1. FC Heidenheim, ist ein Fußballverein aus Heidenheim an der Brenz, der 2007 durch die Abspaltung der Fußballabteilung aus dem Heidenheimer Sportbund entstanden ist. Die erste Herrenmannschaft spielt in der Saison 2026/27 erneut in der 2. Bundesliga. Heimspielstätte ist die Voith-Arena (ursprünglich Albstadion) auf dem Heidenheimer Schlossberg. Mit 13.000 Mitgliedern (Stand: 1. November 2025) ist der 1. FC Heidenheim der größte Verein in Ostwürttemberg und einer der größeren Deutschlands. Die größten sportlichen Erfolge des Vereins sind der Aufstieg in die 3. Liga in der Saison 2008/09, der Aufstieg in die 2. Bundesliga in der Saison 2013/14 und der Aufstieg in die Bundesliga in der Saison 2022/23 sowie die Qualifikation für die UEFA Conference League 2024/25.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1._FC_Heidenheim",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1. FC Heidenheim"
+    },
+    {
+      "collected_at": "2026-12-17T23:40:10+00:00",
+      "excerpt": "Der 1. FC Kaiserslautern (1. Fußball-Club Kaiserslautern e. V.; kurz: 1. FCK oder FCK) ist ein im Jahr 1900 ursprünglich als reiner Fußballclub gegründeter Sportverein aus Kaiserslautern. Mit 40.000 Mitgliedern (Stand: 15. November 2026) in den Sportarten Fußball, Basketball, Boxen, Handball, Hockey, Laufsport, Leichtathletik und Triathlon ist der 1. FCK der größte Sportverein in Rheinland-Pfalz und einer der 20 größten Sportvereine in Deutschland. Aus den Reihen des 1. FC Kaiserslautern stammen mehrere Europa- und Weltmeister sowie Olympiasieger verschiedener Disziplinen. Heimstätte der als „Rote Teufel“ bekannten Fußballmannschaft ist das nach dem Vereinsidol benannte Fritz-Walter-Stadion auf dem Betzenberg in Kaiserslautern. Als Gründungsmitglied der Bundesliga spielte der 1. FCK von 1963 bis 1996 durchgängig in der ersten Liga. Die gr",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1._FC_Kaiserslautern",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1. FC Kaiserslautern"
     }
   ],
   "failed_titles": [
@@ -1616,19 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "A priori",
-        "Abbild",
-        "Cisco Systems",
-        "EXtensible Open Router Platform"
-      ],
-      "time": "2026-12-05T03:21:10+00:00"
-    },
     {
       "added": 2,
       "attempted": 5,
@@ -2010,6 +1997,19 @@
         "Alkohole"
       ],
       "time": "2026-12-17T19:05:41+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "1,2-Dibromethan",
+        "Pentene",
+        "1. FC Heidenheim",
+        "1. FC Kaiserslautern"
+      ],
+      "time": "2026-12-17T23:40:10+00:00"
     }
   ],
   "schema": 1
