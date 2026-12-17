@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 6,
+  "cursor": 11,
   "entities": [
     {
       "checked_at": "2026-12-16T19:00:58+00:00",
@@ -66,7 +66,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q11461"
     },
     {
-      "checked_at": "2026-12-07T09:49:25+00:00",
+      "checked_at": "2026-12-17T08:40:31+00:00",
       "classes": [
         "fundamentale Wechselwirkung",
         "physikalisches Phänomen",
@@ -79,7 +79,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q11412"
     },
     {
-      "checked_at": "2026-12-07T09:49:25+00:00",
+      "checked_at": "2026-12-17T08:40:31+00:00",
       "classes": [
         "geografischer Mantel",
         "Geosphäre",
@@ -92,7 +92,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q3230"
     },
     {
-      "checked_at": "2026-12-07T09:49:25+00:00",
+      "checked_at": "2026-12-17T08:40:31+00:00",
       "classes": [
         "anatomical structure class type"
       ],
@@ -103,7 +103,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q7868"
     },
     {
-      "checked_at": "2026-12-07T09:49:25+00:00",
+      "checked_at": "2026-12-17T08:40:31+00:00",
       "classes": [],
       "error": "JSONDecodeError",
       "source_changed": false,
@@ -113,7 +113,7 @@
       "wikidata_url": ""
     },
     {
-      "checked_at": "2026-12-07T15:35:00+00:00",
+      "checked_at": "2026-12-17T08:40:31+00:00",
       "classes": [
         "chemisches Element",
         "atmophile element"
@@ -1002,13 +1002,6 @@
   ],
   "runs": [
     {
-      "at": "2026-12-04T09:40:38+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
-    {
       "at": "2026-12-04T15:30:19+00:00",
       "checked": 5,
       "error_count": 3,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-17T01:29:09+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-17T08:40:31+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
