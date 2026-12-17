@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 11,
+  "cursor": 16,
   "entities": [
     {
       "checked_at": "2026-12-16T19:00:58+00:00",
@@ -125,7 +125,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q556"
     },
     {
-      "checked_at": "2026-12-07T15:35:00+00:00",
+      "checked_at": "2026-12-17T19:10:04+00:00",
       "classes": [
         "chemisches Element",
         "lithophile element"
@@ -137,7 +137,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q629"
     },
     {
-      "checked_at": "2026-12-07T15:35:00+00:00",
+      "checked_at": "2026-12-17T19:10:04+00:00",
       "classes": [
         "astronomische Objektklasse"
       ],
@@ -148,7 +148,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q634"
     },
     {
-      "checked_at": "2026-12-07T15:35:00+00:00",
+      "checked_at": "2026-12-17T19:10:04+00:00",
       "classes": [
         "astronomische Objektklasse"
       ],
@@ -159,7 +159,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q523"
     },
     {
-      "checked_at": "2026-12-07T15:35:00+00:00",
+      "checked_at": "2026-12-17T19:10:04+00:00",
       "classes": [
         "astronomische Objektklasse"
       ],
@@ -170,7 +170,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q318"
     },
     {
-      "checked_at": "2026-12-07T21:27:11+00:00",
+      "checked_at": "2026-12-17T19:10:04+00:00",
       "classes": [
         "Typ des Prozesses",
         "Fachgebiet",
@@ -1002,13 +1002,6 @@
   ],
   "runs": [
     {
-      "at": "2026-12-04T15:30:19+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
-    {
       "at": "2026-12-04T21:15:25+00:00",
       "checked": 5,
       "error_count": 3,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-17T08:40:31+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-17T19:10:04+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
