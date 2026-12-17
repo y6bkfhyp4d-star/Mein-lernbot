@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "1946",
-    "ASRock",
-    "Ada Lovelace",
-    "Aktienmarkt",
-    "Ad-hoc-Netz",
-    "Alltag",
-    "A*-Algorithmus",
-    "A.I. (Lied)",
     "AlphaFold",
     "AlphaGo",
     "Aggregatzustand",
@@ -89,49 +81,17 @@
     "Anden",
     "Arte",
     "12. Mai",
-    "1856"
+    "1856",
+    "19. Jahrhundert",
+    "1900er",
+    "AMD Radeon",
+    "Asus",
+    "(232923) Adalovelace",
+    "10. Dezember",
+    "Aktie",
+    "Aktienbörse"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-02T04:34:43+00:00",
-      "excerpt": "Seit 1997 bilden die Entwicklung der Internetnutzung in Deutschland sowie der Umgang der Nutzer mit den Angeboten die zentralen Fragestellungen der ARD/ZDF-Onlinestudien. Die Ergebnisse werden in der vom Intendanten des Hessischen Rundfunks herausgegebenen Fachzeitschrift Media Perspektiven veröffentlicht.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/ARD/ZDF-Onlinestudie",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "ARD/ZDF-Onlinestudie"
-    },
-    {
-      "collected_at": "2026-12-02T10:48:18+00:00",
-      "excerpt": "In der Europäischen Union werden aktuell 24 Sprachen als Amts- und Arbeitssprachen anerkannt. Die Sprachenfrage wurde durch die erste Verordnung festgelegt, die überhaupt von der EWG erlassen wurde (Text der VO 1/1958 siehe unten). Rechtsgrundlage für die Verordnung ist aktuell Art. 342 Vertrag über die Arbeitsweise der Europäischen Union (AEUV): „Die Regelung der Sprachenfrage für die Organe der Union wird unbeschadet der Satzung des Gerichtshofs der Europäischen Union vom Rat einstimmig durch Verordnungen getroffen.“ Nach Art. 24 AEUV haben alle Unionsbürger das Recht, sich in einer der 24 in Art. 55 EU-Vertrag genannten Sprachen an die Organe der EU zu wenden und eine Antwort in derselben Sprache zu erhalten. Neben diesen Amtssprachen existieren zahlreiche Regional- und Minderheitensprachen, wie z. B. Katalanisch oder Baskisch in Spani",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Amtssprachen_der_Europ%C3%A4ischen_Union",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Amtssprachen der Europäischen Union"
-    },
-    {
-      "collected_at": "2026-12-02T10:48:18+00:00",
-      "excerpt": "Die Arbeitnehmerfreizügigkeit ist ein Kernbestandteil des für alle EU-Mitgliedstaaten verbindlich geltenden Unionsrechts. Sie stellt gemeinsam mit der Niederlassungsfreiheit eine besondere Form der Personenfreizügigkeit dar. Jeder Unionsbürger hat hiernach die Möglichkeit, ungeachtet seines Wohnortes in jedem Mitgliedstaat, dessen Staatsangehörigkeit er nicht besitzt, unter den gleichen Voraussetzungen eine Beschäftigung aufzunehmen und auszuüben wie ein Angehöriger dieses Staates. Freizügigkeit ist also gegeben, wenn es keine auf der Nationalität beruhende unterschiedliche Behandlung der Arbeitnehmer der Mitgliedstaaten in Bezug auf den Zugang zur Beschäftigung, die Beschäftigung, die Entlohnung und die sonstigen Arbeitsbedingungen gibt.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Arbeitnehmerfreiz%C3%BCgigkeit",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Arbeitnehmerfreizügigkeit"
-    },
-    {
-      "collected_at": "2026-12-02T10:48:18+00:00",
-      "excerpt": "Unter der 4. Reinigungsstufe (in der Schweiz auch MV-Stufe) versteht man einen zusätzlichen Reinigungsschritt in der Klärtechnik. Ihre Aufgabe ist es, schwer abbaubare Spurenstoffe, die in diesem Fall zumeist von Reinigungsmitteln, kosmetischen Produkten oder aus der Medizin stammen, zu eliminieren. Diese Stoffe kommen im Kläranlagenauslauf zwar nur im Bereich von Mikro- oder Nanogramm pro Liter vor, aber viele von ihnen haben auch noch in dieser Konzentration eine nachweislich große negative Wirkung in der Umwelt und auf den Menschen. Dadurch, dass an vielen Orten auch Trinkwasser aus den Oberflächengewässern gewonnen wird, beziehungsweise die Stoffe über die Gewässer auch ins Grundwasser gelangen, befinden sie sich auch im Trinkwasser und müssen in der Trinkwasseraufbereitung aufwendig beseitigt werden. Zudem sind einige der Stoffe bioa",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Vierte_Reinigungsstufe",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Vierte Reinigungsstufe"
-    },
     {
       "collected_at": "2026-12-02T10:48:18+00:00",
       "excerpt": "Abwassertechnik ist ein Oberbegriff für Technologien im Umgang mit Abwasser (einschließlich Niederschlagswasser): der Abwassersammlung, Abwasserableitung und Abwasserbehandlung im Zuge der Abwasserbeseitigung.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Andreas Franz Wilhelm Schimper"
+    },
+    {
+      "collected_at": "2026-12-17T08:32:41+00:00",
+      "excerpt": "1946, das erste Jahr nach dem Ende des Zweiten Weltkriegs, steht noch weitgehend unter dem Eindruck der gemeinsamen Schaffung einer Nachkriegsordnung für die Welt durch die Siegerkoalition der vier Alliierten. Deutlichster Ausdruck hierfür sind die Vereinten Nationen, deren Vollversammlung und Sicherheitsrat zu Beginn des Jahres ihre Arbeit aufnehmen.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1946",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1946"
+    },
+    {
+      "collected_at": "2026-12-17T08:32:41+00:00",
+      "excerpt": "ASRock Inc. ist ein taiwanisches Unternehmen und Produzent von Mainboards, Industrie-PCs, HTPCs und weiteren PC-Komponenten mit Sitz in Taipeh. Es wurde 2002 gegründet und ist im Besitz von Pegatron.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/ASRock",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "ASRock"
+    },
+    {
+      "collected_at": "2026-12-17T08:32:41+00:00",
+      "excerpt": "Augusta Ada King-Noel, Countess of Lovelace, allgemein als Ada Lovelace bzw. Lady Lovelace bekannt, geborene Hon. Augusta Ada Byron (* 10. Dezember 1815 in London; † 27. November 1852 ebenda), war eine britische Mathematikerin und Gesellschaftsdame. Sie war die Tochter des Dichters Lord Byron. Lovelace arbeitete mit Charles Babbage an der von ihm entwickelten Analytical Engine. Diese wurde zwar niemals fertiggestellt, aber Ada Lovelace erkannte das große Potential dahinter, über die Verwendung als Maschine zur Berechnung mathematischer Tafeln hinaus, die ihr Erfinder Charles Babbage zunächst im Auge hatte. Das manifestierte sich 1843 in selbst hinzugefügten Notizen zu ihrer Übersetzung eines Artikels von Luigi Federico Menabrea über die Analytical Engine, die zweimal so lang waren wie der ursprüngliche Text. Sie legte in ihren Aufzeichnun",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Ada_Lovelace",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Ada Lovelace"
+    },
+    {
+      "collected_at": "2026-12-17T08:32:41+00:00",
+      "excerpt": "Der Aktienmarkt (englisch stock market) ist ein Marktsegment des Kapitalmarkts, das den börslichen und außerbörslichen Handel mit Aktien umfasst. Komplementärbegriff ist der Rentenmarkt.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Aktienmarkt",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Aktienmarkt"
     }
   ],
   "failed_titles": [
@@ -1616,19 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Afferent",
-        "Agamemnon Despopoulos",
-        "Andreas Butz (Informatiker)",
-        "Auge"
-      ],
-      "time": "2026-12-04T15:25:31+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2010,6 +1997,19 @@
         "Andreas Franz Wilhelm Schimper"
       ],
       "time": "2026-12-17T01:26:27+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "1946",
+        "ASRock",
+        "Ada Lovelace",
+        "Aktienmarkt"
+      ],
+      "time": "2026-12-17T08:32:41+00:00"
     }
   ],
   "schema": 1
