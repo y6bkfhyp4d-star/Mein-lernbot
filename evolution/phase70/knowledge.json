@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "AlphaFold",
-    "AlphaGo",
-    "Aggregatzustand",
-    "Alkohole",
-    "Acetyl-CoA",
-    "Acetylcholinesterase",
-    "3-Hexin",
-    "4-Octin",
     "1,2-Dibromethan",
     "1-Penten",
     "1. FC Heidenheim",
@@ -89,49 +81,17 @@
     "(232923) Adalovelace",
     "10. Dezember",
     "Aktie",
-    "Aktienbörse"
+    "Aktienbörse",
+    "CNBC",
+    "Critical Assessment of Techniques for Protein Structure Prediction",
+    "Alpha-Beta-Suche",
+    "AlphaGo gegen Ke Jie",
+    "Absoluter Nullpunkt",
+    "Amorph",
+    "1,10-Decandiol",
+    "1,2-Butandiol"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-02T10:48:18+00:00",
-      "excerpt": "Abwassertechnik ist ein Oberbegriff für Technologien im Umgang mit Abwasser (einschließlich Niederschlagswasser): der Abwassersammlung, Abwasserableitung und Abwasserbehandlung im Zuge der Abwasserbeseitigung.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abwassertechnik",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abwassertechnik"
-    },
-    {
-      "collected_at": "2026-12-02T16:32:49+00:00",
-      "excerpt": "Altenburg (italienisch Castelvecchio) ist ein Dorf im Überetsch in Südtirol und mit 614 m über dem Meeresspiegel die höchstgelegene Fraktion der Gemeinde Kaltern. Das Dorf liegt rund sechs Kilometer südlich vom Ortskern Kalterns entfernt auf einem dem Mendelkamm vorgelagerten Mittelgebirgsplateau. Für den Kraftverkehr ist Altenburg über eine gut ausgebaute, von Kaltern heraufkommende Straße erschlossen sowie eine kleine, äußerst steile Bergstraße, die die Ortschaft mit dem südlich benachbarten Söll verbindet.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Altenburg_%28Kaltern%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Altenburg (Kaltern)"
-    },
-    {
-      "collected_at": "2026-12-02T16:32:49+00:00",
-      "excerpt": "Anna Karenina (russisch Анна Каренина, Aussprache: [ˈaˑnːə kɐˈrʲeˑnʲɪnə]) ist ein Roman von Lew Tolstoi. Das Werk erschien erstmals in Fortsetzungen von 1875 bis 1877 in der Zeitschrift Russki westnik und wurde 1878 als vollständige Buchausgabe veröffentlicht. Der Roman gilt als eines der bedeutendsten Werke des Realismus und zählt zu den Klassikern der Weltliteratur. Die Handlung spielt im russischen Adel des späten 19. Jahrhunderts und verwebt zwei parallele Erzählstränge. Im Zentrum steht die tragische Geschichte der Titelfigur Anna Karenina, die ihre Ehe mit dem hohen Staatsbeamten Alexej Karenin zugunsten einer leidenschaftlichen Affäre mit dem Offizier Graf Wronski aufgibt. Ihr Versuch, persönliches Glück entgegen den strengen gesellschaftlichen Konventionen zu finden, führt in soziale Isolation und endet in einer Katastrophe. Als K",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Anna_Karenina",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Anna Karenina"
-    },
-    {
-      "collected_at": "2026-12-02T16:32:49+00:00",
-      "excerpt": "Abgasnachbehandlung oder Abgastechnik ist die Bezeichnung für Verfahren, bei denen die Verbrennungsgase, nachdem sie den Brennraum oder die Brennkammer verlassen haben, auf mechanischem, katalytischem oder chemischem Wege gereinigt werden. Andere Maßnahmen zur Emissionsminderung, die die Gemischbildung oder die Verbrennung beeinflussen (insb. Abgasrückführung), gehören nach dieser Definition nicht zur Abgasnachbehandlung. Bestimmte Emissionen (z. B. Blei, Schwefel) sind über die Begrenzung im Kraftstoff reduziert worden. Obwohl man auch in anderen Bereichen von einer Abgasnachbehandlung spricht, beispielsweise bei der Rauchgasentschwefelung im Wärmekraftwerk, soll hier wegen der überragenden Bedeutung des motorisierten Individualverkehrs für die Luftqualität nur die Abgasreinigung speziell im Kraftfahrzeug besprochen werden. Die Entwicklu",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abgasnachbehandlung",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abgasnachbehandlung"
-    },
     {
       "collected_at": "2026-12-02T16:32:49+00:00",
       "excerpt": "Die Abgasrückführung (AGR, veraltet ARF, engl. EGR Exhaust Gas Recirculation) bezeichnet die Rückführung von Abgasen in den Verbrennungskreislauf. Sie dient der Emissionsminderung von Stickoxiden (NOx), die bei der Verbrennung von Kraftstoff in Ottomotoren, Dieselmotoren, Gasturbinen, Heizkesseln usw. entstehen. Mit der Abgasrückführung werden Stickoxide bereits während der Verbrennung vermindert, denn alleine mit Maßnahmen der Abgasnachbehandlung (selektive katalytische Reduktion, NOx-Speicherkatalysator), die zu einer chemischen Reduktion der Stickoxide führen, sind die vorgeschriebenen Emissionsgrenzwerte nur mit hohem Aufwand einhaltbar. Das gilt insbesondere seit Einführung der Euro-6-Grenzwerte für PKW im September 2014. Bei Dieselmotoren ist die Abgasrückführung eine der wichtigsten Maßnahmen zur Senkung der Stickoxidemissionen. Be",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Aktienmarkt"
+    },
+    {
+      "collected_at": "2026-12-17T19:05:41+00:00",
+      "excerpt": "AlphaFold (2018), AlphaFold 2 und AlphaFold 3 (2024) sind tiefe künstliche neuronale Netze aus Transformern, die eine dreidimensionale Proteinstruktur basierend auf der Aminosäuresequenz des Proteins vorhersagen. Die Voraussage der dreidimensionalen Struktur eines Proteins aus seiner Aminosäurensequenz galt als eines der größten ungelösten Probleme in der Molekularbiologie; erst die dreidimensionale Struktur bestimmt, welche biochemische Funktion ein Protein ausübt. Das Programm wurde vom in London ansässigen Unternehmen Deepmind entwickelt und erreichte beim Critical Assessment of Techniques for Protein Structure Prediction (CASP) Wettbewerb 2018 und 2020 Bestwerte. In der medizinischen Fachwelt wurde dies als Durchbruch der Proteinstrukturvorhersage aufgenommen. Seit dem 15. Juli 2021 unterliegt die Software einer Open-Source-Lizenz – a",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/AlphaFold",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "AlphaFold"
+    },
+    {
+      "collected_at": "2026-12-17T19:05:41+00:00",
+      "excerpt": "AlphaGo ist ein Computerprogramm, das das Brettspiel Go spielt und von DeepMind entwickelt wurde und sich auch gegen professionelle Spieler durchsetzen konnte. AlphaGo kombiniert Techniken des maschinellen Lernens und der Traversierung.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/AlphaGo",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "AlphaGo"
+    },
+    {
+      "collected_at": "2026-12-17T19:05:41+00:00",
+      "excerpt": "Ein Aggregatzustand ist die Art der Verbindung und Verschiebbarkeit der kleinsten Teile, aus denen Materie zusammengesetzt ist. Anders formuliert sind Aggregatzustände fundamentale Erscheinungsformen von Materie, die sich jeweils sprunghaft in der Mobilität ihrer Atome und Moleküle sowie in der Stärke der Wechselwirkungen zwischen diesen unterscheiden. Die klassischen Aggregatzustände fest, flüssig und gasförmig lassen sich daher sensorisch anhand ihrer unterschiedlichen makroskopischen mechanischen und rheologischen Eigenschaften identifizieren. Daneben werden in der Physik auch weitere, in der Biosphäre der Erde nicht oder kaum natürlich vorkommende Erscheinungsformen der Materie als Aggregatzustand bezeichnet. So gilt Plasma, aus dem beispielsweise die Sonne besteht, als vierter Aggregatzustand der Materie. Bestimmte Stoffe, wie etwa F",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Aggregatzustand",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Aggregatzustand"
+    },
+    {
+      "collected_at": "2026-12-17T19:05:41+00:00",
+      "excerpt": "Alkohole (arabisch الكحول, DMG al-kuḥūl) sind organische chemische Verbindungen, die eine oder mehrere an unterschiedliche aliphatische Kohlenstoffatome gebundene Hydroxygruppen (–O–H) besitzen. Der Unterschied zwischen Alkoholen und anderen Verbindungen mit OH-Gruppen (z. B. Enole, Halbacetale oder Carbonsäuren) als Teil der funktionellen Gruppe ist, dass in Alkoholen jedes Kohlenstoffatom, das eine OH-Gruppe trägt, sp3-hybridisiert sein muss und außer der Hydroxygruppe nur noch an Kohlenstoff- oder Wasserstoffatomen gebunden sein darf. Nur dieser Bindungszustand entspricht dem Oxidationszustand eines normalen Alkanols. Wenn die Hydroxygruppe an ein nicht-sp3-hybridisiertes Kohlenstoffatom gebunden ist, das Teil eines aromatischen Ringes ist, so werden diese Verbindungen als Phenole bezeichnet und zählen nicht zu den Alkoholen. Während A",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Alkohole",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Alkohole"
     }
   ],
   "failed_titles": [
@@ -1616,19 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Amazonas",
-        "Amazonas-Regenwald",
-        "-nomie",
-        "Abfall"
-      ],
-      "time": "2026-12-04T21:09:25+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2010,6 +1997,19 @@
         "Aktienmarkt"
       ],
       "time": "2026-12-17T08:32:41+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "AlphaFold",
+        "AlphaGo",
+        "Aggregatzustand",
+        "Alkohole"
+      ],
+      "time": "2026-12-17T19:05:41+00:00"
     }
   ],
   "schema": 1
