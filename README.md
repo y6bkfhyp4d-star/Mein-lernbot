@@ -1,5 +1,9 @@
 # NERYX
 
+## Projektchronik – aktualisiert am 15.12.2026
+
+Die [NERYX-Entwicklungschronik](NERYX_CHRONIK.md) dokumentiert die Entwicklung vom LernBot bis zur geschützten Hauptapp, einschließlich Fehlversuchen, Testgrenzen, Hosting-Problemen und der aktuellen Integrationsstrategie. Historische Einträge unten bleiben unverändert. Die Chronik unterscheidet GitHub-Belege, Projektberichte, lokale Tests und tatsächliche Geräteabnahmen.
+
 ## L1-Triage und unabhängiger Frozen-Prozess (19.11.2026)
 
 Die sieben Baseline-Fehlschläge wurden in `eval/known-issues.json` **einzeln klassifiziert**; keine Soll-Erwartung wurde verändert. Sechs betreffen derzeitige lexikalische Suchgrenzen (u. a. Wortfamilien und Mehrthemenfragen), einer die fehlende Erkennung von `in Schritten` im Review-Modul. In der isolierten Simulation blieb die **unveränderte Rohquote 14/21**. Die Klassifikation ist keine Anerkennung eines Fehlers als Bestehen.
