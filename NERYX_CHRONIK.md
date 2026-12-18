@@ -176,6 +176,9 @@
 - Zwölf Commits nach erneuter erfolgreicher Prüfung (148/148 lokale Tests, Worker-Syntax) per Fast-Forward in den privaten Hauptzweig übernommen. Ursprünglicher Stand in der Historie erhalten. Nur Worker und Testdatei geändert. Hauptzweig erneut abgerufen und bestätigt.
 - Keine Bestätigung der Cloudflare-Auslieferung über GitHub. Anonymer App-Zugriff scheiterte an der Anmeldung. Geräteabnahme und Prüfung der persönlichen Daten offen.
 
+### 18. Dezember – Aktualisierte Hilfe auf dem iPhone bestätigt
+- Die vom Betreiber übermittelte Ausgabe von „Hilfe“ enthält die neuen Abschnitte Ablauf, Wissenskette und Planung. Die aktualisierte Chat-Hilfe ist damit in der privaten Hauptapp auf dem Gerät angekommen. Kein separater Nachweis aller Funktionen, des persönlichen Datenbestands oder der lokalen Modellantwort.
+
 ## Aktuelle Arbeitsregel und offene Punkte
 - Zuerst bereits existierende Fähigkeiten zuverlässig integrieren; keine neue Baustelle eröffnen, bevor eine Verbesserung geprüft, freigegeben, ausgeliefert und praktisch nutzbar ist.
 - Fähigkeitstest, Stapeltest und Auto-Lernen wurden auf dem iPhone praktisch bestätigt; Abnahme des persönlichen Lerntests vom Betreiber gemeldet und durch zusätzliche isolierte Quellstandtests ergänzt. Erwartet 18/19 Schnittstellen, erneuter Geräte-Systemstatus nicht vorgelegt. Sprachmodell-Brücke mit echtem Vendor-Build als ausdrücklich startbarer privater Gerätetest freigegeben; Cloudflare-Auslieferung und Passwortschutz laut neueren NEXUS-Tagesberichten inzwischen bestätigt; echte iPhone-Inferenz und Offline-Start bleiben offen. Unsichere oder kostenpflichtige Funktionen nicht automatisch aktivieren. Persönlicher Datenbestand nach dem Modellupdate nicht separat bestätigt.
