@@ -164,6 +164,10 @@
 - Privater Entwicklungszweig berechnet Nettofläche aus gespeicherten Rechteckmaßen, Abzüge, Anstrichfläche, Farbvolumen und Eimerzahl. Ausdrückliche Verbrauchsangabe je Anstrich, optional Reserve und Gebindegröße. Rückfragen gelten für die unmittelbar vorherige angezeigte Rechnung. Keine geometrische Prüfung der Lage und Überlappung. Keine allgemeine Aufgabenplanung.
 - 115/115 lokale Node-Tests mit simuliertem DOM und Testdaten einschließlich 200 Varianten zur Eimerzahl innerhalb einer Prüfung. Kein Live- oder Gerätenachweis. Produktiver Hauptzweig unverändert.
 
+### 18. Dezember – Planung für mehrere Messaufgaben
+- Privater Entwicklungszweig mit festen Rechenregeln für Gewicht, Länge, Umfang, Bodenfläche, rechteckige Wandfläche und Quader-Volumen. Bis zu zwölf benannte Objekte. Fehlende Maße können vorübergehend eingegeben werden. Optionale Reserve, Packungszahl mit Rest und Rückfragen zum Rechenziel. Rechteckannahmen ohne Verschnittplanung.
+- 136/136 lokale Node-Tests mit simulierten Browserfunktionen und synthetischen Daten. Darunter eine Prüfung mit 100 Packungsfällen. Drei anfängliche Fehler bei hochgestellter Drei korrigiert. Geräteprüfung offen, kein produktives Update.
+
 ## Aktuelle Arbeitsregel und offene Punkte
 - Zuerst bereits existierende Fähigkeiten zuverlässig integrieren; keine neue Baustelle eröffnen, bevor eine Verbesserung geprüft, freigegeben, ausgeliefert und praktisch nutzbar ist.
 - Fähigkeitstest, Stapeltest und Auto-Lernen wurden auf dem iPhone praktisch bestätigt; Abnahme des persönlichen Lerntests vom Betreiber gemeldet und durch zusätzliche isolierte Quellstandtests ergänzt. Erwartet 18/19 Schnittstellen, erneuter Geräte-Systemstatus nicht vorgelegt. Sprachmodell-Brücke mit echtem Vendor-Build als ausdrücklich startbarer privater Gerätetest freigegeben; Cloudflare-Auslieferung und Passwortschutz laut neueren NEXUS-Tagesberichten inzwischen bestätigt; echte iPhone-Inferenz und Offline-Start bleiben offen. Unsichere oder kostenpflichtige Funktionen nicht automatisch aktivieren. Persönlicher Datenbestand nach dem Modellupdate nicht separat bestätigt.
