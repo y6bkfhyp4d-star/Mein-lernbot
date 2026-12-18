@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Ammoniakwasser",
-    "Ausgasen",
-    "1. April",
-    "1. Brief des Paulus an Timotheus",
-    "1914",
-    "1998",
-    "(103) Hera",
-    "(3) Juno",
     "(2060) Chiron",
     "Albedo",
     "Abfluss",
@@ -89,49 +81,17 @@
     "1. FC Köln",
     "1. FC Normannia Gmünd",
     "1. Amateurliga",
-    "1. Amateurliga Südwest 1957/58"
+    "1. Amateurliga Südwest 1957/58",
+    "Alkalien",
+    "Alkalische Lösung",
+    "Alphazerfall",
+    "Anstrich",
+    "1. Oktober",
+    "10. April",
+    "1. Brief des Johannes",
+    "1. Brief des Paulus an die Korinther"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-02T22:12:14+00:00",
-      "excerpt": "1959 übernehmen auf Kuba nach der Flucht des Diktators Batista die Revolutionäre unter Fidel Castro die Macht. Die Supermächte USA und UdSSR bemühen sich in Gesprächen um eine Abschwächung des Konfrontationskurses im Kalten Krieg. US-Vizepräsident Richard Nixon reist in die Sowjetunion, während Kreml-Führer Nikita Chruschtschow als erster sowjetischer Partei- und Regierungschef in die USA fährt. In der Bundesrepublik Deutschland wird Heinrich Lübke Nachfolger von Bundespräsident Theodor Heuss, nachdem Adenauer seine Pläne, sich neben dem Amt des Bundeskanzlers auch zum Bundespräsidenten wählen zu lassen, aufgeben muss. Die SPD richtet sich mit ihrem Godesberger Programm in Richtung Marktwirtschaft und Akzeptanz der Bundeswehr neu aus.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1959",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1959"
-    },
-    {
-      "collected_at": "2026-12-03T04:39:07+00:00",
-      "excerpt": "Das 11. Plenum des ZK der SED nach dem VI. Parteitag war eine Tagung des ZK der SED, die vom 15. bis zum 18. Dezember 1965 stattfand und eine Zäsur in der Geschichte der DDR einleitete. Der ursprünglich als Wirtschaftsplenum angesetzte Gipfel – geplant war der Beschluss der zweiten Etappe des „Neuen Ökonomischen Systems der Planung und Leitung“ (NÖSPL) – entwickelte sich zu einer „Kahlschlag-Diskussion“ der Jugend- und Kulturpolitik.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/11._Plenum_des_ZK_der_SED",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "11. Plenum des ZK der SED"
-    },
-    {
-      "collected_at": "2026-12-03T04:39:07+00:00",
-      "excerpt": "Abhören bezeichnet das Ausspionieren einer Kommunikationsverbindung, um ihren Informationsgehalt zu erfassen. Dies kann mit Abhörgeräten erfolgen und muss nicht unbedingt akustisch geschehen. Elektrische und elektromagnetische Telekommunikationsverbindungen können mithilfe von Funkabhörstationen abgehört werden. Meistens wird das Wort „Abhören“ für die unbemerkte, oft auch illegale Form des Lauschens an einer Daten- oder Telefonverbindung benutzt, diesen Vorgang bezeichnen Fachleute auch als „Ausleiten“ eines Gesprächs. Das Abhören von Gesprächen in fremden Räumen wird auch als Eavesdropping (engl. für Abhorchen, Lauschen) bezeichnet. Gegen das Abhören kann man Abhörschutz-Einrichtungen einsetzen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abh%C3%B6ren",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abhören"
-    },
-    {
-      "collected_at": "2026-12-03T04:39:07+00:00",
-      "excerpt": "Der 10. Juli ist der 191. Tag des gregorianischen Kalenders (der 192. in Schaltjahren), somit bleiben 174 Tage bis zum Jahresende.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/10._Juli",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "10. Juli"
-    },
     {
       "collected_at": "2026-12-03T04:39:07+00:00",
       "excerpt": "Der 11. Juli ist der 192. Tag des gregorianischen Kalenders (der 193. in Schaltjahren), somit bleiben noch 173 Tage bis zum Jahresende.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "1. FC Kaiserslautern"
+    },
+    {
+      "collected_at": "2026-12-18T08:25:03+00:00",
+      "excerpt": "Ammoniakwasser, auch Salmiakgeist genannt, ist die Bezeichnung für wässrige Lösungen von Ammoniak (NH3) unterschiedlicher Konzentration. Die Lösungen sind farblos, haben einen stechenden Geruch und reagieren basisch. Konzentrierte Lösungen wirken ätzend. Die verbreitete Bezeichnung „Ammoniumhydroxid“ ist irreführend, da eine chemische Verbindung NH4OH nicht isoliert werden kann.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Ammoniakwasser",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Ammoniakwasser"
+    },
+    {
+      "collected_at": "2026-12-18T08:25:03+00:00",
+      "excerpt": "Unter Ausgasen versteht man das Austreten von Gasen aus flüssigem oder festem Material. Dies kann aufgrund von Druckentlastung, Temperaturerhöhung oder anderen Prozessen, wie beispielsweise bakterieller, radioaktiver oder chemischer Umwandlung, erfolgen. Ausgasung ist ein häufiger Vorgang in der Natur. Technisch kann er sowohl gewünscht sein, zum Beispiel beim Aushärten von Klebeverbindungen, aber auch ungewünscht, etwa bei Deponieanlagen. Werden die Gase gezielt durch einen technischen Prozess entfernt, so spricht man meist von Entgasung.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Ausgasen",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Ausgasen"
+    },
+    {
+      "collected_at": "2026-12-18T08:25:03+00:00",
+      "excerpt": "Der 1. April ist der 91. Tag des gregorianischen Kalenders (der 92. in Schaltjahren), somit bleiben 274 Tage bis zum Jahresende. Bis zum Ende des 19. Jahrhunderts war er zusammen mit dem 1. Oktober ein sog. „Ziehtag“, weil Mietverträge halbjährlich abgeschlossen wurden und Mieter nur zu diesen Daten die Wohnungen wechselten. Später etablierten sich vierteljährliche Umzugstage, wodurch sich die Fuhrkapazitäten etwas besser verteilten. Zweitere Gemeinsamkeit mit dem 1. Oktober sind, dass beide Daten den Beginn eines Studiensemesters markieren und dass sie gleich weit – und zwar genau ein Dritteljahr – vom Jahreswechsel und der Jahresmitte entfernt liegen.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1._April",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1. April"
+    },
+    {
+      "collected_at": "2026-12-18T08:25:03+00:00",
+      "excerpt": "Der 1. Brief des Paulus an Timotheus, auch kurz 1. Timotheus genannt, ist ein Buch des Neuen Testaments der christlichen Bibel. Als Verfasser bezeichnet sich im Präskript (1 Tim 1,1 ) Paulus von Tarsus; er bezieht sich außerdem auf seine Biographie (1 Tim 1,12 , 1 Tim 2,7 ). Der Brief nennt als Empfänger Timotheus, einen Begleiter des Paulus und Bischof von Ephesus, der in den Paulusbriefen mehrfach erwähnt wird und in der Gemeinde Ephesus pastorale Aufgaben zu erfüllen hatte; deshalb zählt man den Brief zu den Pastoralbriefen. Der Brief ist aber nicht als Privatschreiben formuliert, sondern richtet sich an die Gemeinde. Die große Mehrheit der Forschung betrachtet den Brief als pseudepigraph und geht davon aus, dass der Brief nicht von Paulus, sondern Jahre nach dessen Tod von jemandem geschrieben wurde, der vorgab, Paulus zu sein.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1._Brief_des_Paulus_an_Timotheus",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1. Brief des Paulus an Timotheus"
     }
   ],
   "failed_titles": [
@@ -1616,20 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 2,
-      "attempted": 5,
-      "error_samples": [
-        "Angonese-Urteil: kein geeigneter Artikel",
-        "4-Methyl-1H-benzotriazol: kein geeigneter Artikel"
-      ],
-      "errors": 2,
-      "new_titles": [
-        "Amt für Veröffentlichungen der Europäischen Union",
-        "2,4,7,9-Tetramethyl-5-decin-4,7-diol"
-      ],
-      "time": "2026-12-05T09:12:51+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2010,6 +1996,19 @@
         "1. FC Kaiserslautern"
       ],
       "time": "2026-12-17T23:40:10+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Ammoniakwasser",
+        "Ausgasen",
+        "1. April",
+        "1. Brief des Paulus an Timotheus"
+      ],
+      "time": "2026-12-18T08:25:03+00:00"
     }
   ],
   "schema": 1
