@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 21,
+  "cursor": 26,
   "entities": [
     {
       "checked_at": "2026-12-16T19:00:58+00:00",
@@ -236,7 +236,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q3294789"
     },
     {
-      "checked_at": "2026-12-08T03:27:23+00:00",
+      "checked_at": "2026-12-18T08:33:14+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -245,7 +245,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q9444"
     },
     {
-      "checked_at": "2026-12-08T03:27:23+00:00",
+      "checked_at": "2026-12-18T08:33:14+00:00",
       "classes": [
         "Wissenschaftsdisziplin",
         "Einzelwissenschaft",
@@ -259,7 +259,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q1069"
     },
     {
-      "checked_at": "2026-12-08T03:27:23+00:00",
+      "checked_at": "2026-12-18T08:33:14+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -268,7 +268,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q8072"
     },
     {
-      "checked_at": "2026-12-08T03:27:23+00:00",
+      "checked_at": "2026-12-18T08:33:14+00:00",
       "classes": [
         "Erfindung",
         "Maschine"
@@ -280,7 +280,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q68"
     },
     {
-      "checked_at": "2026-12-08T09:40:25+00:00",
+      "checked_at": "2026-12-18T08:33:14+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -1003,13 +1003,6 @@
   ],
   "runs": [
     {
-      "at": "2026-12-05T03:30:20+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
-    {
       "at": "2026-12-05T09:18:58+00:00",
       "checked": 5,
       "error_count": 3,
@@ -1207,6 +1200,13 @@
     },
     {
       "at": "2026-12-17T23:42:58+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-18T08:33:14+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
