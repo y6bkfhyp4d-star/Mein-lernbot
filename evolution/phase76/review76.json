@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 26,
+  "cursor": 31,
   "entities": [
     {
       "checked_at": "2026-12-16T19:00:58+00:00",
@@ -289,7 +289,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q8366"
     },
     {
-      "checked_at": "2026-12-08T09:40:25+00:00",
+      "checked_at": "2026-12-18T19:06:33+00:00",
       "classes": [
         "IP network",
         "Rechnernetz",
@@ -303,7 +303,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q75"
     },
     {
-      "checked_at": "2026-12-08T09:40:25+00:00",
+      "checked_at": "2026-12-18T19:06:33+00:00",
       "classes": [
         "Art von Technologie",
         "Teilgebiet der Informatik",
@@ -316,7 +316,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q11660"
     },
     {
-      "checked_at": "2026-12-08T09:40:25+00:00",
+      "checked_at": "2026-12-18T19:06:33+00:00",
       "classes": [
         "Einzelwissenschaft",
         "Zertifizierung",
@@ -333,7 +333,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q2539"
     },
     {
-      "checked_at": "2026-12-08T09:40:25+00:00",
+      "checked_at": "2026-12-18T19:06:33+00:00",
       "classes": [
         "Zwergplanet",
         "Asteroid",
@@ -346,7 +346,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q596"
     },
     {
-      "checked_at": "2026-12-08T15:28:37+00:00",
+      "checked_at": "2026-12-18T19:06:33+00:00",
       "classes": [
         "Asteroid"
       ],
@@ -1003,13 +1003,6 @@
   ],
   "runs": [
     {
-      "at": "2026-12-05T09:18:58+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
-    {
       "at": "2026-12-05T15:07:09+00:00",
       "checked": 5,
       "error_count": 3,
@@ -1207,6 +1200,13 @@
     },
     {
       "at": "2026-12-18T08:33:14+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-18T19:06:33+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
