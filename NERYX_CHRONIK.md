@@ -168,6 +168,10 @@
 - Privater Entwicklungszweig mit festen Rechenregeln für Gewicht, Länge, Umfang, Bodenfläche, rechteckige Wandfläche und Quader-Volumen. Bis zu zwölf benannte Objekte. Fehlende Maße können vorübergehend eingegeben werden. Optionale Reserve, Packungszahl mit Rest und Rückfragen zum Rechenziel. Rechteckannahmen ohne Verschnittplanung.
 - 136/136 lokale Node-Tests mit simulierten Browserfunktionen und synthetischen Daten. Darunter eine Prüfung mit 100 Packungsfällen. Drei anfängliche Fehler bei hochgestellter Drei korrigiert. Geräteprüfung offen, kein produktives Update.
 
+### 18. Dezember – Abschluss der Planungsrunde
+- Zwei lesende Anwendungen im privaten Zweig. Gespeicherte Voraussetzungen mit expliziten Statusangaben werden in Abhängigkeitsreihenfolge angezeigt. Eine Ortsfrage kann über Land und Hauptstadt beantwortet werden. Beide zeigen lokale Quellen. Begrenzte Frageformen und keine allgemeine Schlussfolgerungsmaschine.
+- Nach Korrektur eines Syntaxfehlers beim Zusammenfügen 148/148 lokale Node-Tests mit simulierter Oberfläche und Testdaten. Kein produktives Update und keine Geräteabnahme. Runde abgeschlossen.
+
 ## Aktuelle Arbeitsregel und offene Punkte
 - Zuerst bereits existierende Fähigkeiten zuverlässig integrieren; keine neue Baustelle eröffnen, bevor eine Verbesserung geprüft, freigegeben, ausgeliefert und praktisch nutzbar ist.
 - Fähigkeitstest, Stapeltest und Auto-Lernen wurden auf dem iPhone praktisch bestätigt; Abnahme des persönlichen Lerntests vom Betreiber gemeldet und durch zusätzliche isolierte Quellstandtests ergänzt. Erwartet 18/19 Schnittstellen, erneuter Geräte-Systemstatus nicht vorgelegt. Sprachmodell-Brücke mit echtem Vendor-Build als ausdrücklich startbarer privater Gerätetest freigegeben; Cloudflare-Auslieferung und Passwortschutz laut neueren NEXUS-Tagesberichten inzwischen bestätigt; echte iPhone-Inferenz und Offline-Start bleiben offen. Unsichere oder kostenpflichtige Funktionen nicht automatisch aktivieren. Persönlicher Datenbestand nach dem Modellupdate nicht separat bestätigt.
