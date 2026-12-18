@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "(2060) Chiron",
-    "Albedo",
-    "Abfluss",
-    "Abflussspende",
-    "Aktinolith",
-    "Albit",
-    "Aarmassiv",
-    "Abklatsch (Drucktechnik)",
     "Adirondack Mountains",
     "Adirondacks",
     "(120178) 2003 OP32",
@@ -89,49 +81,17 @@
     "1. Oktober",
     "10. April",
     "1. Brief des Johannes",
-    "1. Brief des Paulus an die Korinther"
+    "1. Brief des Paulus an die Korinther",
+    "19P/Borrelly",
+    "Albedo (Begriffsklärung)",
+    "Abflussbeiwert",
+    "Abflussganglinie",
+    "Aare",
+    "Digital Object Identifier",
+    "Amphibolgruppe",
+    "Amtsblatt der Europäischen Union"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-03T04:39:07+00:00",
-      "excerpt": "Der 11. Juli ist der 192. Tag des gregorianischen Kalenders (der 193. in Schaltjahren), somit bleiben noch 173 Tage bis zum Jahresende.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/11._Juli",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "11. Juli"
-    },
-    {
-      "collected_at": "2026-12-03T10:55:50+00:00",
-      "excerpt": "Das 17. Jahrhundert begann am 1. Januar 1601 und endete am 31. Dezember 1700. Die Weltbevölkerung zu Beginn dieses Jahrhunderts wird im Mittel auf 560 Millionen Menschen geschätzt, während sie zum Ende des Jahrhunderts schätzungsweise auf 600 Millionen Menschen anstieg. Die im 16. Jahrhundert begonnene Vernetzung aller Kontinente, u. a. durch ein globales Handelsnetz, intensivierte sich in diesem Jahrhundert weiter. Dabei traten die Niederländer als globale Handelsmacht hervor und drängten die iberischen Reiche zurück. Auch Frankreich und in zunehmendem Maße England engagierten sich im Welthandel. Der Einfluss der Europäer blieb im globalen Maßstab beschränkt, da China und Indien die weltweit größten Volkswirtschaften waren und das Osmanische Reich seine starke Position behielt. So charakterisierte ein frühneuzeitliches Gleichgewicht zwis",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/17._Jahrhundert",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "17. Jahrhundert"
-    },
-    {
-      "collected_at": "2026-12-03T10:55:50+00:00",
-      "excerpt": "Das 18. Jahrhundert begann am 1. Januar 1701 und endete am 31. Dezember 1800. Die Weltbevölkerung zu Beginn dieses Jahrhunderts wird im Mittel auf 600 Millionen Menschen geschätzt, während sie zum Ende des Jahrhunderts schätzungsweise auf 970 Millionen Menschen anstieg. Somit übertraf das weltweite Bevölkerungswachstum dieses Jahrhunderts das kumulierte Wachstum der vorherigen fünf Jahrhunderte. Während die globale Vernetzung aller Kontinente weiter voranschritt, wandelte sich der Globus von einer multipolaren Welt mit ihrem frühneuzeitlichen Gleichgewicht zu einer zunehmend europäisch dominierten Welt, wobei Großbritannien zum mächtigsten europäischen Akteur wurde. Diese Stellung erreichte es durch seine Vorreiterrolle im Welthandel und der Industrialisierung. Durch die Vernetzung Europas mit der Welt hatten europäische Konflikte vielfac",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/18._Jahrhundert",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "18. Jahrhundert"
-    },
-    {
-      "collected_at": "2026-12-03T10:55:50+00:00",
-      "excerpt": "Acetylsalicylsäure (Trivialname, auch Azetylsalizylsäure und Acetylsalizylsäure; kurz ASS) ist ein weit verbreiteter schmerzlindernder, entzündungshemmender, in geringerem Ausmaß auch fiebersenkender Arzneistoff aus der Gruppe der nichtsteroidalen Antirheumatika (NSAR), der als Thrombozytenaggregationshemmer (TAH) zudem die Verklumpung von Blutplättchen hemmt. ASS wird seit 1977 auf der Liste der unentbehrlichen Arzneimittel der WHO aufgeführt. Die chemische Substanz wird seit Anfang des 20. Jahrhunderts in diversen Produkten von Pharmaherstellern vertrieben. Die Bezeichnung Aspirin, die zunächst im englischsprachigen Raum und später teilweise auch international zum Synonym für ASS wurde, ist in vielen Staaten der Welt – darunter Deutschland, Österreich und der Schweiz – ein Markenname der Bayer AG oder ihrer Tochtergesellschaften für Med",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Acetylsalicyls%C3%A4ure",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Acetylsalicylsäure"
-    },
     {
       "collected_at": "2026-12-03T10:55:50+00:00",
       "excerpt": "Aliphatische Kohlenwasserstoffe (altgriechisch ἄλειφαρ aleiphar, deutsch ‚fettig‘) sind organische chemische Verbindungen, die aus Kohlenstoff und Wasserstoff zusammengesetzt und nicht aromatisch sind. Damit sind sie eine Untergruppe der Kohlenwasserstoffe. Nach der IUPAC-Nomenklatur sind aliphatische Verbindungen „acyclische oder cyclische, gesättigte oder ungesättigte Kohlenstoffverbindungen, außer aromatischen Verbindungen.“ Die einfachste Gruppe aliphatischer Kohlenwasserstoffe sind die gesättigten Alkane; weiterhin zählen die ebenfalls gesättigten Cycloalkane sowie die ungesättigten Kohlenwasserstoffe der Alkene und Alkine zur Gruppe der Aliphaten. Wie alle reinen Kohlenwasserstoffe sind aliphatische Kohlenwasserstoffe unpolare, lipophile Verbindungen (also nicht wasserlöslich). Da laut IUPAC-Definition aliphatische Verbindungen den",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "1. Brief des Paulus an Timotheus"
+    },
+    {
+      "collected_at": "2026-12-18T18:59:01+00:00",
+      "excerpt": "Die Albedo (lateinisch albedo ‚Weiße‘; von lateinisch albus ‚weiß‘) ist ein Maß für das Rückstrahlvermögen (Reflexionsstrahlung) von diffus reflektierenden, also sichtbar nicht leuchtenden Oberflächen. Sie wird als dimensionslose Zahl angegeben und entspricht dem Verhältnis von rückgestrahlter zu einfallender Strahlungsenergie (ein Albedo von 0,9 entspricht 90 % Rückstrahlung). Die Albedo hängt bei einer gegebenen Oberfläche von der Wellenlänge des einstrahlenden Lichtes ab und kann für Wellenlängenbereiche – z. B. das Sonnenspektrum oder das sichtbare Licht – angegeben werden. Vor allem in der Meteorologie ist sie von Bedeutung, da sie Aussagen darüber ermöglicht, wie stark sich eine Oberfläche erwärmt – und damit auch die Luft in Kontakt mit der Oberfläche. In der Klimatologie ist die so genannte Eis-Albedo-Rückkopplung ein wesentlicher",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Albedo",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Albedo"
+    },
+    {
+      "collected_at": "2026-12-18T18:59:01+00:00",
+      "excerpt": "Abfluss, Durchfluss oder Zufluss (wissenschaftliche Abkürzung Q) bezeichnet in den Geowissenschaften den Volumenstrom des Wassers, das ein Einzugsgebiet unter der Wirkung der Schwerkraft innerhalb einer bestimmten Zeit verlässt bzw. darin eintritt. Es kann sich dabei um Oberflächenwasser (Niederschlags- und Quellwasser) oder um Grundwasser handeln. Nicht unmittelbar in Vorfluter abfließendes Niederschlagswasser (Landoberflächenabfluss) kann zunächst über lange Zeit als Schnee, Eis und in Gewässern gespeichert werden, bevor es in den Boden dringt (Zwischenabfluss), wo es erneut als Bodenfeuchte und Grundwasser zurückgehalten oder Teil des Grundwasserabflusses wird. Die Verwendung des Begriffes weicht in der Praxis in der hydrogeologischen, hydrologischen und hydrographischen Fachliteratur zum Teil aufgrund unterschiedlicher Bezugs- und Bet",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abfluss",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abfluss"
+    },
+    {
+      "collected_at": "2026-12-18T18:59:01+00:00",
+      "excerpt": "Unter Abflussspende versteht man den Quotienten aus dem Abfluss und der Einzugsgebietsfläche eines Fließgewässers. Die Abflussspende ermöglicht einen Vergleich der Rahmenbedingungen verschiedener Einzugsgebiete. Einflussfaktoren sind unter anderem geologische Beschaffenheit, Vegetation und Niederschläge. Sie kann dem ober- und unterirdischen Einzugsgebiet entstammen. Die Abflussspende q wird berechnet nach: q=QAE mit Q = Abfluss, in Litern pro Sekunde AE = Einzugsgebietsfläche Die Maßeinheit lautet l/(s·km²) (Liter pro Sekunde und Quadratkilometer); in den meisten Fachbüchern wird sie in der Form l/s·km² oder l/s km² geschrieben. Falls das Einzugsgebiet des Gewässers von Zu- oder Ableitungen betroffen ist, ist es notwendig, das entsprechende wirksame Einzugsgebiet anstelle des natürlichen Einzugsgebietes für die Berechnung von q zu verwen",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abflussspende",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abflussspende"
+    },
+    {
+      "collected_at": "2026-12-18T18:59:01+00:00",
+      "excerpt": "Das Mineral Aktinolith (Strahlstein) ist ein häufig vorkommendes und bekanntes gesteinsbildendes Kettensilikat aus der Gruppe der Calcium-Amphibole mit der chemischen Zusammensetzung Ca2(Mg,Fe)5[OH|Si4O11]2. Aktinolith kristallisiert im monoklinen Kristallsystem und entwickelt meist durchsichtige bis durchscheinende Kristalle von bis zu 15 cm Länge mit säuligem bis nadeligem Habitus, kommt aber auch in Form radialstrahliger, faseriger, körniger und massiger Mineral-Aggregate vor. Auch Pseudomorphosen nach Pyroxen sind bekannt. Das Mineral ist von hellgrüner bis fast schwarzer, selten auch weißer, grauer oder rosa Farbe, hinterlässt aber auf der Strichtafel stets einen weißen Strich. Die Flächen sichtbarer Kristalle weisen einen glasähnlichen Glanz auf. Bei faseriger oder massig-derber Ausbildung ist Aktinolith dagegen matt, kann aber auf",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Aktinolith",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Aktinolith"
     }
   ],
   "failed_titles": [
@@ -1616,19 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Abflusskennzahl",
-        "Absetzbecken",
-        "26. Juni",
-        "Apotheker"
-      ],
-      "time": "2026-12-05T15:00:11+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2009,6 +1996,19 @@
         "1. Brief des Paulus an Timotheus"
       ],
       "time": "2026-12-18T08:25:03+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Albedo",
+        "Abfluss",
+        "Abflussspende",
+        "Aktinolith"
+      ],
+      "time": "2026-12-18T18:59:01+00:00"
     }
   ],
   "schema": 1
