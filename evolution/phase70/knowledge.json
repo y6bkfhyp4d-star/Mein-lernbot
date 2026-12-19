@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "20. Jahrhundert",
-    "A Greek-English Lexicon",
-    "ADULT.",
-    "Erwachsener",
-    "1,1,2,2-Tetrachlorethan",
-    "1,1-Dichlorethen",
-    "1,4-Butandiol",
-    "2-Buten-1,4-diol",
     "Antarafacial",
     "Baldwin-Regeln",
     "Aggressivität",
@@ -89,49 +81,17 @@
     "Absolute Temperatur",
     "Adiabatenexponent",
     "1. Hauptsatz der Thermodynamik",
-    "Abrieb"
+    "Abrieb",
+    "1000dokumente.de",
+    "100 Wörter des Jahrhunderts",
+    "A Latin Dictionary",
+    "Anastatischer Druck",
+    "Band (Musik)",
+    "Detroit",
+    "Adoleszenz",
+    "Erasmus von Rotterdam"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-04T15:25:31+00:00",
-      "excerpt": "Afferent (von lateinisch affere „hintragen, zuführen“) werden neurophysiologisch jene Fortsätze von Nervenzellen genannt, über die einem bestimmten Bereich Signale zufließen. Diese allgemeine Kennzeichnung nach der Richtung der Signalleitung kann für verschiedene Strukturen auf unterschiedlichen Ebenen verwendet werden: Auf zellulärer Ebene bezogen auf den Nervenzellkörper werden die Dendriten als afferent bezeichnet. Auf regionaler Ebene bezogen auf eine bestimmte Hirnregion heißen die jeweils zuführenden Bahnen auch Afferenzen im Unterschied zu den ausgehenden Efferenzen. Auf systemischer Ebene bezogen auf das Zentrale Nervensystem (ZNS) werden die eintretenden Nervenfasern, über welche Signale eingehen, insgesamt als afferente Nervenfasern oder „Afferenzen“ bezeichnet und in somatische und viszerale unterschieden. Diesen stehen Efferen",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Afferent",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Afferent"
-    },
-    {
-      "collected_at": "2026-12-04T15:25:31+00:00",
-      "excerpt": "Agamemnon Despopoulos (* 12. August 1924 in New York City, New York; seit 1979 verschollen) war ein amerikanischer Physiologe.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Agamemnon_Despopoulos",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Agamemnon Despopoulos"
-    },
-    {
-      "collected_at": "2026-12-04T15:25:31+00:00",
-      "excerpt": "Andreas Butz (* 1967) ist ein deutscher Informatiker und Inhaber des Lehrstuhls für Mensch-Maschine-Interaktion an der Ludwig-Maximilians-Universität München.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Andreas_Butz_%28Informatiker%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Andreas Butz (Informatiker)"
-    },
-    {
-      "collected_at": "2026-12-04T15:25:31+00:00",
-      "excerpt": "Das Auge (altgriechisch ὀφθαλμός ophthalmós oder ὤψ ōps, lateinisch Oculus) ist ein Sinnesorgan zur Wahrnehmung von Lichtreizen. Es ist Teil des visuellen Systems und ermöglicht das Sehen. Die Aufnahme der Reize geschieht mit Hilfe von Fotorezeptoren, lichtempfindlichen Nervenzellen, deren Erregungszustand durch die unterschiedlichen Wellenlängen elektromagnetischer Strahlung aus dem sichtbaren Spektrum verändert wird. Bei Wirbeltieren werden die Nervenimpulse bereits in der Netzhaut beginnend bearbeitet und gelangen über die Sehnervenbahnen zum Sehzentrum des Gehirns, wo sie schließlich zu einer visuellen Wahrnehmung verarbeitet werden. Die Augen von Tieren unterscheiden sich in Aufbau und Funktionalität teilweise erheblich. Ihre Leistungsfähigkeit ist eng an die Anforderungen für den jeweiligen Organismus angepasst. Auch die Anzahl der",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Auge",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Auge"
-    },
     {
       "collected_at": "2026-12-04T21:09:25+00:00",
       "excerpt": "Der Amazonas (auch portugiesisch Rio Amazonas, spanisch Río Amazonas, in Brasilien oberhalb der Einmündung des Rio Negro bei Manaus Rio Solimões, früher Rio Orellana) ist ein Strom im nördlichen Südamerika. Etwa 300 km südlich des Äquators durchquert er das im Westen von den Anden umrahmte, von tropischem Regenwald geprägte und als Kippelement des Erdklimasystems erachtete Amazonasbecken von Peru ostwärts, berührt die äußerste Südgrenze Kolumbiens und fließt weiter durch die brasilianischen Bundesstaaten Amazonas und Pará bis zum Atlantik. Der Amazonas ist mit einer mittleren Wasserführung von 206.000 m³/s der mit Abstand wasserreichste Fluss der Erde und führt an der Mündung mehr Wasser als die sieben nächstkleineren Flüsse zusammen und ca. 70-mal so viel wie der Rhein. Seinen Namen führt der Strom erst ab dem Zusammentreffen seiner beid",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Arbeit (Physik)"
+    },
+    {
+      "collected_at": "2026-12-19T23:08:24+00:00",
+      "excerpt": "Das 20. Jahrhundert begann am 1. Januar 1901 und endete mit dem 31. Dezember 2000. Das 20. Jahrhundert zählt zur Epoche der Neuzeit und war besonders durch den Imperialismus und die beiden Weltkriege sowie den daraus erwachsenden Niedergang der europäischen Kolonialreiche und den Kalten Krieg geprägt, ebenso von der exponentiellen Zunahme der Weltbevölkerung, der Automatisierung und der Digitalisierung von Wirtschaftsprozessen sowie der Polarisierung zwischen der Ersten und der Dritten Welt. Wichtige Technologien wie Kunststoffe, Elektronik, Raumfahrt und Antibiotika veränderten die Welt.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/20._Jahrhundert",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "20. Jahrhundert"
+    },
+    {
+      "collected_at": "2026-12-19T23:08:24+00:00",
+      "excerpt": "A Greek-English Lexicon (zu Deutsch: ‚Ein griechisch-englisches Lexikon‘) ist ein altgriechisch-englisches Wörterbuch, das nicht nur im englischsprachigen Raum als das Standardwerk schlechthin seiner Art gilt. Nach seinen Begründern, den britischen Altphilologen Henry George Liddell und Robert Scott, und dem Nachbearbeiter Henry Stuart Jones wird es von Altphilologen kurz „Liddell-Scott-Jones“ oder „LSJ“ genannt (früher „Liddell & Scott“) und auch so in der Fachliteratur zitiert.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/A_Greek-English_Lexicon",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "A Greek-English Lexicon"
+    },
+    {
+      "collected_at": "2026-12-19T23:08:24+00:00",
+      "excerpt": "ADULT. ist eine aus Nicola Kuperus und Adam Lee Miller bestehende Band aus Detroit, Michigan, USA, die sich auf Electroclash spezialisiert hat. Ihr größter kommerzieller Erfolg war die Single Hand to Phone. Die Website laut.de bezeichnet den Musikstil als „Retro-Elektro [...] mit einer Brise New Wave“.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/ADULT.",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "ADULT."
+    },
+    {
+      "collected_at": "2026-12-19T23:08:24+00:00",
+      "excerpt": "Als Erwachsener (und erwachsen) wird ein Mensch nach Abschluss des Heranwachsens (sowie der Adoleszenz) bezeichnet. Biologisches Synonym ist adult und bezieht sich auf die Geschlechtsreife. Allgemein geht man davon aus, dass der Erwachsene jene notwendigen Fähigkeiten und Kenntnisse erworben hat, die ihn befähigen, die für sein Leben und Fortkommen notwendigen Entscheidungen selbständig und eigenverantwortlich zu treffen. Neben dem Datum der Volljährigkeit, als zentrales Abgrenzungsmittel von Minderjährigen und Erwachsenen, stellt auch die Sexualität eine wichtige Demarkationslinie zwischen diesen beiden Lebensphasen dar. Zu den bedeutsamsten Kriterien, mit denen man das Erwachsensein identifiziert, gehört die Reife.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Erwachsener",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Erwachsener"
     }
   ],
   "failed_titles": [
@@ -1616,20 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 2,
-      "attempted": 5,
-      "error_samples": [
-        "Abu Ishaq as-Sabi: kein geeigneter Artikel",
-        "1157: kein geeigneter Artikel"
-      ],
-      "errors": 2,
-      "new_titles": [
-        "1000",
-        "8. Mai"
-      ],
-      "time": "2026-12-06T21:07:11+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2007,6 +1993,19 @@
         "Arbeit (Physik)"
       ],
       "time": "2026-12-19T18:37:03+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "20. Jahrhundert",
+        "A Greek-English Lexicon",
+        "ADULT.",
+        "Erwachsener"
+      ],
+      "time": "2026-12-19T23:08:24+00:00"
     }
   ],
   "schema": 1
