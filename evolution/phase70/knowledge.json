@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Allgemeine Relativitätstheorie",
-    "Antigravitation",
-    "(9936) Al-Biruni",
-    "1048",
-    "Abklinganlage",
-    "Abklingzeit",
-    "Acre (Einheit)",
-    "Angloamerikanisches Maßsystem",
     "Adjektiv",
     "Aktualgenese",
     "Adiabatisch",
@@ -89,49 +81,17 @@
     "Acyl-CoA-Synthetase",
     "Adenosintriphosphat-Citrat-Lyase",
     "Fachzeitschrift",
-    "ISI Web of Knowledge"
+    "ISI Web of Knowledge",
+    "(1566) Icarus",
+    "Abraham Pais",
+    "Alexander Alexandrowitsch Bogdanow",
+    "Alpha-Centauri",
+    "(9935) 1986 CP1",
+    "(9937) Triceratops",
+    "Abklingen",
+    "Abwasser"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-03T22:06:14+00:00",
-      "excerpt": "Unter adaptiver Radiation (lateinisch adaptare ‚anpassen‘; radiatus ‚strahlend‘, ‚ausstrahlend‘) versteht man in der Evolutionsbiologie die Auffächerung (Radiation) einer wenig spezialisierten Art in mehrere stärker spezialisierte Arten durch Herausbildung spezifischer Anpassungen (Adaptationen) an vorhandene Umweltverhältnisse. Damit verbunden ist eine Verschiebung der ökologischen Nische bei denjenigen Varietäten bzw. genetischen Variationen, die neue Merkmale aufweisen. Diese Vorgänge werden auch als Kladogenese (Verzweigung), Idioadaptation (Selbstanpassung), Allogenese (Artveränderung) oder Allomorphose (Formveränderung) bezeichnet.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Adaptive_Radiation",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Adaptive Radiation"
-    },
-    {
-      "collected_at": "2026-12-04T03:48:16+00:00",
-      "excerpt": "1,1,1-Trichlor-2-methyl-2-propanol (auch Chlorbutanol oder Chlorobutanol genannt) ist eine chemische Verbindung aus der Gruppe der Alkohole.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1%2C1%2C1-Trichlor-2-methyl-2-propanol",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1,1,1-Trichlor-2-methyl-2-propanol"
-    },
-    {
-      "collected_at": "2026-12-04T03:48:16+00:00",
-      "excerpt": "1-Butanol, auch n-Butanol (C4H10O) ist eine organische chemische Verbindung aus der Gruppe der Alkanole. Der primäre Alkohol leitet sich vom unverzweigten aliphatischen Kohlenwasserstoff Butan ab. Es handelt sich bei 1-Butanol um eine farblose Flüssigkeit mit einem Geruch, der Ethanol ähnelt.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1-Butanol",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1-Butanol"
-    },
-    {
-      "collected_at": "2026-12-04T03:48:16+00:00",
-      "excerpt": "Acta Crystallographica (Acta Cryst.) bezeichnet eine Familie von wissenschaftlichen Peer-Review-Fachzeitschriften über Kristallographie. Sie werden von der International Union of Crystallography (IUCr) veröffentlicht. Erstmals wurde 1948 eine Zeitschrift mit dem Titel Acta Crystallographica herausgegeben. Gegenwärtig bestehen folgende Acta-Crystallographica-Zeitschriften: Acta Crystallographica Section A: Foundations of Crystallography Acta Crystallographica Section B: Structural Science Acta Crystallographica Section C: Crystal Structure Communications Acta Crystallographica Section D: Biological Crystallography Acta Crystallographica Section E: Structure Reports Online Acta Crystallographica Section F: Structural Biology and Crystallization Communications Acta Crystallographica E wird – im Gegensatz zu den anderen Zeitschriften – seit M",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Acta_Crystallographica",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Acta Crystallographica"
-    },
     {
       "collected_at": "2026-12-04T09:33:58+00:00",
       "excerpt": "Allgemeines (altgr. (to) katholou; lateinisch generalis, universalis) und Einzelnes (altgr. to kath’ hekaston (auch hekaston); lat. particulare, singulare, species) sind Grundbegriffe in der philosophischen Disziplin der Ontologie, aber auch der Sprachphilosophie und Erkenntnistheorie. Allgemeines und Einzelnes bilden zusammen ein Begriffspaar. Als Allgemeines werden Eigenschaften bezeichnet, die allen Elementen einer Menge von Einzelfällen in nicht zufälliger Weise, d. h. aufgrund von Gesetz- oder Regelmäßigkeiten, zu eigen sind. Philosophisch bedeutsam ist besonders die Frage nach dem ontologischen Status des Allgemeinen (Universalienproblem), und in welcher Beziehung das Allgemeine zum Einzelnen (oder – synonym – zum Besonderen) steht: hieraus leitet sich die grundlegende Unterscheidung in „idealistisch“ (das Allgemeine bestimmt das In",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Cancer Cell"
+    },
+    {
+      "collected_at": "2026-12-19T14:16:40+00:00",
+      "excerpt": "Die allgemeine Relativitätstheorie (; kurz ART) beschreibt die Wechselwirkung zwischen Materie (einschließlich Feldern), Raum und Zeit. Sie deutet Gravitation als geometrische Eigenschaft der gekrümmten vierdimensionalen Raumzeit. Die Grundlagen der Theorie wurden maßgeblich von Albert Einstein entwickelt, der den Kern der Theorie am 25. November 1915 der Preußischen Akademie der Wissenschaften vortrug. Zur Beschreibung der gekrümmten Raumzeit bediente er sich der Differentialgeometrie. Die allgemeine Relativitätstheorie erweitert die spezielle Relativitätstheorie und das Newtonsche Gravitationsgesetz und geht bei hinreichend kleinen Raumzeitgebieten bzw. Massedichten und Geschwindigkeiten in diese über. In zahlreichen Tests der allgemeinen Relativitätstheorie wurde sie experimentell bestätigt und gilt in der von Einstein formulierten For",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Allgemeine_Relativit%C3%A4tstheorie",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Allgemeine Relativitätstheorie"
+    },
+    {
+      "collected_at": "2026-12-19T14:16:40+00:00",
+      "excerpt": "Antigravitation ist eine hypothetische Kraft, die der Gravitation entgegenwirken soll. Sie ist ein häufiges Motiv in der Science-Fiction. Sie wird dort entweder als Abschirmung der Gravitation oder als eine der Gravitation entgegengesetzte Kraft, eine Abstoßung von Massen, postuliert. Dem entgegen zeigen alle Experimente und Erkenntnisse, dass sich Gravitation weder abschirmen lässt noch dass es eine Gravitation mit abstoßender Wirkung gibt. In der Physik geht man daher bislang davon aus, dass sich massebehaftete Teilchen aufgrund der Gravitation anziehen und es keine Antigravitation mit entgegengesetzter Wirkung gibt. Einzelne Forschungsarbeiten, die von anderen Ergebnissen berichten, werden mit großer Skepsis betrachtet und konnten die Fachwelt nicht überzeugen. Es gibt in der Technik eine Reihe von Methoden, um Levitation, das freie Sc",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Antigravitation",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Antigravitation"
+    },
+    {
+      "collected_at": "2026-12-19T14:16:40+00:00",
+      "excerpt": "(9936) Al-Biruni ist ein Asteroid des äußeren Hauptgürtels. Der Himmelskörper wurde am 8. August 1986 vom belgischen Astronomen Eric Walter Elst und seiner bulgarischen Kollegin Wioleta Iwanowa am Nazionalna astronomitscheska obserwatorija – Roschen (IAU-Code 071) südöstlich der Stadt Tschepelare in Bulgarien entdeckt. Der Himmelskörper wurde am 26. September 2007 nach dem choresmischen Universalgelehrten aus der Blütezeit des Islam Al-Bīrūnī (973–1048) benannt, der in Physik, Mathematik, Astronomie und den Naturwissenschaften bewandert war und sich darüber hinaus als Historiker, Chronologe und Sprachwissenschaftler hervortat.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/%289936%29_Al-Biruni",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "(9936) Al-Biruni"
+    },
+    {
+      "collected_at": "2026-12-19T14:16:40+00:00",
+      "excerpt": "Eine Abklinganlage ist eine technische Anlage zur Aufbewahrung radioaktiven Abwassers bis nach ausreichend langer Abklingzeit die Radioaktivität soweit abgeklungen ist, dass das Abwasser in die Kanalisation abgegeben werden kann. Abklinganlagen werden insbesondere im Rahmen nuklearmedizinischer Diagnostik und Therapie (hier insbesondere der Radiojodtherapie) eingesetzt. In Deutschland ist laut § 9 der Strahlenschutzverordnung (StrlSchV) die Erteilung einer Umgangsgenehmigung unter anderem an die Bedingung geknüpft, dass „überwiegende öffentliche Interessen, insbesondere im Hinblick auf die Umweltauswirkungen, dem Umgang nicht entgegenstehen“. Darüber hinaus dürfen nach § 29 StrlSchV radioaktive Abfälle (und Abwässer) erst freigegeben werden, wenn die spezifische Aktivität (in Bq/g) für das jeweilige Radionuklid den in Anlage III der Strah",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abklinganlage",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abklinganlage"
     }
   ],
   "failed_titles": [
@@ -1616,19 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "12. Juli",
-        "13. Juli",
-        "14. Juli",
-        "15. Juli"
-      ],
-      "time": "2026-12-06T09:13:13+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2007,6 +1994,19 @@
         "Cancer Cell"
       ],
       "time": "2026-12-19T08:00:13+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Allgemeine Relativitätstheorie",
+        "Antigravitation",
+        "(9936) Al-Biruni",
+        "Abklinganlage"
+      ],
+      "time": "2026-12-19T14:16:40+00:00"
     }
   ],
   "schema": 1
