@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Adjektiv",
-    "Aktualgenese",
-    "Adiabatisch",
-    "Arbeit (Physik)",
-    "Absorption (Physik)",
-    "Affinität (Chemie)",
-    "(433) Eros",
-    "(90377) Sedna",
     "20. Jahrhundert",
     "A Greek-English Lexicon",
     "ADULT.",
@@ -89,49 +81,17 @@
     "(9935) 1986 CP1",
     "(9937) Triceratops",
     "Abklingen",
-    "Abwasser"
+    "Abwasser",
+    "Absolutadjektiv",
+    "Adjektivierung",
+    "Aufmerksamkeit",
+    "Emotion",
+    "Absolute Temperatur",
+    "Adiabatenexponent",
+    "1. Hauptsatz der Thermodynamik",
+    "Abrieb"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-04T09:33:58+00:00",
-      "excerpt": "Allgemeines (altgr. (to) katholou; lateinisch generalis, universalis) und Einzelnes (altgr. to kath’ hekaston (auch hekaston); lat. particulare, singulare, species) sind Grundbegriffe in der philosophischen Disziplin der Ontologie, aber auch der Sprachphilosophie und Erkenntnistheorie. Allgemeines und Einzelnes bilden zusammen ein Begriffspaar. Als Allgemeines werden Eigenschaften bezeichnet, die allen Elementen einer Menge von Einzelfällen in nicht zufälliger Weise, d. h. aufgrund von Gesetz- oder Regelmäßigkeiten, zu eigen sind. Philosophisch bedeutsam ist besonders die Frage nach dem ontologischen Status des Allgemeinen (Universalienproblem), und in welcher Beziehung das Allgemeine zum Einzelnen (oder – synonym – zum Besonderen) steht: hieraus leitet sich die grundlegende Unterscheidung in „idealistisch“ (das Allgemeine bestimmt das In",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Allgemeines_und_Einzelnes",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Allgemeines und Einzelnes"
-    },
-    {
-      "collected_at": "2026-12-04T09:33:58+00:00",
-      "excerpt": "Das Archaikum (auch Archäikum) oder die Erdurzeit ist das zweite der vier Äonen der geologischen Zeitskala. Es erstreckt sich von ca. 4031 bis ca. 2500 Millionen Jahren vor heute. Veraltete (Teil-)Synonyme für dieses Erdzeitalter sind Azoikum und Archäozoikum. Dem Archaikum geht das Hadaikum voran, und es wird vom Proterozoikum bzw. von dessen erster Periode, dem Siderium, abgelöst.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Archaikum",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Archaikum"
-    },
-    {
-      "collected_at": "2026-12-04T09:33:58+00:00",
-      "excerpt": "Der 15. Februar ist der 46. Tag des gregorianischen Kalenders, somit bleiben 319 Tage (in Schaltjahren 320 Tage) bis zum Jahresende.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/15._Februar",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "15. Februar"
-    },
-    {
-      "collected_at": "2026-12-04T09:33:58+00:00",
-      "excerpt": "Im Jahr 1861 wendet sich die weltpolitische Aufmerksamkeit dem amerikanischen Kontinent zu: Nach der Wahl von Abraham Lincoln zum Präsidenten der Vereinigten Staaten im November des Vorjahres erklären Anfang des Jahres mehrere Südstaaten ihren Austritt aus der Union und gründen wenig später die Konföderierten Staaten von Amerika. Jefferson Davis wird zum Präsidenten der Konföderation gewählt. Mit dem Angriff auf Fort Sumter beginnt am 12. April schließlich der Amerikanische Bürgerkrieg, bei dem beide Seiten noch mit einem baldigen Ende innerhalb eines Jahres rechnen. In Mexiko ist gleichzeitig der Bürgerkrieg zugunsten des verfassungsmässig gewählten Präsidenten Benito Juárez zu Ende gegangen. Doch der Krieg hat das Land an den Rand des wirtschaftlichen Ruins geführt. Die Erklärung, dass die Bezahlung von Staatsschulden im Ausland eingest",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1861",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1861"
-    },
     {
       "collected_at": "2026-12-04T15:25:31+00:00",
       "excerpt": "Afferent (von lateinisch affere „hintragen, zuführen“) werden neurophysiologisch jene Fortsätze von Nervenzellen genannt, über die einem bestimmten Bereich Signale zufließen. Diese allgemeine Kennzeichnung nach der Richtung der Signalleitung kann für verschiedene Strukturen auf unterschiedlichen Ebenen verwendet werden: Auf zellulärer Ebene bezogen auf den Nervenzellkörper werden die Dendriten als afferent bezeichnet. Auf regionaler Ebene bezogen auf eine bestimmte Hirnregion heißen die jeweils zuführenden Bahnen auch Afferenzen im Unterschied zu den ausgehenden Efferenzen. Auf systemischer Ebene bezogen auf das Zentrale Nervensystem (ZNS) werden die eintretenden Nervenfasern, über welche Signale eingehen, insgesamt als afferente Nervenfasern oder „Afferenzen“ bezeichnet und in somatische und viszerale unterschieden. Diesen stehen Efferen",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Abklinganlage"
+    },
+    {
+      "collected_at": "2026-12-19T18:37:03+00:00",
+      "excerpt": "Ein Adjektiv oder Eigenschaftswort ist ein Wort, das ohne weiteres ein Substantiv modifizieren, d. h. als Attribut fungieren kann, unbeschadet der Möglichkeit, dass es noch andere Funktionen im Satz wahrnehmen kann. Typische Adjektive bezeichnen Eigenschaften wie ‚gut‘ und Zustände wie ‚nass‘. Den Adjektiven vieler Sprachen sind folgende Funktionen gemeinsam: Sie verbinden sich definitionsgemäß mit einem appellativen Substantiv zu einer endozentrischen Konstruktion, wie in schneller Gepard. Das Adjektiv fungiert hier als Attribut. Sie bilden, oft mithilfe einer Kopula, das Prädikat eines Satzes, wie in der Gepard ist schnell. Das Adjektiv fungiert hier als Prädikatsnomen. Sie modifizieren ein Verb, wie in der Gepard läuft schnell. Das Adjektiv fungiert hier als adverbiale Bestimmung. In einer allgemeinen Systematik der Wortarten kann das",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Adjektiv",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Adjektiv"
+    },
+    {
+      "collected_at": "2026-12-19T18:37:03+00:00",
+      "excerpt": "Aktualgenese (spätlat. actualis „tätig“, „wirksam“ und -genese) ist ein aus der Gestaltpsychologie stammender Begriff. Dieser bezeichnet das Entstehen einer Wahrnehmung aus komplexeren, ganzheitlichen Vorgestalten bzw. den Prozess der Ausdifferenzierung von Wahrnehmungsinhalten. Beschränkt man den Begriff auf die menschliche Wahrnehmung, beschreibt die Aktualgenese, dass man ein komplexes Objekt (oder Reiz) nicht sofort vollständig erfasst, sondern in einem Prozess in einzelnen Schritten erfasst. Diese Schritte finden nicht bewusst statt. In einem weiteren Sinne kann man ebenso andere psychologische Vorgänge auf diese Weise beschreiben. Zum Beispiel die Entstehung von Gefühlsregungen: vom ersten Eindruck einer Situation werden mehrere Schritte durchlaufen, bis man sich des vollen Erlebnisses (Wahrnehmung der eigenen Gefühle, die die Situa",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Aktualgenese",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Aktualgenese"
+    },
+    {
+      "collected_at": "2026-12-19T18:37:03+00:00",
+      "excerpt": "Eine adiabatische oder adiabate Zustandsänderung (griechisch α a, deutsch ‚nicht‘ und διαβαίνειν diabaínein ‚hindurchgehen‘) ist ein thermodynamischer Vorgang, bei dem ein System von einem Zustand in einen anderen überführt wird, ohne Wärme mit seiner Umgebung auszutauschen. In diesem Sinne werden adiabat und „wärmedicht“ synonym verwendet. Die Eigenschaft eines solchen Systems, keine Wärme mit der Umgebung auszutauschen, wird Adiabasie genannt. Im Gegensatz dazu wird bei diabatischen und diathermen Prozessen Wärme mit der Umgebung ausgetauscht (siehe etwa: Isotherme Zustandsänderung). Adiabatische Zustandsänderungen, bei welchen vom Anfang bis zum Ende der Änderung zu jedem Zeitpunkt das System nahezu im thermodynamischen Gleichgewicht ist, werden quasistatisch genannt, ihr Verlauf lässt sich durch eine Kurve im Zustandsraum darstellen.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Adiabatische_Zustands%C3%A4nderung",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Adiabatische Zustandsänderung"
+    },
+    {
+      "collected_at": "2026-12-19T18:37:03+00:00",
+      "excerpt": "Die physikalische Größe Arbeit erfasst die Energie, die durch die Einwirkung einer Kraft entlang eines Weges von einem physikalischen System aufgenommen oder abgegeben wird. Im einfachsten Fall wird sie mithilfe der Gleichung W=F⋅s oder Arbeit ist gleich Kraft mal Weg berechnet (das Formelzeichen W lehnt sich an englisch work an). Dabei wirkt die Kraft F auf einen Körper, der in Richtung dieser Kraft eine Strecke der Länge s zurücklegt. Wirkt eine Kraft nicht genau parallel zum Weg, ist für die Berechnung der Arbeit nur die zum Weg parallele Komponente zu berücksichtigen. Diese physikalische Definition entspricht auch der umgangssprachlichen Bedeutung von mechanischer Arbeit und ist auf alle mechanischen Vorgänge anwendbar, beim gleichzeitigen Einwirken mehrerer Kräfte auch für jede Kraft einzeln. Falls die Kraft F→(s→) nicht konstant ist",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Arbeit_%28Physik%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Arbeit (Physik)"
     }
   ],
   "failed_titles": [
@@ -1616,19 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Acetylgruppe",
-        "Acetylierung",
-        "1,2-Butadien",
-        "1,3-Butadien"
-      ],
-      "time": "2026-12-06T15:03:49+00:00"
-    },
     {
       "added": 2,
       "attempted": 5,
@@ -2007,6 +1994,19 @@
         "Abklinganlage"
       ],
       "time": "2026-12-19T14:16:40+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Adjektiv",
+        "Aktualgenese",
+        "Adiabatische Zustandsänderung",
+        "Arbeit (Physik)"
+      ],
+      "time": "2026-12-19T18:37:03+00:00"
     }
   ],
   "schema": 1
