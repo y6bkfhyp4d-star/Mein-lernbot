@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "3-Hydroxypropionat/4-Hydroxybutyratzyklus",
-    "Acetyl-CoA-Carboxylase",
-    "Bempedoinsäure",
-    "Cancer Cell",
-    "Abstandsgesetz",
-    "Adiabatische Zustandsänderung",
-    "11. Jahrhundert",
-    "Ablaut",
     "Allgemeine Relativitätstheorie",
     "Antigravitation",
     "(9936) Al-Biruni",
@@ -89,49 +81,17 @@
     "Apsis (Astronomie)",
     "Argument der Periapsis",
     "(136472) Makemake",
-    "(208996) Achlys"
+    "(208996) Achlys",
+    "3-Hydroxypropansäure",
+    "4-Hydroxybutansäure",
+    "ACSF3",
+    "AMPK",
+    "Acyl-CoA-Synthetase",
+    "Adenosintriphosphat-Citrat-Lyase",
+    "Fachzeitschrift",
+    "ISI Web of Knowledge"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-03T16:39:05+00:00",
-      "excerpt": "Abu Sahl Waidschan ibn Rustam al-Quhi, auch al-Kuhi Amoli (arabisch أبو سهل ويجن بن رستم القوهي, DMG Abū Sahl Waiǧan b. Rustam al-Qūhī; persisch ابوسهل بیژن کوهی, DMG Abū-Sahl Bīžan Kūhī; * um 940 aus Quh in Tabaristan, heute Iran; † um 1000) war ein persischer Astronom und Mathematiker. Al-Quhi bedeutet aus Quh, einem Dorf in Tabaristan Amol. Al-Quhi war neben Abu l-Wafa und as-Sidschzi ein bedeutender Astronom und Mathematiker, der in der Zeit der Machtübernahme der Buyiden-Dynastie an deren Hof in Bagdad lebte. 969/970 machte er mit as-Sidschzi und anderen auf Anordnung des Kalifen Adud ad-Daula Beobachtungen der Winter- und Sommersonnenwende in Schiraz. Auch unter dem Nachfolger-Kalifen Scharaf ad-Daula (der ab 983 regierte) war er am Hof in Bagdad und machte auf Anordnung des Kalifen in einem neu erbauten Observatorium (das 988 einge",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abu_Sahl_al-Quhi",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abu Sahl al-Quhi"
-    },
-    {
-      "collected_at": "2026-12-03T16:39:05+00:00",
-      "excerpt": "Muizz ad-Dunya wa-d-Din Abu l-Harith Ahmad Sandschar, kurz Sandschar (Sanǧar) (persisch معز الدنيا والدين أبو الحارث أحمد سنجر, DMG Muʿizz ad-Dunyā wa-’d-Dīn ʾAbū ’l-Ḥāriṯ ʾAḥmad Sanǧar, * 27. November 1084 oder 5. November 1086 in Sindschar; † 8. Mai 1157) war von 1118 bis 1157 der letzte Sultan der Seldschuken, welcher als Dynastieoberhaupt sowohl über den Irak als auch über Iran herrschte. Nach seiner sehr langen und erfolgreichen Regierungszeit ging die Kontrolle über die östlichen Reichsteile verloren und die Großseldschuken sanken zu einer von vielen (westiranischen) Lokalmächten herab.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Ahmad_Sandschar",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Ahmad Sandschar"
-    },
-    {
-      "collected_at": "2026-12-03T22:06:14+00:00",
-      "excerpt": "Ammoniak (von lateinisch ammoniacum) ist eine chemische Verbindung von Stickstoff und Wasserstoff mit der Summenformel NH3. Ammoniak ist ein stechend riechendes, in Wasser gut lösliches, farbloses, giftiges Gas, das zu tränenden Augen führt und beim Einatmen die Atemwege reizt und erstickend wirkt. Ammoniak kann als amphotere Verbindung sowohl als Base wie auch als Säure reagieren: In wässrigen Lösungen reagiert Ammoniak als Base, kann von zugesetzten Säuren Protonen aufnehmen und bildet mit den Anionen der Säuren die kationischen Ammoniumsalze. Diese Ammoniumsalze sind in Wasser löslich. (Aussprache: Betonung in den nördlichen Varianten des Standarddeutschen auf der letzten Silbe: [amoˈnjak]; in den südlichen Varianten hingegen meist auf der ersten: [ˈamonjak], in Österreich allerdings auf der zweiten: [aˈmoːnɪak], auch [aˈmo:njak], [aˈm",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Ammoniak",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Ammoniak"
-    },
-    {
-      "collected_at": "2026-12-03T22:06:14+00:00",
-      "excerpt": "arXiv (genannt The Archive) ist eine kuratierte digitale Plattform zum Austausch von Forschungsergebnissen aus den Bereichen Physik, Mathematik, Informatik, Statistik, Finanzmathematik, Biologie, Elektroingenieurwesen und Systemwissenschaft sowie Wirtschaftswissenschaften. Ausgesprochen wird arXiv als „archive“ (englisch), wobei das X für das griechische χ steht. Die auf diesem Repositorium veröffentlichten Arbeiten sind oftmals Preprints, die bereits vor dem abgeschlossenen Peer-Review-Verfahren der Öffentlichkeit unter einer Creative Commons Lizenz als Open Access frei zur Verfügung gestellt werden. Bis 2026 wurde der Dienst von der Cornell University betrieben, ab Juni 2026 ist das arXiv eine eigenständige Nonprofit-Organisation.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/ArXiv",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "ArXiv"
-    },
     {
       "collected_at": "2026-12-03T22:06:14+00:00",
       "excerpt": "Unter adaptiver Radiation (lateinisch adaptare ‚anpassen‘; radiatus ‚strahlend‘, ‚ausstrahlend‘) versteht man in der Evolutionsbiologie die Auffächerung (Radiation) einer wenig spezialisierten Art in mehrere stärker spezialisierte Arten durch Herausbildung spezifischer Anpassungen (Adaptationen) an vorhandene Umweltverhältnisse. Damit verbunden ist eine Verschiebung der ökologischen Nische bei denjenigen Varietäten bzw. genetischen Variationen, die neue Merkmale aufweisen. Diese Vorgänge werden auch als Kladogenese (Verzweigung), Idioadaptation (Selbstanpassung), Allogenese (Artveränderung) oder Allomorphose (Formveränderung) bezeichnet.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "(120347) Salacia"
+    },
+    {
+      "collected_at": "2026-12-19T08:00:13+00:00",
+      "excerpt": "Der 3-Hydroxypropionat/4-Hydroxybutyratzyklus ist ein biochemischer Zyklus, der es einigen Archaea erlaubt, Kohlenstoffdioxid in Form von Bicarbonat (HCO3−) zu assimilieren. Der Zyklus kann in zwei Hälften unterteilt werden: Zunächst werden aus Acetyl-CoA sowie zwei Molekülen Bicarbonat ein Molekül Succinyl-CoA gebildet. Im zweiten Teil entstehen daraus dann über 4-Hydroxybutyrat zwei Moleküle Acetyl-CoA, wobei das eine für den nächsten Durchlauf verwendet wird. Der Zyklus verdankt seinen Namen, da als Intermediate 3-Hydroxypropionat bzw. 4-Hydroxybutyrat gebildet werden.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/3-Hydroxypropionat/4-Hydroxybutyratzyklus",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "3-Hydroxypropionat/4-Hydroxybutyratzyklus"
+    },
+    {
+      "collected_at": "2026-12-19T08:00:13+00:00",
+      "excerpt": "Die Acetyl-CoA-Carboxylase (ACC) ist das Enzym, das die chemische Addition von Kohlenstoffdioxid an Acetyl-CoA katalysiert, wobei Malonyl-CoA entsteht. Diese Reaktion ist der erste und geschwindigkeitsbestimmende Schritt bei der Fettsäuresynthese aller Lebewesen. Im Detail findet die Reaktion in zwei Schritten statt, die nur bei Eukaryoten und manchen Bakterien von ein und demselben Enzym katalysiert werden; bei allen anderen sind dazu zwei Enzyme notwendig. Der Mensch weist zwei Isozyme ACC1 (zytosolisch) und ACC2 (mitochondrial) auf, die von den Genen ACACA und ACACB kodiert werden. Zudem spielt eine mitochondriale Isoform von ACC1 (mtACC1) eine teilweise redundante Rolle bei der Liponsäurebiosynthese und somit bei der Proteinlipoylierung, da sie im Tandem mit ACSF3, Malonyl-CoA für die mitochondriale Fettsäuresynthese (mtFAS) liefert.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Acetyl-CoA-Carboxylase",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Acetyl-CoA-Carboxylase"
+    },
+    {
+      "collected_at": "2026-12-19T08:00:13+00:00",
+      "excerpt": "Bempedoinsäure ist ein Arzneistoff, der zur Senkung des LDL-Cholesterins bei Erwachsenen mit bestimmten Fettstoffwechselstörung eingesetzt wird. Als Inhibitor der Adenosintriphosphat-Citrat-Lyase (ACL) senkt Bempedoinsäure das LDL-Cholesterin durch Hemmung der Cholesterinsynthese. Chemisch handelt es sich um eine hydroxylierte langkettige Dicarbonsäure.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Bempedoins%C3%A4ure",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Bempedoinsäure"
+    },
+    {
+      "collected_at": "2026-12-19T08:00:13+00:00",
+      "excerpt": "Cancer Cell ist eine wissenschaftliche Fachzeitschrift, die vom Cell-Press-Verlag veröffentlicht wird. Derzeit erscheint die Zeitschrift mit zwölf Ausgaben im Jahr. Es werden Arbeiten aus allen Bereichen der Onkologie veröffentlicht, wobei ein Fokus die molekularen und zellulären Mechanismen des Krebses darstellten. Der Impact Factor lag im Jahr 2017 bei 22,844. Nach der Statistik des ISI Web of Knowledge wird das Journal mit diesem Impact Factor in der Kategorie Zellbiologie an fünfter Stelle von 184 Zeitschriften und in der Kategorie Onkologie an siebter Stelle von 217 Zeitschriften geführt.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Cancer_Cell",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Cancer Cell"
     }
   ],
   "failed_titles": [
@@ -1616,20 +1616,6 @@
     "Acta Crystallographica Section A"
   ],
   "runs": [
-    {
-      "added": 3,
-      "attempted": 5,
-      "error_samples": [
-        "Andreas Kötzing: kein geeigneter Artikel"
-      ],
-      "errors": 1,
-      "new_titles": [
-        "1910er",
-        "1920er",
-        "Anna Seghers"
-      ],
-      "time": "2026-12-06T03:10:35+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2008,6 +1994,19 @@
         "(120347) Salacia"
       ],
       "time": "2026-12-18T23:44:34+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "3-Hydroxypropionat/4-Hydroxybutyratzyklus",
+        "Acetyl-CoA-Carboxylase",
+        "Bempedoinsäure",
+        "Cancer Cell"
+      ],
+      "time": "2026-12-19T08:00:13+00:00"
     }
   ],
   "schema": 1
