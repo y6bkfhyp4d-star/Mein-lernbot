@@ -1,11 +1,5 @@
 {
   "discovered_queue": [
-    "Anden",
-    "Arte",
-    "12. Mai",
-    "1856",
-    "19. Jahrhundert",
-    "1900er",
     "AMD Radeon",
     "Asus",
     "(232923) Adalovelace",
@@ -89,39 +83,15 @@
     "1980er",
     "Absicht (Recht)",
     "4. Jahrhundert",
-    "Abendland"
+    "Abendland",
+    "Aconcagua",
+    "Aimé Bonpland",
+    "1080i",
+    "1080p",
+    "10. Mai",
+    "11. Mai"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-05T03:21:10+00:00",
-      "excerpt": "Der Terminus a priori (mittellateinisch a ‚von … her‘ und prius ‚das vordere, frühere, erste [von zweien]‘) wurde in der scholastischen Philosophie als Übersetzung der aristotelischen Unterscheidung zwischen „proteron“ und „hysteron“ verwendet (Bedingung und Bedingtes). Der Ausdruck tritt von dort im 16. Jahrhundert als Syntagma in die deutsche Fachsprache ein. In der neueren Philosophie bezeichnet der Ausdruck eine erkenntnistheoretische Eigenschaft an Urteilen: Urteile a priori können ohne Basis der Erfahrung (Empirie) gefällt werden, sie sind Bedingungen der Erfahrung oder aus diesen abgeleitet. Im Gegensatz dazu stehen Urteile a posteriori. Im Allgemeinen gelten alle analytischen Urteile als a priori. Ihre urteilstheoretische Bedeutung haben die Begriffe a priori und a posteriori seit Mitte des 17. Jahrhunderts, spätestens aber seit I",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/A_priori",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "A priori"
-    },
-    {
-      "collected_at": "2026-12-05T03:21:10+00:00",
-      "excerpt": "Abbild bezeichnet ein Bild und seine Beziehung zu einem darauf abgebildeten, wiedererkennbaren Gegenstand. Ein Abbild kann einen natürlichen Ursprung haben (z. B. Schatten, Spiegelbild) oder künstlich geschaffen sein (z. B. Gemälde, symbolisches Zeichen). Mit dem philosophischen Begriff der Abbildrelation soll das Verhältnis zwischen Gegenstand und Abbild beschrieben werden. Philosophen haben im Rahmen der Erkenntnistheorie immer wieder gefragt, in welchem Verhältnis Urbild und Abbild zueinander stehen, und aus unterschiedlichen Perspektiven Abbildtheorien darüber entwickelt, inwiefern menschliche Erkenntnis ein Abbild der Wirklichkeit ist. Abbildungen sind daher mit der Konstitution von Subjekten und Objekten verbunden. Abbildern können religiöse oder magische Bedeutungen zugewiesen werden. Seit der Antike haben monotheistische Religione",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abbild",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abbild"
-    },
-    {
-      "collected_at": "2026-12-05T03:21:10+00:00",
-      "excerpt": "Cisco Systems, Inc. ist ein US-amerikanisches Unternehmen aus der Telekommunikationsbranche. Bekannt ist es vor allem für seine Router und Switches, die von einem wesentlichen Teil der Internet-Backbones genutzt werden.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Cisco_Systems",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Cisco Systems"
-    },
     {
       "collected_at": "2026-12-05T03:21:10+00:00",
       "excerpt": "eXtensible Open Router Platform (XORP) ist eine Routing-Software, die am International Computer Science Institute (ICSI) an der University of California, Berkeley entwickelt wird. Diese Software ist unter eine BSD-ähnliche Lizenz gebunden. XORP wurde im Jahr 2000 von Mark Handley gegründet; die erste Version wurde im Juli 2004 veröffentlicht. Mit Hilfe dieser Software soll eine stabile, ausreichend viele Routing-Protokolle bedienende, flexibel veränderbare Routing-Software entstehen, die es ermöglicht neue, experimentelle Routing-Protokolle und Mechanismen kostengünstig zu testen und wissenschaftlich zu analysieren, bevor diese in Router-Appliances integriert werden. Basis der Software kann günstige, so genannte Commodity-Hardware sein, die zumeist aus Intel-kompatiblen PCs besteht. Die Router-Appliances der bekannten Hersteller, wie Alli",
@@ -1591,6 +1561,36 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Altgriechische Sprache"
+    },
+    {
+      "collected_at": "2026-12-20T18:32:51+00:00",
+      "excerpt": "ff Die Anden (spanisch Cordillera de los Andes bzw. Antis) in Südamerika sind mit etwa 9000 km Länge bzw. 7320 km maximaler Ausdehnung die längste (über dem Meeresspiegel befindliche) Gebirgskette der Erde und mit 100 Sechstausendern und 780 Fünftausendern mit einer Schartenhöhe über 400 m das höchste Gebirge außerhalb Asiens. Sie bilden den Südteil der Amerikanischen Kordilleren, die in Mittelamerika orographisch unterbrochen sind. An den Hängen der tropischen Anden liegen die beiden größten Zentren der biologischen Vielfalt der Erde. Die zentralen Anden bergen außerordentlich große Mengen an Erzen der verschiedensten Metalle. Um 3000 bis 2000 v. Chr. lag im tropischen West-Andenraum eines der vier großen Entstehungsgebiete der Landwirtschaft sowie die damit verbundene älteste amerikanische Stadtkultur von Caral in Peru. In der Folge ent",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Anden",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Anden"
+    },
+    {
+      "collected_at": "2026-12-20T18:32:51+00:00",
+      "excerpt": "Arte (Eigenschreibweise ARTE oder arte; Abkürzung für französisch Association Relative à la Télévision Européenne „Zusammenschluss bezüglich des europäischen Fernsehens“) ist ein öffentlich-rechtlicher Rundfunkveranstalter mit Hauptsitz im französischen Straßburg. Er wird in deutsch-französischer Kooperation von den beiden Mitgliedern Arte Deutschland in Baden-Baden und Arte France in Issy-les-Moulineaux bei Paris betrieben und ist als europäische wirtschaftliche Interessenvereinigung (EWIV) organisiert. Der Sender wurde 1991 durch einen Staatsvertrag vom 2. Oktober 1990 zwischen der Französischen Republik und den damaligen zehn westdeutschen Ländern und West-Berlin gegründet und ging am 30. Mai 1992 auf Sendung. Die Arte-Programme sind über Antenne, Kabel, Satellit und das Internet verfügbar. Zu der klassischen Fernsehausstrahlung auf De",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Arte",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Arte"
+    },
+    {
+      "collected_at": "2026-12-20T18:32:51+00:00",
+      "excerpt": "Der 12. Mai ist der 132. Tag des gregorianischen Kalenders (der 133. in Schaltjahren), somit verbleiben 233 Tage bis zum Jahresende.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/12._Mai",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "12. Mai"
     }
   ],
   "failed_titles": [
@@ -1613,23 +1613,10 @@
     "Andreas Kötzing",
     "Abu Ishaq as-Sabi",
     "1157",
-    "Acta Crystallographica Section A"
+    "Acta Crystallographica Section A",
+    "1856"
   ],
   "runs": [
-    {
-      "added": 3,
-      "attempted": 5,
-      "error_samples": [
-        "Acta Crystallographica Section A: kein geeigneter Artikel"
-      ],
-      "errors": 1,
-      "new_titles": [
-        "Sonnensystem",
-        "Aceton-Butanol-Ethanol-Gärung",
-        "Aldehyde"
-      ],
-      "time": "2026-12-07T09:44:25+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2006,6 +1993,20 @@
         "Altgriechische Sprache"
       ],
       "time": "2026-12-20T08:18:42+00:00"
+    },
+    {
+      "added": 3,
+      "attempted": 5,
+      "error_samples": [
+        "1856: kein geeigneter Artikel"
+      ],
+      "errors": 1,
+      "new_titles": [
+        "Anden",
+        "Arte",
+        "12. Mai"
+      ],
+      "time": "2026-12-20T18:32:51+00:00"
     }
   ],
   "schema": 1
