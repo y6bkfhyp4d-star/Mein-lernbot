@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "AMD Radeon",
-    "Asus",
-    "(232923) Adalovelace",
-    "10. Dezember",
-    "Aktie",
-    "Aktienbörse",
-    "CNBC",
-    "Critical Assessment of Techniques for Protein Structure Prediction",
     "Alpha-Beta-Suche",
     "AlphaGo gegen Ke Jie",
     "Absoluter Nullpunkt",
@@ -89,49 +81,17 @@
     "1080i",
     "1080p",
     "10. Mai",
-    "11. Mai"
+    "11. Mai",
+    ".Net-Framework",
+    "AMD-Chipsätze",
+    "1989",
+    "Acer",
+    "Arizona",
+    "Asteroid",
+    "1. Dezember",
+    "11. Dezember"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-05T03:21:10+00:00",
-      "excerpt": "eXtensible Open Router Platform (XORP) ist eine Routing-Software, die am International Computer Science Institute (ICSI) an der University of California, Berkeley entwickelt wird. Diese Software ist unter eine BSD-ähnliche Lizenz gebunden. XORP wurde im Jahr 2000 von Mark Handley gegründet; die erste Version wurde im Juli 2004 veröffentlicht. Mit Hilfe dieser Software soll eine stabile, ausreichend viele Routing-Protokolle bedienende, flexibel veränderbare Routing-Software entstehen, die es ermöglicht neue, experimentelle Routing-Protokolle und Mechanismen kostengünstig zu testen und wissenschaftlich zu analysieren, bevor diese in Router-Appliances integriert werden. Basis der Software kann günstige, so genannte Commodity-Hardware sein, die zumeist aus Intel-kompatiblen PCs besteht. Die Router-Appliances der bekannten Hersteller, wie Alli",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/EXtensible_Open_Router_Platform",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "EXtensible Open Router Platform"
-    },
-    {
-      "collected_at": "2026-12-05T09:12:51+00:00",
-      "excerpt": "Das Amt für Veröffentlichungen der Europäischen Union (EUR-OP, französisch Office des publications de l'Union européenne, englisch Publications Office of the European Union) ist das Verlagshaus der Institutionen und sonstigen Einrichtungen der Europäischen Union (EU). Das Amt veröffentlicht offizielle Dokumente sowie Material für die Öffentlichkeitsarbeit der EU, gedruckt und online. Dazu betreibt es mehrere Websites. Das seit 1969 bestehende Amt hat den Rang einer Generaldirektion der Europäischen Kommission und ist in Luxemburg angesiedelt. Als eigenständige Einrichtung besteht es seit 1969, hatte aber seit 1952 einen Vorläufer im Veröffentlichungsdienst der Europäischen Gemeinschaft für Kohle und Stahl. Zwischenzeitlich hieß es Amt für amtliche Veröffentlichungen der Europäischen Gemeinschaften. Das Amt veröffentlicht täglich das Amtsb",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Amt_f%C3%BCr_Ver%C3%B6ffentlichungen_der_Europ%C3%A4ischen_Union",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Amt für Veröffentlichungen der Europäischen Union"
-    },
-    {
-      "collected_at": "2026-12-05T09:12:51+00:00",
-      "excerpt": "2,4,7,9-Tetramethyl-5-decin-4,7-diol (kurz: TMDD) ist ein Tensid und – wenn nicht anders angegeben – eine Mischung von drei stereoisomeren chemischen Verbindungen aus der Gruppe der Diole mit einer zusätzlichen C≡C-Dreifachbindung. Es wird als Schaumhemmer und als Netzmittel verwendet.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/2%2C4%2C7%2C9-Tetramethyl-5-decin-4%2C7-diol",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "2,4,7,9-Tetramethyl-5-decin-4,7-diol"
-    },
-    {
-      "collected_at": "2026-12-05T15:00:11+00:00",
-      "excerpt": "Die Abflusskennzahl (Formelzeichen: K) ist in der Abwassertechnik ein Maß dafür, ob Sanitärobjekte in einem Haus unregelmäßig, regelmäßig oder häufig genutzt werden. Sie berücksichtigt außerdem – in Abhängigkeit von der Gebäudeart – die Gleichzeitigkeit der Benutzung von Entwässerungsgegenständen. Sie wird zur Berechnung des Teil-Schmutzwasserabflusses Qww in Gebäuden und damit auch als ein Teil-Wert zur Dimensionierung von Grundleitungen, Sammelleitungen, Sammelanschlussleitungen sowie von Fallleitungen benötigt. Die Abflusskennzahl ist dimensionslos, sie ist für Wohngebäude durch eine Messdatenbasis abgesichert. Die Abflusskennzahl wird unter Berücksichtigung des Benutzungsgrads des Entwässerungsobjekts aus Tabellen nach DIN EN 12056-2 abgelesen. Für Wohnhäuser, Büros, Pensionen ist die Abflusszahl K = 0,5; für Krankenhäuser, Schulen un",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abflusskennzahl",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abflusskennzahl"
-    },
     {
       "collected_at": "2026-12-05T15:00:11+00:00",
       "excerpt": "Ein Absetzbecken (auch Absetzanlage genannt) ist ein nahezu strömungsfreies Becken, in dem durch die Schwerkraft Wasserinhaltsstoffe sedimentiert werden und damit eine Abtrennung absetzbarer Stoffe von einer Flüssigkeit erzielt werden kann. Differenziert in Vorklärbecken und Nachklärbecken werden Absetzbecken in Kläranlagen zur Reinigung von Abwässern verwendet, sie können jedoch auch als Teil der Entwässerungsanlagen von Straßen und Gebäuden dienen.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "12. Mai"
+    },
+    {
+      "collected_at": "2026-12-20T23:39:00+00:00",
+      "excerpt": "AMD Radeon, früher ATI Radeon, ist ein Markenname von AMD, mit dem Grafikkarten und Grafikchips vermarktet werden. Im Segment der professionellen Grafikkarten wird seit 2016 die Bezeichnung AMD Radeon Pro benutzt. Die Grafikkarten stehen in Konkurrenz zu Nvidias GeForce- und Intels Arc-Reihe.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/AMD_Radeon",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "AMD Radeon"
+    },
+    {
+      "collected_at": "2026-12-20T23:39:00+00:00",
+      "excerpt": "ASUSTeK Computer Inc., kurz ASUS ['eɪsuːs] (chinesisch 華碩電腦 / 华硕电脑, Pinyin Huáshùo Diànnǎo), ist ein 1989 gegründeter großer taiwanesischer Hersteller von Computer-Hardware mit Sitz in Taipeh. Der Hersteller ist allgemein unter dem Markennamen Asus bekannt. Das Unternehmen bietet unter anderem Desktops, Laptops, Netbooks, Mobiltelefone, Netzwerkgeräte, Monitore, WLAN-Router, Projektoren, Hauptplatinen, Grafikkarten, optische Speichermedien, Multimedia-Produkte, Peripheriegeräte, Wearables, Server, Workstations und Tablet-PCs, auch als Erstausrüster, an. Im Januar 2008 wurde das Unternehmen in die drei rechtlich selbständigen Geschäftsbereiche Asus, Pegatron und Unihan aufgeteilt. Die Aktien des Unternehmens werden unter dem Börsenkürzel 2357 an der Taiwan Stock Exchange und unter ASKD an der London Stock Exchange gehandelt. Im Jahr 2025 e",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Asus",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Asus"
+    },
+    {
+      "collected_at": "2026-12-20T23:39:00+00:00",
+      "excerpt": "(232923) Adalovelace ist ein im mittleren Hauptgürtel gelegener Asteroid. Er wurde im Rahmen des Projektes KLENOT (IAU-Code 246) am 15. Januar 2005 am Kleť-Observatorium in der Nähe von Český Krumlov in Tschechien (IAU-Code 046) entdeckt. Sichtungen des Asteroiden hatte es schon vorher am 21. März 2001 an dem Kitt-Peak-Nationalobservatorium in Arizona gegeben. Der Asteroid wurde am 25. April 2013 nach der britischen Mathematikerin und Gesellschaftsdame Ada Lovelace (1815–1852) benannt.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/%28232923%29_Adalovelace",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "(232923) Adalovelace"
+    },
+    {
+      "collected_at": "2026-12-20T23:39:00+00:00",
+      "excerpt": "Der 10. Dezember ist der 344. Tag des gregorianischen Kalenders (der 345. in Schaltjahren), somit bleiben 21 Tage bis zum Jahresende.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/10._Dezember",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "10. Dezember"
     }
   ],
   "failed_titles": [
@@ -1617,19 +1617,6 @@
     "1856"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Acasta-Gneis",
-        "Anatexis",
-        "1. Februar",
-        "10. Februar"
-      ],
-      "time": "2026-12-07T15:28:38+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2007,6 +1994,19 @@
         "12. Mai"
       ],
       "time": "2026-12-20T18:32:51+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "AMD Radeon",
+        "Asus",
+        "(232923) Adalovelace",
+        "10. Dezember"
+      ],
+      "time": "2026-12-20T23:39:00+00:00"
     }
   ],
   "schema": 1
