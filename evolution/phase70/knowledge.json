@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "2-Methyl-1-buten",
-    "2-Methyl-2-buten",
-    "1. FC Köln",
-    "1. FC Normannia Gmünd",
-    "1. Amateurliga",
-    "1. Amateurliga Südwest 1957/58",
-    "Alkalien",
-    "Alkalische Lösung",
     "Alphazerfall",
     "Anstrich",
     "1. Oktober",
@@ -89,49 +81,17 @@
     "Besetzungsinversion",
     "Boltzmann-Faktor",
     "Alpha privativum",
-    "Amorphe Lötfolie"
+    "Amorphe Lötfolie",
+    "2-Brom-2-methylbutan",
+    "2-Methyl-2-butanol",
+    "2,2′-Azobis(2,4-dimethyl-4-methoxyvaleronitril)",
+    "3-Brom-2,3-dimethyl-1,1-dicyan-butan",
+    "1. FC Köln/Namen und Zahlen",
+    "1. FC Köln/Saison 1963/64",
+    "1. CfR Pforzheim",
+    "1. FC Mühlhausen"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-05T21:05:43+00:00",
-      "excerpt": "Ein Verbrennungsmotor, in der Patentliteratur auch als Brennkraftmaschine bezeichnet, ist eine Wärmekraftmaschine nach dem Prinzip der Verbrennungskraftmaschine, die chemische Energie durch Treibstoff-Verbrennung in mechanische Arbeit umwandelt. Dazu wird in einem Brennraum ein zündfähiges Gemisch aus Kraftstoff und Luft (Sauerstoff) verbrannt. Kennzeichen aller Verbrennungsmotoren ist die „innere Verbrennung“, also die Erzeugung der Verbrennungswärme im Motor, weshalb in der englischen Sprache das Akronym ICE (englisch Internal Combustion Engine, kurz: IC) für Verbrennungsmotoren in Fahrzeugen verwendet wird. Die Wärmeausdehnung des so entstehenden Verbrennungsgases wird genutzt, um mechanische Elemente wie Kolben (beim Wankelmotor Rotationskolben, sog. Läufer) in Bewegung zu versetzen. Die häufigsten Arten von Verbrennungsmotoren sind O",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Verbrennungsmotor",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Verbrennungsmotor"
-    },
-    {
-      "collected_at": "2026-12-05T21:05:43+00:00",
-      "excerpt": "2K ist ein Bildformat mit einer horizontalen Auflösung von bis zu 2048 Pixel. Es werden die für die Produktion von Kinofilmen genutzten Auflösungen der Ausbelichtung der Bilder auf Filmmaterial bezeichnet und die Auflösung von digitalen Kinokameras angegeben. Die genaue Anzahl von Pixeln in vertikaler und horizontaler Richtung hängt dabei von Seitenverhältnis, verwendeter Filmgröße, verwendeter Bildgröße und verwendetem Filmrekorder ab. Ein Standard für eine 2K-Videoprojektion mit dem Format 2048 × 1080 Pixel definierte die Digital Cinema Initiatives erstmals im Jahr 2005.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/2K_%28Bildaufl%C3%B6sung%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "2K (Bildauflösung)"
-    },
-    {
-      "collected_at": "2026-12-05T21:05:43+00:00",
-      "excerpt": "Zu den 4K-Auflösungen, meistens nur 4K genannt, zählen mehrere Bildauflösungen mit jeweils einer Breite in der Größenordnung von 4000 Pixel. Am weitesten verbreitet sind 3840 × 2160 Pixel, da sie im digitalen Fernsehen als Auflösung des Videoformats Ultra HD (UHD) eine wichtige Rolle spielen, gefolgt von 4096 × 2160 Pixel des Formates DCI 4K, das in der rein digitalen Produktion von Kinofilmen oft zum Einsatz kommt.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/4K_%28Bildaufl%C3%B6sung%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "4K (Bildauflösung)"
-    },
-    {
-      "collected_at": "2026-12-06T03:10:35+00:00",
-      "excerpt": "Die 1910er-Jahre, waren ein Jahrzehnt des Wandels und der Umbrüche, sie erstreckten sich von 1910 bis 1919 und waren geprägt von tiefgreifenden politischen, sozialen und kulturellen Veränderungen. Diese Jahre waren insbesondere von den globalen politischen Spannungen und des Ersten Weltkrieges (1914–1918) gekennzeichnet, der die Weltordnung nachhaltig beeinflusste. Der Konflikt führte global zu massiven Verlusten an Menschenleben und veränderte die internationalen Beziehungen grundlegend. Gleichzeitig erlebten viele Länder soziale Bewegungen, die sich für die Rechte von Frauen, Arbeiterinnen und Arbeitern sowie ethnischen Minderheiten einsetzten. Technologische Innovationen, wie der Aufstieg der Automobilindustrie und Fortschritte in der Kommunikation, trugen zur Modernisierung der Gesellschaft bei. In der Kunst und Kultur waren die 1910e",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1910er",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1910er"
-    },
     {
       "collected_at": "2026-12-06T03:10:35+00:00",
       "excerpt": "Die 1920er-Jahre (kurz Zwanzigerjahre oder 20er-Jahre) begannen mit dem 1. Januar 1920 und endeten mit dem 31. Dezember 1929. Das Jahrzehnt wird auch, vor allem für die Jahre ab 1924, als „Goldene Zwanziger“ bezeichnet. Das Jahrzehnt war von einer gesellschaftlichen wie politischen Zeitenwende nach dem Ersten Weltkrieg geprägt. Friedensverträge wie der Versailler Vertrag schufen neue Staaten und Grenzen auf Kosten der ehemaligen Mittelmächte. Zudem entstanden im ehemaligen, fast ausschließlich monarchistisch geprägten Europa, mehrere neue Republiken wie zum Beispiel der osmanische Nachfolgestaat Türkei. Die neue deutsche Republik war in ihren frühen Jahren von Hungersnot, Arbeitslosigkeit, Kriegsversehrten und Attentaten auf führende Politiker wie Matthias Erzberger und Walther Rathenau gezeichnet. Die unstabile politische Lage führte zu",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Amorphes Material"
+    },
+    {
+      "collected_at": "2026-12-21T22:07:10+00:00",
+      "excerpt": "2-Methyl-1-buten ist eine chemische Verbindung aus der Gruppe der aliphatischen, ungesättigten Kohlenwasserstoffe.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/2-Methyl-1-buten",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "2-Methyl-1-buten"
+    },
+    {
+      "collected_at": "2026-12-21T22:07:10+00:00",
+      "excerpt": "2-Methyl-2-buten (nach IUPAC-Nomenklatur: 2-Methylbut-2-en, auch unter der Bezeichnung β-Isoamylen bekannt) ist eine organisch-chemische Verbindung aus der Stoffgruppe der aliphatischen, ungesättigten Kohlenwasserstoffe. Es ist ein Strukturisomer der Pentene.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/2-Methyl-2-buten",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "2-Methyl-2-buten"
+    },
+    {
+      "collected_at": "2026-12-21T22:07:10+00:00",
+      "excerpt": "Der 1. FC Köln (vollständiger Name 1. Fußball-Club Köln 01/07 e. V., umgangssprachlich „FC“ oder „Effzeh“) ist ein Sportverein in Köln. Der Fußballklub wurde am 13. Februar 1948 durch Zusammenschluss der beiden Fußballvereine Kölner BC 01 und SpVgg Sülz 07 gegründet. Er gewann dreimal die deutsche Fußballmeisterschaft, wurde viermal DFB-Pokal-Sieger, erreichte 1986 das Finale des UEFA-Pokals und stand achtmal in einem Europapokal-Halbfinale. Der 1. FC Köln war Gründungsmitglied der Bundesliga und hielt sich 35 Jahre lang ununterbrochen in der höchsten deutschen Spielklasse, der er nach mehreren Unterbrechungen nach dem siebten Aufstieg in der Saison 2024/25 auch momentan angehört. Der 1. FC Köln belegt den zehnten Platz in der Ewigen Tabelle der Bundesliga und den dritten Platz in der Ewigen Tabelle der Oberliga West, der höchsten Spielkl",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1._FC_K%C3%B6ln",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1. FC Köln"
+    },
+    {
+      "collected_at": "2026-12-21T22:07:10+00:00",
+      "excerpt": "Der 1. FC Normannia Gmünd ist ein Fußballverein aus Schwäbisch Gmünd mit Abteilungen für weitere Sportarten. Die erste Fußballmannschaft des 1. FC Normannia Gmünd gehörte von 2004 bis 2012 sowie in der Spielzeit 2018/19 der Oberliga Baden-Württemberg an. 2023 kehrte sie über die Relegation wieder in diese zurück. Der Verein zählt 725 Mitglieder.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1._FC_Normannia_Gm%C3%BCnd",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1. FC Normannia Gmünd"
     }
   ],
   "failed_titles": [
@@ -1617,19 +1617,6 @@
     "1856"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Schall",
-        "Gravitation",
-        "Erdatmosphäre",
-        "Zelle (Biologie)"
-      ],
-      "time": "2026-12-08T03:20:29+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2007,6 +1994,19 @@
         "Amorphes Material"
       ],
       "time": "2026-12-21T09:03:45+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "2-Methyl-1-buten",
+        "2-Methyl-2-buten",
+        "1. FC Köln",
+        "1. FC Normannia Gmünd"
+      ],
+      "time": "2026-12-21T22:07:10+00:00"
     }
   ],
   "schema": 1
