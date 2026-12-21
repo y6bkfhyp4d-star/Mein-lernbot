@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Alpha-Beta-Suche",
-    "AlphaGo gegen Ke Jie",
-    "Absoluter Nullpunkt",
-    "Amorph",
-    "1,10-Decandiol",
-    "1,2-Butandiol",
-    "Antoine-Gleichung",
-    "Arzneistoff",
     "2-Methyl-1-buten",
     "2-Methyl-2-buten",
     "1. FC Köln",
@@ -89,49 +81,17 @@
     "Arizona",
     "Asteroid",
     "1. Dezember",
-    "11. Dezember"
+    "11. Dezember",
+    "Alan Turing",
+    "Alexander Lwowitsch Brudno",
+    "Go (Spiel)",
+    "Ke Jie",
+    "Besetzungsinversion",
+    "Boltzmann-Faktor",
+    "Alpha privativum",
+    "Amorphe Lötfolie"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-05T15:00:11+00:00",
-      "excerpt": "Ein Absetzbecken (auch Absetzanlage genannt) ist ein nahezu strömungsfreies Becken, in dem durch die Schwerkraft Wasserinhaltsstoffe sedimentiert werden und damit eine Abtrennung absetzbarer Stoffe von einer Flüssigkeit erzielt werden kann. Differenziert in Vorklärbecken und Nachklärbecken werden Absetzbecken in Kläranlagen zur Reinigung von Abwässern verwendet, sie können jedoch auch als Teil der Entwässerungsanlagen von Straßen und Gebäuden dienen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Absetzbecken",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Absetzbecken"
-    },
-    {
-      "collected_at": "2026-12-05T15:00:11+00:00",
-      "excerpt": "Der 26. Juni ist der 177. Tag des gregorianischen Kalenders (der 178. in Schaltjahren), somit bleiben 188 Tage bis zum Jahresende.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/26._Juni",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "26. Juni"
-    },
-    {
-      "collected_at": "2026-12-05T15:00:11+00:00",
-      "excerpt": "Apotheker (von griechisch-lateinisch apot[h]ecarius, etwa „Krämer“ oder „Gewürzkrämer“, als Betreiber einer apotheca) sind Pharmazeuten, die als Fachkräfte zur Abgabe von Arzneimitteln berechtigt sind. Sie beschäftigen sich insbesondere mit der Entwicklung, Herstellung, Prüfung und Abgabe von Arzneimitteln einschließlich der Beratung von Verbrauchern und anderen Beteiligten im Gesundheitswesen (in Deutschland gemäß § 2 Abs. 3 BApO). Hierzu sind profunde Kenntnisse der Galenik, Pharmakologie, Physiologie, Chemie, Biologie, Biochemie, Analytik und Qualitätssicherung notwendig, welche im Pharmaziestudium erworben werden. Der Beruf zählt als akademischer Heilberuf zu den klassischen Kammerberufen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Apotheker",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Apotheker"
-    },
-    {
-      "collected_at": "2026-12-05T21:05:43+00:00",
-      "excerpt": "Als Diesel- oder Abgasskandal (auch Dieselgate) wird seit 2015 die Kombination aus einer Reihe von überwiegend illegalen Manipulationen verschiedener Autohersteller (Audi, VW, Daimler und teilweise auch BMW) und Konzerne wie Bosch zur Umgehung gesetzlich vorgegebener Grenzwerte für Autoabgase und – im Gegenzug – der politischen Einflussnahme zu deren Absicherung bezeichnet. Bereits 2006 äußerten die 4 großen Autohersteller bei Bosch den Wunsch „nach einer Funktion, die in bestimmten Betriebsbereichen geringere Umsätze der Harnstoffdosierung erreicht“ und Bosch wies sie darauf hin, dass dies vorsätzlichem Betrug gleichkäme. Am 18. September 2015 wurde öffentlich bekanntgemacht, dass die Volkswagen AG eine illegale Abschalteinrichtung in der Motorsteuerung ihrer Diesel-Fahrzeuge verwendete; die US-amerikanischen Abgasnormen wurden nur in ei",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abgasskandal",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abgasskandal"
-    },
     {
       "collected_at": "2026-12-05T21:05:43+00:00",
       "excerpt": "Ein Verbrennungsmotor, in der Patentliteratur auch als Brennkraftmaschine bezeichnet, ist eine Wärmekraftmaschine nach dem Prinzip der Verbrennungskraftmaschine, die chemische Energie durch Treibstoff-Verbrennung in mechanische Arbeit umwandelt. Dazu wird in einem Brennraum ein zündfähiges Gemisch aus Kraftstoff und Luft (Sauerstoff) verbrannt. Kennzeichen aller Verbrennungsmotoren ist die „innere Verbrennung“, also die Erzeugung der Verbrennungswärme im Motor, weshalb in der englischen Sprache das Akronym ICE (englisch Internal Combustion Engine, kurz: IC) für Verbrennungsmotoren in Fahrzeugen verwendet wird. Die Wärmeausdehnung des so entstehenden Verbrennungsgases wird genutzt, um mechanische Elemente wie Kolben (beim Wankelmotor Rotationskolben, sog. Läufer) in Bewegung zu versetzen. Die häufigsten Arten von Verbrennungsmotoren sind O",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "10. Dezember"
+    },
+    {
+      "collected_at": "2026-12-21T09:03:45+00:00",
+      "excerpt": "Die Alpha-Beta-Suche (auch Alpha-Beta-Cut oder Alpha-Beta-Pruning genannt) ist eine optimierte Variante des Minimax-Suchverfahrens, also eines Algorithmus zur Bestimmung eines optimalen Zuges bei Spielen mit zwei gegnerischen Parteien. Während der Suche werden zwei Werte – Alpha und Beta – aktualisiert, die angeben, welches Ergebnis die Spieler bei optimaler Spielweise erzielen können. Mit Hilfe dieser Werte kann entschieden werden, welche Teile des Suchbaumes nicht untersucht werden müssen, weil sie das Ergebnis der Problemlösung nicht beeinflussen können. Die einfache (nicht optimierte) Alpha-Beta-Suche liefert exakt dasselbe Ergebnis wie die Minimax-Suche.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Alpha-Beta-Suche",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Alpha-Beta-Suche"
+    },
+    {
+      "collected_at": "2026-12-21T09:03:45+00:00",
+      "excerpt": "AlphaGo gegen Ke Jie war ein Go-Match auf dem Wuzhen Future of Go Summit 2017 vom 23.–27. Mai 2017 in Wuzhen, China. Der Weltranglistenerste im asiatischen Strategiespiel Go Ke Jie musste sich dabei dreimal der künstlichen Intelligenz AlphaGo geschlagen geben.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/AlphaGo_gegen_Ke_Jie",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "AlphaGo gegen Ke Jie"
+    },
+    {
+      "collected_at": "2026-12-21T09:03:45+00:00",
+      "excerpt": "Der absolute Nullpunkt ist die kleinste mögliche Temperatur, −273,15 Grad Celsius, und definiert den Ursprung der absoluten Temperaturskala (0 Kelvin). Am absoluten Nullpunkt nimmt die Energie eines physikalischen Systems den kleinsten möglichen Wert an. Insbesondere ist in Systemen der klassischen Physik die kinetische Energie der Teilchen gleich null. Die Bewegungen, Schwingungen und Verformungen der Moleküle eines Stoffs sind in dem Fall komplett eingefroren. In Systemen der quantenmechanischen Physik verbleibt im Allgemeinen ein Anteil kinetischer Energie aus der Nullpunktsenergie. Nach dem dritten Hauptsatz der Thermodynamik können reale Systeme den absoluten Nullpunkt nicht erreichen, es können aber Temperaturen beliebig nahe dem absoluten Nullpunkt realisiert werden. Mit Laserkühlung konnten Proben schon bis auf wenige Milliardstel",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Absoluter_Nullpunkt",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Absoluter Nullpunkt"
+    },
+    {
+      "collected_at": "2026-12-21T09:03:45+00:00",
+      "excerpt": "Als amorphes Material (altgriechisch μορφή morphé „Gestalt, Form“ mit vorgesetztem Alpha privativum a-, Sinn also etwa „ohne Gestalt“) bezeichnet man in Physik und Chemie einen Stoff, bei dem die Bausteine (Elemente oder Moleküle) keine sich periodisch wiederholenden Strukturen (Fernordnung) aufweisen. Dadurch unterscheiden sich amorphe Materialien von Materialien mit einer Kristallstruktur. Insbesondere sind Stoffe im Glaszustand amorphe Materialien, aber auch Materialien, die aus Bausteinen mit vielen uneinheitlichen Eigenschaften bestehen. Aufgrund der fehlenden Fernordnung sind amorphe Materialien ebenso wie Flüssigkeiten makroskopisch isotrop, besitzen also keine bevorzugten Raumrichtungen. Amorphe Festkörper sind thermodynamisch metastabil. Je nach Stoff kann es beim Erhitzen oder Abkühlen zur spontanen Kristallisation und damit zur",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Amorphes_Material",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Amorphes Material"
     }
   ],
   "failed_titles": [
@@ -1617,19 +1617,6 @@
     "1856"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Mars (Planet)",
-        "Photosynthese",
-        "Okapi",
-        "Elektrizität"
-      ],
-      "time": "2026-12-07T21:17:54+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2007,6 +1994,19 @@
         "10. Dezember"
       ],
       "time": "2026-12-20T23:39:00+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Alpha-Beta-Suche",
+        "AlphaGo gegen Ke Jie",
+        "Absoluter Nullpunkt",
+        "Amorphes Material"
+      ],
+      "time": "2026-12-21T09:03:45+00:00"
     }
   ],
   "schema": 1
