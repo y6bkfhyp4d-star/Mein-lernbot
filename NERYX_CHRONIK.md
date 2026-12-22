@@ -179,6 +179,11 @@
 ### 18. Dezember – Aktualisierte Hilfe auf dem iPhone bestätigt
 - Die vom Betreiber übermittelte Ausgabe von „Hilfe“ enthält die neuen Abschnitte Ablauf, Wissenskette und Planung. Die aktualisierte Chat-Hilfe ist damit in der privaten Hauptapp auf dem Gerät angekommen. Kein separater Nachweis aller Funktionen, des persönlichen Datenbestands oder der lokalen Modellantwort.
 
+### 22. Dezember – Mehrere Fragen in einer Nachricht
+- Privaten Stand mit Fahrzeug-Rückfragen lokal erneut geprüft (170 Tests). Den zusätzlichen Release-Header erkennt der Paketvergleich jetzt exakt. Auslieferung mit Passwortabfrage bestätigt.
+- Bis zu zwölf Einträge pro Nachricht. Die Verarbeitung erfolgt in Reihenfolge, damit Anschlussfragen den richtigen Bezug behalten. Der bisherige Stapeltest bleibt separat. Auf Touchgeräten fügt die Eingabetaste einen Zeilenumbruch ein.
+- Bei abgelehnten Mischaufträgen blieb zunächst der Fahrzeugbezug erhalten. Die Ablehnung verwirft den Bezug jetzt. Der Test für einen Chatwechsel berücksichtigt die reguläre Bestätigung des neuen Chats. 178/178 lokale Tests bestanden. Neue Release-Kennung und HTTP 401 an Startseite und App-Skript bestätigt. Bedienung und Datenerhalt auf dem Gerät nach diesem Update noch offen.
+
 ## Aktuelle Arbeitsregel und offene Punkte
 - Zuerst bereits existierende Fähigkeiten zuverlässig integrieren; keine neue Baustelle eröffnen, bevor eine Verbesserung geprüft, freigegeben, ausgeliefert und praktisch nutzbar ist.
 - Fähigkeitstest, Stapeltest und Auto-Lernen wurden auf dem iPhone praktisch bestätigt; Abnahme des persönlichen Lerntests vom Betreiber gemeldet und durch zusätzliche isolierte Quellstandtests ergänzt. Erwartet 18/19 Schnittstellen, erneuter Geräte-Systemstatus nicht vorgelegt. Sprachmodell-Brücke mit echtem Vendor-Build als ausdrücklich startbarer privater Gerätetest freigegeben; Cloudflare-Auslieferung und Passwortschutz laut neueren NEXUS-Tagesberichten inzwischen bestätigt; echte iPhone-Inferenz und Offline-Start bleiben offen. Unsichere oder kostenpflichtige Funktionen nicht automatisch aktivieren. Persönlicher Datenbestand nach dem Modellupdate nicht separat bestätigt.
