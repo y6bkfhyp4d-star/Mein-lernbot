@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Alphazerfall",
-    "Anstrich",
-    "1. Oktober",
-    "10. April",
-    "1. Brief des Johannes",
-    "1. Brief des Paulus an die Korinther",
-    "19P/Borrelly",
-    "Albedo (Begriffsklärung)",
     "Abflussbeiwert",
     "Abflussganglinie",
     "Aare",
@@ -89,49 +81,17 @@
     "1. FC Köln/Namen und Zahlen",
     "1. FC Köln/Saison 1963/64",
     "1. CfR Pforzheim",
-    "1. FC Mühlhausen"
+    "1. FC Mühlhausen",
+    "Abschirmung (Strahlung)",
+    "Americium",
+    "Anstrich (Begriffsklärung)",
+    "Anstrichmittel",
+    "10. Oktober",
+    "11. Oktober",
+    "11. April",
+    "12. April"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-06T03:10:35+00:00",
-      "excerpt": "Die 1920er-Jahre (kurz Zwanzigerjahre oder 20er-Jahre) begannen mit dem 1. Januar 1920 und endeten mit dem 31. Dezember 1929. Das Jahrzehnt wird auch, vor allem für die Jahre ab 1924, als „Goldene Zwanziger“ bezeichnet. Das Jahrzehnt war von einer gesellschaftlichen wie politischen Zeitenwende nach dem Ersten Weltkrieg geprägt. Friedensverträge wie der Versailler Vertrag schufen neue Staaten und Grenzen auf Kosten der ehemaligen Mittelmächte. Zudem entstanden im ehemaligen, fast ausschließlich monarchistisch geprägten Europa, mehrere neue Republiken wie zum Beispiel der osmanische Nachfolgestaat Türkei. Die neue deutsche Republik war in ihren frühen Jahren von Hungersnot, Arbeitslosigkeit, Kriegsversehrten und Attentaten auf führende Politiker wie Matthias Erzberger und Walther Rathenau gezeichnet. Die unstabile politische Lage führte zu",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1920er",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1920er"
-    },
-    {
-      "collected_at": "2026-12-06T03:10:35+00:00",
-      "excerpt": "Anna Seghers (* 19. November 1900 in Mainz; † 1. Juni 1983 in Ost-Berlin; gebürtig Netti Reiling, verheiratet Netty Radványi) war eine deutsche Schriftstellerin und von 1952 bis 1978 Präsidentin des Schriftstellerverbandes der DDR.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Anna_Seghers",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Anna Seghers"
-    },
-    {
-      "collected_at": "2026-12-06T09:13:13+00:00",
-      "excerpt": "Der 12. Juli ist der 193. Tag des gregorianischen Kalenders (der 194. in Schaltjahren), somit bleiben 172 Tage bis zum Jahresende.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/12._Juli",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "12. Juli"
-    },
-    {
-      "collected_at": "2026-12-06T09:13:13+00:00",
-      "excerpt": "Der 13. Juli ist der 194. Tag des gregorianischen Kalenders (der 195. in Schaltjahren), somit bleiben 171 Tage bis zum Jahresende.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/13._Juli",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "13. Juli"
-    },
     {
       "collected_at": "2026-12-06T09:13:13+00:00",
       "excerpt": "Der 14. Juli ist der 195. Tag des gregorianischen Kalenders (der 196. in Schaltjahren), somit bleiben noch 170 Tage bis zum Jahresende.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "1. FC Normannia Gmünd"
+    },
+    {
+      "collected_at": "2026-12-22T09:04:39+00:00",
+      "excerpt": "Alphastrahlung oder α-Strahlung ist eine ionisierende Strahlung, die beim Alphazerfall, einer Art des radioaktiven Zerfalls von Atomkernen, auftritt. Ein radioaktives Nuklid, das diese Strahlung aussendet, wird als Alphastrahler bezeichnet. Der Name stammt von der auf Rutherford zurückgehenden Einteilung der Strahlen aus radioaktiven Stoffen in Alpha-, Beta- und Gammastrahlen (in der Reihenfolge zunehmenden Durchdringungsvermögens). Alphastrahlung ist eine Teilchenstrahlung, denn der zerfallende Atomkern (Mutterkern) sendet einen Helium-4-Atomkern aus, der in diesem Fall Alphateilchen genannt wird, und wird dadurch zum Tochterkern. Der α-Zerfall tritt vor allem in Nukliden mit hoher Massenzahl auf. Das Formelzeichen für das Alphateilchen ist der kleine griechische Buchstabe α (alpha).",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Alphastrahlung",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Alphastrahlung"
+    },
+    {
+      "collected_at": "2026-12-22T09:04:39+00:00",
+      "excerpt": "Der Ausdruck Anstrich bezeichnet im Malerhandwerk das Auftragen von Anstrichmittel, von Farbe auf einer Oberfläche bzw. das Ergebnis des Anstrichs selbst. Der Anstrich kann sowohl eine schmückende als auch eine schützende Funktion haben. Der übergeordnete fachtechnische Begriff ist Beschichten.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Anstrich",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Anstrich"
+    },
+    {
+      "collected_at": "2026-12-22T09:04:39+00:00",
+      "excerpt": "Der 1. Oktober ist der 274. Tag des gregorianischen Kalenders (der 275. in Schaltjahren), somit bleiben 91 Tage bis zum Jahresende. Bis zum Ende des 19. Jahrhunderts war er zusammen mit dem 1. April ein sog. „Ziehtag“, weil Mietverträge halbjährlich abgeschlossen wurden und Mieter nur zu diesen Daten die Wohnungen wechselten. Später etablierten sich vierteljährliche Umzugstage, wodurch sich die Fuhrkapazitäten etwas besser verteilten. Zweitere Gemeinsamkeit mit dem 1. April sind, dass beide Daten den Beginn eines Studiensemesters markieren und dass sie gleich weit – und zwar genau ein Dritteljahr – vom Jahreswechsel und der Jahresmitte entfernt liegen.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1._Oktober",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1. Oktober"
+    },
+    {
+      "collected_at": "2026-12-22T09:04:39+00:00",
+      "excerpt": "Der 10. April ist der 100. Tag des gregorianischen Kalenders (der 101. in Schaltjahren), somit bleiben 265 Tage bis zum Jahresende.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/10._April",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "10. April"
     }
   ],
   "failed_titles": [
@@ -1617,19 +1617,6 @@
     "1856"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Wasser",
-        "Wasserstoff",
-        "Sauerstoff",
-        "Planet"
-      ],
-      "time": "2026-12-08T09:32:12+00:00"
-    },
     {
       "added": 5,
       "attempted": 5,
@@ -2007,6 +1994,19 @@
         "1. FC Normannia Gmünd"
       ],
       "time": "2026-12-21T22:07:10+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Alphastrahlung",
+        "Anstrich",
+        "1. Oktober",
+        "10. April"
+      ],
+      "time": "2026-12-22T09:04:39+00:00"
     }
   ],
   "schema": 1
