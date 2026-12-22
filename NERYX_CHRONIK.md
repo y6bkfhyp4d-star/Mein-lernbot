@@ -193,6 +193,11 @@
 - Beim Schreiben verschwanden Eingabe und Verlauf aus dem sichtbaren Bereich. Bisher wurde nur dessen Höhe angepasst. Die App berücksichtigt nun auch den vertikalen Versatz, begrenzt das Wachstum der Eingabe und hält beim Öffnen die letzte Nachricht sichtbar.
 - 209 lokale Tests, fünf simulierte Fenstergrößen mit mehrzeiliger Eingabe und Rückkehr zur vollen Höhe sowie fünf Routenprüfungen erfolgreich. Neue Kennung und Passwortabfrage an Startseite und App-Skript bestätigt. Echtes iPhone noch offen.
 
+### 22. Dezember – Nachvollziehbare Schlüsse und Alltagsrechnen
+- Nutzer bestätigt verbesserte Tastaturbedienung. Vergleichsketten nutzen dijkstrajs 1.0.3 (MIT) für kurze Begründungen. Fehlende Verbindungen und Zyklen werden angezeigt. Der erste Lernversuch scheiterte am normalisierten Eigenschaftsnamen. Die Erkennung berücksichtigt jetzt die gespeicherte Schreibweise.
+- Hinzu kommen Sortierung von Messwerten, Klammerrechnung mit Brüchen, Prozente und Folgefragen zu Fahrtkosten. Die Autoübersicht wiederholt die Einleitung nur einmal. Regelgebundene Erweiterung ohne neues Modelltraining.
+- 236 lokale Tests bestanden. Mobile Browserprobe, Tastatursimulation und fünf lokale Routenprüfungen erfolgreich. Neue Kennung und HTTP 401 an vier Serverrouten bestätigt. Keine GitHub-Actions-Läufe zum Push gefunden. Gerätebestätigung der neuen Funktionen offen.
+
 ## Aktuelle Arbeitsregel und offene Punkte
 - Zuerst bereits existierende Fähigkeiten zuverlässig integrieren; keine neue Baustelle eröffnen, bevor eine Verbesserung geprüft, freigegeben, ausgeliefert und praktisch nutzbar ist.
 - Fähigkeitstest, Stapeltest und Auto-Lernen wurden auf dem iPhone praktisch bestätigt; Abnahme des persönlichen Lerntests vom Betreiber gemeldet und durch zusätzliche isolierte Quellstandtests ergänzt. Erwartet 18/19 Schnittstellen, erneuter Geräte-Systemstatus nicht vorgelegt. Sprachmodell-Brücke mit echtem Vendor-Build als ausdrücklich startbarer privater Gerätetest freigegeben; Cloudflare-Auslieferung und Passwortschutz laut neueren NEXUS-Tagesberichten inzwischen bestätigt; echte iPhone-Inferenz und Offline-Start bleiben offen. Unsichere oder kostenpflichtige Funktionen nicht automatisch aktivieren. Persönlicher Datenbestand nach dem Modellupdate nicht separat bestätigt.
