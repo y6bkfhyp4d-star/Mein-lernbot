@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 32,
+  "cursor": 37,
   "entities": [
     {
       "checked_at": "2026-12-19T23:14:02+00:00",
@@ -370,7 +370,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q601"
     },
     {
-      "checked_at": "2026-11-21T03:10:52+00:00",
+      "checked_at": "2026-12-22T20:28:21+00:00",
       "classes": [
         "Asteroid",
         "Zwergplanet",
@@ -384,7 +384,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q611"
     },
     {
-      "checked_at": "2026-11-21T03:10:52+00:00",
+      "checked_at": "2026-12-22T20:28:21+00:00",
       "classes": [
         "biologischer Vorgang"
       ],
@@ -395,7 +395,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q22283600"
     },
     {
-      "checked_at": "2026-11-21T03:10:52+00:00",
+      "checked_at": "2026-12-22T20:28:21+00:00",
       "classes": [
         "Enzymgruppe"
       ],
@@ -406,7 +406,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q3602265"
     },
     {
-      "checked_at": "2026-11-21T03:10:52+00:00",
+      "checked_at": "2026-12-22T20:28:21+00:00",
       "classes": [
         "Zeitpunkt innerhalb eines wiederkehrenden Zeitrahmens"
       ],
@@ -417,7 +417,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q2964"
     },
     {
-      "checked_at": "2026-11-21T09:10:09+00:00",
+      "checked_at": "2026-12-22T20:28:21+00:00",
       "classes": [
         "historischer Staat",
         "historische Periode"
@@ -1003,13 +1003,6 @@
   ],
   "runs": [
     {
-      "at": "2026-11-18T03:15:14+00:00",
-      "checked": 5,
-      "error_count": 1,
-      "known_sources": 31,
-      "source_changes": 0
-    },
-    {
       "at": "2026-11-18T09:28:10+00:00",
       "checked": 5,
       "error_count": 1,
@@ -1207,6 +1200,13 @@
     },
     {
       "at": "2026-12-22T09:17:24+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-22T20:28:21+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
