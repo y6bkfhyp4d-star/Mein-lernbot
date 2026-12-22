@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Abflussbeiwert",
-    "Abflussganglinie",
-    "Aare",
-    "Digital Object Identifier",
-    "Amphibolgruppe",
-    "Amtsblatt der Europäischen Union",
-    "Adirondack Experience",
-    "Adirondack Park",
     "Apsis (Astronomie)",
     "Argument der Periapsis",
     "(136472) Makemake",
@@ -89,49 +81,17 @@
     "10. Oktober",
     "11. Oktober",
     "11. April",
-    "12. April"
+    "12. April",
+    "Abflusskennzahl",
+    "Abwassertechnik",
+    "Abflussjahr",
+    "Abflusskurve",
+    "A1 (Schweiz)",
+    "A3 (Schweiz)",
+    "American Association for the Advancement of Science",
+    "American Chemical Society"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-06T09:13:13+00:00",
-      "excerpt": "Der 14. Juli ist der 195. Tag des gregorianischen Kalenders (der 196. in Schaltjahren), somit bleiben noch 170 Tage bis zum Jahresende.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/14._Juli",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "14. Juli"
-    },
-    {
-      "collected_at": "2026-12-06T09:13:13+00:00",
-      "excerpt": "Der 15. Juli ist der 196. Tag des gregorianischen Kalenders (der 197. in Schaltjahren), somit bleiben noch 169 Tage bis zum Jahresende.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/15._Juli",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "15. Juli"
-    },
-    {
-      "collected_at": "2026-12-06T15:03:49+00:00",
-      "excerpt": "Der Begriff Acetylgruppe (abgekürzt: Ac) bezeichnet die chemische Struktur –C(O)CH3, die sich aus der Carbonyl- und Methylgruppe zusammensetzt. Sie ist die von der Essigsäure (AcOH) abgeleitete Acylgruppe. Die Bezeichnung ist abgeleitet vom lateinischen acetum = „Essig“ sowie von altgriechisch ὕλη hýlē, deutsch ‚Holz, Stoff, Materie‘. Die Gruppe, die auch das zweite Sauerstoffatom der Essigsäure umfasst, wird Acetoxygruppe genannt. Die Acetylgruppe kommt in sehr vielen natürlichen (biologischen) und synthetischen Molekülen, z. B. Acetylsalicylsäure (Aspirin), vor. Als Acetyl-Coenzym A sind Acetylgruppen Bestandteil bzw. Ausgangs- oder Endprodukte zahlreicher Reaktionen des Stoffwechsels. Die chemische beziehungsweise biochemische Anlagerung einer Acetylgruppe bezeichnet man in der organischen Chemie als Acetylierung, wobei ein oder mehrer",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Acetylgruppe",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Acetylgruppe"
-    },
-    {
-      "collected_at": "2026-12-06T15:03:49+00:00",
-      "excerpt": "Als Acetylierung wird in der organischen Chemie der Austausch von einem Wasserstoffatom durch eine Acetylgruppe bezeichnet. Der Austausch kann an den funktionellen Gruppen –OH, –SH und –NH2, aber auch direkt an einer –C–H-Bindung erfolgen, wobei entsprechende Verbindungen wie etwa Acetate oder Ketone entstehen. Beispielsweise entsteht durch die Acetylierung von Morphin Diacetylmorphin (Heroin).",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Acetylierung",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Acetylierung"
-    },
     {
       "collected_at": "2026-12-06T15:03:49+00:00",
       "excerpt": "1,2-Butadien [-butaˈdi̯eːn] ist eine organische, zweifach ungesättigte chemische Verbindung aus der Gruppe der Alkene. Es ist ein Isomer von 1,3-Butadien.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "10. April"
+    },
+    {
+      "collected_at": "2026-12-22T20:27:12+00:00",
+      "excerpt": "Der Abflussbeiwert Ψ, gelegentlich auch Gesamtabflussbeiwert, ist ein Begriff aus der Hydrologie und bezeichnet das Verhältnis desjenigen Teils eines Niederschlagsereignisses, der direkt zum Abfluss Ao gelangt (effektiver Niederschlag), zum Gesamtniederschlag N: Ψ=AoN Der Unterschied zwischen Niederschlag und Abfluss ergibt sich aus folgenden Gründen: am Beginn eines Regenereignisses werden zunächst lokale Mulden im Gelände aufgefüllt (Benetzungs- und Muldenverlust). Dies deckt sich mit der Beobachtung, dass am Anfang eines Regenereignisses überhaupt kein Abfluss stattfindet, der erste Teil eines Niederschlagsereignisses geht sozusagen für den Abfluss verloren ein Teil des Niederschlags versickert bzw. füllt die Bodenporen auf (Versickerungsverlust) ein weiterer Teil verdunstet (Verdunstungsverlust). Der Abflussbeiwert wird verwendet zur",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abflussbeiwert",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abflussbeiwert"
+    },
+    {
+      "collected_at": "2026-12-22T20:27:12+00:00",
+      "excerpt": "Eine Abflussganglinie (auch Hydrograph) ist die graphische Darstellung von gemessenen oder berechneten Abflusswerten auf einer Zeitskala in der Reihenfolge ihres zeitlichen Auftretens an einem Messort (z. B. Pegel) eines oberirdischen Fließgewässers, eines Kanals oder eines sonstigen künstlichen Gerinnes.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abflussganglinie",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abflussganglinie"
+    },
+    {
+      "collected_at": "2026-12-22T20:27:12+00:00",
+      "excerpt": "Die Aare (französisch Aar/Arole, italienisch Aar, rätoromanisch Aara, lateinisch Arula/Arola/Araris) ist der längste gänzlich innerhalb der Schweiz verlaufende Fluss. Ihre Gesamtlänge beträgt 288 km, das Gefälle 1665 m und der mittlere Abfluss 525 m³/s (Pegel Untersiggenthal, 2019). Die Aare ist der wasserreichste Nebenfluss des Rheins, noch vor dem Hochrhein selbst, und sie führt mehr Wasser als Mosel und Main zusammen. Das Einzugsgebiet der Aare umfasst 17'709 km² am Alpennordhang und im Mittelland. Die Aare entspringt in den beiden Aargletschern in den östlichen Berner Alpen am Finsteraarhorn, westlich des Grimselpasses im zentralen Süden der Schweiz. Ihr Lauf führt durch die Kantone Bern, Solothurn und Aargau. Zuerst passiert sie die in einen hohen Felsriegel eingeschnittene Aareschlucht und erreicht danach die Ebene zwischen Meiringe",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Aare",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Aare"
+    },
+    {
+      "collected_at": "2026-12-22T20:27:12+00:00",
+      "excerpt": "Digital Object Identifier (DOI; deutsch Digitaler Objektbezeichner) nach ISO 26324 bezeichnet einen möglichst eindeutigen und dauerhaften digitalen Identifikator für physische, digitale oder abstrakte Objekte. Das DOI-System wird von der International DOI Foundation (IDF) seit der Gründung 1998 betrieben und bislang vor allem für Online-Artikel wissenschaftlicher Fachzeitschriften verwendet. Verantwortlich für Integrität und Dauerhaftigkeit einzelner DOIs ist die Organisation, die auch die Verantwortung für das jeweilige Objekt trägt. Das DOI-System baut auf dem Handle-System auf und ist in gewisser Weise mit ISBN und ISSN vergleichbar, soll jedoch durch eine integrierte Lokalisierungsfunktion darüber hinausgehen.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Digital_Object_Identifier",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Digital Object Identifier"
     }
   ],
   "failed_titles": [
@@ -1617,20 +1617,6 @@
     "1856"
   ],
   "runs": [
-    {
-      "added": 5,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Stern",
-        "Galaxie",
-        "Evolution",
-        "Desoxyribonukleinsäure",
-        "Ethin"
-      ],
-      "time": "2026-12-08T15:23:10+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2007,6 +1993,19 @@
         "10. April"
       ],
       "time": "2026-12-22T09:04:39+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Abflussbeiwert",
+        "Abflussganglinie",
+        "Aare",
+        "Digital Object Identifier"
+      ],
+      "time": "2026-12-22T20:27:12+00:00"
     }
   ],
   "schema": 1
