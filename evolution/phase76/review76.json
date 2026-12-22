@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 27,
+  "cursor": 32,
   "entities": [
     {
       "checked_at": "2026-12-19T23:14:02+00:00",
@@ -303,7 +303,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q75"
     },
     {
-      "checked_at": "2026-11-20T21:14:13+00:00",
+      "checked_at": "2026-12-22T09:17:24+00:00",
       "classes": [
         "Art von Technologie",
         "Teilgebiet der Informatik",
@@ -316,7 +316,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q11660"
     },
     {
-      "checked_at": "2026-11-20T21:14:13+00:00",
+      "checked_at": "2026-12-22T09:17:24+00:00",
       "classes": [
         "Einzelwissenschaft",
         "Zertifizierung",
@@ -333,7 +333,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q2539"
     },
     {
-      "checked_at": "2026-11-20T21:14:13+00:00",
+      "checked_at": "2026-12-22T09:17:24+00:00",
       "classes": [
         "Zwergplanet",
         "Asteroid",
@@ -346,7 +346,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q596"
     },
     {
-      "checked_at": "2026-11-20T21:14:13+00:00",
+      "checked_at": "2026-12-22T09:17:24+00:00",
       "classes": [
         "Asteroid"
       ],
@@ -357,7 +357,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q11559"
     },
     {
-      "checked_at": "2026-11-21T03:10:52+00:00",
+      "checked_at": "2026-12-22T09:17:24+00:00",
       "classes": [
         "Zwergplanet",
         "klassisches Kuipergürtel-Objekt",
@@ -1003,13 +1003,6 @@
   ],
   "runs": [
     {
-      "at": "2026-11-17T21:15:51+00:00",
-      "checked": 5,
-      "error_count": 1,
-      "known_sources": 28,
-      "source_changes": 0
-    },
-    {
       "at": "2026-11-18T03:15:14+00:00",
       "checked": 5,
       "error_count": 1,
@@ -1207,6 +1200,13 @@
     },
     {
       "at": "2026-12-21T22:09:23+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-22T09:17:24+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
