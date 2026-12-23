@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Apsis (Astronomie)",
-    "Argument der Periapsis",
-    "(136472) Makemake",
-    "(208996) Achlys",
-    "3-Hydroxypropansäure",
-    "4-Hydroxybutansäure",
-    "ACSF3",
-    "AMPK",
     "Acyl-CoA-Synthetase",
     "Adenosintriphosphat-Citrat-Lyase",
     "Fachzeitschrift",
@@ -89,49 +81,17 @@
     "A1 (Schweiz)",
     "A3 (Schweiz)",
     "American Association for the Advancement of Science",
-    "American Chemical Society"
+    "American Chemical Society",
+    "Abstand",
+    "Altgriechische Präpositionen",
+    "Bahnelement",
+    "Ekliptik",
+    "Adrastea (Mond)",
+    "Aegaeon (Mond)",
+    "(174567) Varda",
+    "(90482) Orcus"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-06T15:03:49+00:00",
-      "excerpt": "1,2-Butadien [-butaˈdi̯eːn] ist eine organische, zweifach ungesättigte chemische Verbindung aus der Gruppe der Alkene. Es ist ein Isomer von 1,3-Butadien.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1%2C2-Butadien",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1,2-Butadien"
-    },
-    {
-      "collected_at": "2026-12-06T15:03:49+00:00",
-      "excerpt": "1,3-Butadien [-butaˈdi̯eːn] (Vinylethylen) ist ein farbloses Gas mit mildem, aromatischem Geruch. Es ist ein ungesättigter Kohlenwasserstoff von großer industrieller Bedeutung. Daneben existiert noch das schwieriger herzustellende und industriell weit weniger bedeutende 1,2-Butadien. 2-Methyl-1,3-butadien oder Isopren, die Grundeinheit der Terpene, ist ein Derivat des Butadiens.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1%2C3-Butadien",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1,3-Butadien"
-    },
-    {
-      "collected_at": "2026-12-06T21:07:11+00:00",
-      "excerpt": "Das Jahr 1000 ist das letzte Jahr des 10. Jahrhunderts und damit auch des 1. Jahrtausends nach Christus. Gemäß den Vinland-Sagas beginnt um dieses Jahr die Skandinavische Besiedlung Nordamerikas durch Leif Erikson. In Europa entsteht das Königreich Ungarn.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1000",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1000"
-    },
-    {
-      "collected_at": "2026-12-06T21:07:11+00:00",
-      "excerpt": "Der 8. Mai ist der 128. Tag des gregorianischen Kalenders (der 129. in Schaltjahren), somit bleiben 237 Tage bis zum Jahresende. In vielen europäischen Ländern ist der 8. Mai ein nationaler Feier- bzw. Gedenktag (Tag der Befreiung). An diesem Tag endete 1945 der Zweite Weltkrieg in Europa.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/8._Mai",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "8. Mai"
-    },
     {
       "collected_at": "2026-12-07T03:19:44+00:00",
       "excerpt": "AdBlue ist eine Marke für Produkte und Dienstleistungen in Bezug auf Abgasnachbehandlung bei Dieselmotoren mittels selektiver katalytischer Reduktion (SCR). Diese Abgasnachbehandlung ermöglicht eine Reduktion der ausgestoßenen Stickoxide (NOx) um bis zu 97 Prozent. Die hierfür u. a. notwendige wässrige Harnstofflösung ist in ISO 22241 als AUS 32 genormt. Die Marke gehört dem deutschen Verband der Automobilindustrie (VDA) und kann von Unternehmen zur Herstellung entsprechender Produkte lizenziert werden. Zur technischen Wirkungsweise der Abgasnachbehandlung siehe SCR für den Einsatz in Fahrzeugen und Schiffen",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Digital Object Identifier"
+    },
+    {
+      "collected_at": "2026-12-23T08:52:46+00:00",
+      "excerpt": "Apsis oder Apside (Plural Apsiden) bezeichnet in der Astronomie einen der zwei Hauptscheitel der elliptischen Umlaufbahn eines Himmelskörpers um einen anderen als Zentralkörper. Die Apoapsis ist derjenige Scheitel mit der größten Entfernung zum Zentralkörper und die Periapsis der mit der geringsten; beide gemeinsam werden Apsiden genannt, ihre Verbindungsgerade heißt Apsidenlinie. Bei einer Umlaufbahn – beispielsweise von Planeten – um die Sonne bezeichnet Perihel (von altgriechisch περί perí ‚herum‘ und ἥλιος hḗlios ‚Sonne‘) den sonnennächsten und Aphel (IPA: [ˈap.heːl]) den sonnenfernsten Bahnpunkt. Bei einer Umlaufbahn – beispielsweise des Mondes – um die Erde bezeichnet Perigäum den erdnächsten und Apogäum den erdfernsten Bahnpunkt.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Apsis_%28Astronomie%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Apsis (Astronomie)"
+    },
+    {
+      "collected_at": "2026-12-23T08:52:46+00:00",
+      "excerpt": "Das Argument der Periapsis, ω, ist eines der sechs Bahnelemente zur Lagebezeichnung einer Keplerellipse im Raum. Der Winkel legt die Orientierung der Apsis (große Halbachse) fest. Er wird vom aufsteigenden Knoten entlang der Bahnebene bis zur Periapsis gemessen. So bedeutet ein Winkel von 0°, dass ein Orbitalobjekt dann am nächsten beim Zentralkörper ist, wenn es die Referenzebene von Süden nach Norden überschreitet. Ein Winkel von 90° bedeutet, dass ein Orbitalobjekt dann am nächsten beim Zentralkörper ist, wenn es seinen nördlichsten Punkt erreicht hat. Je nach Zentralkörper sind die Bezeichnungen gebräuchlich: Erde: Argument des Perigäums Sonne: Argument des Perihels allgemein: Argument der Periapsis Die Lage der Periapsis kann auch durch die Länge der Periapsis ϖ beschrieben werden. Diese wird zunächst vom Frühlingspunkt rechtläufig e",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Argument_der_Periapsis",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Argument der Periapsis"
+    },
+    {
+      "collected_at": "2026-12-23T08:52:46+00:00",
+      "excerpt": "(136472) Makemake (IPA: [ˈmakeˈmake] ; frühere provisorische Bezeichnung 2005 FY9) ist ein Zwergplanet der Unterklasse der Plutoiden und zählt zu den größten bisher bekannten Objekten im Kuipergürtel. Er ist nach Makemake, der Schöpfergottheit in der Mythologie der Osterinsel, benannt.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/%28136472%29_Makemake",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "(136472) Makemake"
+    },
+    {
+      "collected_at": "2026-12-23T08:52:46+00:00",
+      "excerpt": "(208996) Achlys, provisorische Bezeichnung (208996) 2003 AZ84, ist ein großes transneptunisches Objekt im Kuipergürtel, das als Plutino eingestuft wird. Aufgrund seiner Größe ist der Asteroid ein Zwergplanetenkandidat. Er besitzt einen Mond, der etwa ein Zehntel des Durchmessers des Mutterasteroiden aufweist.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/%28208996%29_Achlys",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "(208996) Achlys"
     }
   ],
   "failed_titles": [
@@ -1617,19 +1617,6 @@
     "1856"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Chemische Reaktion",
-        "Licht",
-        "Temperatur",
-        "Magnetismus"
-      ],
-      "time": "2026-12-08T21:10:04+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2006,6 +1993,19 @@
         "Digital Object Identifier"
       ],
       "time": "2026-12-22T20:27:12+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Apsis (Astronomie)",
+        "Argument der Periapsis",
+        "(136472) Makemake",
+        "(208996) Achlys"
+      ],
+      "time": "2026-12-23T08:52:46+00:00"
     }
   ],
   "schema": 1
