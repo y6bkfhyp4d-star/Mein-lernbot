@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 57,
+  "cursor": 62,
   "entities": [
     {
       "checked_at": "2026-12-19T23:14:02+00:00",
@@ -640,9 +640,10 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q159653"
     },
     {
-      "checked_at": "2026-11-22T09:09:52+00:00",
+      "checked_at": "2026-12-24T09:03:11+00:00",
       "classes": [
-        "Sternbild"
+        "Sternbild",
+        "IAU-Sternbild"
       ],
       "source_changed": false,
       "status": "ok",
@@ -651,7 +652,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q10586"
     },
     {
-      "checked_at": "2026-11-22T09:09:52+00:00",
+      "checked_at": "2026-12-24T09:03:11+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -660,7 +661,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q216818"
     },
     {
-      "checked_at": "2026-11-22T09:09:52+00:00",
+      "checked_at": "2026-12-24T09:03:11+00:00",
       "classes": [
         "Lebensphase des Menschen",
         "Entwicklungsstadium eines Tieres"
@@ -672,7 +673,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q378915"
     },
     {
-      "checked_at": "2026-11-22T09:09:52+00:00",
+      "checked_at": "2026-12-24T09:03:11+00:00",
       "classes": [
         "Gruppe von Stereoisomeren"
       ],
@@ -683,7 +684,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q161495"
     },
     {
-      "checked_at": "2026-11-22T15:09:56+00:00",
+      "checked_at": "2026-12-24T09:03:11+00:00",
       "classes": [
         "definierte chemische Substanz"
       ],
@@ -1002,13 +1003,6 @@
   ],
   "runs": [
     {
-      "at": "2026-11-19T09:30:11+00:00",
-      "checked": 5,
-      "error_count": 1,
-      "known_sources": 49,
-      "source_changes": 0
-    },
-    {
       "at": "2026-11-19T15:21:12+00:00",
       "checked": 5,
       "error_count": 1,
@@ -1206,6 +1200,13 @@
     },
     {
       "at": "2026-12-24T00:32:55+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-24T09:03:11+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
