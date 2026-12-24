@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Absolutadjektiv",
-    "Adjektivierung",
-    "Aufmerksamkeit",
-    "Emotion",
-    "Absolute Temperatur",
-    "Adiabatenexponent",
-    "1. Hauptsatz der Thermodynamik",
-    "Abrieb",
     "1000dokumente.de",
     "100 Wörter des Jahrhunderts",
     "A Latin Dictionary",
@@ -89,49 +81,17 @@
     "ARD alpha",
     "Abenteuer Forschung",
     "(135) Hertha",
-    "(14217) Oaxaca"
+    "(14217) Oaxaca",
+    "(1566) Icarus",
+    "(2) Pallas",
+    "CanooNet",
+    "Duden",
+    "Derivation (Linguistik)",
+    "Eigenname",
+    "Ablenkungsmanöver",
+    "Achtsamkeit (mindfulness)"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-07T09:44:25+00:00",
-      "excerpt": "Aldehyde (aus neulateinisch alcoholus dehydrogenatus, „dehydrierter Alkohol“ oder „Alkohol, dem Wasserstoff entzogen wurde“) sind chemische Verbindungen mit der funktionellen Gruppe –CHO, die Aldehydgruppe oder auch Formylgruppe genannt wird. Die Carbonylgruppe der Aldehyde trägt im Unterschied zu den Ketonen einen Wasserstoff- und einen Kohlenstoffsubstituenten. Eine Ausnahme bildet der einfachste Aldehyd Methanal (Formaldehyd), der zwei Wasserstoffsubstituenten trägt. Aldehyde mit einem Alkylrest (also Alkan-Derivate) werden als Alkanale bezeichnet; deren homologe Reihe leitet sich nomenklatorisch entsprechend von der homologen Reihe der Alkane ab. Weiter existieren Mehrfachaldehyde – wie beispielsweise das Glyoxal, der einfachste Dialdehyd.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aldehyde",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aldehyde"
-    },
-    {
-      "collected_at": "2026-12-07T15:28:38+00:00",
-      "excerpt": "Der Acasta-Gneis oder Acasta-Gneis-Komplex (nach dem nahe gelegenen Acasta River) ist eine Gesteinseinheit des Archaikums im Nordwesten Kanadas. Die überwiegend aus Gneis bestehende Einheit enthält Bereiche, deren Ausgangsgesteine auf ein Alter von bis zu 4030 Ma datiert wurden und somit zu den ältesten bisher bekannten Gesteinen der Erde gehören.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Acasta-Gneis",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Acasta-Gneis"
-    },
-    {
-      "collected_at": "2026-12-07T15:28:38+00:00",
-      "excerpt": "Als Anatexis (griechisch ἀνάτηξις „Schmelzen“), auch Migmatisierung, bezeichnet man das partielle Aufschmelzen von Gesteinen der Erdkruste infolge von Temperaturerhöhung, Druckentlastung und/oder Fluidzufuhr (z. B. von H2O, CO2). Anatexis findet in der tieferen Erdkruste statt, zumeist im Laufe von Gebirgsbildungsprozessen, z. B. im Himalaya und den Alpen, aber auch im Thüringer Wald. Die resultierenden Gesteine werden als Migmatite bezeichnet bzw. als migmatisierte Gneise, Schiefer etc. Das Anfangsstadium der Aufschmelzung wird als Metatexis bezeichnet. Die Mobilisation findet hierbei nur an den Korngrenzen statt und betrifft nur einen Teil des Mineralbestands (partielle Schmelze). Im höheren Stadium, der Diatexis, werden zunehmend auch die dunklen (mafischen) Mineralbestandteile aufgeschmolzen, bis es schließlich zur Bildung von Magma u",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Anatexis",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Anatexis"
-    },
-    {
-      "collected_at": "2026-12-07T15:28:38+00:00",
-      "excerpt": "Der 1. Februar (auch 1. Feber) ist der 32. Tag des gregorianischen Kalenders, somit bleiben 333 Tage (in Schaltjahren 334 Tage) bis zum Jahresende.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1._Februar",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1. Februar"
-    },
     {
       "collected_at": "2026-12-07T15:28:38+00:00",
       "excerpt": "Der 10. Februar ist der 41. Tag des gregorianischen Kalenders, somit bleiben 324 Tage (in Schaltjahren 325 Tage) bis zum Jahresende.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "(9937) Triceratops"
+    },
+    {
+      "collected_at": "2026-12-24T08:57:23+00:00",
+      "excerpt": "Das Sonnensystem ist das Planetensystem, in dem sich die Erde befindet. Es besteht aus der Sonne, acht sie umkreisenden Planeten (von innen nach außen: Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus und Neptun), deren natürlichen Satelliten, den Zwergplaneten, anderen Kleinkörpern (Kometen, Asteroiden und Meteoroiden) und aus unzähligen Gas- und Staubteilchen, die durch die Anziehungskraft der Sonne an diese gebunden sind. Die Internationale Astronomische Union definiert den Pluto seit 2006 als Zwergplaneten und nicht mehr als den äußersten Planeten des Sonnensystems.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Sonnensystem",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Sonnensystem"
+    },
+    {
+      "collected_at": "2026-12-24T08:57:23+00:00",
+      "excerpt": "Ein absolutes Adjektiv ist in der Sprachwissenschaft ein Adjektiv (Eigenschaftswort), das semantisch keine Steigerung erlaubt, da die Teilhabe an dieser Eigenschaft nur ganz oder gar nicht, aber nicht in variierendem Maße möglich ist. Eine Frau kann zum Beispiel schwanger sein, nicht aber „ein bisschen schwanger“, „schwangerer“ als eine andere oder „am schwangersten“. Also ist schwanger ein absolutes Adjektiv. Weitere Beispiele: dreieckig lauwarm mündlich tot lebendig gleich fertig Ebenfalls zu den absoluten Adjektiven gehören Eigenschaftswörter, die per se schon einen höchsten oder geringsten Grad ausdrücken: leer voll ganz einzig optimal absolut Wird von absoluten Adjektiven dennoch ein Superlativ gebildet, so wird dieser umgangssprachlich gelegentlich Hyperlativ genannt. Beispiele: die optimalste Lösung das leerste Glas die letzteste A",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Absolutadjektiv",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Absolutadjektiv"
+    },
+    {
+      "collected_at": "2026-12-24T08:57:23+00:00",
+      "excerpt": "Mit dem Begriff Adjektivierung bezeichnet man die Bildung eines Adjektivs aus einer anderen Wortklasse durch Derivation (Ableitung).",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Adjektivierung",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Adjektivierung"
+    },
+    {
+      "collected_at": "2026-12-24T08:57:23+00:00",
+      "excerpt": "Aufmerksamkeit ist die Zuweisung von (beschränkten) Bewusstseins­ressourcen auf Bewusstseinsinhalte. Das können z. B. Wahrnehmungen der Umwelt oder des eigenen Verhaltens und Handelns sein, aber auch Gedanken und Gefühle. Als Maß für die Intensität und Dauer der Aufmerksamkeit gilt die Konzentration. Aufmerksamkeit, die auf das Eintreffen bestimmter Ereignisse gerichtet ist, bezeichnet man als Vigilanz.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Aufmerksamkeit",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Aufmerksamkeit"
     }
   ],
   "failed_titles": [
@@ -1618,19 +1618,6 @@
     "(9935) 1986 CP1"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Acetylchlorid",
-        "Acetylcholin",
-        "2-Butin",
-        "Alkene"
-      ],
-      "time": "2026-12-10T16:57:06+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2007,6 +1994,19 @@
         "(9937) Triceratops"
       ],
       "time": "2026-12-24T00:28:02+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Sonnensystem",
+        "Absolutadjektiv",
+        "Adjektivierung",
+        "Aufmerksamkeit"
+      ],
+      "time": "2026-12-24T08:57:23+00:00"
     }
   ],
   "schema": 1
