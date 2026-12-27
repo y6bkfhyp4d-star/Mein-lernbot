@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Abstand",
-    "Altgriechische Präpositionen",
-    "Bahnelement",
-    "Ekliptik",
-    "Adrastea (Mond)",
-    "Aegaeon (Mond)",
-    "(174567) Varda",
-    "(90482) Orcus",
     "AASDH",
     "ACSBG1",
     "Abonnement",
@@ -89,49 +81,17 @@
     "Acer",
     "Acorn",
     "Ableitung (Logik)",
-    "Abstraktion"
+    "Abstraktion",
+    "6Bone",
+    "ARD/ZDF-Onlinestudie",
+    "A*-Algorithmus",
+    "A.I. (Lied)",
+    "A priori",
+    "AlphaGo gegen Lee Sedol",
+    "Absolutbetrag",
+    "Abstand (Begriffsklärung)"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-10T16:57:06+00:00",
-      "excerpt": "Acetylcholin (ACh) ist einer der wichtigsten Neurotransmitter in vielen Organismen, so auch im Menschen. Die quartäre Ammoniumverbindung Acetylcholin ist ein Ester der Essigsäure und des einwertigen Aminoalkohols Cholin.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Acetylcholin",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Acetylcholin"
-    },
-    {
-      "collected_at": "2026-12-10T16:57:06+00:00",
-      "excerpt": "2-Butin (nach IUPAC-Nomenklatur: But-2-in, selten auch als Dimethylacetylen bezeichnet) ist eine organisch-chemische Verbindung aus der Stoffgruppe der ungesättigten, aliphatischen Kohlenwasserstoffe, genauer der Alkine. Es gehört mit 5-Decin (Dibutylethin), 4-Octin (Dipropylethin) und 3-Hexin (Diethylethin) zu den symmetrischen Alkinen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/2-Butin",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "2-Butin"
-    },
-    {
-      "collected_at": "2026-12-10T16:57:06+00:00",
-      "excerpt": "Alkene (früher auch Olefine) sind chemische Verbindungen aus der Gruppe der aliphatischen Kohlenwasserstoffe, die an beliebiger Position eine Kohlenstoff-Kohlenstoff-Doppelbindung im Molekül besitzen. Alkene sind ungesättigte Verbindungen im Gegensatz zu den Alkanen, bei denen alle Valenzen des Kohlenstoffatoms abgedeckt (gesättigt) sind. Alkene kommen im geringen Maßstab im Erdöl vor, in der Natur werden sie als Pheromone und Phytohormone verwendet. Sie sind die wichtigsten Basisprodukte der industriellen organischen Chemie. Die Alkene bilden eine homologe Reihe mit der allgemeinen Summenformel CnH2n beginnend mit dem Ethen. Der veraltete Name Olefine ergibt sich aus dem alten Namen Olefin von Ethen, da es mit Halogenen ölige, wasserunlösliche Flüssigkeiten bildet, die aus Halogenalkanen bestehen. Alicyclische Verbindungen mit einer Dopp",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Alkene",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Alkene"
-    },
-    {
-      "collected_at": "2026-12-11T10:21:40+00:00",
-      "excerpt": "Der 1. Fußballclub Magdeburg e. V., kurz 1. FC Magdeburg, 1. FCM oder FCM, ist ein Fußballverein aus Magdeburg, der Landeshauptstadt von Sachsen-Anhalt. Er wurde am 22. Dezember 1965 durch die Ausgliederung der Fußballabteilung des SC Magdeburg gegründet und ist mit 16.000 Mitgliedern (Stand: 20. Januar 2026) der größte Sportverein in Sachsen-Anhalt. Er trägt seine Heimspiele seit Dezember 2006 in der Avnet Arena im Stadtteil Brückfeld aus. Die Vereinsfarben sind Blau und Weiß. Die Lizenzspielerabteilung wurde 2017 im Zuge der Professionalisierung in die 1. FC Magdeburg Spielbetriebs GmbH ausgegliedert, deren alleiniger Gesellschafter der eingetragene Verein (e. V.) ist. Nach der Verschmelzung von Magdeburger FFC und FCM stellt Letzterer seit der Saison 2024/25 erstmals auch eine Frauenfußballmannschaft. Der 1. FC Magdeburg zählt zu den e",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1._FC_Magdeburg",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1. FC Magdeburg"
-    },
     {
       "collected_at": "2026-12-11T10:21:40+00:00",
       "excerpt": "Der 1. Mai ist der 121. Tag des gregorianischen Kalenders (der 122. in Schaltjahren), somit bleiben 244 Tage bis zum Jahresende.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Algorithmus"
+    },
+    {
+      "collected_at": "2026-12-27T08:57:06+00:00",
+      "excerpt": "Das Internet (von englisch interconnected networks ‚zusammengeschaltete Netzwerke‘, kurz net ‚Netz‘), umgangssprachlich auch Netz, ist ein weltweiter Verbund von Rechnernetzwerken, den autonomen Systemen. Über das Internet kann sich jeder Rechner mit jedem anderen Rechner verbinden. Der Datenaustausch zwischen den über das Internet verbundenen Rechnern erfolgt über Internetdienste wie bspw. World Wide Web, E-Mail und Instant Messaging, welche sich wiederum normierter Internetprotokolle wie bspw. IP, DNS und HTTPS bedienen. Der Vorläufer des Internets war das 1969 in den USA gegründete Arpanet, das der Informationsübertragung zwischen den vielen bis dahin noch voneinander getrennten Rechnernetzwerken bspw. einzelner Universitäten diente. In den 1980er Jahren wurden im Arpanet die wichtigsten der heute noch verwendeten Protokolle eingeführt",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Internet",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Internet"
+    },
+    {
+      "collected_at": "2026-12-27T08:57:06+00:00",
+      "excerpt": "Künstliche Intelligenz (kurz KI, englisch artificial intelligence, kurz AI) ist ein Forschungs- und Anwendungsgebiet der Informatik. Es handelt sich dabei um verschiedene Klassen von Problemlösungsverfahren, die anhand von Eingaben aus ihrer Umgebung Handlungen ausführen.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/K%C3%BCnstliche_Intelligenz",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Künstliche Intelligenz"
+    },
+    {
+      "collected_at": "2026-12-27T08:57:06+00:00",
+      "excerpt": "Maschinelles Lernen (ML) entwickelt, untersucht und verwendet statistische Algorithmen, auch Lernalgorithmen genannt. Solche Algorithmen können lernen, komplizierte Probleme zu lösen, obwohl der Lösungsweg nicht einfach durch Regeln beschrieben werden kann. Dazu benötigen die Algorithmen viele Beispieldaten. Ein bekanntes Anwendungsbeispiel ist die Bilderkennung. In der mathematischen Statistik bezeichnet man dieses Fachgebiet auch als statistisches Lernen. Ein Lernalgorithmus bildet vorgegebene Beispieldaten auf ein mathematisches Modell ab. Dabei passt der Lernalgorithmus das Modell so an, dass es von den Beispieldaten auf neue Fälle verallgemeinern kann. Dieser Vorgang wird Training genannt. Nach dem Training ist der gefundene Lösungsweg im Modell gespeichert. Er wird nicht explizit programmiert. Das trainierte Modell kann für neue Dat",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Maschinelles_Lernen",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Maschinelles Lernen"
+    },
+    {
+      "collected_at": "2026-12-27T08:57:06+00:00",
+      "excerpt": "Der Abstand (auch Entfernung oder Distanz) zweier Punkte ist die Länge der kürzesten Verbindung dieser Punkte. Im euklidischen Raum ist das die Länge der Strecke zwischen den beiden Punkten. Der Abstandsbegriff lässt sich von Punkten auf geometrische Objekte (z. B. Geraden oder Ebenen) verallgemeinern, da sich diese als Punktmengen auffassen lassen. Unter dem Abstand zweier geometrischer Objekte versteht man im Allgemeinen die Länge der kürzesten Verbindungslinie der beiden Objekte, also der Abstand der beiden einander nächstliegenden Punkte. Werden nicht die einander nächstliegenden Punkte zweier Objekte betrachtet, so wird dies explizit angegeben oder ergibt sich aus dem Zusammenhang, wie beispielsweise der Abstand der geometrischen Mittelpunkte oder der geometrischen Schwerpunkte. Die Metrik ist der Teil der Mathematik, der sich mit de",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abstand",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abstand"
     }
   ],
   "failed_titles": [
@@ -1620,19 +1620,6 @@
     "3-Brom-2,3-dimethyl-1,1-dicyan-butan"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Ablenkspule",
-        "Abschirmung (Elektrotechnik)",
-        "Amazonasbecken",
-        "Andreas Franz Wilhelm Schimper"
-      ],
-      "time": "2026-12-17T01:26:27+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2011,6 +1998,19 @@
         "Algorithmus"
       ],
       "time": "2026-12-26T23:43:57+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Internet",
+        "Künstliche Intelligenz",
+        "Maschinelles Lernen",
+        "Abstand"
+      ],
+      "time": "2026-12-27T08:57:06+00:00"
     }
   ],
   "schema": 1
