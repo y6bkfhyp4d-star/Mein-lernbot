@@ -1,11 +1,5 @@
 {
   "discovered_queue": [
-    "Abstract",
-    "Arts and Humanities Citation Index",
-    "1873",
-    "1928",
-    "ARD alpha",
-    "Abenteuer Forschung",
     "(135) Hertha",
     "(14217) Oaxaca",
     "(1566) Icarus",
@@ -89,39 +83,15 @@
     "18. Jahrhundert",
     "Abofalle",
     "Abonnementzeitung",
-    "Deutsche Nationalbibliothek"
+    "Deutsche Nationalbibliothek",
+    "Abstrakt",
+    "American National Standards Institute",
+    "Geisteswissenschaften",
+    "Humanities",
+    "1. Kanadisches Kabinett",
+    "17. Jahrhundert"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-11T10:21:40+00:00",
-      "excerpt": "AUS 32 (aqueous urea solution) ist eine 32-prozentige, nach ISO 22241 genormte, wässrige Harnstofflösung. Sie wird bei Dieselmotoren von Straßen- und Schienenfahrzeugen zur Abgasnachbehandlung eingesetzt. Dort ermöglicht sie eine Reduktion der ausgestoßenen Stickoxide (NOx) mittels selektiver katalytischer Reduktion (SCR) um bis zu 97 Prozent. Die Norm selber definiert und spricht von der Flüssigkeit als NOx reduction agent AUS 32 und kürzt sie mit AUS 32 ab. Die Flüssigkeit wird weltweit unter verschiedenen Bezeichnungen gehandelt, in Nordamerika beispielsweise auch unter Diesel exhaust fluid, in Brasilien auch unter ARLA 32 (portugiesisch: Agente Redutor Liquido de Óxido de Nitrogênio Automotivo) oder als HWL (Harnstoff-Wasser-Lösung). Bedeutung hat die geschützte Marke AdBlue des deutschen Verbandes der Automobilindustrie erlangt.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/AUS_32",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "AUS 32"
-    },
-    {
-      "collected_at": "2026-12-12T07:06:37+00:00",
-      "excerpt": "Adam und Eva waren nach der biblischen Erzählung im 1. Buch Mose (Kapitel 2 bis 5) das erste Menschenpaar und somit die Stammeltern aller Menschen. Demnach formte Gott den Adam aus Erde und hauchte ihm den Lebensatem ein. Anschließend gab Adam zwar den Tieren Namen, fand aber kein partnerschaftliches Gegenüber. Daraufhin ließ Gott Adam in einen tiefen Schlaf fallen, entnahm ihm eine Rippe (wörtlich: „Seite“) und schuf aus dieser sein Gegenüber Eva. Während in der Erzählung bis zu diesem Punkt immer von „dem Menschen“ (Adam) gesprochen wird, erkennt Adam nun in der Begegnung mit dem neuen Wesen sich als Mann und ihm gegenüber Eva als Frau. Adam wird auch im Koran erwähnt, der heiligen Schrift des Islams.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Adam_und_Eva",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Adam und Eva"
-    },
-    {
-      "collected_at": "2026-12-12T07:06:37+00:00",
-      "excerpt": "Sir Alan Lloyd Hodgkin (* 5. Februar 1914 in Banbury, Oxfordshire, England; † 20. Dezember 1998 in Cambridge, England) war ein britischer Physiologe, Neurophysiologe und Biophysiker, der 1963 gemeinsam mit Sir John Carew Eccles und Andrew Fielding Huxley für die „Entdeckungen über den Ionen-Mechanismus, der sich bei der Erregung und Hemmung in den peripheren und zentralen Bereichen der Nervenzellenmembran abspielt“ mit dem Nobelpreis für Physiologie oder Medizin geehrt wurde.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Alan_Lloyd_Hodgkin",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Alan Lloyd Hodgkin"
-    },
     {
       "collected_at": "2026-12-12T07:06:37+00:00",
       "excerpt": "Ceres (IPA: [ˈtseːrεs] ) oder – in der Nomenklatur für Asteroiden – (1) Ceres ist mit einem mittleren Äquatordurchmesser von 964 km das größte Objekt im Asteroidengürtel und der kleinste von der Internationalen Astronomischen Union als Zwergplanet klassifizierte Himmelskörper. Ceres ist nach der römischen Göttin des Ackerbaus benannt; ihr astronomisches Symbol ist daher eine stilisierte Sichel: ⚳. Sie wurde am 1. Januar 1801 von Giuseppe Piazzi an der Sternwarte Palermo als erster Kleinplanet entdeckt. Im ersten halben Jahrhundert nach ihrer Entdeckung wurde sie als Planet, später als Asteroid eingestuft; seit 2006 zählt sie zur Gruppe der Zwergplaneten. Ceres ist der erste Zwergplanet, der durch eine Raumsonde untersucht wurde. Die mittlerweile inaktive Dawn umkreist den Zwergplaneten seit März 2015 als ein künstlicher Satellit.",
@@ -1591,6 +1561,36 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Allgemeine Hotel- und Gastronomie-Zeitung"
+    },
+    {
+      "collected_at": "2026-12-27T23:59:20+00:00",
+      "excerpt": "Ein Abstract ist eine prägnante Zusammenfassung bzw. Inhaltsangabe einer wissenschaftlichen Arbeit, ein Abriss ohne Interpretation und Wertung, der die zentralen Inhalte der eigentlichen Veröffentlichung hinsichtlich Thematik, Methodik und Ergebnissen skizziert. Es steht für sich alleine oder wird dem Gesamtdokument vorangestellt. Die DIN 1426 führt in deutscher Sprache den Begriff Kurzreferat an; ebenfalls üblich ist der Terminus Kurzfassung. Im Englischen wird teils auch der Begriff Summary synonym verwendet. Die Methode zur Erstellung eines Abstracts wird als Abstracting bezeichnet. Die Definition des American National Standards Institute (ANSI) lautet: Die Abgrenzung zwischen Abstract, Exzerpt, Synopse, Zusammenfassung und Review war historisch nicht immer ganz eindeutig.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abstract",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abstract"
+    },
+    {
+      "collected_at": "2026-12-27T23:59:20+00:00",
+      "excerpt": "Der Arts and Humanities Citation Index (A&HCI) ist eine kommerzielle Zitationsdatenbank, die Fußnoten aus mehr als 1.100 Fachzeitschriften aus den Bereichen Kunst und Geisteswissenschaften erfasst. Das kostenpflichtige Verzeichnis ist für registrierte Nutzer im Web of Science einsehbar und wurde vom Institute for Scientific Information entwickelt, das später von der Thomson Corporation erworben und als Thomson Scientific weitergeführt wurde.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Arts_and_Humanities_Citation_Index",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Arts and Humanities Citation Index"
+    },
+    {
+      "collected_at": "2026-12-27T23:59:20+00:00",
+      "excerpt": "Im Jahr 1873 wird Wien für einige Zeit zum Zentrum der wirtschaftlichen, gesellschaftlichen und politischen Weltereignisse. Rund 7.255.000 Menschen, unter ihnen zahlreiche Staatsoberhäupter, besuchen die Wiener Weltausstellung, deren Ausstellungsareal im Wiener Prater etwa fünfmal so groß wie das der Vorgängerausstellung in Paris ist. Im Umfeld der Ausstellung treffen die Kaiser Franz Joseph I, Wilhelm I und Alexander II. einander im Schloss Schönbrunn und unterzeichnen die Schönbrunner Konvention und im Anschluss das Dreikaiserabkommen, das auf eine Isolation Frankreichs abzielt. Auch Nāser al-Din, Schah von Persien, besucht die Ausstellung, in deren Rahmen überdies ein Kongress zur Erörterung des internationalen Patentschutzes abgehalten wird. Wenige Tage nach Ausstellungseröffnung führt allerdings der durch die Insolvenz des Börsenmakl",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1873",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1873"
     }
   ],
   "failed_titles": [
@@ -1619,22 +1619,10 @@
     "2,2′-Azobis(2,4-dimethyl-4-methoxyvaleronitril)",
     "3-Brom-2,3-dimethyl-1,1-dicyan-butan",
     "AASDH",
-    "ACSBG1"
+    "ACSBG1",
+    "1928"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "AlphaFold",
-        "AlphaGo",
-        "Aggregatzustand",
-        "Alkohole"
-      ],
-      "time": "2026-12-17T19:05:41+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2014,6 +2002,20 @@
         "Allgemeine Hotel- und Gastronomie-Zeitung"
       ],
       "time": "2026-12-27T18:55:20+00:00"
+    },
+    {
+      "added": 3,
+      "attempted": 5,
+      "error_samples": [
+        "1928: kein geeigneter Artikel"
+      ],
+      "errors": 1,
+      "new_titles": [
+        "Abstract",
+        "Arts and Humanities Citation Index",
+        "1873"
+      ],
+      "time": "2026-12-27T23:59:20+00:00"
     }
   ],
   "schema": 1
