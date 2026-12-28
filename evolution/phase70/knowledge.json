@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Ablenkungsmanöver",
-    "Achtsamkeit (mindfulness)",
-    "Andreas Wirsching",
-    "Bayerische Staatsbibliothek",
-    "3sat",
-    "68er-Bewegung",
-    "Charles Short",
-    "Charlton T. Lewis",
     "Antiquariat",
     "Brockhaus Enzyklopädie",
     "2001 Mars Odyssey",
@@ -89,49 +81,17 @@
     "Apollo-Typ",
     "Astronomische Einheit",
     "Aphel",
-    "Asteroidenfamilie"
+    "Asteroidenfamilie",
+    "David M. Glantz",
+    "Desinformation",
+    "AWMF",
+    "Achtsam morden",
+    "19. Mai",
+    "1959",
+    "Albrecht V. (Bayern)",
+    "Alphabetischer Katalog"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-13T00:13:28+00:00",
-      "excerpt": "Die Alpen sind das höchste Hochgebirge in Europa. Sie erstrecken sich in einem 1200 Kilometer langen und zwischen 150 und 250 Kilometer breiten Bogen vom Ligurischen Meer zum Pannonischen Becken. Die gesamte Alpenregion hat eine Fläche von etwa 200.000 Quadratkilometern. Sie dehnt sich etwa 750 Kilometer von West nach Ost und rund 400 Kilometer von Süd nach Nord aus und wird vom Rhonetal, dem Schweizer Mittelland, dem Oberlauf der Donau, der Kleinen Ungarischen Tiefebene, der Po-Ebene und dem Golf von Genua umgrenzt. Der Alpenbogen schließt im Südwesten am Golf von Genua an den Apennin an, umfasst die Po-Ebene, verzweigt sich zum französischen und Schweizer Jura und endet im Osten fächerförmig vor dem westpannonischen Berg- und Hügelland. Im Nordosten an der Donau bei Wien sind die Alpen durch das Wiener Becken von den geologisch verwandt",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Alpen",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Alpen"
-    },
-    {
-      "collected_at": "2026-12-13T00:13:28+00:00",
-      "excerpt": "Amphibolit ist definiert als Gestein, das durch die metamorphe Umwandlung von Basalt, dessen Tiefenäquivalent Gabbro oder anderen Meta-Basiten unter Druck- und Temperaturbedingungen der Amphibolit-Fazies entstanden ist (T ≈ 550–700 °C, P ≈ 200–1200 MPa).",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Amphibolit",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Amphibolit"
-    },
-    {
-      "collected_at": "2026-12-13T16:08:21+00:00",
-      "excerpt": "(136108) Haumea () (frühere, provisorische Bezeichnung 2003 EL61) ist ein Zwergplanet der Unterklasse der Plutoiden und zählt zu den größten bisher bekannten Objekten im Kuipergürtel. Sie wurde einerseits erst als Cubewano klassifiziert, andererseits später in einer möglichen 7:12-Resonanz mit Neptun gesehen. Wegen ihrer schnellen Rotation hat sie mit einem Äquatordurchmesser von etwa 2300 km und einem Abstand der Pole von nur etwa 1100 km eine stark ellipsoide Form. Im Rahmen der Beobachtungen einer Sternbedeckung am 21. Januar 2017 wurde entdeckt, dass Haumea einen Ring hat.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/%28136108%29_Haumea",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "(136108) Haumea"
-    },
-    {
-      "collected_at": "2026-12-13T16:08:21+00:00",
-      "excerpt": "(136199) Eris (IPA: [ˈeːʁɪs] ; frühere Bezeichnung 2003 UB313) ist der massereichste und nach Pluto zweitgrößte bekannte Zwergplanet des Sonnensystems. Eris zählt zu den Plutoiden, einer Unterklasse von Zwergplaneten, die jenseits der Neptunbahn die Sonne umrunden. Eris ist (Stand 2019) das größte erfasste Objekt im Sonnensystem, welches noch nie von einer Raumsonde untersucht wurde; bekannt ist ein Mond namens Dysnomia. Der Zwergplanet ist nach Eris benannt, der griechischen Göttin der Zwietracht und des Streits. Nach der Bekanntgabe ihrer Entdeckung am 29. Juli 2005 bezeichneten die NASA und viele Medien dieses transneptunische Objekt mit einem ähnlichen Durchmesser wie Pluto zunächst als „zehnten Planeten“. Die Internationale Astronomische Union (IAU) verabschiedete allerdings am 24. August 2006 eine neue Planetendefinition, nach der E",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/%28136199%29_Eris",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "(136199) Eris"
-    },
     {
       "collected_at": "2026-12-13T16:08:21+00:00",
       "excerpt": "Der 3-Hydroxypropionatzyklus, auch 3-Hydroxypropionat-Bizyklus oder 3-Hydroxypropionat/Malyl-CoA-Zyklus, ist ein Stoffwechselweg, durch den bestimmte Mikroorganismen Kohlenstoffdioxid (CO2) fixieren können (Kohlenstoffdioxid-Assimilation). Hierbei werden zwei Moleküle CO2 in Form von Bicarbonat (HCO3−) zu einem Molekül Glyoxylat unter ATP- und NADPH-Verbrauch aufgebaut. Anschließend wird das entstandene Glyoxylat durch einen Folgezyklus unter Fixierung eines weiteren Moleküls Bicarbonat zu Pyruvat umgesetzt. Der 3-Hydroxypropionatzyklus wurde erstmals 1986 im phototrophen Bakterium Chloroflexus aurantiacus entdeckt.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "(2) Pallas"
+    },
+    {
+      "collected_at": "2026-12-28T23:51:14+00:00",
+      "excerpt": "Ein Ablenkungsmanöver (auch: Täuschungsmanöver) ist eine militärische Taktik, die bei Gefechtshandlungen oder auch im Rahmen von größeren Operationen angewendet wird. Im Russischen wurde für derartige Täuschungs- und Verschleierungsoperationen der Begriff Maskirowka geprägt. Im Allgemeinen handelt es sich dabei um eine kleinere Operation, die dazu dient, den Gegner zu verwirren und ihn von dem eigentlichen Ziel der geplanten Offensive abzulenken. Zum einen kann ein Ablenkungsmanöver aus gezielten Fehlinformationen bestehen, zum anderen kann es aus einer begrenzten militärischen Operation gegen ein anderes Ziel als das eigentliche Ziel gerichtet sein, welches dadurch verschleiert wird.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Ablenkungsman%C3%B6ver",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Ablenkungsmanöver"
+    },
+    {
+      "collected_at": "2026-12-28T23:51:14+00:00",
+      "excerpt": "Achtsamkeit (englisch Mindfulness; Gegenteil Unachtsamkeit) bezeichnet einen Zustand von Geistesgegenwart, in dem ein Mensch hellwach die gegenwärtige Verfasstheit seiner direkten Umwelt, seines Körpers und seines Gemüts erfährt, ohne von Gedankenströmen, Erinnerungen, Phantasien oder starken Emotionen abgelenkt zu sein, ohne darüber nachzudenken oder diese Wahrnehmungen zu bewerten. Achtsamkeit kann demnach als Form der Aufmerksamkeit im Zusammenhang mit einem besonderen Wahrnehmungs- und Bewusstseinszustand verstanden werden, als spezielle Persönlichkeitseigenschaft sowie als Methode zur Verminderung von Leiden. Historisch betrachtet ist „Achtsamkeit“ vor allem in der buddhistischen Lehre und Meditationspraxis zu finden. Hervorzuheben sind hierbei im Theravada die Praxis des Vipassana sowie im Mahayana die Schule des Zen. In der westlic",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Achtsamkeit_%28Geistesgegenwart%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Achtsamkeit (Geistesgegenwart)"
+    },
+    {
+      "collected_at": "2026-12-28T23:51:14+00:00",
+      "excerpt": "Andreas Wirsching (* 19. Mai 1959 in Heidelberg) ist ein deutscher Historiker. Er war von 2011 bis Ende September 2025 Inhaber des Lehrstuhls für Neueste Geschichte der Ludwig-Maximilians-Universität München und bis Ende September 2025 Direktor des Instituts für Zeitgeschichte München.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Andreas_Wirsching",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Andreas Wirsching"
+    },
+    {
+      "collected_at": "2026-12-28T23:51:14+00:00",
+      "excerpt": "Die Bayerische Staatsbibliothek (kurz BSB) in München ist die zentrale Universal- und Landesbibliothek des Freistaats Bayern und eine der bedeutendsten europäischen Forschungs- und Universalbibliotheken mit internationalem Rang. Ihr Medienbestand (einschließlich digitaler Medien) beläuft sich auf rund 40,5 Millionen Medien (Stand: 2025); damit ist sie die größte Universal- und Forschungsbibliothek Deutschlands. Darüber hinaus verfügt sie in ihrem Altbestand über eine der wichtigsten Handschriftensammlungen der Welt, die umfangreichste Sammlung von Inkunabeln in Deutschland, eine der umfangreichsten und wichtigsten Zeitschriftenbibliotheken Europas sowie zahlreiche weitere bedeutende Sondersammlungen, darunter mit knapp 19,9 Millionen Fotos das größte deutsche Bildarchiv in öffentlicher Trägerschaft. Mit ihrem Medienbestand ist die 1558 al",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Bayerische_Staatsbibliothek",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Bayerische Staatsbibliothek"
     }
   ],
   "failed_titles": [
@@ -1623,19 +1623,6 @@
     "1928"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Ammoniakwasser",
-        "Ausgasen",
-        "1. April",
-        "1. Brief des Paulus an Timotheus"
-      ],
-      "time": "2026-12-18T08:25:03+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2016,6 +2003,19 @@
         "(2) Pallas"
       ],
       "time": "2026-12-28T09:54:32+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Ablenkungsmanöver",
+        "Achtsamkeit (Geistesgegenwart)",
+        "Andreas Wirsching",
+        "Bayerische Staatsbibliothek"
+      ],
+      "time": "2026-12-28T23:51:14+00:00"
     }
   ],
   "schema": 1
