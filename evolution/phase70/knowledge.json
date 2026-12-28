@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "(135) Hertha",
-    "(14217) Oaxaca",
-    "(1566) Icarus",
-    "(2) Pallas",
-    "CanooNet",
-    "Duden",
-    "Derivation (Linguistik)",
-    "Eigenname",
     "Ablenkungsmanöver",
     "Achtsamkeit (mindfulness)",
     "Andreas Wirsching",
@@ -89,49 +81,17 @@
     "Geisteswissenschaften",
     "Humanities",
     "1. Kanadisches Kabinett",
-    "17. Jahrhundert"
+    "17. Jahrhundert",
+    "(44) Nysa",
+    "Arecibo-Observatorium",
+    "Amateurastronom",
+    "Asteroid",
+    "Apollo-Typ",
+    "Astronomische Einheit",
+    "Aphel",
+    "Asteroidenfamilie"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-12T07:06:37+00:00",
-      "excerpt": "Ceres (IPA: [ˈtseːrεs] ) oder – in der Nomenklatur für Asteroiden – (1) Ceres ist mit einem mittleren Äquatordurchmesser von 964 km das größte Objekt im Asteroidengürtel und der kleinste von der Internationalen Astronomischen Union als Zwergplanet klassifizierte Himmelskörper. Ceres ist nach der römischen Göttin des Ackerbaus benannt; ihr astronomisches Symbol ist daher eine stilisierte Sichel: ⚳. Sie wurde am 1. Januar 1801 von Giuseppe Piazzi an der Sternwarte Palermo als erster Kleinplanet entdeckt. Im ersten halben Jahrhundert nach ihrer Entdeckung wurde sie als Planet, später als Asteroid eingestuft; seit 2006 zählt sie zur Gruppe der Zwergplaneten. Ceres ist der erste Zwergplanet, der durch eine Raumsonde untersucht wurde. Die mittlerweile inaktive Dawn umkreist den Zwergplaneten seit März 2015 als ein künstlicher Satellit.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/%281%29_Ceres",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "(1) Ceres"
-    },
-    {
-      "collected_at": "2026-12-12T07:06:37+00:00",
-      "excerpt": "Die in den 1990er entdeckte (10199) Chariklo ist der größte Asteroid aus der Gruppe der Zentauren. Der Äquivalentdurchmesser beträgt etwa 248 km.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/%2810199%29_Chariklo",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "(10199) Chariklo"
-    },
-    {
-      "collected_at": "2026-12-13T00:13:28+00:00",
-      "excerpt": "Der Acasta River ist ein Fluss in den Nordwest-Territorien Kanadas. Der Acasta River ist ein Zufluss des Wopmay River im Einzugsgebiet des Camsell River. Er fließt vom Acasta Lake in südlicher Richtung, umfließt den Exmouth Lake östlich und südlich. Im Unterlauf fließt er nach Westen und mündet schließlich in den Little Crapeau Lake. Der Acasta River hat eine Länge von etwa 100 km. Er entwässert ein Areal von 2280 km². Der mittlere Abfluss beträgt 12 m³/s. Die hier vorkommenden Acasta-Gneise wurden nach dem Fluss benannt. Dessen Name erinnert an die Acasta, einen Zerstörer der Royal Navy, der 1940 von den deutschen Schlachtschiffen Scharnhorst und Gneisenau versenkt wurde.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Acasta_River",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Acasta River"
-    },
-    {
-      "collected_at": "2026-12-13T00:13:28+00:00",
-      "excerpt": "Die Metamorphe Fazies ist die Einteilung von metamorphen Gesteinen nach den Mineralen, die sich bei den während der Metamorphose herrschenden Druck-Temperatur-Bedingungen bilden können. Gesteine mit bestimmten Mineralen können über diese Bedingungen speziellen tektonischen Umgebungen zugeordnet werden.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Metamorphe_Fazies",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Metamorphe Fazies"
-    },
     {
       "collected_at": "2026-12-13T00:13:28+00:00",
       "excerpt": "Die Alpen sind das höchste Hochgebirge in Europa. Sie erstrecken sich in einem 1200 Kilometer langen und zwischen 150 und 250 Kilometer breiten Bogen vom Ligurischen Meer zum Pannonischen Becken. Die gesamte Alpenregion hat eine Fläche von etwa 200.000 Quadratkilometern. Sie dehnt sich etwa 750 Kilometer von West nach Ost und rund 400 Kilometer von Süd nach Nord aus und wird vom Rhonetal, dem Schweizer Mittelland, dem Oberlauf der Donau, der Kleinen Ungarischen Tiefebene, der Po-Ebene und dem Golf von Genua umgrenzt. Der Alpenbogen schließt im Südwesten am Golf von Genua an den Apennin an, umfasst die Po-Ebene, verzweigt sich zum französischen und Schweizer Jura und endet im Osten fächerförmig vor dem westpannonischen Berg- und Hügelland. Im Nordosten an der Donau bei Wien sind die Alpen durch das Wiener Becken von den geologisch verwandt",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "1873"
+    },
+    {
+      "collected_at": "2026-12-28T09:54:32+00:00",
+      "excerpt": "(135) Hertha ist ein Asteroid des inneren Hauptgürtels, der am 18. Februar 1874 vom deutsch-US-amerikanischen Astronomen Christian Heinrich Friedrich Peters am Litchfield Observatory in New York entdeckt wurde. Der Asteroid wurde benannt nach der germanischen und skandinavischen Fruchtbarkeitsgöttin Hertha (eigentlich Nerthus). Der Entdecker wurde im südlichen Schleswig, damals einer Region Dänemarks, geboren. Einige Jahre vor der Entdeckung besuchte er Skandinavien. Edmund Weiss erklärte in Littrow, Wunder des Himmels. 7. Aufl., 1886, S. 446: „Möge ihr Erscheinen Freude und Frieden wie in der deutschen Mythe, nur für längere Zeit als dort, bedeuten.“",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/%28135%29_Hertha",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "(135) Hertha"
+    },
+    {
+      "collected_at": "2026-12-28T09:54:32+00:00",
+      "excerpt": "(14217) Oaxaca ist ein Asteroid des Hauptgürtels, der am 10. November 1999 vom US-amerikanischen Amateurastronom James M. Roe (* 1943) in Oaxaca de Juárez (IAU-Code 732) in Mexiko entdeckt wurde. Der Asteroid wurde am 23. Mai 2000 nach seinem Entdeckungsort Oaxaca benannt, der gleichzeitig Geburtsort und Heimat von Benito Juárez, des ersten indigenen Präsidenten Mexikos, ist. Der Himmelskörper gehört zur Nysa-Gruppe, einer nach (44) Nysa benannten Gruppe von Asteroiden (auch Hertha-Familie genannt nach (135) Hertha).",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/%2814217%29_Oaxaca",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "(14217) Oaxaca"
+    },
+    {
+      "collected_at": "2026-12-28T09:54:32+00:00",
+      "excerpt": "(1566) Icarus ist ein erdnaher Asteroid (Planetoid), aus der Gruppe der Apollo-Asteroiden. Dies sind Himmelskörper, deren Bahnen die Erdbahn kreuzen können. Dieser etwa einen Kilometer große Asteroid wurde am 27. Juni 1949 von Walter Baade entdeckt und besitzt eine relativ helle Oberfläche mit einer Albedo von 0,4. Icarus bewegt sich zwischen 0,2 AE (Perihel) und 2 AE (Aphel) auf einer stark elliptischen Bahn um die Sonne. Damit kommt er der Sonne näher als der Merkur. Aus diesem Grund wurde er nach Ikarus, einer tragischen Gestalt der griechischen Sage benannt. Dieser kam mit Hilfe von selbstgebauten Flügeln der Sonne zu nahe und stürzte ab.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/%281566%29_Icarus",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "(1566) Icarus"
+    },
+    {
+      "collected_at": "2026-12-28T09:54:32+00:00",
+      "excerpt": "(2) Pallas ist mit einem mittleren Durchmesser von 513 km nach Vesta der zweitgrößte Asteroid und nach Ceres und Vesta der drittgrößte Körper im Asteroidengürtel. Sie hat annähernd Kugelgestalt, ist durch Kollisionen jedoch etwas deformiert.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/%282%29_Pallas",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "(2) Pallas"
     }
   ],
   "failed_titles": [
@@ -1623,19 +1623,6 @@
     "1928"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "1,2-Dibromethan",
-        "Pentene",
-        "1. FC Heidenheim",
-        "1. FC Kaiserslautern"
-      ],
-      "time": "2026-12-17T23:40:10+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2016,6 +2003,19 @@
         "1873"
       ],
       "time": "2026-12-27T23:59:20+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "(135) Hertha",
+        "(14217) Oaxaca",
+        "(1566) Icarus",
+        "(2) Pallas"
+      ],
+      "time": "2026-12-28T09:54:32+00:00"
     }
   ],
   "schema": 1
