@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "18-Elektronen-Regel",
-    "2-Buten",
-    "Abdus Salam",
-    "Akkumulator",
-    "Althochdeutsch",
-    "Antischall",
-    "Al-Khazini",
-    "Albert Einstein",
     "Aerologie",
     "Aerosol",
     "Abiotisch",
@@ -89,49 +81,17 @@
     "Al-Amal",
     "Arthur C. Clarke",
     "Achondrit",
-    "Allan Hills"
+    "Allan Hills",
+    "Antibindend",
+    "Arnold F. Holleman",
+    "1,3-Butadien",
+    "2,2,4-Trimethylpentan",
+    "1926",
+    "1996",
+    "Airbus",
+    "Akkumulator (Begriffsklärung)"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-14T08:59:38+00:00",
-      "excerpt": "Die Abschirmung der Gravitation (auch Absorption der Gravitation) ist ein hypothetischer Prozess, bei dem ein Objekt gegen den Einfluss des Gravitationsfeldes – zumindest teilweise – abgeschirmt wird, was zu einer Verringerung des Gewichts des Objektes führen soll. Kein von der Fachwelt anerkanntes und mehrfach reproduziertes Experiment konnte bislang erfolgreich positive Abschirmungsresultate erbringen. Nach derzeitigem Kenntnisstand widerspricht jegliche Abschirmung der Gravitation dem Äquivalenzprinzip der allgemeinen Relativitätstheorie von Albert Einstein, welches bislang bei allen Experimenten bestätigt wurde.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abschirmung_%28Gravitation%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abschirmung (Gravitation)"
-    },
-    {
-      "collected_at": "2026-12-14T08:59:38+00:00",
-      "excerpt": "Abu Raihan Muhammad ibn Ahmad al-Biruni (ابوریحان بیرونی Abū-Reyhān Bīrūnī; أبو الريحان محمد بن أحمد البيروني Abū Raiḥān Muḥammad b. Aḥmad al-Bīrūnī; * 4. September 973 in Kath, Choresmien, Choresmien (Usbekistan heute); † 9. Dezember 1048 in Ghazna (Afghanistan heute)), kurz Biruni oder al-Biruni, war ein choresmischer Universalgelehrter iranischer Herkunft aus der Blütezeit des Islam. Er war in Physik, Mathematik, Astronomie und den Naturwissenschaften bewandert und tat sich darüber hinaus als Historiker, Chronologe und Sprachwissenschaftler hervor. Er wird als erster Anthropologe und als eine der Gründerfiguren der vergleichenden Religionswissenschaft, der Geodäsie und der Indologie bezeichnet. Al-Bīrūnī verbrachte das erste Vierteljahrhundert seines Lebens in seiner Heimat Choresmien und hielt sich nach dem Sturz der Afrighiden im Jah",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Al-B%C4%ABr%C5%ABn%C4%AB",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Al-Bīrūnī"
-    },
-    {
-      "collected_at": "2026-12-15T11:31:11+00:00",
-      "excerpt": "Abklingbecken (auch Nasslager, Brennelementbecken oder Brennelementelager) sind mit Wasser gefüllte Becken in Kernkraftwerken, in denen die im Kernreaktor verbrauchten (abgebrannten), anfänglich hochradioaktiven Brennelemente zum Abklingen, das heißt zur Verminderung der restlichen Strahlungsaktivität und Temperatur (Nachzerfallswärme) bis zur Transportfähigkeit, mehrere Jahre gelagert und gekühlt werden können. Abklingbecken liegen in der Regel in unmittelbarer Nähe des Reaktors, da die Brennelemente beim Transport vom Reaktorkern zum Abklingbecken dauernd gekühlt werden müssen. Auch aus Strahlenschutzgründen müssen die Brennelemente ständig von genügend Wasser umgeben sein. Die Mindestüberdeckung mit Wasser beträgt ca. zwei Meter.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abklingbecken",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abklingbecken"
-    },
-    {
-      "collected_at": "2026-12-15T11:31:11+00:00",
-      "excerpt": "Ein acre-foot (Plural: acre-feet) ist eine in den Vereinigten Staaten benutzte Volumenmaß-Einheit. Es wird vorzugsweise für großräumige Wasserspeicher, Aquädukte, Kanäle und Stauseen verwendet und dient auch zur Messung von Grundwasserentnahmen und Wasserverbrauch in der Landwirtschaft. Das acre-foot ist definiert durch das Volumen, das notwendig ist, um eine Fläche von einem acre mit einer Tiefe von einem foot (Fuß) mit Wasser zu überfluten. Ein acre ist exakt 43.560 ft² (Quadratfuß) groß. Somit umfasst ein acre-foot ein Volumen von exakt 43.560 ft³ (Kubikfuß). Die Besonderheit dabei ist, dass man gewöhnlich bei einem Volumenmaß einen Würfel mit drei gleichen Kantenlängen erwartet. Das wäre beim acre-foot ein Würfel mit der Kantenlänge von etwa ca. 35,2 Fuß. Im metrischen System ist das ein Würfel mit einer Kantenlänge von etwa 10,72 m;",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Acre-foot",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Acre-foot"
-    },
     {
       "collected_at": "2026-12-15T11:31:11+00:00",
       "excerpt": "-genese (von altgriechisch γένεσις genesis „Geburt, Entstehung“) ist als zweiter Wortteil eines Kompositums Bestandteil zahlreicher Fachwörter. Bei Adjektiven wird stattdessen -gen ergänzt (von -γενής -genes; Bedeutung je nach Kontext „entstanden, erzeugt, verursacht“ oder „erzeugend, bewirkend, verursachend“ und substantiviert „Erzeuger, Bildner, Verursacher“).",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "ALH 84001 (Meteorit)"
+    },
+    {
+      "collected_at": "2026-12-29T21:16:41+00:00",
+      "excerpt": "Die 18-Elektronen-Regel (18-Valenzelektronen-Regel) in der Chemie besagt, dass Komplexe mit 18 Gesamtvalenzelektronen besonders stabil sind. Die Regel lässt sich auf viele Komplexe der Übergangsmetalle anwenden. Sie ergibt sich aus der Molekülorbitaltheorie und gilt für Elemente ab der vierten Periode des Periodensystems. Die 18-Elektronen-Regel ist somit das Pendant zur bekannten „Oktettregel“ der Hauptgruppenelemente. Beide Regeln sind Varianten der Edelgasregel, gemäß der Atome in Verbindungen bevorzugt dieselbe Elektronenkonfiguration wie ein Edelgasatom aufweisen.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/18-Elektronen-Regel",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "18-Elektronen-Regel"
+    },
+    {
+      "collected_at": "2026-12-29T21:16:41+00:00",
+      "excerpt": "Butene (auch Butylene) sind eine Gruppe von vier isomeren Kohlenwasserstoffen mit der allgemeinen Summenformel C4H8, die über eine C=C-Doppelbindung verfügen. Sie zählen damit zu den Alkenen. Zwei der Isomere unterscheiden sich durch cis-trans-Isomerie. Butene sind unter Standardbedingungen farblose, brennbare Gase mit einer größeren Dichte als Luft. Unter Druck lassen sich die Isomere verflüssigen. Sie wirken in höheren Konzentrationen narkotisierend und erstickend. Mit Luft bilden sie explosive Gemische.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Butene",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Butene"
+    },
+    {
+      "collected_at": "2026-12-29T21:16:41+00:00",
+      "excerpt": "Abdus Salam (Urdu عبد السلام DMG ʿAbd as-Salām; * 29. Januar 1926 in Jhang, Punjab, Britisch-Indien, heute Pakistan; † 21. November 1996 in Oxford, England) war ein pakistanischer Physiker und der erste pakistanische Nobelpreisträger für Physik. Salam befasste sich mit Elementarteilchenphysik und Quantenfeldtheorie und war ein Pionier und Begründer der Vereinigung der Naturkräfte seit den 1950er Jahren, was schließlich in das Standardmodell der Elementarteilchen führte. Dafür erhielt er 1979 mit Sheldon Lee Glashow und Steven Weinberg den Nobelpreis. Er war aber auch ab den 1970er Jahren in der Entwicklung von GUTs, Supersymmetrie und Stringtheorie aktiv, also Themen der Physik jenseits des Standardmodells. Dazu gehört unter anderem das nach ihm benannte Pati-Salam-Modell. Er war der erste pakistanische Nobelpreisträger sowie nach Anwar a",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abdus_Salam",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abdus Salam"
+    },
+    {
+      "collected_at": "2026-12-29T21:16:41+00:00",
+      "excerpt": "Ein Akkumulator (kurz Akku), auch Sekundärbatterie genannt, ist ein wiederaufladbares galvanisches Element, bestehend aus zwei Elektroden und einem Elektrolyten, das elektrische Energie auf elektrochemischer Basis speichert. Ein einzelnes wiederaufladbares Speicherelement wird Sekundärelement oder Sekundärzelle genannt, im Gegensatz zur nicht (oder nur sehr begrenzt) wiederaufladbaren Primärzelle. Der Ladevorgang basiert auf der elektrolytischen Umkehrung der bei der Entladung ablaufenden chemischen Reaktionen durch Anlegen einer elektrischen Spannung. Sekundärzellen lassen sich – wie Primärzellen – zu Batterien zusammenschalten, in Reihenschaltung (für höhere elektrische Spannung) oder in Parallelschaltung (für höhere Stromstärken). Beide Schaltungsvarianten führen zur entsprechenden Erhöhung des Gesamt-Energiegehalts [Produkt aus Kapazi",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Akkumulator",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Akkumulator"
     }
   ],
   "failed_titles": [
@@ -1623,18 +1623,6 @@
     "1928"
   ],
   "runs": [
-    {
-      "added": 3,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Adirondack Mountains",
-        "(120178) 2003 OP32",
-        "(120347) Salacia"
-      ],
-      "time": "2026-12-18T23:44:34+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2016,6 +2004,19 @@
         "ALH 84001 (Meteorit)"
       ],
       "time": "2026-12-29T09:42:25+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "18-Elektronen-Regel",
+        "Butene",
+        "Abdus Salam",
+        "Akkumulator"
+      ],
+      "time": "2026-12-29T21:16:41+00:00"
     }
   ],
   "schema": 1
