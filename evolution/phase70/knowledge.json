@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Antiquariat",
-    "Brockhaus Enzyklopädie",
-    "2001 Mars Odyssey",
-    "ALH 84001 (Meteorit)",
-    "ATP-Synthase",
-    "Absorptionsspektrum",
-    "18. Oktober",
-    "Achämenidenreich",
     "18-Elektronen-Regel",
     "2-Buten",
     "Abdus Salam",
@@ -89,49 +81,17 @@
     "19. Mai",
     "1959",
     "Albrecht V. (Bayern)",
-    "Alphabetischer Katalog"
+    "Alphabetischer Katalog",
+    "AbeBooks",
+    "Albert Cohn (Antiquar)",
+    "ARD-Mittagsmagazin",
+    "Aimé Bonpland",
+    "Al-Amal",
+    "Arthur C. Clarke",
+    "Achondrit",
+    "Allan Hills"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-13T16:08:21+00:00",
-      "excerpt": "Der 3-Hydroxypropionatzyklus, auch 3-Hydroxypropionat-Bizyklus oder 3-Hydroxypropionat/Malyl-CoA-Zyklus, ist ein Stoffwechselweg, durch den bestimmte Mikroorganismen Kohlenstoffdioxid (CO2) fixieren können (Kohlenstoffdioxid-Assimilation). Hierbei werden zwei Moleküle CO2 in Form von Bicarbonat (HCO3−) zu einem Molekül Glyoxylat unter ATP- und NADPH-Verbrauch aufgebaut. Anschließend wird das entstandene Glyoxylat durch einen Folgezyklus unter Fixierung eines weiteren Moleküls Bicarbonat zu Pyruvat umgesetzt. Der 3-Hydroxypropionatzyklus wurde erstmals 1986 im phototrophen Bakterium Chloroflexus aurantiacus entdeckt.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/3-Hydroxypropionatzyklus",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "3-Hydroxypropionatzyklus"
-    },
-    {
-      "collected_at": "2026-12-13T16:08:21+00:00",
-      "excerpt": "ATP-Citrat-Lyase (auch: ATP-Citrat-Synthase) ist das Enzym, das im Zytosol eukaryotischer Zellen eine Acetylgruppe von Citrat auf Coenzym A überträgt, woraus unter anderem Acetyl-CoA resultiert. Dies ist der zweite Reaktionsschritt im Citrat-Shuttle, welches notwendig ist, um das bei der oxidativen Decarboxylierung produzierte Acetyl-CoA aus den Mitochondrien herauszubefördern. Diese Prozesse sind Teil des Energiestoffwechsels in allen Eukaryoten. Das erzeugte Acetyl-CoA ist Ausgangsstoff für die im Zytosol stattfindende Lipogenese. Hypocitraturie ist eine Ursache für Nierensteine und kann eine überhöhte Aktivität der ATP-Citrat-Lyase in Urin-Leukozyten als Ursache haben, wie in einer thailändischen Studie festgestellt. Nahrungsumstellung oder Kaliumcitrat-Supplementation sind mögliche Therapien. ATP-Citrat-Lyase ist ein mögliches Target",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/ATP-Citrat-Lyase",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "ATP-Citrat-Lyase"
-    },
-    {
-      "collected_at": "2026-12-14T08:59:38+00:00",
-      "excerpt": "Die Akustik (von griechisch ἀκούειν akúein ‚hören‘ bzw. ἀκουστικός akustikós, ‚das Gehör betreffend‘) ist die Lehre vom Schall und seiner Ausbreitung. Im Wissenschaftsgebiet sind eine Vielzahl damit zusammenhängender Gesichtspunkte enthalten, so die Entstehung und Erzeugung, die Ausbreitung, die Beeinflussung und die Analyse von Schall, seine Wahrnehmung durch das Gehör und die Wirkung auf Menschen und Tiere. Akustik ist ein interdisziplinäres Fachgebiet, das auf Erkenntnissen aus zahlreichen Fachgebieten aufbaut, unter anderem der Physik, der Psychologie, der Nachrichtentechnik und der Materialwissenschaft. Akustik wird auch (unscharf) in drei Teilgebiete unterteilt: Die physikalische Akustik (oft auch nur als „Akustik“ bezeichnet) umfasst insbesondere Teilgebiete der klassischen Mechanik, die physiologische Akustik behandelt Schallaufna",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Akustik",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Akustik"
-    },
-    {
-      "collected_at": "2026-12-14T08:59:38+00:00",
-      "excerpt": "Als althochdeutsche Sprache oder Althochdeutsch (abgekürzt Ahd.) bezeichnet man die älteste schriftlich überlieferte Sprachstufe des Deutschen, die zwischen 650 und 1050 gesprochen wurde und ab Mitte des 8. Jahrhunderts erstmals in Handschriften fassbar wird. Ihr unmittelbarer Vorläufer war das Voralthochdeutsche, das sich vom Althochdeutschen vor allem durch die noch nicht durchgeführte Zweite Lautverschiebung unterscheidet und im 5. bis 7. Jahrhundert gesprochen wurde. Das Voralthochdeutsche wiederum ist die südliche Teilgruppe des Westgermanischen, zu dem auch die Vorläufer des Altsächsischen, Altfriesischen, Altniederländischen und Altenglischen gehören.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Althochdeutsche_Sprache",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Althochdeutsche Sprache"
-    },
     {
       "collected_at": "2026-12-14T08:59:38+00:00",
       "excerpt": "Die Abschirmung der Gravitation (auch Absorption der Gravitation) ist ein hypothetischer Prozess, bei dem ein Objekt gegen den Einfluss des Gravitationsfeldes – zumindest teilweise – abgeschirmt wird, was zu einer Verringerung des Gewichts des Objektes führen soll. Kein von der Fachwelt anerkanntes und mehrfach reproduziertes Experiment konnte bislang erfolgreich positive Abschirmungsresultate erbringen. Nach derzeitigem Kenntnisstand widerspricht jegliche Abschirmung der Gravitation dem Äquivalenzprinzip der allgemeinen Relativitätstheorie von Albert Einstein, welches bislang bei allen Experimenten bestätigt wurde.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Bayerische Staatsbibliothek"
+    },
+    {
+      "collected_at": "2026-12-29T09:42:25+00:00",
+      "excerpt": "Ein Antiquariat ist ein auf den Handel mit gebrauchten Büchern spezialisiertes Unternehmen, welches als Laden- oder Versandgeschäft betrieben wird. Der Inhaber und im Antiquariat angestellte Buchhändler werden Antiquare genannt. Das Spektrum der Antiquariate ist groß: Es reicht vom Flohmarkthändler mit breitem Angebot an gebrauchten Büchern bis hin zum bibliophilen Antiquariat mit Spezialgebieten. Während der eine seine Bücher kistenweise zum Stöbern anbietet, selektioniert der andere bereits beim Einkauf und bearbeitet die Ware mit Hilfe bibliographischer Nachschlagewerke. Zu den Marktführern der bibliophilen Antiquariate zählen die Mitglieder der großen nationalen Berufsverbände. In Deutschland sind sie im Verband Deutscher Antiquare e. V. organisiert. Die nationalen Verbände wiederum sind in der Internationalen Liga der Antiquare (Inte",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Antiquariat",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Antiquariat"
+    },
+    {
+      "collected_at": "2026-12-29T09:42:25+00:00",
+      "excerpt": "Die Brockhaus Enzyklopädie ist ein mehrbändiges Nachschlagewerk in deutscher Sprache, das zuletzt von dem zum Bertelsmann-Konzern gehörenden Wissen Media Verlag herausgegeben wurde. Bis Anfang 2009 wurde die Enzyklopädie von F. A. Brockhaus bzw. vom Mannheimer Verlag Bibliographisches Institut & F. A. Brockhaus AG herausgegeben. Seine ersten Vorläufer erschienen im 18. Jahrhundert bei Löbel und Franke als Conversations-Lexikon. Später wurde das Lexikon unter dem Namen Der Große Brockhaus bekannt (15., 16. und 18. Auflage). Der Name Brockhaus Enzyklopädie wurde ab der 17. Auflage verwendet. Am 11. Juni 2013 wurde bekannt, Bertelsmann wolle den Verlag schließen und die Brockhaus Enzyklopädie solle zunächst nur noch als Onlinedienst erscheinen. Der zuletzt als Herausgeber tätige Wissen Media Verlag stellte sein Buchgeschäft mit der Handelsma",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Brockhaus_Enzyklop%C3%A4die",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Brockhaus Enzyklopädie"
+    },
+    {
+      "collected_at": "2026-12-29T09:42:25+00:00",
+      "excerpt": "2001 Mars Odyssey (oder kurz Mars Odyssey) ist eine Raumsonde der NASA, die seit dem 23. oder 24. Oktober 2001 den Mars umkreist und ihn erforscht. Ihr Start erfolgte am 7. April 2001 an Bord einer Delta-II-Trägerrakete. Der Orbiter dient u. a. wie die Marssonde MAVEN auch als Relaisstation zur Datenübertragung zwischen dem am 6. August 2012 gelandeten Rover Curiosity und dem Deep Space Network auf der Erde. Die Daten des 2018 abgesetzten InSight-Lander werden ebenfalls auf diese Weise weitergeleitet. Dafür besitzt der Orbiter ein UHF-Kommunikationssystem, mit dem die Signale der Stationen auf der Marsoberfläche empfangen und über das X-Band mit der Hochgewinnantenne zur Erde gesendet werden können. Da die Sonde sich in einem sehr guten Zustand befindet, wurde die Mission immer wieder verlängert. Der Orbiter erreichte im April 2022 das 21",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/2001_Mars_Odyssey",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "2001 Mars Odyssey"
+    },
+    {
+      "collected_at": "2026-12-29T09:42:25+00:00",
+      "excerpt": "ALH 84001 (offizieller Name Allan Hills 84001) ist ein Fragment eines Marsmeteoriten, das am 27. Dezember 1984 von einem Team amerikanischer Meteoritenforscher des ANSMET-Projekts in den Allan Hills (Viktorialand) in der Antarktis gefunden wurde. Erst im Jahr 1993 wurde der Meteorit erstmals als Marsmeteorit identifiziert. Besondere Aufmerksamkeit erhielt der Meteorit ALH 84001 im Jahr 1996, als eine Forschergruppe im Meteoritengestein Strukturen und chemische Spuren beschrieb, die als mögliche Hinweise auf früheres mikrobielles Leben auf dem Mars interpretiert wurden. Die Entdeckung sorgte weltweit für Schlagzeilen und gipfelte darin, dass US-Präsident Bill Clinton eine Rede über den möglichen Fund hielt. Diese Behauptungen waren von Anfang an umstritten, und ein Großteil der wissenschaftlichen Gemeinschaft verwarf die Hypothese schließl",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/ALH_84001_%28Meteorit%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "ALH 84001 (Meteorit)"
     }
   ],
   "failed_titles": [
@@ -1623,19 +1623,6 @@
     "1928"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Albedo",
-        "Abfluss",
-        "Abflussspende",
-        "Aktinolith"
-      ],
-      "time": "2026-12-18T18:59:01+00:00"
-    },
     {
       "added": 3,
       "attempted": 5,
@@ -2016,6 +2003,19 @@
         "Bayerische Staatsbibliothek"
       ],
       "time": "2026-12-28T23:51:14+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Antiquariat",
+        "Brockhaus Enzyklopädie",
+        "2001 Mars Odyssey",
+        "ALH 84001 (Meteorit)"
+      ],
+      "time": "2026-12-29T09:42:25+00:00"
     }
   ],
   "schema": 1
