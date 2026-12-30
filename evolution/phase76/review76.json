@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 53,
+  "cursor": 58,
   "entities": [
     {
       "checked_at": "2026-12-26T08:51:18+00:00",
@@ -594,7 +594,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q897136"
     },
     {
-      "checked_at": "2026-12-24T00:32:55+00:00",
+      "checked_at": "2026-12-30T20:49:53+00:00",
       "classes": [
         "Plutoid",
         "Asteroid",
@@ -608,7 +608,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q604"
     },
     {
-      "checked_at": "2026-12-24T00:32:55+00:00",
+      "checked_at": "2026-12-30T20:49:53+00:00",
       "classes": [
         "Asteroid"
       ],
@@ -619,7 +619,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q3002"
     },
     {
-      "checked_at": "2026-12-24T00:32:55+00:00",
+      "checked_at": "2026-12-30T20:49:53+00:00",
       "classes": [
         "astronomische Objektklasse"
       ],
@@ -630,7 +630,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q50089"
     },
     {
-      "checked_at": "2026-12-24T00:32:55+00:00",
+      "checked_at": "2026-12-30T20:49:53+00:00",
       "classes": [],
       "source_changed": false,
       "status": "ok",
@@ -639,7 +639,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q159653"
     },
     {
-      "checked_at": "2026-12-24T09:03:11+00:00",
+      "checked_at": "2026-12-30T20:49:53+00:00",
       "classes": [
         "Sternbild",
         "IAU-Sternbild"
@@ -1002,13 +1002,6 @@
   ],
   "runs": [
     {
-      "at": "2026-12-19T18:39:01+00:00",
-      "checked": 5,
-      "error_count": 2,
-      "known_sources": 89,
-      "source_changes": 0
-    },
-    {
       "at": "2026-12-19T23:14:02+00:00",
       "checked": 5,
       "error_count": 3,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2026-12-30T09:38:54+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2026-12-30T20:49:53+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
