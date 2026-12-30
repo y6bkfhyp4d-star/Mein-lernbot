@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Abfallprodukt",
-    "Absorption (Physik)",
-    "(3) Juno",
-    "(4) Vesta",
-    "Akkretion (Astronomie)",
-    "Akkretionsscheibe",
-    "Adalbert W. A. Pauldrach",
-    "Aktive Galaxie",
     "Adaptive Radiation",
     "Aktualismus (Geologie)",
     "1,2-Propandiol",
@@ -89,49 +81,17 @@
     "Abiotische Erdölentstehung",
     "Abiotische Umweltfaktoren",
     "ATP-Synthase",
-    "Acetyl-CoA"
+    "Acetyl-CoA",
+    "Abfallentsorgung",
+    "Achsteile",
+    "Absorberkammer",
+    "Absorption (Chemie)",
+    "(1) Ceres",
+    "(48718) 1996 RZ15",
+    "(5) Astraea",
+    "3D-Film"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-16T07:00:19+00:00",
-      "excerpt": "Der Adler (lateinisch aquila, griechisch ἀετός aetós) ist ein markantes Sternbild des nördlichen Sommer- und Herbsthimmels. Er gehört zu den 48 Sternbildern der antiken griechischen Astronomie, die bereits von Claudius Ptolemäus beschrieben wurden.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Adler_%28Sternbild%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Adler (Sternbild)"
-    },
-    {
-      "collected_at": "2026-12-16T07:00:19+00:00",
-      "excerpt": "Das Adjektiv adult (vom lateinisch adultus für „erwachsen“) ist ein Synonym für erwachsen und bezeichnet insbesondere die Lebensphase nach Eintritt der Geschlechtsreife eines Organismus. Übergangsstadien werden auch als subadult oder präadult („halbwüchsig“) oder immatur („unreif“) bezeichnet. Verwendet wird der Begriff häufig bei der Beschreibung von wirbellosen Tieren, die sich über ein oder mehrere Larvenstadien entwickeln, sowie bei der Beschreibung von Vögeln. Ein Adultus (Mehrzahl: Adulti) ist dementsprechend ein Tier, das die juvenile (kindliche, jugendliche, heranwachsende) Phase abgeschlossen hat. In aller Regel handelt es sich dabei um das letzte Stadium der Individualentwicklung, da Tiere nur selten ein vergleichbar hohes Lebensalter erreichen, in dem ein Mensch als „Greis“ bezeichnet werden könnte. Bei Insekten wird das Tier,",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Adult",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Adult"
-    },
-    {
-      "collected_at": "2026-12-16T18:58:41+00:00",
-      "excerpt": "1,2-Dichlorethen ist eine chemische Verbindung aus der Gruppe der chlorierten Alkene, die in Form zweier cis-trans-Isomere auftritt. Es ist außerdem isomer zu 1,1-Dichlorethen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1%2C2-Dichlorethen",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1,2-Dichlorethen"
-    },
-    {
-      "collected_at": "2026-12-16T18:58:41+00:00",
-      "excerpt": "2-Butin-1,4-diol (nach IUPAC-Nomenklatur: But-2-in-1,4-diol, vereinfacht oft nur als Butindiol bezeichnet) ist eine organisch-chemische Verbindung aus der Stoffgruppe der Alkohole, genauer der Alkinole. Der Stoff kommt als 34-prozentige wässrige Lösung sowie als kristalline Flocken in den Handel. Es ist ein Zwischenprodukt der chemischen Industrie, welches zu zahlreichen Produkten weiterverarbeitet wird.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/2-Butin-1%2C4-diol",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "2-Butin-1,4-diol"
-    },
     {
       "collected_at": "2026-12-16T18:58:41+00:00",
       "excerpt": "Eine [2+2]-Cycloaddition (auch 1,2-Cycloaddition) ist die photochemische Bildung von Cyclobutan bzw. Cyclobutan-Derivaten aus Alkenen, die eine aktivierte Doppelbindung aufweisen. Dazu zählen Ketene, Allene, Zimtsäuren, sowie mit Fluor oder Chlor und Fluor substituierte Derivate des Ethylens. Die Stereochemie lässt sich mithilfe der Woodward-Hoffmann-Regeln über die Orbitalsymmetrie voraussagen. Man unterscheidet hier grundsätzlich zwischen thermisch erlaubten und photochemisch erlaubten [2+2]-Cycloadditionen.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Adenosintriphosphat"
+    },
+    {
+      "collected_at": "2026-12-30T20:48:40+00:00",
+      "excerpt": "Ein Abfallprodukt bezeichnet generell einen Stoff, der erwartungsgemäß bei einem Umwandlungsprozess entsteht und im Sinne des Prozesses keinen weiteren Nutzen darstellt. Abfallprodukte müssen meist in einem Entsorgungsprozess entfernt werden, können aber auch Quelle eines neu zu verwendenden Produktes werden (Recycling). Sie sind zu unterscheiden von Fehlprodukten, die unbeabsichtigt durch Herstellungsfehler entstehen.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abfallprodukt",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abfallprodukt"
+    },
+    {
+      "collected_at": "2026-12-30T20:48:40+00:00",
+      "excerpt": "Absorption (lateinisch absorptio ‚Aufsaugung‘) bezeichnet in der Physik allgemein die Schwächung von elektromagnetischer oder Teilchenstrahlung beim Eindringen in ein Medium. Hierbei werden die Teilchen des Mediums durch Strahlungsanregung oder Stöße in energetisch angeregte Zustände überführt. Die eindringende Strahlung kann ihre Energie dabei ganz oder teilweise auf das Medium, in das diese eindringt, übertragen. Absorption umfasst neben Eindringen von elektromagnetischen Wellen, Schallwellen sowie Partikelstrahlen auch das Eindringen einzelner Teilchen in ein Medium. In manchen Arbeitsgebieten wird „Absorption“ je nach dem betrachteten Effekt in etwas verschiedener Bedeutung gebraucht, etwa bei Röntgen- und Gammastrahlung und bei freien Neutronen. Absorption verringert die Transmission einer Welle oder Strahlung durch einen Stoff oder",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Absorption_%28Physik%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Absorption (Physik)"
+    },
+    {
+      "collected_at": "2026-12-30T20:48:40+00:00",
+      "excerpt": "(3) Juno ist ein Asteroid des mittleren Hauptgürtels, der am 1. September 1804 vom deutschen Astronomen Karl Ludwig Harding an der Sternwarte Lilienthal bei Bremen entdeckt wurde. (3) Juno wurde nach ihrer Entdeckung ebenso wie die zuvor entdeckten Asteroiden (1) Ceres und (2) Pallas zunächst als vollwertiger Planet eingestuft. Erst nach 1847 wurde zwischen Asteroiden und Planeten unterschieden. (3) Juno ist deutlich kleiner als die anderen drei zu Beginn des 19. Jahrhunderts entdeckten Asteroiden, sie ist nur etwa der zwölftgrößte von allen. Der Asteroid wurde benannt nach Juno, in der römischen Mythologie die Königin aller Götter, Tochter von Saturn und Ops, Frau von Jupiter, Mutter von Mars, Iuventas, Lucina und Vulcanus, Schwester von Ceres. Die Benennung erfolgte durch Carl Friedrich Gauß. Das früher für den Asteroiden verwendete Sym",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/%283%29_Juno",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "(3) Juno"
+    },
+    {
+      "collected_at": "2026-12-30T20:48:40+00:00",
+      "excerpt": "Die Vesta ist mit 523 km mittlerem Durchmesser der größte Asteroid im Asteroiden-Hauptgürtel. An Masse wird Vesta nur von Ceres übertroffen, die aber seit 2006 zur Klasse der Zwergplaneten zählt. Im offiziellen Namen (4) Vesta (Aussprache [ˈvεsta] ) kommt die Ziffer 4 aus der Nomenklatur für Asteroiden nach der Entdeckungsreihenfolge (1. Ceres, 2. Pallas, 3. Juno, 4. Vesta). Vesta ist – wie Ceres und vermutlich auch Pallas – ein Protoplanet aus der Entstehungszeit des Sonnensystems der also in seiner Umgebung nicht genug Material für die Entwicklung zu einem größeren Planeten vorfand. Sie hat einen relativ hohen Metall-Anteil, ist etwas oval (möglicherweise durch eine Kollision in der Frühzeit) und ist der einzige Asteroid, der bisweilen mit bloßem Auge sichtbar wird.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/%284%29_Vesta",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "(4) Vesta"
     }
   ],
   "failed_titles": [
@@ -1623,19 +1623,6 @@
     "1928"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Allgemeine Relativitätstheorie",
-        "Antigravitation",
-        "(9936) Al-Biruni",
-        "Abklinganlage"
-      ],
-      "time": "2026-12-19T14:16:40+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2017,6 +2004,19 @@
         "Adenosintriphosphat"
       ],
       "time": "2026-12-30T09:27:54+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Abfallprodukt",
+        "Absorption (Physik)",
+        "(3) Juno",
+        "(4) Vesta"
+      ],
+      "time": "2026-12-30T20:48:40+00:00"
     }
   ],
   "schema": 1
