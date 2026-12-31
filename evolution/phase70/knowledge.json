@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "Adaptive Radiation",
-    "Aktualismus (Geologie)",
-    "1,2-Propandiol",
-    "2,6-Diaminopurin",
-    "1,3-Dipole",
-    "Abgangsgruppe",
-    "Adaptation (Auge)",
-    "Additive Farbmischung",
     "2. Hauptsatz der Thermodynamik",
     "Absolute Temperatur",
     "Aharonov-Bohm-Effekt",
@@ -89,49 +81,17 @@
     "(1) Ceres",
     "(48718) 1996 RZ15",
     "(5) Astraea",
-    "3D-Film"
+    "3D-Film",
+    "Aeonium",
+    "Afrikanische Große Seen",
+    "Allgemeines und Einzelnes",
+    "Archaikum",
+    "1,3-Propandiol",
+    "Abkalben",
+    "Adenin",
+    "Aminogruppe"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-16T18:58:41+00:00",
-      "excerpt": "Eine [2+2]-Cycloaddition (auch 1,2-Cycloaddition) ist die photochemische Bildung von Cyclobutan bzw. Cyclobutan-Derivaten aus Alkenen, die eine aktivierte Doppelbindung aufweisen. Dazu zählen Ketene, Allene, Zimtsäuren, sowie mit Fluor oder Chlor und Fluor substituierte Derivate des Ethylens. Die Stereochemie lässt sich mithilfe der Woodward-Hoffmann-Regeln über die Orbitalsymmetrie voraussagen. Man unterscheidet hier grundsätzlich zwischen thermisch erlaubten und photochemisch erlaubten [2+2]-Cycloadditionen.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/%282%2B2%29-Cycloaddition",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "(2+2)-Cycloaddition"
-    },
-    {
-      "collected_at": "2026-12-16T18:58:41+00:00",
-      "excerpt": "Die Achluophobie (auch: Nyktophobie von altgriechisch: νύξ, νυκτός (nýx, nyktós) f. – die Nacht, Skotophobie (von σκότος, σκότου m. (skótos) – Dunkelheit) oder Lygophobie (λύγη f. (lýgē) – Zwielicht)) ist eine phobische Störung mit übersteigerter Angst vor Dunkelheit. Der Name leitet sich von altgriechisch: ἀχλύς, ἀχλύος f. (achlýs, Gen. achlýos) – Nebel her, das auch Dämmerung bedeutet. In der Regel besteht die Angst nicht vor der Dunkelheit an sich, sondern vor möglichen oder eingebildeten Gefahren, die damit verbunden werden. Die Betroffenen vermeiden es, nachts auszugehen, sie meiden die Dämmerung und dunkle Räume, ziehen abends die Vorhänge zu, um nicht versehentlich in die Dunkelheit zu schauen und versuchen, ständig Licht zur Verfügung zu haben. Oft wird die Angst vor Dunkelheit wie beiläufig nur mit kleinen Kindern in Verbindung g",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Achluophobie",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Achluophobie"
-    },
-    {
-      "collected_at": "2026-12-17T01:26:27+00:00",
-      "excerpt": "Ablenkspulen dienen der Richtungsablenkung bewegter geladener Teilchen mittels magnetischer Felder. Es sind spezielle Elektromagnete. Die Teilchen (Ionen, Elektronen, Positronen usw.) werden mit Ablenkspulen entsprechend der Lorentzkraft senkrecht zu den Magnetfeldlinien aus ihrer ansonsten geraden Bahn gelenkt. Ablenkspulen und daraus gefertigte Ablenksysteme dienen u. a.: in Bildröhren wie sie in historischen Fernsehgeräten und Monitoren verwendet wurden, um den Elektronenstrahl über den Bildschirm zu lenken in Teilchenbeschleunigern als Ablenkmagnet, um bestimmte Elementarteilchen zu trennen, auf bestimmte Versuchsstationen oder Bahnen zu lenken in Nebelkammern, um geladene von ungeladenen Teilchen unterscheiden zu können in Elektronenmikroskopen und Elektronenstrahlschweißanlagen zur Fokussierung und zur Strahlablenkung des Elektronen",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Ablenkspule",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Ablenkspule"
-    },
-    {
-      "collected_at": "2026-12-17T01:26:27+00:00",
-      "excerpt": "Die Abschirmung elektrotechnischer Geräte, Einrichtungen und Räume dient dazu, insbesondere bei höheren Frequenzen auftretende elektrische und/oder magnetische Felder von diesen fernzuhalten oder umgekehrt die Umgebung vor den von der Einrichtung ausgehenden Feldern zu schützen. Da Elektromagnetische Wellen sowohl eine magnetische als auch eine elektrische Komponente besitzen, müssen diese ebenfalls häufig abgeschirmt werden, um deren Abstrahlung oder Einstrahlung zu verhindern oder zu verringern. Abschirmungen dienen dazu, die Elektromagnetische Verträglichkeit zu verbessern und darüber hinaus die störungsfreie Signalgewinnung, -übertragung und -verarbeitung zu sichern. Insbesondere bei Leitungen schützen Abschirmungen auch gegen die unerwünschte gegenseitige Beeinflussung (Übersprechen) eigentlich unabhängiger Signalkanäle. Die Wirkung",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Abschirmung_%28Elektrotechnik%29",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Abschirmung (Elektrotechnik)"
-    },
     {
       "collected_at": "2026-12-17T01:26:27+00:00",
       "excerpt": "Als Amazonasbecken (portugiesisch Bacia do rio Amazonas), Amazonastiefland oder Amazonien wird das Einzugsgebiet des Amazonas bezeichnet. Es bedeckt einen Großteil der nördlichen Hälfte des Kontinents Südamerika. Der Amazonas hat weltweit mit Abstand die größte Wasserschüttung (siehe „Abfluss“ in der Liste der längsten Flüsse der Erde). Diese größte Stromebene Südamerikas, eine äquatoriale Regenwald-Tiefebene, erhält die sie formenden Wasser zuvorderst aus den Anden. Die Hauptflussrichtung weist dort zunächst nach Norden und wechselt dann quer über den gesamten Kontinent nach Osten. Nördlich liegt die durch die Bergländer Guayanas getrennte Orinoco-Ebene, wobei jedoch über den Casiquiare eine Verbindung zwischen den Flusssystemen des Amazonas und des Orinoco besteht. Südlich liegt die Ebene des Río Paraguay und Paraná. Das Amazonasbecken",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "(4) Vesta"
+    },
+    {
+      "collected_at": "2026-12-31T09:32:31+00:00",
+      "excerpt": "Unter adaptiver Radiation (lateinisch adaptare ‚anpassen‘; radiatus ‚strahlend‘, ‚ausstrahlend‘) versteht man in der Evolutionsbiologie die Auffächerung (Radiation) einer wenig spezialisierten Art in mehrere stärker spezialisierte Arten durch Herausbildung spezifischer Anpassungen (Adaptationen) an vorhandene Umweltverhältnisse. Damit verbunden ist eine Verschiebung der ökologischen Nische bei denjenigen Varietäten bzw. genetischen Variationen, die neue Merkmale aufweisen. Diese Vorgänge werden auch als Kladogenese (Verzweigung), Idioadaptation (Selbstanpassung), Allogenese (Artveränderung) oder Allomorphose (Formveränderung) bezeichnet.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Adaptive_Radiation",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Adaptive Radiation"
+    },
+    {
+      "collected_at": "2026-12-31T09:32:31+00:00",
+      "excerpt": "Der Aktualismus (lat. actualis „wirklich“), auch Aktualitätsprinzip, Uniformitäts- oder Gleichförmigkeitsprinzip, englisch Uniformitarianism, ist die grundlegende wissenschaftliche Methode in der Geologie. Das Prinzip der Gleichförmigkeit der Prozesse besagt, dass die geologischen Vorgänge der Gegenwart sich nicht von denen der erdgeschichtlichen Vergangenheit unterscheiden. Diese Annahme bildet die theoretische Grundlage, um mithilfe vergleichender Ontologie von aktuellen geologischen Bildungsprozessen direkte Rückschlüsse auf solche in der Vergangenheit ziehen zu können. Finden sich beispielsweise in Sedimentgestein Strukturen, die denen in Sedimenten von heute gleichen (z. B. Rippelmarken), lässt sich daraus ableiten, dass sich die fossilen Strukturen im Gestein auf dieselbe Weise gebildet haben wie die rezenten im Sediment und es sich",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Aktualismus_%28Geologie%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Aktualismus (Geologie)"
+    },
+    {
+      "collected_at": "2026-12-31T09:32:31+00:00",
+      "excerpt": "1,2-Propandiol (1,2-Propylenglycol), auch bekannt als Propylenglykol, ist eine klare, farblose, nahezu geruchlose und stark hygroskopische Flüssigkeit. 1,2-Propandiol gehört zu den mehrwertigen Alkanolen.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/1%2C2-Propandiol",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "1,2-Propandiol"
+    },
+    {
+      "collected_at": "2026-12-31T09:32:31+00:00",
+      "excerpt": "2,6-Diaminopurin ist eine heterocyclische organische Verbindung mit einem Puringrundgerüst. Es gehört zu den Purin-Nukleinbasen. Diaminopurin (Z) geht eine ideale Basenpaarung mit Thymin (T) ein, da es sich wie Adenin (A) verhält. Es hat eine zusätzliche Aminogruppe an Position 2, so dass nun drei intramolekulare Wasserstoffbrücken gebildet werden können. Im Cyanophagen S-2L (informelle Gattung Cyanostylovirus, Caudoviricetes vom Morphotyp der Siphoviren) wird Diaminopurin anstelle von Adenin verwendet (host evasion ‚Wirtsumgehung‘, eine Art von nicht erworbener, sondern angeborener Immunantwort). Durch das Paarungsverhalten von Diaminopurin wird der Hauptunterschied zwischen den beiden Arten von Basenpaaren (schwach: A-T und stark: C-G) eliminiert. Drei Arbeiten, die 2021 zusammen veröffentlicht wurden, identifizieren und beschreiben Pro",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/2%2C6-Diaminopurin",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "2,6-Diaminopurin"
     }
   ],
   "failed_titles": [
@@ -1623,19 +1623,6 @@
     "1928"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Adjektiv",
-        "Aktualgenese",
-        "Adiabatische Zustandsänderung",
-        "Arbeit (Physik)"
-      ],
-      "time": "2026-12-19T18:37:03+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2017,6 +2004,19 @@
         "(4) Vesta"
       ],
       "time": "2026-12-30T20:48:40+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "Adaptive Radiation",
+        "Aktualismus (Geologie)",
+        "1,2-Propandiol",
+        "2,6-Diaminopurin"
+      ],
+      "time": "2026-12-31T09:32:31+00:00"
     }
   ],
   "schema": 1
