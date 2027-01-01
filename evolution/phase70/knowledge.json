@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "6Bone",
-    "ARD/ZDF-Onlinestudie",
-    "A*-Algorithmus",
-    "A.I. (Lied)",
-    "A priori",
-    "AlphaGo gegen Lee Sedol",
-    "Absolutbetrag",
-    "Abstand (Begriffsklärung)",
     "18. Jahrhundert",
     "Abofalle",
     "Abonnementzeitung",
@@ -89,49 +81,17 @@
     "Agathabrot",
     "Agathazettel",
     "Ahnengeister",
-    "Ahnenkult"
+    "Ahnenkult",
+    "Cisco Systems",
+    "EXtensible Open Router Platform",
+    "ADM-Design",
+    "Arbeitsgemeinschaft Online Forschung",
+    "15-Puzzle",
+    "Algorithmus von Floyd und Warshall",
+    "A.I. – Künstliche Intelligenz",
+    "A Hard Lesson"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-17T19:05:41+00:00",
-      "excerpt": "Ein Aggregatzustand ist die Art der Verbindung und Verschiebbarkeit der kleinsten Teile, aus denen Materie zusammengesetzt ist. Anders formuliert sind Aggregatzustände fundamentale Erscheinungsformen von Materie, die sich jeweils sprunghaft in der Mobilität ihrer Atome und Moleküle sowie in der Stärke der Wechselwirkungen zwischen diesen unterscheiden. Die klassischen Aggregatzustände fest, flüssig und gasförmig lassen sich daher sensorisch anhand ihrer unterschiedlichen makroskopischen mechanischen und rheologischen Eigenschaften identifizieren. Daneben werden in der Physik auch weitere, in der Biosphäre der Erde nicht oder kaum natürlich vorkommende Erscheinungsformen der Materie als Aggregatzustand bezeichnet. So gilt Plasma, aus dem beispielsweise die Sonne besteht, als vierter Aggregatzustand der Materie. Bestimmte Stoffe, wie etwa F",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aggregatzustand",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aggregatzustand"
-    },
-    {
-      "collected_at": "2026-12-17T19:05:41+00:00",
-      "excerpt": "Alkohole (arabisch الكحول, DMG al-kuḥūl) sind organische chemische Verbindungen, die eine oder mehrere an unterschiedliche aliphatische Kohlenstoffatome gebundene Hydroxygruppen (–O–H) besitzen. Der Unterschied zwischen Alkoholen und anderen Verbindungen mit OH-Gruppen (z. B. Enole, Halbacetale oder Carbonsäuren) als Teil der funktionellen Gruppe ist, dass in Alkoholen jedes Kohlenstoffatom, das eine OH-Gruppe trägt, sp3-hybridisiert sein muss und außer der Hydroxygruppe nur noch an Kohlenstoff- oder Wasserstoffatomen gebunden sein darf. Nur dieser Bindungszustand entspricht dem Oxidationszustand eines normalen Alkanols. Wenn die Hydroxygruppe an ein nicht-sp3-hybridisiertes Kohlenstoffatom gebunden ist, das Teil eines aromatischen Ringes ist, so werden diese Verbindungen als Phenole bezeichnet und zählen nicht zu den Alkoholen. Während A",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Alkohole",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Alkohole"
-    },
-    {
-      "collected_at": "2026-12-17T23:40:10+00:00",
-      "excerpt": "1,2-Dibromethan (IUPAC) ist eine farblose giftige Flüssigkeit, die ähnlich wie Chloroform riecht und hauptsächlich als Lösungsmittel, zur Containerbegasung und als Synthese-Zwischenprodukt Verwendung findet.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1%2C2-Dibromethan",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1,2-Dibromethan"
-    },
-    {
-      "collected_at": "2026-12-17T23:40:10+00:00",
-      "excerpt": "Pentene (auch Amylene genannt) sind Kohlenwasserstoffe mit der Summenformel C5H10, die über eine Kohlenstoff-Kohlenstoff-Doppelbindung (kurz C=C-Doppelbindung) verfügen. Sie gehören somit zur Gruppe der Alkene. Es gibt fünf konstitutionsisomere Pentene, von denen Pent-2-en als cis- oder trans-Isomer vorliegen kann. Als Isomerengemisch kommen Pentene in Crackgasen und im Erdgas vor. Ein weiteres Konstitutionsisomer ist das Cyclopentan, das allerdings kein Penten ist.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Pentene",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Pentene"
-    },
     {
       "collected_at": "2026-12-17T23:40:10+00:00",
       "excerpt": "Der 1. Fußballclub Heidenheim 1846 e. V., kurz 1. FC Heidenheim, ist ein Fußballverein aus Heidenheim an der Brenz, der 2007 durch die Abspaltung der Fußballabteilung aus dem Heidenheimer Sportbund entstanden ist. Die erste Herrenmannschaft spielt in der Saison 2026/27 erneut in der 2. Bundesliga. Heimspielstätte ist die Voith-Arena (ursprünglich Albstadion) auf dem Heidenheimer Schlossberg. Mit 13.000 Mitgliedern (Stand: 1. November 2025) ist der 1. FC Heidenheim der größte Verein in Ostwürttemberg und einer der größeren Deutschlands. Die größten sportlichen Erfolge des Vereins sind der Aufstieg in die 3. Liga in der Saison 2008/09, der Aufstieg in die 2. Bundesliga in der Saison 2013/14 und der Aufstieg in die Bundesliga in der Saison 2022/23 sowie die Qualifikation für die UEFA Conference League 2024/25.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Agung (Vulkan)"
+    },
+    {
+      "collected_at": "2027-01-01T21:22:21+00:00",
+      "excerpt": "6Bone war ein IPv6-Testnetzwerk. Seit der Entwicklung von Version 6 des Internet-Protokolls ab dem Jahr 1995 testen viele Universitäten, Unternehmen und Privatpersonen IPv6 in ihrem Netzwerk. Da die meisten Router im Internet noch keine IPv6-Pakete weiterleiteten, blieb die Funktionalität auf das eigene Netzwerk beschränkt und es entstanden IPv6-Inseln im Internet. Um nun IPv6-Pakete dennoch von Netz A zu Netz B senden zu können, wurde ein Tunnel zwischen je einem Rechner beider Netzwerke erstellt. Jedes IPv6-Paket, das ins andere Netz geschickt werden soll, wurde durch den Tunnelmechanismus in ein IPv4-Paket verpackt und zum Ziel per IPv4 transportiert. Dort wurde es wieder ausgepackt und als IPv6-Paket weitergereicht. Durch das Vernetzen vieler solcher IPv6-Inseln entstand das 6Bone. Gemäß RFC 3701 ging der vom 6Bone genutzte Adresspräf",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/6Bone",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "6Bone"
+    },
+    {
+      "collected_at": "2027-01-01T21:22:21+00:00",
+      "excerpt": "Seit 1997 bilden die Entwicklung der Internetnutzung in Deutschland sowie der Umgang der Nutzer mit den Angeboten die zentralen Fragestellungen der ARD/ZDF-Onlinestudien. Die Ergebnisse werden in der vom Intendanten des Hessischen Rundfunks herausgegebenen Fachzeitschrift Media Perspektiven veröffentlicht.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/ARD/ZDF-Onlinestudie",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "ARD/ZDF-Onlinestudie"
+    },
+    {
+      "collected_at": "2027-01-01T21:22:21+00:00",
+      "excerpt": "Der A*-Algorithmus („A Stern“ oder englisch „a star“, auch A*-Suche) gehört zur Klasse der informierten Suchalgorithmen. Er dient in der Informatik der Berechnung eines kürzesten Pfades zwischen zwei Knoten in einem Graphen mit positiven Kantengewichten. Er wurde das erste Mal 1968 von Peter Hart, Nils J. Nilsson und Bertram Raphael beschrieben. Der Algorithmus gilt als Verallgemeinerung und Erweiterung des Dijkstra-Algorithmus, in vielen Fällen kann aber umgekehrt A* auch auf Dijkstra reduziert werden. Im Gegensatz zu uninformierten Suchalgorithmen verwendet der A*-Algorithmus eine Schätzfunktion (Heuristik), um zielgerichtet zu suchen und damit die Laufzeit zu verringern. Der Algorithmus ist vollständig und optimal. Das heißt, dass immer eine optimale Lösung gefunden wird, falls eine existiert.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/A%2A-Algorithmus",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "A*-Algorithmus"
+    },
+    {
+      "collected_at": "2027-01-01T21:22:21+00:00",
+      "excerpt": "A.I. ist ein Lied der der US-amerikanischen Pop-Rock-Band OneRepublic und des britischen Singer-Songwriters und Rockmusikers Peter Gabriel aus dem Jahr 2016.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/A.I._%28Lied%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "A.I. (Lied)"
     }
   ],
   "failed_titles": [
@@ -1623,20 +1623,6 @@
     "1928"
   ],
   "runs": [
-    {
-      "added": 3,
-      "attempted": 5,
-      "error_samples": [
-        "1856: kein geeigneter Artikel"
-      ],
-      "errors": 1,
-      "new_titles": [
-        "Anden",
-        "Arte",
-        "12. Mai"
-      ],
-      "time": "2026-12-20T18:32:51+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2017,6 +2003,19 @@
         "Agung (Vulkan)"
       ],
       "time": "2027-01-01T09:53:23+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "6Bone",
+        "ARD/ZDF-Onlinestudie",
+        "A*-Algorithmus",
+        "A.I. (Lied)"
+      ],
+      "time": "2027-01-01T21:22:21+00:00"
     }
   ],
   "schema": 1
