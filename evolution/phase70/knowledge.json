@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "-logie",
-    "Abraham Gottlob Werner",
-    "Agatha von Catania",
-    "Agung (Vulkan)",
-    "Acer",
-    "Acorn",
-    "Ableitung (Logik)",
-    "Abstraktion",
     "6Bone",
     "ARD/ZDF-Onlinestudie",
     "A*-Algorithmus",
@@ -89,49 +81,17 @@
     "ArXiv",
     "Basil Hiley",
     "ARPES",
-    "Antiferromagnet"
+    "Antiferromagnet",
+    "-nomie",
+    "Abfall",
+    "1749",
+    "1817",
+    "Agathabrot",
+    "Agathazettel",
+    "Ahnengeister",
+    "Ahnenkult"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-17T08:32:41+00:00",
-      "excerpt": "Augusta Ada King-Noel, Countess of Lovelace, allgemein als Ada Lovelace bzw. Lady Lovelace bekannt, geborene Hon. Augusta Ada Byron (* 10. Dezember 1815 in London; † 27. November 1852 ebenda), war eine britische Mathematikerin und Gesellschaftsdame. Sie war die Tochter des Dichters Lord Byron. Lovelace arbeitete mit Charles Babbage an der von ihm entwickelten Analytical Engine. Diese wurde zwar niemals fertiggestellt, aber Ada Lovelace erkannte das große Potential dahinter, über die Verwendung als Maschine zur Berechnung mathematischer Tafeln hinaus, die ihr Erfinder Charles Babbage zunächst im Auge hatte. Das manifestierte sich 1843 in selbst hinzugefügten Notizen zu ihrer Übersetzung eines Artikels von Luigi Federico Menabrea über die Analytical Engine, die zweimal so lang waren wie der ursprüngliche Text. Sie legte in ihren Aufzeichnun",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Ada_Lovelace",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Ada Lovelace"
-    },
-    {
-      "collected_at": "2026-12-17T08:32:41+00:00",
-      "excerpt": "Der Aktienmarkt (englisch stock market) ist ein Marktsegment des Kapitalmarkts, das den börslichen und außerbörslichen Handel mit Aktien umfasst. Komplementärbegriff ist der Rentenmarkt.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Aktienmarkt",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Aktienmarkt"
-    },
-    {
-      "collected_at": "2026-12-17T19:05:41+00:00",
-      "excerpt": "AlphaFold (2018), AlphaFold 2 und AlphaFold 3 (2024) sind tiefe künstliche neuronale Netze aus Transformern, die eine dreidimensionale Proteinstruktur basierend auf der Aminosäuresequenz des Proteins vorhersagen. Die Voraussage der dreidimensionalen Struktur eines Proteins aus seiner Aminosäurensequenz galt als eines der größten ungelösten Probleme in der Molekularbiologie; erst die dreidimensionale Struktur bestimmt, welche biochemische Funktion ein Protein ausübt. Das Programm wurde vom in London ansässigen Unternehmen Deepmind entwickelt und erreichte beim Critical Assessment of Techniques for Protein Structure Prediction (CASP) Wettbewerb 2018 und 2020 Bestwerte. In der medizinischen Fachwelt wurde dies als Durchbruch der Proteinstrukturvorhersage aufgenommen. Seit dem 15. Juli 2021 unterliegt die Software einer Open-Source-Lizenz – a",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/AlphaFold",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "AlphaFold"
-    },
-    {
-      "collected_at": "2026-12-17T19:05:41+00:00",
-      "excerpt": "AlphaGo ist ein Computerprogramm, das das Brettspiel Go spielt und von DeepMind entwickelt wurde und sich auch gegen professionelle Spieler durchsetzen konnte. AlphaGo kombiniert Techniken des maschinellen Lernens und der Traversierung.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/AlphaGo",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "AlphaGo"
-    },
     {
       "collected_at": "2026-12-17T19:05:41+00:00",
       "excerpt": "Ein Aggregatzustand ist die Art der Verbindung und Verschiebbarkeit der kleinsten Teile, aus denen Materie zusammengesetzt ist. Anders formuliert sind Aggregatzustände fundamentale Erscheinungsformen von Materie, die sich jeweils sprunghaft in der Mobilität ihrer Atome und Moleküle sowie in der Stärke der Wechselwirkungen zwischen diesen unterscheiden. Die klassischen Aggregatzustände fest, flüssig und gasförmig lassen sich daher sensorisch anhand ihrer unterschiedlichen makroskopischen mechanischen und rheologischen Eigenschaften identifizieren. Daneben werden in der Physik auch weitere, in der Biosphäre der Erde nicht oder kaum natürlich vorkommende Erscheinungsformen der Materie als Aggregatzustand bezeichnet. So gilt Plasma, aus dem beispielsweise die Sonne besteht, als vierter Aggregatzustand der Materie. Bestimmte Stoffe, wie etwa F",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "Altermagnetismus"
+    },
+    {
+      "collected_at": "2027-01-01T09:53:23+00:00",
+      "excerpt": "Der Wortbestandteil -logie (griechisch -λογία -logía und lateinisch -logia; von altgriechisch λόγος lógos „Wort, Gegenstand der Rede, richtige Einsicht, Vernunft“, speziell „[philosophischer] Lehrsatz“ bzw. im Plural wie lateinisch litterae in der Bedeutung „Wissenschaften“) bezeichnet seit dem frühen 16. Jahrhundert, als es im abendländischen Humanismus gehäuft zur Benennung einer wissenschaftlichen Disziplin verwendet wurde, in der Regel die Wissenschaft eines bestimmten (Fach-)Gebietes. Einige der mit -logie gebildeten Wörter stammen tatsächlich (als Ganzes) aus der Antike, zum Beispiel Etymologie (griechisch ἐτυμολογία etymología „Ableitung eines Wortes aus seiner Wurzel und Nachweisung seiner eigentlichen, wahren Bedeutung“, lateinisch etymologia „Ableitung und Erklärung eines Worts aus seinem Wortstamm“). Die meisten dieser Wörter w",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/-logie",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "-logie"
+    },
+    {
+      "collected_at": "2027-01-01T09:53:23+00:00",
+      "excerpt": "Abraham Gottlob Werner (* 25. September 1749 in Wehrau; † 30. Juni 1817 in Dresden) war ein deutscher Mineraloge und Geologe. Er ist einer der bedeutendsten Geowissenschaftler der Wissenschaftsgeschichte, der Begründer der Geognosie, des bis weit in das 19. Jahrhundert verwendeten Begriffs für die Lehre vom Bau der Erdkruste und der Gesteine. Werner war ein Hauptvertreter und der „Vollender“ des Neptunismus und stand im Zentrum eines damals die Geologie beherrschenden Streits zwischen Neptunisten und Plutonisten. Seine Wirkung war eine weltweite, seine Schüler, zu denen Novalis und Alexander von Humboldt gehörten, arbeiteten auch in Europa, Sibirien, Mexiko und Peru.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abraham_Gottlob_Werner",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abraham Gottlob Werner"
+    },
+    {
+      "collected_at": "2027-01-01T09:53:23+00:00",
+      "excerpt": "Agatha von Catania (italienisch Agata, spanisch Águeda, französisch Agathe; * um 225 in Catania auf Sizilien; † um 250 ebenda) starb wahrscheinlich unter Kaiser Decius zwischen 249 und 251 als geweihte Jungfrau und Märtyrin. In den orthodoxen Kirchen und der katholischen Kirche wird sie als Heilige verehrt.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Agatha_von_Catania",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Agatha von Catania"
+    },
+    {
+      "collected_at": "2027-01-01T09:53:23+00:00",
+      "excerpt": "Der Agung (indonesisch Gunung Agung, von gunung „Berg“ und agung „groß, großartig“) ist ein 3142 m hoher, aktiver Schichtvulkan auf der indonesischen Insel Bali und die höchste Erhebung der Insel. Bei einem Ausbruch im Jahr 1963 starben fast 1.600 Menschen.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Agung_%28Vulkan%29",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Agung (Vulkan)"
     }
   ],
   "failed_titles": [
@@ -1623,19 +1623,6 @@
     "1928"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "Suprafacial und Antarafacial",
-        "Baldwin-Regeln",
-        "Aggression",
-        "Altgriechische Sprache"
-      ],
-      "time": "2026-12-20T08:18:42+00:00"
-    },
     {
       "added": 3,
       "attempted": 5,
@@ -2017,6 +2004,19 @@
         "Altermagnetismus"
       ],
       "time": "2026-12-31T20:57:03+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "-logie",
+        "Abraham Gottlob Werner",
+        "Agatha von Catania",
+        "Agung (Vulkan)"
+      ],
+      "time": "2027-01-01T09:53:23+00:00"
     }
   ],
   "schema": 1
