@@ -1,13 +1,5 @@
 {
   "discovered_queue": [
-    "18. Jahrhundert",
-    "Abofalle",
-    "Abonnementzeitung",
-    "Deutsche Nationalbibliothek",
-    "Abstrakt",
-    "American National Standards Institute",
-    "Geisteswissenschaften",
-    "Humanities",
     "1. Kanadisches Kabinett",
     "17. Jahrhundert",
     "(44) Nysa",
@@ -89,49 +81,17 @@
     "15-Puzzle",
     "Algorithmus von Floyd und Warshall",
     "A.I. – Künstliche Intelligenz",
-    "A Hard Lesson"
+    "A Hard Lesson",
+    "15. Jahrhundert",
+    "16. Jahrhundert",
+    "Aktiengesellschaft (Vereinigtes Königreich)",
+    "Anfechtung",
+    "Auflage einer Publikation",
+    "Bild am Sonntag",
+    "1912",
+    "1946"
   ],
   "entries": [
-    {
-      "collected_at": "2026-12-17T23:40:10+00:00",
-      "excerpt": "Der 1. Fußballclub Heidenheim 1846 e. V., kurz 1. FC Heidenheim, ist ein Fußballverein aus Heidenheim an der Brenz, der 2007 durch die Abspaltung der Fußballabteilung aus dem Heidenheimer Sportbund entstanden ist. Die erste Herrenmannschaft spielt in der Saison 2026/27 erneut in der 2. Bundesliga. Heimspielstätte ist die Voith-Arena (ursprünglich Albstadion) auf dem Heidenheimer Schlossberg. Mit 13.000 Mitgliedern (Stand: 1. November 2025) ist der 1. FC Heidenheim der größte Verein in Ostwürttemberg und einer der größeren Deutschlands. Die größten sportlichen Erfolge des Vereins sind der Aufstieg in die 3. Liga in der Saison 2008/09, der Aufstieg in die 2. Bundesliga in der Saison 2013/14 und der Aufstieg in die Bundesliga in der Saison 2022/23 sowie die Qualifikation für die UEFA Conference League 2024/25.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1._FC_Heidenheim",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1. FC Heidenheim"
-    },
-    {
-      "collected_at": "2026-12-17T23:40:10+00:00",
-      "excerpt": "Der 1. FC Kaiserslautern (1. Fußball-Club Kaiserslautern e. V.; kurz: 1. FCK oder FCK) ist ein im Jahr 1900 ursprünglich als reiner Fußballclub gegründeter Sportverein aus Kaiserslautern. Mit 40.000 Mitgliedern (Stand: 15. November 2026) in den Sportarten Fußball, Basketball, Boxen, Handball, Hockey, Laufsport, Leichtathletik und Triathlon ist der 1. FCK der größte Sportverein in Rheinland-Pfalz und einer der 20 größten Sportvereine in Deutschland. Aus den Reihen des 1. FC Kaiserslautern stammen mehrere Europa- und Weltmeister sowie Olympiasieger verschiedener Disziplinen. Heimstätte der als „Rote Teufel“ bekannten Fußballmannschaft ist das nach dem Vereinsidol benannte Fritz-Walter-Stadion auf dem Betzenberg in Kaiserslautern. Als Gründungsmitglied der Bundesliga spielte der 1. FCK von 1963 bis 1996 durchgängig in der ersten Liga. Die gr",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/1._FC_Kaiserslautern",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "1. FC Kaiserslautern"
-    },
-    {
-      "collected_at": "2026-12-18T08:25:03+00:00",
-      "excerpt": "Ammoniakwasser, auch Salmiakgeist genannt, ist die Bezeichnung für wässrige Lösungen von Ammoniak (NH3) unterschiedlicher Konzentration. Die Lösungen sind farblos, haben einen stechenden Geruch und reagieren basisch. Konzentrierte Lösungen wirken ätzend. Die verbreitete Bezeichnung „Ammoniumhydroxid“ ist irreführend, da eine chemische Verbindung NH4OH nicht isoliert werden kann.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Ammoniakwasser",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Ammoniakwasser"
-    },
-    {
-      "collected_at": "2026-12-18T08:25:03+00:00",
-      "excerpt": "Unter Ausgasen versteht man das Austreten von Gasen aus flüssigem oder festem Material. Dies kann aufgrund von Druckentlastung, Temperaturerhöhung oder anderen Prozessen, wie beispielsweise bakterieller, radioaktiver oder chemischer Umwandlung, erfolgen. Ausgasung ist ein häufiger Vorgang in der Natur. Technisch kann er sowohl gewünscht sein, zum Beispiel beim Aushärten von Klebeverbindungen, aber auch ungewünscht, etwa bei Deponieanlagen. Werden die Gase gezielt durch einen technischen Prozess entfernt, so spricht man meist von Entgasung.",
-      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
-      "source": "https://de.wikipedia.org/wiki/Ausgasen",
-      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
-      "source_name": "Deutschsprachige Wikipedia",
-      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
-      "title": "Ausgasen"
-    },
     {
       "collected_at": "2026-12-18T08:25:03+00:00",
       "excerpt": "Der 1. April ist der 91. Tag des gregorianischen Kalenders (der 92. in Schaltjahren), somit bleiben 274 Tage bis zum Jahresende. Bis zum Ende des 19. Jahrhunderts war er zusammen mit dem 1. Oktober ein sog. „Ziehtag“, weil Mietverträge halbjährlich abgeschlossen wurden und Mieter nur zu diesen Daten die Wohnungen wechselten. Später etablierten sich vierteljährliche Umzugstage, wodurch sich die Fuhrkapazitäten etwas besser verteilten. Zweitere Gemeinsamkeit mit dem 1. Oktober sind, dass beide Daten den Beginn eines Studiensemesters markieren und dass sie gleich weit – und zwar genau ein Dritteljahr – vom Jahreswechsel und der Jahresmitte entfernt liegen.",
@@ -1591,6 +1551,46 @@
       "source_name": "Deutschsprachige Wikipedia",
       "status": "eine_quelle_nicht_unabhaengig_verifiziert",
       "title": "A.I. (Lied)"
+    },
+    {
+      "collected_at": "2027-01-02T09:16:59+00:00",
+      "excerpt": "Das 18. Jahrhundert begann am 1. Januar 1701 und endete am 31. Dezember 1800. Die Weltbevölkerung zu Beginn dieses Jahrhunderts wird im Mittel auf 600 Millionen Menschen geschätzt, während sie zum Ende des Jahrhunderts schätzungsweise auf 970 Millionen Menschen anstieg. Somit übertraf das weltweite Bevölkerungswachstum dieses Jahrhunderts das kumulierte Wachstum der vorherigen fünf Jahrhunderte. Während die globale Vernetzung aller Kontinente weiter voranschritt, wandelte sich der Globus von einer multipolaren Welt mit ihrem frühneuzeitlichen Gleichgewicht zu einer zunehmend europäisch dominierten Welt, wobei Großbritannien zum mächtigsten europäischen Akteur wurde. Diese Stellung erreichte es durch seine Vorreiterrolle im Welthandel und der Industrialisierung. Durch die Vernetzung Europas mit der Welt hatten europäische Konflikte vielfac",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/18._Jahrhundert",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "18. Jahrhundert"
+    },
+    {
+      "collected_at": "2027-01-02T09:16:59+00:00",
+      "excerpt": "Abofalle (auch Internetkostenfalle oder Kostenfalle im Internet) bezeichnet umgangssprachlich eine weit verbreitete unseriöse Geschäftspraktik im Internet, bei der Verbraucher unbeabsichtigt ein kostenpflichtiges Abonnement eingehen. Es handelt sich dabei um Internetangebote, die so trickreich gestaltet sind, dass deren Kostenpflicht für Verbraucher nicht ohne weiteres erkennbar ist. Manchmal werden auch die Seiten seriöser Anbieter imitiert. Grundsätzlich liegt es in der Verantwortung des Verbrauchers, Internetseiten kritisch zu prüfen, insbesondere wenn darin persönliche Daten – scheinbar grundlos – abgefragt werden. Den meisten, aber nicht allen Internetkostenfallen ist gemeinsam, dass sich der Verbraucher mit Name und Anschrift anmelden muss; erst danach schnappt die Falle zu. Bei manchen Angeboten soll bereits das Eingeben einer E-Ma",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abofalle",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abofalle"
+    },
+    {
+      "collected_at": "2027-01-02T09:16:59+00:00",
+      "excerpt": "Die Abonnementzeitung (in der Schweiz: Abonnementszeitung, kurz: Abo-Zeitung) ist eine ausschließlich oder vorwiegend im Abonnement bezogene Zeitung. Der Abonnent verpflichtet sich, alle Ausgaben innerhalb eines vertraglich abgeschlossenen Zeitraumes zu erwerben. Im Unterschied dazu wird eine Kaufzeitung nur über den Einzelverkauf vertrieben. Das Abonnement ist die wichtigste Vertriebsform der regionalen und lokalen Tageszeitungen. Aus rechtlicher Sicht handelt es sich bei einem Abonnementabschluss um einen Sachkaufvertrag.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Abonnementzeitung",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Abonnementzeitung"
+    },
+    {
+      "collected_at": "2027-01-02T09:16:59+00:00",
+      "excerpt": "Die Deutsche Nationalbibliothek (DNB), ehemals Die Deutsche Bibliothek (DDB), ist die zentrale Archivbibliothek für alle Medienwerke in deutscher Sprache aus dem In- und Ausland und das nationalbibliografische Zentrum Deutschlands. Die Deutsche Nationalbibliothek hat zwei Standorte: Leipzig (ehemals Deutsche Bücherei, seit 2010 auch Deutsches Musikarchiv) und Frankfurt am Main (ehemals Deutsche Bibliothek). Sie erfüllt die Aufgaben einer Nationalbibliothek ab dem Erscheinungsjahr 1913. Ihre vordringlichste Aufgabe ist zu sammeln, zu verzeichnen und die Medienwerke der Öffentlichkeit zur freien Verfügung zu stellen. Sie ist die größte Bibliothek Deutschlands und im deutschen Sprachraum sowie eine der größten Bibliotheken der Welt.",
+      "method": "Quellenauszug, keine eigenständige Faktenprüfung",
+      "source": "https://de.wikipedia.org/wiki/Deutsche_Nationalbibliothek",
+      "source_license": "CC BY-SA (Lizenzbedingungen der Quelle beachten)",
+      "source_name": "Deutschsprachige Wikipedia",
+      "status": "eine_quelle_nicht_unabhaengig_verifiziert",
+      "title": "Deutsche Nationalbibliothek"
     }
   ],
   "failed_titles": [
@@ -1623,19 +1623,6 @@
     "1928"
   ],
   "runs": [
-    {
-      "added": 4,
-      "attempted": 5,
-      "error_samples": [],
-      "errors": 0,
-      "new_titles": [
-        "AMD Radeon",
-        "Asus",
-        "(232923) Adalovelace",
-        "10. Dezember"
-      ],
-      "time": "2026-12-20T23:39:00+00:00"
-    },
     {
       "added": 4,
       "attempted": 5,
@@ -2016,6 +2003,19 @@
         "A.I. (Lied)"
       ],
       "time": "2027-01-01T21:22:21+00:00"
+    },
+    {
+      "added": 4,
+      "attempted": 5,
+      "error_samples": [],
+      "errors": 0,
+      "new_titles": [
+        "18. Jahrhundert",
+        "Abofalle",
+        "Abonnementzeitung",
+        "Deutsche Nationalbibliothek"
+      ],
+      "time": "2027-01-02T09:16:59+00:00"
     }
   ],
   "schema": 1
