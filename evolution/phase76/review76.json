@@ -1,6 +1,6 @@
 {
   "changes": [],
-  "cursor": 78,
+  "cursor": 83,
   "entities": [
     {
       "checked_at": "2026-12-26T08:51:18+00:00",
@@ -881,7 +881,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q136964"
     },
     {
-      "checked_at": "2026-12-25T19:58:03+00:00",
+      "checked_at": "2027-01-02T09:24:53+00:00",
       "classes": [
         "bahnresonantes transneptunisches Objekt",
         "Zwergplanet"
@@ -893,7 +893,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q6587"
     },
     {
-      "checked_at": "2026-12-25T19:58:03+00:00",
+      "checked_at": "2027-01-02T09:24:53+00:00",
       "classes": [
         "Art der chemische Gruppe"
       ],
@@ -904,7 +904,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q481808"
     },
     {
-      "checked_at": "2026-12-25T19:58:03+00:00",
+      "checked_at": "2027-01-02T09:24:53+00:00",
       "classes": [
         "definierte chemische Substanz"
       ],
@@ -915,7 +915,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q27075007"
     },
     {
-      "checked_at": "2026-12-25T19:58:03+00:00",
+      "checked_at": "2027-01-02T09:24:53+00:00",
       "classes": [
         "Zeitpunkt innerhalb eines wiederkehrenden Zeitrahmens"
       ],
@@ -926,7 +926,7 @@
       "wikidata_url": "https://www.wikidata.org/wiki/Q2913"
     },
     {
-      "checked_at": "2026-12-26T00:19:58+00:00",
+      "checked_at": "2027-01-02T09:24:53+00:00",
       "classes": [
         "Zeitpunkt innerhalb eines wiederkehrenden Zeitrahmens"
       ],
@@ -1001,13 +1001,6 @@
     }
   ],
   "runs": [
-    {
-      "at": "2026-12-21T09:18:07+00:00",
-      "checked": 5,
-      "error_count": 3,
-      "known_sources": 89,
-      "source_changes": 0
-    },
     {
       "at": "2026-12-21T22:09:23+00:00",
       "checked": 5,
@@ -1206,6 +1199,13 @@
     },
     {
       "at": "2027-01-01T21:24:23+00:00",
+      "checked": 5,
+      "error_count": 3,
+      "known_sources": 89,
+      "source_changes": 0
+    },
+    {
+      "at": "2027-01-02T09:24:53+00:00",
       "checked": 5,
       "error_count": 3,
       "known_sources": 89,
